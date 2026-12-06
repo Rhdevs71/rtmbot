@@ -206,8 +206,10 @@ class ModerationCoreMixin:
         buffer.seek(0)
         return buffer
 
-    async def _create_goodbye_card(self, member: discord.Member, title: str) -> io.BytesIO:
-        if generate_torn_farewell_card:
+    async def _create_goodbye_card(self, member: discord.abc.User, title: str, guild: Optional[discord.Guild] = None) -> io.BytesIO:
+        target_guild = guild or getattr(member, "guild", None)
+        guild_name = target_guild.name if target_guild else "Server"
+        if generate_torn_farewell_card and target_guild:
             try:
                 exp = 0
                 level = 0
@@ -218,7 +220,7 @@ class ModerationCoreMixin:
                     if os.path.exists(lvl_path):
                         with open(lvl_path, 'r', encoding='utf-8') as f:
                             l_data = json.load(f)
-                            u_lvl = l_data.get(str(member.guild.id), {}).get(str(member.id), {})
+                            u_lvl = l_data.get(str(target_guild.id), {}).get(str(member.id), {})
                             exp = u_lvl.get("exp", 0)
                             level = u_lvl.get("level", 0)
                     if os.path.exists(bank_path):
@@ -228,21 +230,21 @@ class ModerationCoreMixin:
                 except Exception:
                     pass
 
-                serial_id = get_or_create_member_serial_id(member.guild, member) if get_or_create_member_serial_id else member.guild.member_count
+                serial_id = get_or_create_member_serial_id(target_guild, member) if get_or_create_member_serial_id else target_guild.member_count
                 card_buffer = await generate_torn_farewell_card(
                     bot=self.bot,
                     target=member,
-                    guild=member.guild,
+                    guild=target_guild,
                     exp=exp,
                     level=level,
                     balance=balance,
                     rank_pos=serial_id,
-                    custom_title=clean_display_text(f"KARTU RESMI ANGGOTA • {member.guild.name.upper()}")
+                    custom_title=clean_display_text(f"KARTU RESMI ANGGOTA • {guild_name.upper()}")
                 )
                 if card_buffer:
                     return card_buffer
             except Exception as e:
-                print(f"[GOODBYE_CARD] generate_torn_farewell_card exception: {e}")
+                log.warning(f"[GOODBYE_CARD] generate_torn_farewell_card exception: {e}")
 
         width = 800
         height = 250
@@ -285,7 +287,7 @@ class ModerationCoreMixin:
             font_sub = ImageFont.load_default()
 
         import unicodedata
-        safe_guild = unicodedata.normalize('NFKC', member.guild.name)
+        safe_guild = unicodedata.normalize('NFKC', guild_name)
         safe_name = unicodedata.normalize('NFKC', member.display_name)
 
         text_x = 360

@@ -5,113 +5,141 @@ from .views import *
 class MemberEventsMixin:
 
     @commands.Cog.listener()
-    async def on_member_remove(self, member: discord.Member):
-        if not member.guild:
+    async def on_raw_member_remove(self, payload: discord.RawMemberRemoveEvent):
+        if hasattr(self.bot, "leader_manager") and self.bot.leader_manager and not self.bot.leader_manager.is_leader:
             return
 
-        try:
-            dm_title = f"👋 Sampai Jumpa, {member.display_name}!"
-            dm_message = (
-                f"Kami dari **{member.guild.name}** sangat menyayangkan kepergian Anda. "
-                f"Terima kasih banyak atas waktu dan kontribusi Anda selama berada di komunitas kami. "
-                f"Semoga kita bisa bertemu lagi di masa depan! "
-                f"\n\nJika ada masalah yang membuat Anda keluar, kami mohon maaf dan berharap Anda baik-baik saja."
-            )
+        user = payload.user
+        if not user or (self.bot.user and user.id == self.bot.user.id):
+            return
 
-            dm_embed = self._create_embed(
-                title=dm_title,
-                description=dm_message,
-                color=self.color_info
-            )
-            await member.send(embed=dm_embed)
-        except discord.Forbidden:
-            pass
-        except Exception:
-            pass
+        guild = self.bot.get_guild(payload.guild_id)
+        if not guild:
+            return
 
-        guild_settings = self.get_guild_settings(member.guild.id)
-        welcome_channel_id = guild_settings.get("welcome_channel_id")
-        channel = member.guild.get_channel(welcome_channel_id) if welcome_channel_id else None
+        if hasattr(self, "_sync_bot_count_on_remove"):
+            self._sync_bot_count_on_remove(guild, user)
 
-        if channel and isinstance(channel, discord.TextChannel):
-            goodbye_message_content = guild_settings.get("goodbye_message", "Selamat tinggal, **{user}**. Sampai jumpa lagi! 👋")
-            goodbye_title = "💔 KEHILANGAN SEORANG ANGGOTA"
+        if not user.bot:
             try:
-                formatted_desc = goodbye_message_content.format(user=member.display_name, guild_name=member.guild.name)
-            except Exception:
-                formatted_desc = goodbye_message_content
-
-            content_text = f"Sampai jumpa lagi, **{member.display_name}**..."
-            footer_text = f"Tersisa {member.guild.member_count} anggota di {member.guild.name}"
-
-            card_bytes = None
-            file = None
-            welcome_banner_url = guild_settings.get("goodbye_banner_url") or guild_settings.get("welcome_banner_url")
-            if not welcome_banner_url:
-                try:
-                    card_buffer = await self._create_goodbye_card(member, "SELAMAT TINGGAL!")
-                    if card_buffer:
-                        card_bytes = card_buffer.getvalue()
-                        file = discord.File(fp=io.BytesIO(card_bytes), filename="goodbye.png")
-                except Exception as e:
-                    print(f"[GOODBYE] Error creating farewell card: {e}")
-
-            card = build_v2_card(
-                title=goodbye_title,
-                description=formatted_desc,
-                color=None,
-                footer=footer_text,
-                attachment_filename="goodbye.png" if file else None,
-                media_url=welcome_banner_url if (welcome_banner_url and not file) else None
-            )
-
-            v2_sent = False
-            try:
-                files_payload = [file] if file else None
-                res = await send_v2_message(
-                    bot=self.bot,
-                    channel_id=channel.id,
-                    components=[card],
-                    files=files_payload,
-                    content=content_text
+                dm_title = f"👋 Sampai Jumpa, {user.display_name}!"
+                dm_message = (
+                    f"Kami dari **{guild.name}** sangat menyayangkan kepergian Anda. "
+                    f"Terima kasih banyak atas waktu dan kontribusi Anda selama berada di komunitas kami. "
+                    f"Semoga kita bisa bertemu lagi di masa depan! "
+                    f"\n\nJika ada masalah yang membuat Anda keluar, kami mohon maaf dan berharap Anda baik-baik saja."
                 )
-                if res and (getattr(res, "id", None) or (isinstance(res, dict) and "id" in res and "error_msg" not in res)):
-                    v2_sent = True
-                else:
-                    print(f"[GOODBYE] send_v2_message did not succeed: {res}")
+
+                dm_embed = self._create_embed(
+                    title=dm_title,
+                    description=dm_message,
+                    color=self.color_info
+                )
+                await user.send(embed=dm_embed)
+            except discord.Forbidden:
+                pass
             except Exception as e:
-                print(f"[GOODBYE] Exception during send_v2_message: {e}")
+                log.debug(f"[GOODBYE] Gagal mengirim DM perpisahan ke {user.id}: {e}")
 
-            if not v2_sent:
+        guild_settings = self.get_guild_settings(guild.id)
+        welcome_channel_id = guild_settings.get("welcome_channel_id")
+        channel = None
+        if welcome_channel_id:
+            try:
+                ch_id = int(welcome_channel_id)
+                channel = guild.get_channel(ch_id) or await self.bot.fetch_channel(ch_id)
+            except Exception as e:
+                log.warning(f"[GOODBYE] Channel welcome/goodbye ({welcome_channel_id}) tidak ditemukan di {guild.name}: {e}")
+
+        if channel and hasattr(channel, "send"):
+            perms = channel.permissions_for(guild.me) if guild.me else None
+            if perms and not perms.send_messages:
+                log.warning(f"[GOODBYE] Bot tidak memiliki izin Send Messages di #{channel.name} ({channel.id}) pada server {guild.name}.")
+            else:
+                goodbye_message_content = guild_settings.get("goodbye_message", "Selamat tinggal, **{user}**. Sampai jumpa lagi! 👋")
+                goodbye_title = "💔 KEHILANGAN SEORANG ANGGOTA"
                 try:
-                    legacy_embed = discord.Embed(
-                        title=goodbye_title,
-                        description=formatted_desc,
-                        color=self.color_warning,
-                        timestamp=discord.utils.utcnow()
-                    )
-                    legacy_embed.set_author(name=member.guild.name, icon_url=member.guild.icon.url if member.guild.icon else None)
-                    legacy_embed.set_thumbnail(url=member.display_avatar.url)
-                    legacy_embed.set_footer(text=footer_text)
-
-                    fallback_file = None
-                    if welcome_banner_url:
-                        legacy_embed.set_image(url=welcome_banner_url)
-                    elif card_bytes:
-                        fallback_file = discord.File(fp=io.BytesIO(card_bytes), filename="goodbye.png")
-                        legacy_embed.set_image(url="attachment://goodbye.png")
-
-                    if fallback_file:
-                        await channel.send(content_text, embed=legacy_embed, file=fallback_file)
-                    else:
-                        await channel.send(content_text, embed=legacy_embed)
-                except discord.Forbidden:
-                    pass
+                    formatted_desc = goodbye_message_content.format(user=user.display_name, guild_name=guild.name)
                 except Exception:
-                    pass
+                    formatted_desc = goodbye_message_content
 
-        guild_id_str = str(member.guild.id)
-        member_id_str = str(member.id)
+                content_text = f"Sampai jumpa lagi, **{user.display_name}**..."
+                member_count = guild.member_count if guild.member_count is not None else len(guild.members)
+                footer_text = f"Tersisa {member_count} anggota di {guild.name}"
+
+                can_attach = (perms is None) or perms.attach_files
+                card_bytes = None
+                file = None
+                welcome_banner_url = (guild_settings.get("goodbye_banner_url") or guild_settings.get("welcome_banner_url") or "").strip() or None
+                if not welcome_banner_url and can_attach:
+                    try:
+                        card_buffer = await self._create_goodbye_card(user, "SELAMAT TINGGAL!", guild=guild)
+                        if card_buffer:
+                            card_bytes = card_buffer.getvalue()
+                            file = discord.File(fp=io.BytesIO(card_bytes), filename="goodbye.png")
+                    except Exception as e:
+                        log.warning(f"[GOODBYE] Error creating farewell card: {e}")
+
+                card = build_v2_card(
+                    title=goodbye_title,
+                    description=formatted_desc,
+                    color=None,
+                    footer=footer_text,
+                    attachment_filename="goodbye.png" if file else None,
+                    media_url=welcome_banner_url if (welcome_banner_url and not file) else None
+                )
+
+                v2_sent = False
+                try:
+                    files_payload = [file] if file else None
+                    res = await send_v2_message(
+                        bot=self.bot,
+                        channel_id=channel.id,
+                        components=[card],
+                        files=files_payload,
+                        content=content_text
+                    )
+                    if res and (getattr(res, "id", None) or (isinstance(res, dict) and "id" in res and "error_msg" not in res)):
+                        v2_sent = True
+                    else:
+                        log.warning(f"[GOODBYE] send_v2_message gagal di #{channel.name} ({channel.id}): {res}")
+                except Exception as e:
+                    log.warning(f"[GOODBYE] Exception saat send_v2_message di #{channel.name} ({channel.id}): {e}")
+
+                if not v2_sent:
+                    try:
+                        legacy_embed = discord.Embed(
+                            title=goodbye_title,
+                            description=formatted_desc,
+                            color=self.color_warning,
+                            timestamp=discord.utils.utcnow()
+                        )
+                        legacy_embed.set_author(name=guild.name, icon_url=guild.icon.url if guild.icon else None)
+                        legacy_embed.set_thumbnail(url=user.display_avatar.url)
+                        legacy_embed.set_footer(text=footer_text)
+
+                        fallback_file = None
+                        if welcome_banner_url:
+                            legacy_embed.set_image(url=welcome_banner_url)
+                        elif card_bytes and can_attach:
+                            fallback_file = discord.File(fp=io.BytesIO(card_bytes), filename="goodbye.png")
+                            legacy_embed.set_image(url="attachment://goodbye.png")
+
+                        if fallback_file:
+                            await channel.send(content_text, embed=legacy_embed, file=fallback_file)
+                        elif perms is None or perms.embed_links:
+                            await channel.send(content_text, embed=legacy_embed)
+                        else:
+                            await channel.send(f"{content_text}\n{formatted_desc}")
+                    except discord.Forbidden as e:
+                        log.warning(f"[GOODBYE] Izin ditolak saat mengirim fallback goodbye ke #{channel.name} ({channel.id}): {e}")
+                    except Exception as e:
+                        log.error(f"[GOODBYE] Gagal mengirim fallback goodbye ke #{channel.name} ({channel.id}): {e}", exc_info=True)
+        elif not welcome_channel_id:
+            log.debug(f"[GOODBYE] welcome_channel_id belum diatur untuk server {guild.name} ({guild.id}).")
+
+        guild_id_str = str(guild.id)
+        member_id_str = str(user.id)
 
         warnings_cleared = False
         if guild_id_str in self.warnings and member_id_str in self.warnings[guild_id_str]:
@@ -120,21 +148,21 @@ class MemberEventsMixin:
             warnings_cleared = True
 
         log_fields = {
-            "Member": f"{member} ({member.id})",
-            "Nama Tampilan": member.display_name,
-            "Total Anggota": member.guild.member_count
+            "Member": f"{user} ({user.id})",
+            "Nama Tampilan": user.display_name,
+            "Total Anggota": guild.member_count
         }
         if warnings_cleared:
             log_fields["Data Hapus"] = "Warning History Dihapus"
 
         await self.log_action(
-            member.guild,
+            guild,
             "🏃 Member Left Server",
             log_fields,
             self.color_warning
         )
 
-        await self.update_panel(member.guild)
+        await self.update_panel(guild)
 
     @commands.Cog.listener()
     async def on_command_error(self, ctx: commands.Context, error: commands.CommandError):

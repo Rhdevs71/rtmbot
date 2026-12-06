@@ -71,18 +71,15 @@ class ModerationPanelMixin:
             self.save_settings()
         self.request_panel_update(member.guild.id)
 
-    @commands.Cog.listener()
-    async def on_member_remove(self, member: discord.Member):
-        if not member.guild:
-            return
-        guild_settings = self.get_guild_settings(member.guild.id)
-        if member.bot:
+    def _sync_bot_count_on_remove(self, guild: discord.Guild, user: discord.abc.User):
+        guild_settings = self.get_guild_settings(guild.id)
+        if user.bot:
             known = set(guild_settings.get("known_bot_ids", []))
-            known.discard(member.id)
+            known.discard(user.id)
             guild_settings["known_bot_ids"] = list(known)
             guild_settings["bot_count"] = len(known)
             self.save_settings()
-        self.request_panel_update(member.guild.id)
+        self.request_panel_update(guild.id)
 
     @commands.Cog.listener()
     async def on_interaction(self, interaction: discord.Interaction):
