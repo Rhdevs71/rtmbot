@@ -1,0 +1,233 @@
+import discord
+
+from discord.ext import commands, tasks
+
+from discord import app_commands
+
+import json
+
+import os
+
+import random
+
+import logging
+
+from pilmoji import Pilmoji
+
+import asyncio
+
+from datetime import datetime, timedelta
+
+from PIL import Image, ImageDraw, ImageFont
+
+import time
+
+from io import BytesIO
+
+import io
+
+import aiohttp
+
+import unicodedata
+
+import threading
+
+from typing import Optional
+
+try:
+    from cogs.card_generator import generate_official_member_card
+except ImportError:
+    generate_official_member_card = None
+
+try:
+    from cogs.v2_layout import build_v2_card, send_v2_message, edit_v2_message
+except ImportError:
+    build_v2_card = None
+    send_v2_message = None
+    edit_v2_message = None
+
+LEVEL_FILE = "data/level_data.json"
+
+BANK_FILE = "data/bank_data.json"
+
+SHOP_FILE = "data/shop_items.json"
+
+QUESTS_FILE = "data/quests.json"
+
+CONFIG_FILE = "data/config.json"
+
+SHOP_STATUS_FILE = "data/shop_status.json"
+
+COLLAGE_FILE = "data/shop_collage.json"
+
+INVENTORY_FILE = "data/inventory.json"
+
+WEEKLY_RESET_DAY = 0
+
+EXP_PRICE_PER_UNIT = 10
+
+DAILY_EXP_LIMIT = 1500
+
+_memory_cache = {}
+
+_cache_mtimes = {}
+
+_font_bold_bytes = None
+
+_font_reg_bytes = None
+
+def invalidate_cache(path=None):
+    if path:
+        _memory_cache.pop(path, None)
+        _cache_mtimes.pop(path, None)
+    else:
+        _memory_cache.clear()
+        _cache_mtimes.clear()
+
+def load_json(path):
+    if os.path.exists(path):
+        try:
+            mtime = os.path.getmtime(path)
+            if path in _memory_cache and _cache_mtimes.get(path) == mtime:
+                return _memory_cache[path]
+        except Exception:
+            pass
+    elif path in _memory_cache:
+        return _memory_cache[path]
+
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if not os.path.exists(path):
+        default_data = {}
+        if path in [INVENTORY_FILE, CONFIG_FILE, BANK_FILE, LEVEL_FILE]:
+            default_data = {}
+        elif path == SHOP_FILE:
+            default_data = {"badges": [], "exp": [], "roles": [], "special_items": []}
+        elif path == QUESTS_FILE:
+             default_data = {"quests": {}}
+        elif path == SHOP_STATUS_FILE:
+            default_data = {"is_open": True, "exp_shop_open": True}
+        elif path == COLLAGE_FILE:
+            default_data = {"collage_url": None}
+
+        temp_path = f"{path}.tmp"
+        with open(temp_path, 'w', encoding='utf-8') as f:
+            json.dump(default_data, f, indent=4)
+        os.replace(temp_path, path)
+        _memory_cache[path] = default_data
+        try:
+            _cache_mtimes[path] = os.path.getmtime(path)
+        except Exception:
+            pass
+        return default_data
+
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+            _memory_cache[path] = data
+            try:
+                _cache_mtimes[path] = os.path.getmtime(path)
+            except Exception:
+                pass
+            return data
+    except (json.JSONDecodeError, FileNotFoundError):
+        _memory_cache[path] = {}
+        return {}
+
+def save_json(path, data):
+    _memory_cache[path] = data
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    temp_path = f"{path}.tmp"
+    with open(temp_path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=4)
+    os.replace(temp_path, path)
+    try:
+        _cache_mtimes[path] = os.path.getmtime(path)
+    except Exception:
+        pass
+
+def calculate_new_level(exp, exp_per_level, max_level):
+    lvl = exp // exp_per_level
+    if max_level > 0 and lvl > max_level:
+        return max_level
+    return lvl
+
+def format_voice_duration(seconds: int) -> str:
+    """Format durasi detik ke format teks manusia (Hari, Jam, Menit, Detik)."""
+    if seconds <= 0:
+        return "0 Menit"
+    days, remainder = divmod(seconds, 86400)
+    hours, remainder = divmod(remainder, 3600)
+    minutes, secs = divmod(remainder, 60)
+
+    parts = []
+    if days > 0:
+        parts.append(f"{days} Hari")
+    if hours > 0:
+        parts.append(f"{hours} Jam")
+    if minutes > 0:
+        parts.append(f"{minutes} Menit")
+    if not parts:
+        parts.append(f"{secs} Detik")
+    return " ".join(parts)
+
+def format_card_voice_duration(seconds: int) -> str:
+    if seconds < 60:
+        return ""
+    days, remainder = divmod(seconds, 86400)
+    hours, remainder = divmod(remainder, 3600)
+    minutes, _ = divmod(remainder, 60)
+    parts = []
+    if days > 0:
+        parts.append(f"{days}h")
+    if hours > 0:
+        parts.append(f"{hours}j")
+    if minutes > 0:
+        parts.append(f"{minutes}m")
+    return f"Voice: {' '.join(parts)}" if parts else ""
+
+def format_weekly_card_duration(seconds: int) -> str:
+    if seconds < 60:
+        return "Voice: 0m"
+    days, remainder = divmod(seconds, 86400)
+    hours, remainder = divmod(remainder, 3600)
+    minutes, _ = divmod(remainder, 60)
+    parts = []
+    if days > 0:
+        parts.append(f"{days}h")
+    if hours > 0:
+        parts.append(f"{hours}j")
+    if minutes > 0:
+        parts.append(f"{minutes}m")
+    return f"Voice: {' '.join(parts)}" if parts else "Voice: 0m"
+
+def format_digital_clock(seconds: int) -> str:
+    """Format durasi detik ke format jam digital (Hari jika >= 24 jam + HH:MM:SS)."""
+    if seconds <= 0:
+        return "00:00:00"
+    days, remainder = divmod(seconds, 86400)
+    h, remainder = divmod(remainder, 3600)
+    m, s = divmod(remainder, 60)
+    if days > 0:
+        return f"{days} Hari {h:02d}:{m:02d}:{s:02d}"
+    return f"{h:02d}:{m:02d}:{s:02d}"
+
+async def crop_avatar_to_circle(user: discord.User):
+    async with aiohttp.ClientSession() as session:
+        async with session.get(user.display_avatar.url) as resp:
+            avatar_bytes = await resp.read()
+
+    def _crop():
+        with Image.open(BytesIO(avatar_bytes)).convert("RGBA") as img:
+            size = (256, 256)
+            img = img.resize(size)
+            mask = Image.new("L", size, 0)
+            draw = ImageDraw.Draw(mask)
+            draw.ellipse((0, 0) + size, fill=255)
+            output = Image.new("RGBA", size)
+            output.paste(img, (0, 0), mask)
+            buffer = BytesIO()
+            output.save(buffer, format="PNG")
+            buffer.seek(0)
+            return buffer
+
+    return await asyncio.to_thread(_crop)

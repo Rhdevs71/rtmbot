@@ -1,0 +1,4932 @@
+{
+  "dimensions": {
+    "O": {
+      "name": {
+        "id": "Keterbukaan Berpikir (Openness)",
+        "en": "Openness to Experience"
+      },
+      "short": {
+        "id": "Keterbukaan",
+        "en": "Openness"
+      },
+      "high_desc": {
+        "id": "Penasaran, imajinatif, menyukai ide-ide baru, dan mudah melihat banyak kemungkinan.",
+        "en": "Curious, imaginative, drawn to fresh ideas, and open to new perspectives."
+      },
+      "mid_desc": {
+        "id": "Seimbang antara rasa ingin tahu pada hal baru dan pendekatan realistis sehari-hari.",
+        "en": "Balanced between creative exploration and grounded, practical thinking."
+      },
+      "low_desc": {
+        "id": "Membumi, praktis, menyukai hal yang jelas dan terbukti efektif.",
+        "en": "Practical, grounded, and comfortable with familiar, proven approaches."
+      }
+    },
+    "C": {
+      "name": {
+        "id": "Kedisiplinan & Keteraturan (Conscientiousness)",
+        "en": "Conscientiousness"
+      },
+      "short": {
+        "id": "Kedisiplinan",
+        "en": "Conscientiousness"
+      },
+      "high_desc": {
+        "id": "Terencana, dapat diandalkan, teliti, dan suka menyelesaikan tugas hingga tuntas.",
+        "en": "Organized, dependable, detail-conscious, and consistent in finishing tasks."
+      },
+      "mid_desc": {
+        "id": "Mampu teratur saat dibutuhkan sambil tetap fleksibel menghadapi perubahan.",
+        "en": "Capable of steady structure while staying flexible when plans shift."
+      },
+      "low_desc": {
+        "id": "Spontan, santai, fleksibel, dan lebih menikmati kebebasan daripada jadwal kaku.",
+        "en": "Spontaneous, relaxed, adaptable, and happier without rigid schedules."
+      }
+    },
+    "E": {
+      "name": {
+        "id": "Energi Sosial (Extraversion)",
+        "en": "Extraversion"
+      },
+      "short": {
+        "id": "Energi Sosial",
+        "en": "Extraversion"
+      },
+      "high_desc": {
+        "id": "Mendapat semangat dari interaksi sosial, ekspresif, dan cepat akrab di suasana ramai.",
+        "en": "Energized by social interaction, expressive, and quick to engage with groups."
+      },
+      "mid_desc": {
+        "id": "Ambivert yang luwes menikmati kebersamaan sekaligus menghargai waktu sendiri.",
+        "en": "Adaptive ambivert who enjoys lively company as well as quiet alone time."
+      },
+      "low_desc": {
+        "id": "Tenang, reflektif, nyaman dalam lingkaran kecil, dan mengisi ulang energi saat sendiri.",
+        "en": "Reflective, calm, prefers deeper one-on-one talks, and recharges in solitude."
+      }
+    },
+    "A": {
+      "name": {
+        "id": "Empati & Kehangatan (Agreeableness)",
+        "en": "Agreeableness"
+      },
+      "short": {
+        "id": "Empati & Relasi",
+        "en": "Agreeableness"
+      },
+      "high_desc": {
+        "id": "Hangat, peka terhadap perasaan orang lain, kooperatif, dan menjaga keharmonisan.",
+        "en": "Warm, empathetic, cooperative, and attentive to keeping harmony with others."
+      },
+      "mid_desc": {
+        "id": "Ramah dan suportif, namun tetap berani bersikap tegas saat dibutuhkan.",
+        "en": "Supportive and considerate while able to stand firm when it matters."
+      },
+      "low_desc": {
+        "id": "Lugas, objektif, skeptis terhadap basa-basi, dan mengutamakan kebenaran apa adanya.",
+        "en": "Direct, objective, analytical, and values blunt honesty over sugarcoating."
+      }
+    },
+    "S": {
+      "name": {
+        "id": "Ketahanan Emosi (Emotional Stability)",
+        "en": "Emotional Stability"
+      },
+      "short": {
+        "id": "Ketahanan Emosi",
+        "en": "Emotional Stability"
+      },
+      "high_desc": {
+        "id": "Tenang menghadapi tekanan, cepat pulih dari hari buruk, dan jarang panik.",
+        "en": "Calm under pressure, recovers steadily from setbacks, and stays composed."
+      },
+      "mid_desc": {
+        "id": "Merasakan emosi secara wajar dan cukup mampu menenangkan diri di situasi sulit.",
+        "en": "Experiences normal ups and downs while keeping steady self-control."
+      },
+      "low_desc": {
+        "id": "Sangat peka terhadap suasana dan tekanan, cenderung memproses emosi secara mendalam.",
+        "en": "Deeply sensitive to stress and atmosphere, tending to feel experiences intensely."
+      }
+    }
+  },
+  "social_types": {
+    "introvert": {
+      "name": {
+        "id": "Introvert",
+        "en": "Introvert"
+      },
+      "desc": {
+        "id": "Kamu paling nyaman mengisi ulang energi dalam ketenangan dan menikmati interaksi yang hangat namun tidak berlebihan.",
+        "en": "You recharge best in quiet spaces and prefer meaningful, low-drain conversations over loud crowds."
+      }
+    },
+    "ambivert": {
+      "name": {
+        "id": "Ambivert",
+        "en": "Ambivert"
+      },
+      "desc": {
+        "id": "Kamu berada di titik tengah spektrum sosial: bisa ramai dan aktif bersama teman, tetapi juga butuh waktu sendiri agar tetap seimbang.",
+        "en": "You sit comfortably in the middle: sociable and engaged with people, yet equally protective of your solo recharge time."
+      }
+    },
+    "extrovert": {
+      "name": {
+        "id": "Extrovert",
+        "en": "Extrovert"
+      },
+      "desc": {
+        "id": "Kamu mudah mendapat dorongan energi dari suasana ramai, obrolan spontan, dan aktivitas bersama banyak orang.",
+        "en": "You naturally gain momentum from lively environments, spontaneous conversations, and shared group energy."
+      }
+    }
+  },
+  "mbti_types": {
+    "INTJ": {
+      "title": {
+        "id": "INTJ · Sang Perancang Visi",
+        "en": "INTJ · The Strategic Architect"
+      },
+      "tagline": {
+        "id": "Mandiri, berorientasi pola jangka panjang, dan teliti menyusun solusi.",
+        "en": "Independent, long-term thinker who turns complex ideas into clear plans."
+      }
+    },
+    "INTP": {
+      "title": {
+        "id": "INTP · Sang Pemikir Analitis",
+        "en": "INTP · The Analytical Explorer"
+      },
+      "tagline": {
+        "id": "Penasaran secara intelektual, menyukai logika murni, dan fleksibel.",
+        "en": "Intellectually curious, logic-driven, and always questioning how things work."
+      }
+    },
+    "ENTJ": {
+      "title": {
+        "id": "ENTJ · Sang Penggerak Tegas",
+        "en": "ENTJ · The Decisive Commander"
+      },
+      "tagline": {
+        "id": "Tegas memimpin arah, cepat mengambil keputusan, dan fokus pada hasil.",
+        "en": "Assertive organizer who sets bold goals and rallies people toward results."
+      }
+    },
+    "ENTP": {
+      "title": {
+        "id": "ENTP · Sang Inovator Lugas",
+        "en": "ENTP · The Agile Debater"
+      },
+      "tagline": {
+        "id": "Cepat menangkap ide baru, suka berdiskusi tajam, dan anti-monoton.",
+        "en": "Quick-witted brainstormer who thrives on fresh angles and lively debate."
+      }
+    },
+    "INFJ": {
+      "title": {
+        "id": "INFJ · Sang Penasihat Reflektif",
+        "en": "INFJ · The Insightful Advocate"
+      },
+      "tagline": {
+        "id": "Peka membaca perasaan orang, berprinsip kuat, dan penuh makna.",
+        "en": "Quietly principled, deeply perceptive of others, and guided by purpose."
+      }
+    },
+    "INFP": {
+      "title": {
+        "id": "INFP · Sang Idealis Hangat",
+        "en": "INFP · The Empathetic Dreamer"
+      },
+      "tagline": {
+        "id": "Tulus, kaya imajinasi, dan setia pada nilai hati nurani pribadi.",
+        "en": "Authentic, imaginative, and deeply loyal to personal values and empathy."
+      }
+    },
+    "ENFJ": {
+      "title": {
+        "id": "ENFJ · Sang Pengayom Karismatik",
+        "en": "ENFJ · The Inspiring Mentor"
+      },
+      "tagline": {
+        "id": "Hangat merangkul sekitar, pandai menyemangati, dan terorganisir.",
+        "en": "Warmhearted connector who uplifts others and brings people together."
+      }
+    },
+    "ENFP": {
+      "title": {
+        "id": "ENFP · Sang Katalis Antusias",
+        "en": "ENFP · The Spirited Enthusiast"
+      },
+      "tagline": {
+        "id": "Penuh energi kreatif, ramah, dan mudah menularkan semangat baru.",
+        "en": "Expressive, imaginative, and energized by human stories and possibilities."
+      }
+    },
+    "ISTJ": {
+      "title": {
+        "id": "ISTJ · Sang Penjaga Keandalan",
+        "en": "ISTJ · The Dependable Steward"
+      },
+      "tagline": {
+        "id": "Konsisten, realistis, menepati komitmen, dan menyukai keteraturan.",
+        "en": "Steady, practical, conscientious, and deeply reliable under any routine."
+      }
+    },
+    "ISFJ": {
+      "title": {
+        "id": "ISFJ · Sang Pelindung Tulus",
+        "en": "ISFJ · The Caring Protector"
+      },
+      "tagline": {
+        "id": "Perhatian pada detail kebutuhan orang sekitar, sabar, dan setia.",
+        "en": "Thoughtful, attentive to quiet details, patient, and steadfastly supportive."
+      }
+    },
+    "ESTJ": {
+      "title": {
+        "id": "ESTJ · Sang Koordinator Praktis",
+        "en": "ESTJ · The Practical Organizer"
+      },
+      "tagline": {
+        "id": "Terstruktur, lugas, dan sigap memastikan segala hal berjalan rapi.",
+        "en": "Direct, structured, and quick to turn chaos into workable order."
+      }
+    },
+    "ESFJ": {
+      "title": {
+        "id": "ESFJ · Sang Perekat Komunitas",
+        "en": "ESFJ · The Warm Host"
+      },
+      "tagline": {
+        "id": "Ramah, peduli keharmonisan lingkungan, dan ringan tangan membantu.",
+        "en": "Sociable, caring, and naturally tuned to keeping everyone comfortable."
+      }
+    },
+    "ISTP": {
+      "title": {
+        "id": "ISTP · Sang Pemecah Masalah Tenang",
+        "en": "ISTP · The Calm Troubleshooter"
+      },
+      "tagline": {
+        "id": "Praktis, dingin di situasi mendadak, dan belajar paling baik lewat praktik.",
+        "en": "Cool-headed, hands-on, and quick to solve problems in the moment."
+      }
+    },
+    "ISFP": {
+      "title": {
+        "id": "ISFP · Sang Seniman Kalem",
+        "en": "ISFP · The Gentle Creator"
+      },
+      "tagline": {
+        "id": "Sensitif pada estetika dan suasana, santai, dan tulus dalam tindakan.",
+        "en": "Gentle, present-minded, appreciative of beauty, and true to the moment."
+      }
+    },
+    "ESTP": {
+      "title": {
+        "id": "ESTP · Sang Eksekutor Spontan",
+        "en": "ESTP · The Bold Doer"
+      },
+      "tagline": {
+        "id": "Energik, cepat membaca situasi nyata, dan berani bertindak langsung.",
+        "en": "Action-oriented, observant, and energized by fast-moving real life."
+      }
+    },
+    "ESFP": {
+      "title": {
+        "id": "ESFP · Sang Penghidup Suasana",
+        "en": "ESFP · The Vibrant Performer"
+      },
+      "tagline": {
+        "id": "Hangat, spontan, ceria, dan pandai menikmati momen bersama teman.",
+        "en": "Lively, spontaneous, warm, and naturally brightens shared moments."
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "domain": {
+        "id": "Energi Sosial & Akhir Pekan",
+        "en": "Social Energy & Weekends"
+      },
+      "prompt": {
+        "id": "Setelah seminggu penuh beraktivitas, akhir pekan seperti apa yang paling cepat mengembalikan tenagamu?",
+        "en": "After a tiring week, what kind of weekend genuinely recharges your battery?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Me Time Tenang",
+            "en": "A · Quiet Solo Time"
+          },
+          "text": {
+            "id": "Di rumah saja menikmati hobi, rebahan, atau nonton tanpa harus meladeni obrolan ramai.",
+            "en": "Staying home with a book, show, or solo hobby without having to keep up with chats."
+          },
+          "summary": {
+            "id": "Mengisi ulang energi lewat ketenangan pribadi",
+            "en": "Recharges through quiet solitude"
+          },
+          "weights": {
+            "E": -3,
+            "S": 1
+          },
+          "axes": {
+            "EI": -3,
+            "JP": 0
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Ketemu 1-2 Sahabat",
+            "en": "B · Hangout with 1-2 Close Friends"
+          },
+          "text": {
+            "id": "Ngopi santai berdua atau bertiga dengan orang terdekat yang obrolannya nyambung.",
+            "en": "Grabbing coffee with one or two close friends for unhurried, meaningful talk."
+          },
+          "summary": {
+            "id": "Menyukai interaksi hangat dalam lingkaran kecil",
+            "en": "Prefers cozy small-circle connection"
+          },
+          "weights": {
+            "E": -1,
+            "A": 2
+          },
+          "axes": {
+            "EI": -1,
+            "TF": -1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Kumpul Seru & Ramai",
+            "en": "C · Lively Group Hangout"
+          },
+          "text": {
+            "id": "Jalan bareng geng, nongkrong ramai, atau datang ke acara yang suasananya hidup.",
+            "en": "Going out with a big group, lively cafes, or social events full of energy."
+          },
+          "summary": {
+            "id": "Bersemangat dalam suasana sosial yang ramai",
+            "en": "Gains energy from lively group settings"
+          },
+          "weights": {
+            "E": 3,
+            "A": 1,
+            "S": 1
+          },
+          "axes": {
+            "EI": 3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Jelajah Tempat Baru",
+            "en": "D · Spontaneous New Spot"
+          },
+          "text": {
+            "id": "Pergi eksplor tempat atau aktivitas baru yang mendadak bikin penasaran, sendiri atau bareng teman.",
+            "en": "Exploring an unfamiliar place or trying a spontaneous new activity."
+          },
+          "summary": {
+            "id": "Menyukai stimulasi pengalaman baru secara fleksibel",
+            "en": "Recharges via novel spontaneous experiences"
+          },
+          "weights": {
+            "O": 3,
+            "E": 1,
+            "C": -1
+          },
+          "axes": {
+            "EI": 1,
+            "NS": 2,
+            "JP": -2
+          }
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "domain": {
+        "id": "Baterai Sosial di Acara",
+        "en": "Social Battery at Gatherings"
+      },
+      "prompt": {
+        "id": "Kamu datang ke acara kumpul atau pesta di mana sebagian besar tamunya belum kamu kenal. Pola alamimu?",
+        "en": "You arrive at a gathering or party where you barely know anyone. What do you naturally do?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Kenalan Duluan",
+            "en": "A · Mingle & Break the Ice"
+          },
+          "text": {
+            "id": "Senang menyapa orang baru, melempar topik ringan, dan cepat mencairkan suasana.",
+            "en": "Happily introduce yourself to strangers and spark casual conversations."
+          },
+          "summary": {
+            "id": "Proaktif membuka obrolan dengan orang baru",
+            "en": "Proactively initiates chats with strangers"
+          },
+          "weights": {
+            "E": 3,
+            "S": 1
+          },
+          "axes": {
+            "EI": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Tempel yang Dikenal",
+            "en": "B · Stay Near Familiar Faces"
+          },
+          "text": {
+            "id": "Mengikuti satu teman yang sudah dikenal sambil mengamati suasana sekitar pelan-pelan.",
+            "en": "Stick close to the one person you know and observe the room gradually."
+          },
+          "summary": {
+            "id": "Lebih nyaman berinteraksi lewat jangkar yang dikenal",
+            "en": "Feels safer starting from familiar people"
+          },
+          "weights": {
+            "E": -2,
+            "A": 1
+          },
+          "axes": {
+            "EI": -2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Cari Obrolan Mendalam",
+            "en": "C · Find One Deep Chat"
+          },
+          "text": {
+            "id": "Mencari pojok tenang dan mengobrol panjang soal topik seru dengan satu orang saja.",
+            "en": "Find a quieter corner and end up having one long, deep conversation."
+          },
+          "summary": {
+            "id": "Mengutamakan kedalaman obrolan dibanding jumlah kenalan",
+            "en": "Values one deep talk over small talk"
+          },
+          "weights": {
+            "E": -2,
+            "O": 2
+          },
+          "axes": {
+            "EI": -2,
+            "NS": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Cepat Lelah & Pulang",
+            "en": "D · Leave Early to Recharge"
+          },
+          "text": {
+            "id": "Hadir secukupnya untuk menghormati undangan, lalu pamit lebih awal sebelum energi habis.",
+            "en": "Show up politely for a bit, then head home early once social energy dips."
+          },
+          "summary": {
+            "id": "Sadar penuh pada batas energi sosial pribadi",
+            "en": "Protects energy by keeping crowds brief"
+          },
+          "weights": {
+            "E": -3,
+            "C": 1
+          },
+          "axes": {
+            "EI": -3,
+            "JP": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "domain": {
+        "id": "Gaya Komunikasi Sehari-hari",
+        "en": "Everyday Communication Style"
+      },
+      "prompt": {
+        "id": "Saat sedang antusias atau punya pikiran seru di kepala, bagaimana caramu memprosesnya?",
+        "en": "When an exciting thought or idea hits you, how do you usually process it?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Langsung Cerita/Voice",
+            "en": "A · Talk It Out Immediately"
+          },
+          "text": {
+            "id": "Langsung chat teman, voice note, atau ngomong ke orang terdekat untuk memikirkannya bareng.",
+            "en": "Text a friend, jump on voice, or think out loud while talking with others."
+          },
+          "summary": {
+            "id": "Berpikir secara verbal bersama orang lain",
+            "en": "Processes thoughts aloud with others"
+          },
+          "weights": {
+            "E": 3,
+            "A": 1
+          },
+          "axes": {
+            "EI": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Matangkan Sendiri Dulu",
+            "en": "B · Think Silently First"
+          },
+          "text": {
+            "id": "Memikirkannya diam-diam di kepala atau mencatatnya dulu sebelum dibagikan ke orang lain.",
+            "en": "Reflect quietly or jot down notes until the thought feels clear inside."
+          },
+          "summary": {
+            "id": "Memproses gagasan secara internal sebelum berbicara",
+            "en": "Refines thoughts internally before sharing"
+          },
+          "weights": {
+            "E": -3,
+            "C": 1
+          },
+          "axes": {
+            "EI": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Tergantung Siapa Lawannya",
+            "en": "C · Depends on the Audience"
+          },
+          "text": {
+            "id": "Kalau topiknya klop bisa cerita panjang lebar, tapi kalau tidak, memilih simpan sendiri.",
+            "en": "Openly chatty with the right crowd, quiet and selective everywhere else."
+          },
+          "summary": {
+            "id": "Ekspresi sosial menyesuaikan kecocokan situasi",
+            "en": "Adapts communication style to the circle"
+          },
+          "weights": {
+            "E": 0,
+            "O": 1
+          },
+          "axes": {
+            "EI": 0
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Langsung Eksekusi Cek",
+            "en": "D · Test It Right Away"
+          },
+          "text": {
+            "id": "Malas banyak teori; langsung coba terapkan atau cari buktinya sendiri.",
+            "en": "Skip endless talking and jump straight into trying or testing it."
+          },
+          "summary": {
+            "id": "Berorientasi tindakan nyata ketimbang wacana panjang",
+            "en": "Learns and processes through direct action"
+          },
+          "weights": {
+            "C": 1,
+            "O": -1,
+            "E": 1
+          },
+          "axes": {
+            "NS": -2,
+            "JP": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "domain": {
+        "id": "Perubahan Rencana Mendadak",
+        "en": "Sudden Plan Changes"
+      },
+      "prompt": {
+        "id": "Rencana nongkrong atau aktivitas sore yang sudah ditunggu-tunggu mendadak dibatalkan atau berubah total 1 jam sebelumnya.",
+        "en": "A hangout or plan you were looking forward to gets canceled or totally changed an hour before."
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Diam-diam Lega",
+            "en": "A · Secretly Relieved"
+          },
+          "text": {
+            "id": "Agak kaget sebentar, tapi diam-diam malah senang karena jadi punya waktu bebas untuk diri sendiri.",
+            "en": "Slightly surprised, then secretly relieved to have unexpected solo free time."
+          },
+          "summary": {
+            "id": "Menikmati ruang pribadi tak terduga",
+            "en": "Welcomes unexpected alone time"
+          },
+          "weights": {
+            "E": -3,
+            "S": 1
+          },
+          "axes": {
+            "EI": -2,
+            "JP": -1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Cari Pengganti Cepat",
+            "en": "B · Rally Another Plan"
+          },
+          "text": {
+            "id": "Langsung menghubungi teman lain atau cari acara pengganti supaya hari tidak terasa sepi.",
+            "en": "Quickly message other friends or swap in another activity so the day stays lively."
+          },
+          "summary": {
+            "id": "Segera mencari alternatif sosial saat rencana batal",
+            "en": "Seeks another social plan immediately"
+          },
+          "weights": {
+            "E": 3,
+            "C": -1
+          },
+          "axes": {
+            "EI": 3,
+            "JP": -2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Kesal Karena Jadwal Kacau",
+            "en": "C · Annoyed by Disruption"
+          },
+          "text": {
+            "id": "Cukup terganggu karena kamu sudah menyusun jadwal dan persiapan dari jauh hari.",
+            "en": "Frustrated because you already arranged your schedule around that plan."
+          },
+          "summary": {
+            "id": "Menghargai kepastian komitmen dan keteraturan jadwal",
+            "en": "Dislikes disrupted schedules and commitments"
+          },
+          "weights": {
+            "C": 3,
+            "S": -1
+          },
+          "axes": {
+            "JP": 3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Santai Ikut Arus",
+            "en": "D · Go With the Flow"
+          },
+          "text": {
+            "id": "Tidak masalah sama sekali—langsung ganti agenda spontan apa pun yang terasa seru saat itu.",
+            "en": "No stress at all—pivot effortlessly to whatever sounds fun in the moment."
+          },
+          "summary": {
+            "id": "Fleksibel dan tenang menghadapi perubahan mendadak",
+            "en": "Relaxed and adaptable when plans shift"
+          },
+          "weights": {
+            "S": 2,
+            "C": -2,
+            "O": 1
+          },
+          "axes": {
+            "JP": -3
+          }
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "domain": {
+        "id": "Peran di Lingkungan Baru",
+        "en": "Role in Groups"
+      },
+      "prompt": {
+        "id": "Dalam sebuah grup chat atau lingkaran pertemanan, peran apa yang paling sering melekat pada dirimu?",
+        "en": "In a friend group or community chat, which role naturally sticks to you?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Penghidup Suasana",
+            "en": "A · The Vibe Starter"
+          },
+          "text": {
+            "id": "Yang paling sering lempar candaan, ajakan kumpul, atau bikin obrolan ramai terus.",
+            "en": "The one dropping jokes, organizing meetups, and keeping the energy alive."
+          },
+          "summary": {
+            "id": "Menjadi pemantik semangat dan interaksi kelompok",
+            "en": "Naturally drives group banter and energy"
+          },
+          "weights": {
+            "E": 3,
+            "A": 1
+          },
+          "axes": {
+            "EI": 3,
+            "JP": -1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Pendengar Setia",
+            "en": "B · The Trusted Listener"
+          },
+          "text": {
+            "id": "Lebih sering menyimak, lalu tempat orang lari curhat saat butuh didengar tanpa dihakimi.",
+            "en": "Mostly quiet in big chats, yet the first person friends DM for real talk."
+          },
+          "summary": {
+            "id": "Hadir sebagai pendengar empatik yang dipercaya",
+            "en": "Trusted, observant listener in private chats"
+          },
+          "weights": {
+            "E": -2,
+            "A": 3
+          },
+          "axes": {
+            "EI": -2,
+            "TF": -2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Pengatur Logistik Rapi",
+            "en": "C · The Reliable Planner"
+          },
+          "text": {
+            "id": "Yang mengingatkan jadwal, merapikan patungan, atau memastikan rencana tidak cuma wacana.",
+            "en": "The one tracking dates, logistics, and making sure plans actually happen."
+          },
+          "summary": {
+            "id": "Menjaga rencana kelompok tetap teratur dan terlaksana",
+            "en": "Keeps plans structured and executed"
+          },
+          "weights": {
+            "C": 3,
+            "A": 1
+          },
+          "axes": {
+            "JP": 3,
+            "NS": -1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Pemberi Sudut Pandang",
+            "en": "D · The Sharp Observer"
+          },
+          "text": {
+            "id": "Jarang nimbrung basa-basi, tapi sekali komentar langsung membahas inti atau sudut pandang unik.",
+            "en": "Skips small talk, then chimes in with a sharp insight or unexpected angle."
+          },
+          "summary": {
+            "id": "Selektif berbicara namun tajam memberi gagasan",
+            "en": "Selective speaker with sharp insights"
+          },
+          "weights": {
+            "O": 2,
+            "E": -1,
+            "A": -1
+          },
+          "axes": {
+            "EI": -1,
+            "NS": 2,
+            "TF": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "domain": {
+        "id": "Minat Topik & Obrolan",
+        "en": "Topics & Curiosity"
+      },
+      "prompt": {
+        "id": "Topik obrolan seperti apa yang bisa membuatmu lupa waktu saat membahasnya?",
+        "en": "What kind of conversation makes you completely lose track of time?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Teori, Konsep & Masa Depan",
+            "en": "A · Ideas, Theories & Futures"
+          },
+          "text": {
+            "id": "Makna hidup, teori psikologi, teknologi masa depan, atau skenario 'bagaimana kalau...'.",
+            "en": "Big-picture theories, psychology, future trends, and 'what if' scenarios."
+          },
+          "summary": {
+            "id": "Tertarik pada gagasan abstrak dan kemungkinan masa depan",
+            "en": "Drawn to abstract concepts and possibilities"
+          },
+          "weights": {
+            "O": 3
+          },
+          "axes": {
+            "NS": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Pengalaman Nyata & Tips",
+            "en": "B · Real Stories & Practical Tips"
+          },
+          "text": {
+            "id": "Pengalaman nyata sehari-hari, review barang, kuliner, finansial praktis, atau kejadian aktual.",
+            "en": "Concrete life stories, practical tips, hobbies, food spots, and real events."
+          },
+          "summary": {
+            "id": "Nyaman pada hal konkret yang langsung terasa manfaatnya",
+            "en": "Prefers tangible, everyday real-world topics"
+          },
+          "weights": {
+            "O": -2,
+            "C": 1
+          },
+          "axes": {
+            "NS": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Perasaan & Dinamika Manusia",
+            "en": "C · People & Emotions"
+          },
+          "text": {
+            "id": "Cerita hubungan antarmanusia, motif di balik sikap seseorang, dan perkembangan diri.",
+            "en": "Human stories, relationship dynamics, and why people feel the way they do."
+          },
+          "summary": {
+            "id": "Peka pada cerita kemanusiaan dan relasi emosional",
+            "en": "Engaged by human depth and emotional nuance"
+          },
+          "weights": {
+            "A": 3,
+            "O": 1
+          },
+          "axes": {
+            "TF": -3,
+            "NS": 1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Debat Logika & Strategi",
+            "en": "D · Strategy & Logic Debates"
+          },
+          "text": {
+            "id": "Menguji argumen, membedah mana solusi yang paling efisien, atau membongkar celah logika.",
+            "en": "Dissecting arguments, spotting flaws, and debating the sharpest strategy."
+          },
+          "summary": {
+            "id": "Menikmati ketajaman analisis dan uji argumen",
+            "en": "Enjoys rigorous analysis and logical debate"
+          },
+          "weights": {
+            "A": -2,
+            "O": 2,
+            "C": 1
+          },
+          "axes": {
+            "TF": 3,
+            "NS": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "domain": {
+        "id": "Kebiasaan vs Eksperimen",
+        "en": "Routine vs Novelty"
+      },
+      "prompt": {
+        "id": "Saat memilih makanan di restoran favorit atau mendengarkan musik, kecenderunganmu lebih ke?",
+        "en": "When ordering at a favorite restaurant or picking music, which sounds more like you?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Selalu Coba yang Baru",
+            "en": "A · Always Try Something New"
+          },
+          "text": {
+            "id": "Penasaran mencoba menu paling aneh atau playlist baru supaya tidak bosan dengan yang itu-itu saja.",
+            "en": "Excited to try unfamiliar dishes or fresh playlists just to experience something new."
+          },
+          "summary": {
+            "id": "Haus variasi dan pengalaman baru",
+            "en": "Seeks novelty and variety"
+          },
+          "weights": {
+            "O": 3,
+            "C": -1
+          },
+          "axes": {
+            "NS": 2,
+            "JP": -2
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Setia pada Favorit",
+            "en": "B · Stick to Proven Favorites"
+          },
+          "text": {
+            "id": "Memilih menu andalan atau lagu nyaman yang sudah pasti enak daripada ambil risiko kecewa.",
+            "en": "Go straight for your trusted favorites that never disappoint."
+          },
+          "summary": {
+            "id": "Menghargai konsistensi dan kenyamanan yang teruji",
+            "en": "Values reliable comfort and proven picks"
+          },
+          "weights": {
+            "O": -3,
+            "C": 2
+          },
+          "axes": {
+            "NS": -3,
+            "JP": 1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Campur Aman & Baru",
+            "en": "C · Mix Safe & New"
+          },
+          "text": {
+            "id": "Punya satu andalan tetap, lalu sesekali mencicipi satu hal baru kalau suasana hati lagi pas.",
+            "en": "Keep a go-to staple while experimenting occasionally when the mood fits."
+          },
+          "summary": {
+            "id": "Menyeimbangkan kenyamanan familiar dan eksplorasi terukur",
+            "en": "Balances familiarity with measured curiosity"
+          },
+          "weights": {
+            "O": 1,
+            "S": 1
+          },
+          "axes": {
+            "NS": 0
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Ikut Rekomendasi Teman",
+            "en": "D · Follow Friends' Picks"
+          },
+          "text": {
+            "id": "Tidak terlalu pusing—lebih senang ikut pilihan atau rekomendasi teman biar serasi bareng.",
+            "en": "Easygoing about it—happy to share or follow whatever friends are excited about."
+          },
+          "summary": {
+            "id": "Mengutamakan keselarasan suasana bersama orang lain",
+            "en": "Easygoing and cooperative with shared choices"
+          },
+          "weights": {
+            "A": 2,
+            "E": 1
+          },
+          "axes": {
+            "TF": -1,
+            "EI": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "domain": {
+        "id": "Cara Mempelajari Hal Baru",
+        "en": "Learning Style"
+      },
+      "prompt": {
+        "id": "Kalau kamu harus menguasai aplikasi, gim, atau keterampilan yang benar-benar baru, cara mana yang paling cocok?",
+        "en": "When learning a brand-new app, game, or skill, how do you prefer to start?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Ikuti Panduan Langkah",
+            "en": "A · Follow Step-by-Step Guide"
+          },
+          "text": {
+            "id": "Baca tutorial atau aturan dasarnya dari awal sampai paham baru mulai mempraktikkan.",
+            "en": "Read the guide or follow structured steps carefully before diving in."
+          },
+          "summary": {
+            "id": "Belajar sistematis lewat panduan terstruktur",
+            "en": "Prefers clear step-by-step instructions"
+          },
+          "weights": {
+            "C": 3,
+            "O": -1
+          },
+          "axes": {
+            "NS": -2,
+            "JP": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Ngulik Langsung Tanpa Baca",
+            "en": "B · Tinker Hands-On First"
+          },
+          "text": {
+            "id": "Langsung pencet dan coba-coba sendiri; kalau mentok baru cari jawabannya nanti.",
+            "en": "Jump right in, experiment by trial and error, and figure things out live."
+          },
+          "summary": {
+            "id": "Belajar cepat lewat eksperimen langsung di lapangan",
+            "en": "Learns fastest through hands-on experimentation"
+          },
+          "weights": {
+            "O": 2,
+            "C": -2
+          },
+          "axes": {
+            "JP": -3,
+            "NS": 1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Pahami Konsep Besar Dulu",
+            "en": "C · Grasp the Big Picture"
+          },
+          "text": {
+            "id": "Mencari tahu dulu cara kerja utamanya dan kenapa sistemnya dibuat begitu, baru detailnya.",
+            "en": "Understand the core logic and overall framework first before memorizing steps."
+          },
+          "summary": {
+            "id": "Mengutamakan pemahaman pola konseptual menyeluruh",
+            "en": "Looks for the underlying model before details"
+          },
+          "weights": {
+            "O": 3,
+            "C": 1
+          },
+          "axes": {
+            "NS": 3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Belajar Bareng Orang Lain",
+            "en": "D · Learn with Someone"
+          },
+          "text": {
+            "id": "Minta teman yang sudah jago mengajari langsung sambil ngobrol atau praktik bareng.",
+            "en": "Ask someone experienced to walk you through it while practicing together."
+          },
+          "summary": {
+            "id": "Lebih cepat menyerap lewat kolaborasi interaktif",
+            "en": "Learns best interactively with people"
+          },
+          "weights": {
+            "E": 2,
+            "A": 2
+          },
+          "axes": {
+            "EI": 2,
+            "TF": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "domain": {
+        "id": "Fokus Detail vs Gambaran Besar",
+        "en": "Details vs Big Picture"
+      },
+      "prompt": {
+        "id": "Saat merencanakan liburan, proyek, atau acara bersama, hal apa yang biasanya paling dulu kamu perhatikan?",
+        "en": "When planning a trip, event, or personal project, what grabs your attention first?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Konsep & Nuansa Seru",
+            "en": "A · Overall Vibe & Theme"
+          },
+          "text": {
+            "id": "Tema besarnya, tujuan utamanya, dan pengalaman unik apa yang ingin dirasakan.",
+            "en": "The overarching theme, destination vibe, and memorable possibilities."
+          },
+          "summary": {
+            "id": "Fokus pada visi besar dan inspirasi pengalaman",
+            "en": "Prioritizes vision and overall experience"
+          },
+          "weights": {
+            "O": 3,
+            "C": -1
+          },
+          "axes": {
+            "NS": 3,
+            "JP": -1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Jadwal, Biaya & Checklist",
+            "en": "B · Budget, Timing & Checklist"
+          },
+          "text": {
+            "id": "Rincian biaya, jam berangkat, daftar barang, dan rencana cadangan kalau ada kendala.",
+            "en": "Exact timing, realistic budget, packing list, and backup logistics."
+          },
+          "summary": {
+            "id": "Teliti pada detail praktis dan kesiapan operasional",
+            "en": "Focuses on concrete details and readiness"
+          },
+          "weights": {
+            "C": 3,
+            "O": -1
+          },
+          "axes": {
+            "NS": -2,
+            "JP": 3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Kenyamanan Semua Orang",
+            "en": "C · Everyone's Comfort"
+          },
+          "text": {
+            "id": "Memastikan semua yang ikut cocok dengan pilihannya dan tidak ada yang merasa terabaikan.",
+            "en": "Making sure everyone involved feels happy, included, and comfortable."
+          },
+          "summary": {
+            "id": "Menempatkan keselarasan anggota di atas segalanya",
+            "en": "Prioritizes group harmony and comfort"
+          },
+          "weights": {
+            "A": 3,
+            "E": 1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Efisiensi Jalur Tercepat",
+            "en": "D · Most Efficient Route"
+          },
+          "text": {
+            "id": "Mengukur cara paling hemat waktu dan tenaga tanpa langkah yang bertele-tele.",
+            "en": "Finding the smartest, fastest path with zero wasted effort."
+          },
+          "summary": {
+            "id": "Mengutamakan efektivitas dan kejelasan logika",
+            "en": "Optimizes for practical efficiency"
+          },
+          "weights": {
+            "C": 2,
+            "A": -1,
+            "S": 1
+          },
+          "axes": {
+            "TF": 2,
+            "JP": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "domain": {
+        "id": "Cara Menilai Informasi",
+        "en": "How You Evaluate Things"
+      },
+      "prompt": {
+        "id": "Saat mendengar kabar heboh atau cerita sepihak dari seseorang, reaksi pikiranmu yang pertama?",
+        "en": "When you hear dramatic news or one person's side of a story, what crosses your mind first?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Cek Bukti & Konteks",
+            "en": "A · Check Facts & Context"
+          },
+          "text": {
+            "id": "Menahan diri dulu sampai tahu fakta dari sisi lain dan melihat apakah ceritanya masuk akal.",
+            "en": "Pause to verify facts from the other side and check if the story adds up."
+          },
+          "summary": {
+            "id": "Objektif memverifikasi fakta sebelum menarik kesimpulan",
+            "en": "Verifies facts objectively before judging"
+          },
+          "weights": {
+            "A": -1,
+            "C": 2,
+            "S": 2
+          },
+          "axes": {
+            "TF": 3,
+            "NS": -1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Tangkap Emosi Pencerita",
+            "en": "B · Tune Into Their Feelings"
+          },
+          "text": {
+            "id": "Merasakan dulu betapa berat atau senangnya posisi orang yang bercerita saat itu.",
+            "en": "Focus first on how strongly the person is feeling and offer support."
+          },
+          "summary": {
+            "id": "Merespons dengan empati emosional terlebih dahulu",
+            "en": "Leads with emotional empathy first"
+          },
+          "weights": {
+            "A": 3,
+            "S": -1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Baca Pola Tersembunyi",
+            "en": "C · Spot Hidden Motives"
+          },
+          "text": {
+            "id": "Langsung bertanya-tanya alasan tersembunyi atau akar pola yang sebenarnya memicu kejadian itu.",
+            "en": "Wonder about the underlying pattern, motive, or bigger dynamic behind it."
+          },
+          "summary": {
+            "id": "Melihat makna tersirat dan dinamika psikologis di balik fakta",
+            "en": "Reads between the lines for hidden patterns"
+          },
+          "weights": {
+            "O": 3,
+            "E": -1
+          },
+          "axes": {
+            "NS": 3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Tanya Detail Kejadian",
+            "en": "D · Ask Specific Details"
+          },
+          "text": {
+            "id": "Menanyakan urutan kejadiannya secara runtut: kapan, di mana, dan siapa bilang apa.",
+            "en": "Ask for the exact timeline: when, where, and what literally happened."
+          },
+          "summary": {
+            "id": "Berpegang pada kronologi dan detail faktual nyata",
+            "en": "Relies on concrete timeline and literal facts"
+          },
+          "weights": {
+            "O": -2,
+            "C": 2
+          },
+          "axes": {
+            "NS": -3,
+            "JP": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "domain": {
+        "id": "Pengambilan Keputusan Penting",
+        "en": "Important Decisions"
+      },
+      "prompt": {
+        "id": "Ketika harus mengambil keputusan besar yang memengaruhi dirimu sekaligus orang lain, mana kompas utamamu?",
+        "en": "When making a tough choice that affects both you and others, what guides you most?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Logika & Untung Rugi",
+            "en": "A · Logic & Objective Pros/Cons"
+          },
+          "text": {
+            "id": "Menimbang fakta, efisiensi jangka panjang, dan prinsip adil meski keputusan itu terasa berat.",
+            "en": "Weigh objective facts, fairness, and long-term impact even if it feels tough."
+          },
+          "summary": {
+            "id": "Mengambil keputusan berbasis rasionalitas dan objektivitas",
+            "en": "Decides primarily on logic and fairness"
+          },
+          "weights": {
+            "A": -2,
+            "C": 2,
+            "S": 2
+          },
+          "axes": {
+            "TF": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Dampak Hati & Relasi",
+            "en": "B · Empathy & People Impact"
+          },
+          "text": {
+            "id": "Memikirkan perasaan orang-orang yang terdampak dan memilih jalan yang paling menjaga hubungan.",
+            "en": "Consider how everyone feels and look for the path that protects relationships."
+          },
+          "summary": {
+            "id": "Menjadikan nilai empati dan harmoni manusia sebagai kompas",
+            "en": "Guides decisions by empathy and harmony"
+          },
+          "weights": {
+            "A": 3
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Kata Hati & Nilai Pribadi",
+            "en": "C · Inner Values & Gut"
+          },
+          "text": {
+            "id": "Mengikuti nilai batin dan insting tentang jalan mana yang terasa paling jujur bagi dirimu.",
+            "en": "Trust your inner compass and what aligns most authentically with who you are."
+          },
+          "summary": {
+            "id": "Berpegang pada keaslian nilai batin dan intuisi",
+            "en": "Guided by personal authenticity and intuition"
+          },
+          "weights": {
+            "O": 2,
+            "A": 1
+          },
+          "axes": {
+            "TF": -2,
+            "NS": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Analisis Risiko Matang",
+            "en": "D · Careful Risk Check"
+          },
+          "text": {
+            "id": "Menyusun daftar kemungkinan terburuk dan memilih langkah yang paling aman terkendali.",
+            "en": "Map out worst-case scenarios and choose the most stable, controllable option."
+          },
+          "summary": {
+            "id": "Berhati-hati memitigasi risiko sebelum memutuskan",
+            "en": "Carefully mitigates risk before committing"
+          },
+          "weights": {
+            "C": 3,
+            "S": -1
+          },
+          "axes": {
+            "JP": 3,
+            "TF": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "domain": {
+        "id": "Kejujuran vs Diplomasi",
+        "en": "Honesty vs Tact"
+      },
+      "prompt": {
+        "id": "Temanmu meminta pendapat tentang hasil karya atau keputusannya yang menurutmu masih kurang tepat. Caramu menjawab?",
+        "en": "A friend asks for honest feedback on their work or choice, and you spot clear flaws. How do you respond?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Lugas Apa Adanya",
+            "en": "A · Direct & Candid"
+          },
+          "text": {
+            "id": "Menyampaikan kekurangannya secara langsung dan jujur karena menurutmu kejujuran paling membantu.",
+            "en": "Point out the flaws straightforwardly because blunt honesty helps them grow fastest."
+          },
+          "summary": {
+            "id": "Mengutamakan kejujuran langsung tanpa berputar-putar",
+            "en": "Values candid honesty over softening the blow"
+          },
+          "weights": {
+            "A": -3,
+            "S": 1
+          },
+          "axes": {
+            "TF": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Bungkus dengan Hangat",
+            "en": "B · Gentle & Encouraging"
+          },
+          "text": {
+            "id": "Memuji usahanya lebih dulu, lalu menyelipkan saran perbaikan pelan agar hatinya tetap terjaga.",
+            "en": "Praise their effort first, then softly suggest improvements so they feel supported."
+          },
+          "summary": {
+            "id": "Menjaga perasaan lawan bicara sambil tetap memberi masukan",
+            "en": "Protects feelings while offering feedback"
+          },
+          "weights": {
+            "A": 3
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Fokus Solusi Praktis",
+            "en": "C · Constructive & Specific"
+          },
+          "text": {
+            "id": "Menunjuk bagian mana yang perlu diubah beserta contoh perbaikan konkret tanpa nada menghakimi.",
+            "en": "Stay neutral, pinpoint what can work better, and offer a concrete fix."
+          },
+          "summary": {
+            "id": "Objektif dan berorientasi solusi saat memberi masukan",
+            "en": "Objective and solution-focused in feedback"
+          },
+          "weights": {
+            "C": 2,
+            "S": 2,
+            "A": 0
+          },
+          "axes": {
+            "TF": 2,
+            "JP": 1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Pancing Supaya Sadar Sendiri",
+            "en": "D · Ask Guiding Questions"
+          },
+          "text": {
+            "id": "Melempar pertanyaan reflektif ringan agar dia menemukan sendiri celah perbaikannya.",
+            "en": "Ask thoughtful questions that help them notice the gap on their own."
+          },
+          "summary": {
+            "id": "Mengajak lawan bicara berpikir reflektif secara halus",
+            "en": "Uses reflective questions instead of blunt critique"
+          },
+          "weights": {
+            "O": 2,
+            "A": 2
+          },
+          "axes": {
+            "NS": 2,
+            "TF": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "domain": {
+        "id": "Menghadapi Teman Curhat",
+        "en": "Supporting a Friend"
+      },
+      "prompt": {
+        "id": "Teman dekatmu sedang stres berat dan curhat panjang soal masalah pribadinya. Reaksi pertamamu?",
+        "en": "A close friend is overwhelmed and vents to you about a personal problem. Your first instinct?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Bantu Cari Jalan Keluar",
+            "en": "A · Troubleshoot Solutions"
+          },
+          "text": {
+            "id": "Membantunya memetakan akar masalah dan menyusun langkah praktis agar masalahnya cepat beres.",
+            "en": "Break down the root problem and brainstorm practical steps to fix it."
+          },
+          "summary": {
+            "id": "Langsung mencari solusi logis untuk meringankan masalah",
+            "en": "Jumps into practical problem-solving"
+          },
+          "weights": {
+            "A": -1,
+            "C": 2,
+            "S": 1
+          },
+          "axes": {
+            "TF": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Peluk Emosi & Dengarkan",
+            "en": "B · Validate & Just Listen"
+          },
+          "text": {
+            "id": "Mendengarkan penuh empati dan memvalidasi perasaannya tanpa langsung menggurui atau memberi solusi.",
+            "en": "Listen wholeheartedly and validate what they feel before offering any advice."
+          },
+          "summary": {
+            "id": "Memberi ruang aman emosional sebelum masuk ke nasihat",
+            "en": "Offers emotional safety before fixing"
+          },
+          "weights": {
+            "A": 3,
+            "E": -1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Ajak Jalan / Alihkan Penat",
+            "en": "C · Cheer Them Up & Hang Out"
+          },
+          "text": {
+            "id": "Mengajaknya makan, main, atau ngobrol hal lucu supaya pikirannya agak teralihkan dan segar lagi.",
+            "en": "Take them out for food or share laughs to lift their mood right away."
+          },
+          "summary": {
+            "id": "Menyemangati lewat kebersamaan aktif dan suasana cair",
+            "en": "Lifts spirits through active company"
+          },
+          "weights": {
+            "E": 2,
+            "A": 2,
+            "S": 1
+          },
+          "axes": {
+            "EI": 2,
+            "TF": -1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Ajak Lihat Makna Baru",
+            "en": "D · Offer Fresh Perspective"
+          },
+          "text": {
+            "id": "Membantunya melihat sudut pandang baru yang lebih luas agar tidak terjebak pikiran sempit.",
+            "en": "Gently reframe the situation so they can see new meaning or hope ahead."
+          },
+          "summary": {
+            "id": "Membantu merangkai sudut pandang baru yang menenangkan",
+            "en": "Reframes troubles with broader perspective"
+          },
+          "weights": {
+            "O": 3,
+            "A": 1
+          },
+          "axes": {
+            "NS": 2,
+            "TF": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "domain": {
+        "id": "Menyikapi Perbedaan Pendapat",
+        "en": "Handling Disagreements"
+      },
+      "prompt": {
+        "id": "Dalam diskusi atau kelompok, muncul perdebatan panas antara dua kubu yang sama-sama keras kepala. Sikapmu?",
+        "en": "A group discussion turns into a heated argument between two stubborn sides. How do you react?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Jembatani & Cari Titik Temu",
+            "en": "A · Mediate Common Ground"
+          },
+          "text": {
+            "id": "Berusaha meredam ego kedua pihak dan mencari kompromi supaya suasana kembali rukun.",
+            "en": "Step in to calm tensions and highlight where both sides actually agree."
+          },
+          "summary": {
+            "id": "Aktif menjaga harmoni dan kompromi kelompok",
+            "en": "Mediates to restore group harmony"
+          },
+          "weights": {
+            "A": 3,
+            "E": 1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Uji Mana yang Paling Logis",
+            "en": "B · Evaluate the Strongest Logic"
+          },
+          "text": {
+            "id": "Ikut berdebat atau menunjuk argumen mana yang lebih kuat berdasarkan data tanpa takut beda pendapat.",
+            "en": "Point out which argument holds up logically without shying away from debate."
+          },
+          "summary": {
+            "id": "Tidak takut berseberangan demi kejelasan logika",
+            "en": "Comfortable debating on logical merit"
+          },
+          "weights": {
+            "A": -2,
+            "E": 1,
+            "S": 1
+          },
+          "axes": {
+            "TF": 3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Diam & Hindari Konflik",
+            "en": "C · Stay Quiet & Step Back"
+          },
+          "text": {
+            "id": "Memilih diam mengamati atau mundur sejenak karena debat panas terasa menguras energi.",
+            "en": "Hold back quietly because heated conflict feels draining and unproductive."
+          },
+          "summary": {
+            "id": "Menjaga jarak dari gesekan emosional yang melelahkan",
+            "en": "Steps back from draining confrontation"
+          },
+          "weights": {
+            "E": -2,
+            "S": -1,
+            "A": 1
+          },
+          "axes": {
+            "EI": -2,
+            "TF": -1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Arahkan Kembali ke Aturan",
+            "en": "D · Refocus on Goals & Rules"
+          },
+          "text": {
+            "id": "Mengingatkan tujuan awal dan mengajak semua voting atau ambil keputusan cepat biar selesai.",
+            "en": "Remind everyone of the original goal and push for a clear decision."
+          },
+          "summary": {
+            "id": "Menarik diskusi kembali ke fokus target dan ketertiban",
+            "en": "Redirects conflict back to structure and goals"
+          },
+          "weights": {
+            "C": 3,
+            "S": 1
+          },
+          "axes": {
+            "JP": 3,
+            "TF": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "domain": {
+        "id": "Batas Pribadi & Kata Tidak",
+        "en": "Personal Boundaries"
+      },
+      "prompt": {
+        "id": "Seseorang meminta tolong padahal waktumu sendiri sudah mepet dan kamu sedang sangat capek. Apa yang terjadi?",
+        "en": "Someone asks for a favor when you are already exhausted and short on time. What usually happens?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Mengiyakan Karena Tidak Tega",
+            "en": "A · Say Yes Out of Empathy"
+          },
+          "text": {
+            "id": "Tetap berusaha menolong meski mengorbankan waktu istirahat karena khawatir mengecewakannya.",
+            "en": "End up saying yes anyway because you hate letting people down."
+          },
+          "summary": {
+            "id": "Sering mendahulukan orang lain meski energi pribadi terbatas",
+            "en": "Puts others first even when stretched thin"
+          },
+          "weights": {
+            "A": 3,
+            "S": -1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Tolak Jujur Tanpa Sungkan",
+            "en": "B · Decline Clearly & Fairly"
+          },
+          "text": {
+            "id": "Menolak secara terus terang bahwa kamu belum bisa bantu sekarang, tanpa rasa bersalah berlebihan.",
+            "en": "Politely but firmly say no so you protect your own commitments and rest."
+          },
+          "summary": {
+            "id": "Menjaga batas diri dengan lugas dan sehat",
+            "en": "Maintains firm, healthy personal boundaries"
+          },
+          "weights": {
+            "A": -2,
+            "S": 2,
+            "C": 1
+          },
+          "axes": {
+            "TF": 3,
+            "JP": 1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Bantu Sebatas Mampu Saja",
+            "en": "C · Offer Limited Help"
+          },
+          "text": {
+            "id": "Menjelaskan batas waktumu lalu menawarkan bantuan kecil atau di waktu lain yang lebih luang.",
+            "en": "Explain your limit kindly and offer a smaller alternative later."
+          },
+          "summary": {
+            "id": "Berkomunikasi empatik sambil menjaga batas kapasitas diri",
+            "en": "Balances kindness with realistic boundaries"
+          },
+          "weights": {
+            "A": 2,
+            "C": 2,
+            "S": 2
+          },
+          "axes": {
+            "TF": -1,
+            "JP": 1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Kepikiran Terus Kalau Menolak",
+            "en": "D · Overthink the Guilt"
+          },
+          "text": {
+            "id": "Entah menolak atau mengiyakan, ujungnya tetap gelisah memikirkan apakah sikapmu sudah tepat.",
+            "en": "Even after deciding, keep worrying whether they felt hurt or upset."
+          },
+          "summary": {
+            "id": "Sangat peka terhadap potensi ketidaknyamanan relasi",
+            "en": "Highly sensitive to interpersonal guilt"
+          },
+          "weights": {
+            "S": -3,
+            "A": 1
+          },
+          "axes": {
+            "TF": -1,
+            "EI": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "domain": {
+        "id": "Manajemen Waktu & Tugas",
+        "en": "Time & Task Habits"
+      },
+      "prompt": {
+        "id": "Kamu punya tugas atau urusan penting dengan tenggat waktu satu minggu ke depan. Pola kerjamu biasanya?",
+        "en": "You have an important task or errand due in a week. How do you usually tackle it?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Cicil Terjadwal dari Awal",
+            "en": "A · Steady Daily Progress"
+          },
+          "text": {
+            "id": "Membagi porsi harian dan menyelesaikannya jauh sebelum tenggat biar bisa tidur tenang.",
+            "en": "Break it into steady chunks and finish comfortably ahead of the deadline."
+          },
+          "summary": {
+            "id": "Terorganisir dan disiplin mencicil target lebih awal",
+            "en": "Structured and finishes well before deadlines"
+          },
+          "weights": {
+            "C": 3,
+            "S": 1
+          },
+          "axes": {
+            "JP": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Fokus Maksimal Dekat Deadline",
+            "en": "B · Burst Under Pressure"
+          },
+          "text": {
+            "id": "Sering menunda di awal lalu ngebut luar biasa ketika tekanan tenggat sudah terasa nyata.",
+            "en": "Put it off early on, then hit laser focus once the deadline urgency kicks in."
+          },
+          "summary": {
+            "id": "Bekerja dalam dorongan energi spontan menjelang batas waktu",
+            "en": "Works in spontaneous bursts near deadlines"
+          },
+          "weights": {
+            "C": -3,
+            "O": 1
+          },
+          "axes": {
+            "JP": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Mulai Cepat Kalau Mood Pas",
+            "en": "C · Follow Mood & Inspiration"
+          },
+          "text": {
+            "id": "Bisa langsung tancap gas di hari pertama kalau idenya lagi mengalir, atau santai dulu menunggu ilham.",
+            "en": "Ride waves of inspiration—fast when excited, slower when mood dips."
+          },
+          "summary": {
+            "id": "Ritme kerja sangat dipengaruhi inspirasi dan suasana hati",
+            "en": "Driven by waves of inspiration over strict routine"
+          },
+          "weights": {
+            "O": 2,
+            "C": -1
+          },
+          "axes": {
+            "NS": 2,
+            "JP": -2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Buat Daftar Cek Sederhana",
+            "en": "D · Keep a Flexible Checklist"
+          },
+          "text": {
+            "id": "Punya target poin utama yang harus beres tiap hari, tapi urutan waktunya fleksibel saja.",
+            "en": "Keep a clear checklist of priorities while adjusting the hours flexibly."
+          },
+          "summary": {
+            "id": "Menggabungkan target terukur dengan keluwesan waktu",
+            "en": "Combines clear goals with flexible timing"
+          },
+          "weights": {
+            "C": 2,
+            "S": 1
+          },
+          "axes": {
+            "JP": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "domain": {
+        "id": "Kebiasaan Ruang & Keseharian",
+        "en": "Space & Daily Order"
+      },
+      "prompt": {
+        "id": "Lihat sekilas meja kerja, kamar, atau daftar catatan di ponselmu. Gambaran yang paling mendekati?",
+        "en": "Take a look at your desk, room, or phone notes. Which description is closest?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Rapi & Punya Tempat Jelas",
+            "en": "A · Tidy & Everything in Place"
+          },
+          "text": {
+            "id": "Cukup tertata rapi; barang dan folder punya tempatnya sendiri karena berantakan bikin pusing.",
+            "en": "Neatly arranged with clear spots for things—clutter quickly bothers your focus."
+          },
+          "summary": {
+            "id": "Menyukai kerapian fisik dan sistem yang tertib",
+            "en": "Prefers clean order and structured surroundings"
+          },
+          "weights": {
+            "C": 3,
+            "S": 1
+          },
+          "axes": {
+            "JP": 3,
+            "NS": -1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Berantakan Tapi Hafal",
+            "en": "B · Organized Chaos"
+          },
+          "text": {
+            "id": "Kelihatannya agak berantakan di mata orang lain, tapi kamu selalu tahu di mana barangmu berada.",
+            "en": "Looks messy to outsiders, yet you somehow know exactly where everything sits."
+          },
+          "summary": {
+            "id": "Nyaman dengan keteraturan organik tanpa terlalu kaku",
+            "en": "Comfortable in casual, organic surroundings"
+          },
+          "weights": {
+            "C": -2,
+            "O": 2
+          },
+          "axes": {
+            "JP": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Rapinya Musiman",
+            "en": "C · Clean in Waves"
+          },
+          "text": {
+            "id": "Bisa membiarkan berantakan beberapa hari saat sibuk, lalu mendadak beres-beres total sekaligus.",
+            "en": "Lets things pile up during busy days, then suddenly deep-cleans everything."
+          },
+          "summary": {
+            "id": "Mengelola kerapian secara periodik saat butuh penyegaran",
+            "en": "Resets clutter periodically in bursts"
+          },
+          "weights": {
+            "C": 0
+          },
+          "axes": {
+            "JP": -1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Minimalis Fungsional",
+            "en": "D · Minimal & Functional"
+          },
+          "text": {
+            "id": "Tidak harus estetik sempurna, yang penting barang seperlunya mudah dijangkau dan tidak ribet.",
+            "en": "Simple and practical—only keeps what is useful and easy to reach."
+          },
+          "summary": {
+            "id": "Praktis mengutamakan fungsi di atas tampilan berlebih",
+            "en": "Values practical simplicity over perfection"
+          },
+          "weights": {
+            "C": 1,
+            "O": -1,
+            "S": 1
+          },
+          "axes": {
+            "NS": -2,
+            "JP": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "domain": {
+        "id": "Respons Terhadap Kritik Pedas",
+        "en": "Handling Harsh Criticism"
+      },
+      "prompt": {
+        "id": "Suatu hari seseorang mengkritik sikap atau hasil usahamu dengan nada yang cukup tajam. Apa yang paling terasa di dalam dirimu?",
+        "en": "Someone criticizes your effort or attitude in a pretty sharp tone. What happens inside you?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Ambil Poinnya, Buang Emosinya",
+            "en": "A · Filter Facts, Drop Tone"
+          },
+          "text": {
+            "id": "Menyaring bagian mana yang memang benar untuk diperbaiki lalu tidak memasukkannya ke hati.",
+            "en": "Extract whatever truth is useful and brush off the harsh delivery."
+          },
+          "summary": {
+            "id": "Tangguh menyaring kritik secara objektif tanpa terseret emosi",
+            "en": "Separates useful feedback from emotional sting"
+          },
+          "weights": {
+            "S": 3,
+            "C": 1
+          },
+          "axes": {
+            "TF": 2
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Terngiang Lama di Pikiran",
+            "en": "B · Replay It Deeply"
+          },
+          "text": {
+            "id": "Terlihat baik-baik saja di luar, tapi kepikiran sampai malam dan bertanya-tanya apa salahmu.",
+            "en": "Look calm outside, yet replay their words later and question yourself."
+          },
+          "summary": {
+            "id": "Cukup sensitif dan mendalam merenungkan kritik interpersonal",
+            "en": "Processes sharp feedback deeply and personally"
+          },
+          "weights": {
+            "S": -3,
+            "A": 1
+          },
+          "axes": {
+            "TF": -2,
+            "EI": -1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Langsung Balas Membela Diri",
+            "en": "C · Push Back Directly"
+          },
+          "text": {
+            "id": "Merasa perlu meluruskan di tempat kalau kritiknya dirasa tidak adil atau keliru fakta.",
+            "en": "Speak up right away to challenge unfair points and defend your reasoning."
+          },
+          "summary": {
+            "id": "Asertif dan berani menghadapi konfrontasi secara terbuka",
+            "en": "Confronts unfair criticism directly"
+          },
+          "weights": {
+            "E": 2,
+            "A": -2,
+            "S": 0
+          },
+          "axes": {
+            "EI": 2,
+            "TF": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Jadikan Bahan Uji Ide Baru",
+            "en": "D · Turn Into Fresh Angle"
+          },
+          "text": {
+            "id": "Sedikit tersentil awalnya, lalu penasaran mencoba cara baru untuk membuktikan hasilnya.",
+            "en": "Stings briefly, then sparks curiosity to try a sharper approach next time."
+          },
+          "summary": {
+            "id": "Mengubah gesekan kritik menjadi bahan bakar pembaruan",
+            "en": "Uses critique as fuel to reinvent approaches"
+          },
+          "weights": {
+            "O": 2,
+            "S": 2
+          },
+          "axes": {
+            "NS": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "domain": {
+        "id": "Ketahanan Saat Hari Buruk",
+        "en": "Bouncing Back from Bad Days"
+      },
+      "prompt": {
+        "id": "Ketika beberapa hal berantakan berturut-turut dalam satu hari (macet, rencana gagal, mood hancur), bagaimana caramu melewatinya?",
+        "en": "When multiple things go wrong in one day, how do you usually get through it?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Tarik Napas & Cari Solusi",
+            "en": "A · Stay Calm & Prioritize"
+          },
+          "text": {
+            "id": "Berusaha tetap kepala dingin, selesaikan satu per satu yang bisa dikendalikan sekarang.",
+            "en": "Take a steady breath and focus only on the next controllable step."
+          },
+          "summary": {
+            "id": "Memiliki ketenangan emosi dan fokus kontrol diri yang baik",
+            "en": "Stays grounded and tackles problems step-by-step"
+          },
+          "weights": {
+            "S": 3,
+            "C": 2
+          },
+          "axes": {
+            "JP": 2,
+            "TF": 1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Cerita ke Orang Dipercaya",
+            "en": "B · Vent to Someone Safe"
+          },
+          "text": {
+            "id": "Merasa jauh lebih lega setelah menumpahkan isi hati ke teman atau pasangan.",
+            "en": "Feel much lighter once you talk it out with a friend or someone close."
+          },
+          "summary": {
+            "id": "Mengurai tekanan emosional melalui dukungan relasi",
+            "en": "Processes stress through trusted connection"
+          },
+          "weights": {
+            "E": 2,
+            "A": 2,
+            "S": 0
+          },
+          "axes": {
+            "EI": 2,
+            "TF": -2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Menyendiri & Merasa Terbebani",
+            "en": "C · Shut Down & Overwhelm"
+          },
+          "text": {
+            "id": "Suasana hati cepat jatuh, butuh menarik diri diam-diam karena pikiran terasa penuh sesak.",
+            "en": "Mood drops sharply and you withdraw quietly until the overwhelm settles."
+          },
+          "summary": {
+            "id": "Rentan merasa kewalahan saat tekanan datang bertubi-tubi",
+            "en": "Feels stress intensely and needs quiet recovery"
+          },
+          "weights": {
+            "S": -3,
+            "E": -2
+          },
+          "axes": {
+            "EI": -2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Alihkan dengan Kreativitas/Humor",
+            "en": "D · Laugh It Off & Pivot"
+          },
+          "text": {
+            "id": "Menertawakan kesialan itu sebagai cerita lucu lalu mencari distraksi seru biar cepat lupa.",
+            "en": "Turn the chaos into a funny story and pivot into something entertaining."
+          },
+          "summary": {
+            "id": "Lentur meredakan stres dengan humor dan fleksibilitas",
+            "en": "Uses humor and flexibility to shake off stress"
+          },
+          "weights": {
+            "S": 2,
+            "O": 2,
+            "C": -1
+          },
+          "axes": {
+            "JP": -2,
+            "NS": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "domain": {
+        "id": "Kompas Hidup & Makna Diri",
+        "en": "Core Life Values"
+      },
+      "prompt": {
+        "id": "Di ujung hari, pencapaian atau rasa seperti apa yang paling membuatmu merasa hidupmu bermakna?",
+        "en": "At the end of the day, what gives you the deepest sense of fulfillment?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Berkembang & Bebas Eksplor",
+            "en": "A · Growth & Freedom"
+          },
+          "text": {
+            "id": "Terus belajar hal baru, punya kebebasan berpikir, dan menciptakan sesuatu yang terasa autentik.",
+            "en": "Learning freely, growing intellectually, and creating authentic work."
+          },
+          "summary": {
+            "id": "Mengutamakan pertumbuhan wawasan dan kebebasan berekspresi",
+            "en": "Driven by curiosity, growth, and autonomy"
+          },
+          "weights": {
+            "O": 3,
+            "C": 0
+          },
+          "axes": {
+            "NS": 3,
+            "JP": -1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Konsisten & Jadi Andalan",
+            "en": "B · Mastery & Reliability"
+          },
+          "text": {
+            "id": "Menuntaskan tanggung jawab dengan baik, hidup tertata, dan menjadi pribadi yang bisa diandalkan.",
+            "en": "Building stability, mastering your craft, and being someone people count on."
+          },
+          "summary": {
+            "id": "Termotivasi oleh keteraturan, kompetensi, dan keandalan",
+            "en": "Motivated by mastery, stability, and trust"
+          },
+          "weights": {
+            "C": 3,
+            "S": 2
+          },
+          "axes": {
+            "JP": 3,
+            "NS": -1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Berdampak bagi Orang Terdekat",
+            "en": "C · Warmth & Helping Others"
+          },
+          "text": {
+            "id": "Melihat orang-orang yang kamu sayangi tersenyum, merasa aman, dan terbantu karena hadirmu.",
+            "en": "Seeing people you care about feel supported, understood, and happier."
+          },
+          "summary": {
+            "id": "Menemukan makna utama dari kehangatan relasi dan empati",
+            "en": "Finds deepest purpose in meaningful relationships"
+          },
+          "weights": {
+            "A": 3,
+            "E": 1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Ketenangan & Kendali Diri",
+            "en": "D · Inner Peace & Balance"
+          },
+          "text": {
+            "id": "Hidup tenang di masa kini, tidak gampang goyah oleh drama luar, dan berdamai dengan diri sendiri.",
+            "en": "Staying balanced inside, unshaken by outside noise, and at peace with yourself."
+          },
+          "summary": {
+            "id": "Menjunjung ketenangan batin dan kestabilan diri",
+            "en": "Values emotional equilibrium and inner calm"
+          },
+          "weights": {
+            "S": 3,
+            "E": -1
+          },
+          "axes": {
+            "EI": -1,
+            "JP": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "q21",
+      "domain": {
+        "id": "Peran Dalam Proyek Kelompok",
+        "en": "Role in Group Projects"
+      },
+      "prompt": {
+        "id": "Saat kamu ditunjuk mengerjakan tugas kelompok atau proyek bersama, peran mana yang paling natural kamu ambil?",
+        "en": "When assigned to a group project or collective task, which role feels most natural to you?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Koordinator & Penata Jadwal",
+            "en": "A · Coordinator & Planner"
+          },
+          "text": {
+            "id": "Menyusun pembagian tugas, timeline, dan memastikan setiap orang tahu apa yang harus dikerjakan.",
+            "en": "Structuring task division, deadlines, and making sure everyone stays on track."
+          },
+          "summary": {
+            "id": "Mengatur keteraturan dan alur eksekusi tim",
+            "en": "Organizes team execution and workflow"
+          },
+          "weights": {
+            "C": 3,
+            "E": 1
+          },
+          "axes": {
+            "JP": 3,
+            "EI": 1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Konseptor & Penggagas Ide",
+            "en": "B · Ideator & Concept Maker"
+          },
+          "text": {
+            "id": "Menemukan ide unik, sudut pandang baru, atau solusi kreatif yang belum terpikirkan orang lain.",
+            "en": "Brainstorming creative angles, unique concepts, and unconventional solutions."
+          },
+          "summary": {
+            "id": "Menyumbangkan ide segar dan visi kreatif",
+            "en": "Provides creative vision and fresh ideas"
+          },
+          "weights": {
+            "O": 3,
+            "E": 0
+          },
+          "axes": {
+            "NS": 3,
+            "JP": -1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Eksekutor Mandiri yang Teliti",
+            "en": "C · Diligent Solo Specialist"
+          },
+          "text": {
+            "id": "Diberi bagian tugas yang jelas lalu fokus mengerjakannya sendiri secara mendalam hingga tuntas rapi.",
+            "en": "Taking a defined part of the work and refining it independently until polished."
+          },
+          "summary": {
+            "id": "Bekerja fokus dan mandiri pada tugas inti",
+            "en": "Focuses deeply and independently on core tasks"
+          },
+          "weights": {
+            "C": 2,
+            "E": -2
+          },
+          "axes": {
+            "EI": -2,
+            "TF": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Mediator Suasana & Penyatu Tim",
+            "en": "D · Team Harmony & Mediator"
+          },
+          "text": {
+            "id": "Menjaga suasana tim tetap asik, mencairkan ketegangan, dan memastikan semua anggota merasa dihargai.",
+            "en": "Keeping team morale high, smoothing tensions, and ensuring everyone feels heard."
+          },
+          "summary": {
+            "id": "Menjaga keharmonisan dan kehangatan tim",
+            "en": "Maintains team harmony and morale"
+          },
+          "weights": {
+            "A": 3,
+            "E": 1
+          },
+          "axes": {
+            "TF": -3,
+            "EI": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q22",
+      "domain": {
+        "id": "Tekanan Deadline & Waktu Mepet",
+        "en": "Deadlines & Time Pressure"
+      },
+      "prompt": {
+        "id": "Bagaimana caramu biasanya merespons ketika deadline pekerjaan atau tugas sudah semakin dekat?",
+        "en": "How do you typically handle approaching deadlines and high-pressure delivery dates?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Sudah Dicicil dari Jauh Hari",
+            "en": "A · Finished Early in Increments"
+          },
+          "text": {
+            "id": "Tenang karena sebagian besar sudah dicicil sejak awal sesuai jadwal; tinggal perapian akhir.",
+            "en": "Calm because most of it was steadily done early; just needing final polishing."
+          },
+          "summary": {
+            "id": "Menghindari stres dengan disiplin mencicil sejak awal",
+            "en": "Prevents stress through proactive planning"
+          },
+          "weights": {
+            "C": 3,
+            "S": 2
+          },
+          "axes": {
+            "JP": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Ledakan Adrenalin Menjelang Akhir",
+            "en": "B · High-Energy Last-Minute Burst"
+          },
+          "text": {
+            "id": "Justru paling produktif dan fokus maksimal saat ada tekanan waktu di saat-saat terakhir.",
+            "en": "I thrive under pressure and hit peak focus when working close to the deadline."
+          },
+          "summary": {
+            "id": "Bekerja efisien dengan dorongan tekanan waktu",
+            "en": "Thrives on the adrenaline of tight deadlines"
+          },
+          "weights": {
+            "C": -1,
+            "S": 1,
+            "O": 1
+          },
+          "axes": {
+            "JP": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Prioritaskan Esensi Paling Penting",
+            "en": "C · Ruthless Pragmatic Triage"
+          },
+          "text": {
+            "id": "Memangkas hal-hal kurang penting dan fokus hanya pada aspek vital yang paling menentukan hasil.",
+            "en": "Stripping away non-essentials to focus strictly on what delivers core impact."
+          },
+          "summary": {
+            "id": "Menentukan prioritas pragmatis di bawah tekanan",
+            "en": "Pragmatic prioritization under time pressure"
+          },
+          "weights": {
+            "C": 2,
+            "S": 1
+          },
+          "axes": {
+            "TF": 2,
+            "JP": 1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Butuh Teman Berjuang Bersama",
+            "en": "D · Collaborative Co-Working"
+          },
+          "text": {
+            "id": "Bisa selesai lebih cepat jika ada teman yang kerja bareng (co-working) atau saling menyemangati.",
+            "en": "Works best when co-working alongside peers or sharing mutual encouragement."
+          },
+          "summary": {
+            "id": "Menemukan motivasi kerja dari kehadiran orang lain",
+            "en": "Draws motivation from shared companionship"
+          },
+          "weights": {
+            "E": 2,
+            "A": 2
+          },
+          "axes": {
+            "EI": 2,
+            "TF": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q23",
+      "domain": {
+        "id": "Sikap Terhadap Ketidakadilan",
+        "en": "Reaction to Injustice"
+      },
+      "prompt": {
+        "id": "Ketika kamu melihat seseorang diperlakukan tidak adil atau diremehkan di depan umum, apa reaksi pertamamu?",
+        "en": "When you witness someone being treated unfairly or put down publicly, what is your first impulse?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Langsung Angkat Suara",
+            "en": "A · Direct Verbal Intervention"
+          },
+          "text": {
+            "id": "Secara tegas menegur pelaku di tempat karena tidak tahan melihat ketidakbenaran terjadi.",
+            "en": "Directly speaking up and calling it out on the spot because injustice is intolerable."
+          },
+          "summary": {
+            "id": "Berani konfrontasi langsung demi kebenaran",
+            "en": "Directly confronts unfairness on the spot"
+          },
+          "weights": {
+            "E": 3,
+            "A": 1,
+            "S": 1
+          },
+          "axes": {
+            "EI": 3,
+            "TF": 1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Rangkul & Tenangkan Korban",
+            "en": "B · Quiet Care for the Victim"
+          },
+          "text": {
+            "id": "Menghampiri korban, mengecek perasaannya, dan memastikan dia tidak merasa sendirian atau terpuruk.",
+            "en": "Going to the targeted person quietly to comfort them and make sure they feel supported."
+          },
+          "summary": {
+            "id": "Memprioritaskan pemulihan emosional pihak yang tersakiti",
+            "en": "Prioritizes emotional support for the hurt party"
+          },
+          "weights": {
+            "A": 3,
+            "E": -1
+          },
+          "axes": {
+            "TF": -3,
+            "EI": -1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Analisis & Cari Solusi Sistemik",
+            "en": "C · Strategic Resolution"
+          },
+          "text": {
+            "id": "Mencari tahu duduk perkaranya secara objektif lalu mencari cara atau mediator yang tepat untuk meluruskan.",
+            "en": "Analyzing facts objectively to find the right channel or mediator to resolve it cleanly."
+          },
+          "summary": {
+            "id": "Menyelesaikan masalah secara objektif dan terukur",
+            "en": "Solves issues through objective, measured steps"
+          },
+          "weights": {
+            "C": 2,
+            "A": 1
+          },
+          "axes": {
+            "TF": 3,
+            "JP": 1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Alihkan Situasi dengan Cerdik",
+            "en": "D · De-escalate with Wit"
+          },
+          "text": {
+            "id": "Memecah ketegangan dengan humor cerdas atau mengalihkan perhatian agar suasana mereda tanpa drama.",
+            "en": "Defusing tension with humor or smoothly steering attention away to stop escalation."
+          },
+          "summary": {
+            "id": "Meredakan konflik lewat kecerdasan sosial",
+            "en": "De-escalates tension with social tact"
+          },
+          "weights": {
+            "O": 2,
+            "A": 2,
+            "E": 1
+          },
+          "axes": {
+            "NS": 2,
+            "TF": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "domain": {
+        "id": "Gaya Perjalanan & Liburan",
+        "en": "Travel & Holiday Style"
+      },
+      "prompt": {
+        "id": "Saat merencanakan liburan atau perjalanan ke luar kota, gaya bepergian seperti apa yang paling kamu sukai?",
+        "en": "When planning a getaway or trip to another city, what travel style appeals to you most?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Itinerary Rapi & Terjadwal",
+            "en": "A · Structured Itinerary"
+          },
+          "text": {
+            "id": "Semua tiket, hotel, jam kunjungan, dan daftar tempat kuliner sudah tersusun rapi sebelum berangkat.",
+            "en": "Detailed bookings, timetable, and curated spots mapped out well before leaving."
+          },
+          "summary": {
+            "id": "Menikmati perjalanan yang aman, terencana, dan efisien",
+            "en": "Prefers well-planned and predictable travel"
+          },
+          "weights": {
+            "C": 3,
+            "S": 1
+          },
+          "axes": {
+            "JP": 3,
+            "NS": -1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Spontan Mengikuti Mood",
+            "en": "B · Pure Spontaneous Wandering"
+          },
+          "text": {
+            "id": "Cukup pesan penginapan, sisanya jalan santai ke mana pun kaki melangkah sesuai kata hati saat bangun tidur.",
+            "en": "Book a room, then let the days unfold freely based on waking whims."
+          },
+          "summary": {
+            "id": "Menyukai kebebasan dan kejutan tak terduga saat bepergian",
+            "en": "Loves freedom and unplanned discoveries"
+          },
+          "weights": {
+            "O": 3,
+            "C": -2
+          },
+          "axes": {
+            "JP": -3,
+            "NS": 1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Eksplorasi Budaya & Hidden Gems",
+            "en": "C · Cultural Hidden Gems"
+          },
+          "text": {
+            "id": "Mencari tempat bersejarah, gang-gang unik, kuliner lokal autentik, dan cerita di balik tempat tersebut.",
+            "en": "Hunting cultural heritage, local alleyways, authentic cuisine, and historical lore."
+          },
+          "summary": {
+            "id": "Tertarik pada makna mendalam dan keunikan lokal",
+            "en": "Drawn to depth, local culture, and stories"
+          },
+          "weights": {
+            "O": 3,
+            "A": 1
+          },
+          "axes": {
+            "NS": 3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Staycation Relaksasi Total",
+            "en": "D · Cozy Restful Staycation"
+          },
+          "text": {
+            "id": "Tidur nyenyak, menikmati fasilitas santai, makan enak tanpa perlu terburu-buru berpindah tempat.",
+            "en": "Deep rest, cozy amenities, good food without rushing through tourist checklists."
+          },
+          "summary": {
+            "id": "Mengutamakan kenyamanan dan pemulihan energi batin",
+            "en": "Prioritizes peaceful comfort and recharging"
+          },
+          "weights": {
+            "S": 2,
+            "E": -1
+          },
+          "axes": {
+            "EI": -2,
+            "JP": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q25",
+      "domain": {
+        "id": "Perdebatan di Tongkrongan",
+        "en": "Heated Group Discussions"
+      },
+      "prompt": {
+        "id": "Saat obrolan santai di tongkrongan mendadak memanas karena topik sensitif, apa yang biasanya kamu lakukan?",
+        "en": "When a casual hangout discussion turns heated over a sensitive topic, what is your move?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Adu Argumen Berbasis Data",
+            "en": "A · Fact-Based Debate"
+          },
+          "text": {
+            "id": "Ikut berargumen dengan data, logika runut, dan menunjukkan letak kekeliruan berpikir secara objektif.",
+            "en": "Jumping in with structured logic and factual points to untangle the debate objectively."
+          },
+          "summary": {
+            "id": "Menyukai ketajaman berpikir dan argumentasi logis",
+            "en": "Values logical rigor and objective debate"
+          },
+          "weights": {
+            "O": 1,
+            "E": 1
+          },
+          "axes": {
+            "TF": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Dinginkan Suasana & Jaga Pertemanan",
+            "en": "B · Harmony First"
+          },
+          "text": {
+            "id": "Mengingatkan semua orang bahwa persahabatan lebih penting daripada menang debat kusir.",
+            "en": "Reminding everyone that camaraderie matters far more than scoring debate points."
+          },
+          "summary": {
+            "id": "Mengutamakan keharmonisan hubungan pertemanan",
+            "en": "Safeguards relationships over arguing"
+          },
+          "weights": {
+            "A": 3,
+            "S": 1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Diam Mengamati Dinamika",
+            "en": "C · Silent Analytical Observer"
+          },
+          "text": {
+            "id": "Mendengarkan dalam diam, mengamati bahasa tubuh dan cara pandang masing-masing orang tanpa ikut campur.",
+            "en": "Listening quietly, observing body language and mental models without taking the bait."
+          },
+          "summary": {
+            "id": "Mengamati motif dan dinamika manusia dari jarak aman",
+            "en": "Observes social dynamics from a calm distance"
+          },
+          "weights": {
+            "E": -2,
+            "S": 1
+          },
+          "axes": {
+            "EI": -3,
+            "NS": 1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Lempar Candaan Pemecah Es",
+            "en": "D · Humor Icebreaker"
+          },
+          "text": {
+            "id": "Melontarkan lelucon kocak atau mengubah topik secara halus agar semua orang tertawa kembali.",
+            "en": "Dropping a timely joke or smooth topic switch so everyone laughs it off."
+          },
+          "summary": {
+            "id": "Meredakan ketegangan dengan humor cerdas",
+            "en": "Defuses hostility using warmth and humor"
+          },
+          "weights": {
+            "A": 2,
+            "E": 2
+          },
+          "axes": {
+            "EI": 2,
+            "TF": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q26",
+      "domain": {
+        "id": "Eksplorasi Seni & Estetika",
+        "en": "Art & Aesthetic Curiosity"
+      },
+      "prompt": {
+        "id": "Bagaimana pandanganmu saat menikmati karya seni, film, atau musik yang tidak biasa / eksperimental?",
+        "en": "How do you respond when encountering unconventional, surreal, or experimental art and music?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Tertarik Menyelami Maknanya",
+            "en": "A · Deep Interpretation"
+          },
+          "text": {
+            "id": "Sangat antusias mencari pesan tersembunyi, simbolisme, dan nuansa emosional di balik karyanya.",
+            "en": "Fascinated by uncovering hidden symbolism, philosophical layers, and emotional nuance."
+          },
+          "summary": {
+            "id": "Menikmati eksplorasi makna abstrak dan simbolis",
+            "en": "Loves exploring abstract and symbolic depth"
+          },
+          "weights": {
+            "O": 3,
+            "C": 0
+          },
+          "axes": {
+            "NS": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Lebih Suka yang Nyaman & Catchy",
+            "en": "B · Catchy & Relatable"
+          },
+          "text": {
+            "id": "Lebih menikmati karya yang melodinya enak didengar, alur ceritanya jelas, dan langsung mengena di hati.",
+            "en": "Prefers straightforward plots, pleasant melodies, and relatable everyday emotion."
+          },
+          "summary": {
+            "id": "Menyukai keindahan yang membumi dan langsung dinikmati",
+            "en": "Prefers grounded, pleasant, and accessible aesthetics"
+          },
+          "weights": {
+            "O": -1,
+            "A": 1
+          },
+          "axes": {
+            "NS": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Bedah Teknik & Produksinya",
+            "en": "C · Technical & Craft Focus"
+          },
+          "text": {
+            "id": "Fokus pada kualitas sinematografi, instrumen audio, kerapian komposisi, dan keahlian teknis pembuatnya.",
+            "en": "Focuses on sound production, cinematography, craft polish, and technical mastery."
+          },
+          "summary": {
+            "id": "Mengapresiasi ketepatan teknis dan kualitas eksekusi",
+            "en": "Appreciates technical polish and mastery"
+          },
+          "weights": {
+            "C": 2,
+            "O": 1
+          },
+          "axes": {
+            "TF": 2,
+            "NS": -1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Rasakan Vibe & Atmosfernya",
+            "en": "D · Pure Atmospheric Vibe"
+          },
+          "text": {
+            "id": "Tidak terlalu memikirkan teori; yang penting apakah suasana yang tercipta bisa membawaku hanyut.",
+            "en": "Not overthinking the theory; what matters is whether the ambiance sweeps me away."
+          },
+          "summary": {
+            "id": "Menghayati pengalaman sensorik dan atmosfer",
+            "en": "Connects deeply with sensory ambiance"
+          },
+          "weights": {
+            "O": 2,
+            "S": 1
+          },
+          "axes": {
+            "TF": -1,
+            "JP": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q27",
+      "domain": {
+        "id": "Menyampaikan Masukan Kritis",
+        "en": "Delivering Constructive Feedback"
+      },
+      "prompt": {
+        "id": "Ketika kamu perlu memberi masukan atau kritik atas hasil kerja seseorang yang kurang memuaskan, caramu adalah:",
+        "en": "When you need to give critique or feedback on someone's subpar work, what is your approach?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Langsung ke Inti Perbaikan",
+            "en": "A · Direct & Unvarnished"
+          },
+          "text": {
+            "id": "Menunjukkan titik salah secara gamblang dan apa yang harus diganti agar masalah cepat terselesaikan.",
+            "en": "Pointing out errors bluntly with concrete corrective steps for rapid efficiency."
+          },
+          "summary": {
+            "id": "Lugas, efisien, dan fokus pada hasil nyata",
+            "en": "Direct, efficient, and focused on clear results"
+          },
+          "weights": {
+            "C": 2,
+            "A": -1
+          },
+          "axes": {
+            "TF": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Pendekatan Sandwich yang Lembut",
+            "en": "B · Gentle Sandwich Technique"
+          },
+          "text": {
+            "id": "Mulai dengan memuji usahanya, menyampaikan saran perbaikan dengan hati-hati, lalu ditutup penyemangat.",
+            "en": "Leading with appreciation, wording the critique gently, and closing with encouragement."
+          },
+          "summary": {
+            "id": "Menjaga rasa percaya diri orang lain saat memberi saran",
+            "en": "Protects recipient morale with caring delivery"
+          },
+          "weights": {
+            "A": 3,
+            "S": 1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Diskusi Solusi Bersama",
+            "en": "C · Collaborative Co-Solving"
+          },
+          "text": {
+            "id": "Mengajaknya mengobrol: 'Menurutmu bagian mana yang bisa kita tingkatkan bareng?' tanpa kesan menggurui.",
+            "en": "Inviting a collaborative chat: 'Where do you feel we could elevate this together?'"
+          },
+          "summary": {
+            "id": "Mengembangkan solusi bersama tanpa hierarki",
+            "en": "Builds joint solutions without condescension"
+          },
+          "weights": {
+            "A": 2,
+            "O": 2
+          },
+          "axes": {
+            "TF": -1,
+            "EI": 1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Buatkan Contoh Patokan Nyata",
+            "en": "D · Concrete Benchmark Reference"
+          },
+          "text": {
+            "id": "Daripada banyak bicara, lebih baik memberikan contoh konkret atau template standar yang sudah terbukti bagus.",
+            "en": "Providing an exemplary reference or template rather than lengthy verbal lecturing."
+          },
+          "summary": {
+            "id": "Memberikan panduan berbasis contoh terbukti",
+            "en": "Guides through tangible proven examples"
+          },
+          "weights": {
+            "C": 3,
+            "O": -1
+          },
+          "axes": {
+            "TF": 1,
+            "JP": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "q28",
+      "domain": {
+        "id": "Kebiasaan Finansial & Belanja",
+        "en": "Financial Habits & Budgeting"
+      },
+      "prompt": {
+        "id": "Bagaimana hubunganmu dengan uang saku atau penghasilan setiap bulannya?",
+        "en": "How do you naturally manage your monthly spending and personal finances?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Catat & Alokasi Terencana",
+            "en": "A · Disciplined Budget Tracker"
+          },
+          "text": {
+            "id": "Rutin mencatat pemasukan/pengeluaran dan tabungan selalu dipisahkan di awal bulan.",
+            "en": "Tracking cashflow routinely and securing savings right when income arrives."
+          },
+          "summary": {
+            "id": "Sangat disiplin dan teratur mengelola keuangan",
+            "en": "High financial discipline and structured saving"
+          },
+          "weights": {
+            "C": 3,
+            "S": 1
+          },
+          "axes": {
+            "JP": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Fleksibel Asal Tidak Tekor",
+            "en": "B · Intuitive Balance"
+          },
+          "text": {
+            "id": "Jarang mencatat detail setiap jajan, tapi punya rem batin yang cukup kuat agar tidak kehabisan uang.",
+            "en": "Rarely logging tiny receipts, but possessing an intuitive brake that prevents going broke."
+          },
+          "summary": {
+            "id": "Mengandalkan perkiraan intuitif tanpa pencatatan kaku",
+            "en": "Relies on intuitive spending guardrails"
+          },
+          "weights": {
+            "C": 0,
+            "S": 1
+          },
+          "axes": {
+            "JP": -1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Belanja Pengalaman & Kebahagiaan",
+            "en": "C · Experiences Over Hoarding"
+          },
+          "text": {
+            "id": "Uang adalah alat untuk menikmati hidup, jajan makanan enak, hangout bareng teman, atau beli hal yang disukai.",
+            "en": "Money is meant to fund joyful moments, good food, social hangouts, and passions."
+          },
+          "summary": {
+            "id": "Mengutamakan nilai kebersamaan dan pengalaman hidup",
+            "en": "Values experiential joy and generosity"
+          },
+          "weights": {
+            "O": 2,
+            "A": 2,
+            "C": -1
+          },
+          "axes": {
+            "TF": -2,
+            "JP": -2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Perhitungan Untung-Rugi Rasional",
+            "en": "D · Strategic ROI Evaluator"
+          },
+          "text": {
+            "id": "Sebelum membeli sesuatu, selalu membandingkan harga, fungsi jangka panjang, dan nilai investasinya.",
+            "en": "Weighing long-term durability, price comparison, and ROI before buying anything."
+          },
+          "summary": {
+            "id": "Rasional dan kalkulatif dalam setiap pengeluaran",
+            "en": "Rational and analytical about value for money"
+          },
+          "weights": {
+            "C": 2,
+            "A": -1
+          },
+          "axes": {
+            "TF": 3,
+            "JP": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q29",
+      "domain": {
+        "id": "Respons Terhadap Sorotan Publik",
+        "en": "Reaction to Public Spotlight"
+      },
+      "prompt": {
+        "id": "Saat namamu tiba-tiba dipanggil untuk maju ke depan atau mendapat pujian ramai di depan banyak orang:",
+        "en": "When your name is unexpectedly called out for praise or attention in front of a crowd:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Canggung & Ingin Cepat Duduk",
+            "en": "A · Shy & Wants to Sit Down"
+          },
+          "text": {
+            "id": "Senang di dalam hati tapi merasa salah tingkah; ingin momen sorotan ini cepat berlalu.",
+            "en": "Quietly grateful inside but feeling bashful and hoping the spotlight passes quickly."
+          },
+          "summary": {
+            "id": "Merasa canggung saat menjadi pusat perhatian",
+            "en": "Modest and slightly shy in the public eye"
+          },
+          "weights": {
+            "E": -3,
+            "A": 1
+          },
+          "axes": {
+            "EI": -3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Nikmati & Balas dengan Hangat",
+            "en": "B · Embraces Spotlight Warmly"
+          },
+          "text": {
+            "id": "Merasa percaya diri, tersenyum lepas, dan menyapa audiens dengan energi positif.",
+            "en": "Naturally confident, smiling broadly, and returning positive energy to the crowd."
+          },
+          "summary": {
+            "id": "Percaya diri dan berenergi saat disorot publik",
+            "en": "Energized and poised under public attention"
+          },
+          "weights": {
+            "E": 3,
+            "A": 1
+          },
+          "axes": {
+            "EI": 3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Lempar Pujian ke Tim",
+            "en": "C · Deflect Praise to the Team"
+          },
+          "text": {
+            "id": "Langsung menegaskan bahwa ini adalah hasil kerja keras bersama teman-teman, bukan semata diriku.",
+            "en": "Immediately highlighting that this was a collective team effort, not just mine."
+          },
+          "summary": {
+            "id": "Rendah hati dan mengedepankan kontribusi kolektif",
+            "en": "Humble and shares credit generously"
+          },
+          "weights": {
+            "A": 3,
+            "E": 0
+          },
+          "axes": {
+            "TF": -2,
+            "EI": -1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Amati Reaksi Orang Lain",
+            "en": "D · Observant & Composed"
+          },
+          "text": {
+            "id": "Tetap tenang dan mengamati siapa saja yang tulus mendukung vs yang bersikap sekadar formalitas.",
+            "en": "Staying calm and reading the room to see who is genuinely supportive vs polite."
+          },
+          "summary": {
+            "id": "Tenang dan jeli membaca situasi sosial",
+            "en": "Calm and perceptive about social dynamics"
+          },
+          "weights": {
+            "S": 2,
+            "C": 1
+          },
+          "axes": {
+            "TF": 2,
+            "EI": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q30",
+      "domain": {
+        "id": "Pola Pikir Malam Hari",
+        "en": "Late-Night Mind State"
+      },
+      "prompt": {
+        "id": "Saat sudah berbaring di kasur di malam hari tapi mata belum bisa tidur, pikiranmu biasanya melayang ke mana?",
+        "en": "When lying in bed at night waiting for sleep, where does your mind naturally drift?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Rencana & To-Do List Besok",
+            "en": "A · Tomorrow's Schedule"
+          },
+          "text": {
+            "id": "Memetakan apa saja yang harus diselesaikan besok dan mengorganisir jadwal hari berikutnya.",
+            "en": "Mentally organizing tomorrow's tasks, schedule, and logistical priorities."
+          },
+          "summary": {
+            "id": "Berorientasi pada kesiapan praktis dan keteraturan",
+            "en": "Preoccupied with practical readiness"
+          },
+          "weights": {
+            "C": 3,
+            "S": 0
+          },
+          "axes": {
+            "JP": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Skenario Imajinatif & Ide Liar",
+            "en": "B · Wild Imaginative Scenarios"
+          },
+          "text": {
+            "id": "Membayangkan ide cerita, konsep masa depan yang seru, atau skenario khayalan yang acak.",
+            "en": "Weaving creative stories, far-off future concepts, or rich hypothetical daydreaming."
+          },
+          "summary": {
+            "id": "Imajinatif dan suka menjelajahi alam ide bebas",
+            "en": "Imaginative mind roaming through free concepts"
+          },
+          "weights": {
+            "O": 3,
+            "C": -1
+          },
+          "axes": {
+            "NS": 3,
+            "JP": -2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Mengulang Kejadian Hari Ini",
+            "en": "C · Replaying the Day's Social Encounters"
+          },
+          "text": {
+            "id": "Mengingat obrolan tadi siang: 'Tadi omonganku salah nggak ya?' atau membedah interaksi sosial.",
+            "en": "Replaying conversations: 'Did I word that awkwardly?' dissecting social exchanges."
+          },
+          "summary": {
+            "id": "Cenderung mengevaluasi kembali detail interaksi sosial",
+            "en": "Prone to reflective social self-auditing"
+          },
+          "weights": {
+            "S": -2,
+            "A": 2
+          },
+          "axes": {
+            "TF": -2,
+            "EI": -1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Putar Musik Tenang & Kosongkan Otak",
+            "en": "D · Soothing Tunes & Emptiness"
+          },
+          "text": {
+            "id": "Menyetel lagu favorit atau suara hujan dan sengaja menghentikan analisis agar otak rileks.",
+            "en": "Putting on calm tunes or rain sounds and deliberately slowing down active thoughts."
+          },
+          "summary": {
+            "id": "Mampu menenangkan pikiran secara sadar",
+            "en": "Practices intentional mental wind-down"
+          },
+          "weights": {
+            "S": 3,
+            "O": 1
+          },
+          "axes": {
+            "JP": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q31",
+      "domain": {
+        "id": "Menyelesaikan Tugas Membosankan",
+        "en": "Tackling Tedious Chores"
+      },
+      "prompt": {
+        "id": "Ketika dihadapkan pada tugas yang wajib dikerjakan tapi terasa membosankan dan repetitif:",
+        "en": "When faced with a mandatory task that is tedious, dry, and repetitive:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Tuntaskan Sekaligus Tanpa Nunda",
+            "en": "A · Grind It Down Immediately"
+          },
+          "text": {
+            "id": "Menahan kebosanan dan langsung hajar sampai beres agar tidak menjadi beban pikiran lagi.",
+            "en": "Powering through without distraction so it leaves my mental plate immediately."
+          },
+          "summary": {
+            "id": "Daya tahan tinggi dalam menuntaskan kewajiban",
+            "en": "High endurance to finish dry duties"
+          },
+          "weights": {
+            "C": 3,
+            "S": 1
+          },
+          "axes": {
+            "JP": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Cari Cara Cerdas Mempercepat",
+            "en": "B · Hack the System"
+          },
+          "text": {
+            "id": "Mencari jalan pintas, otomasi, template, atau trik pintar agar tugas selesai dengan usaha minimal.",
+            "en": "Looking for clever shortcuts, automations, or templates to minimize manual effort."
+          },
+          "summary": {
+            "id": "Inovatif mencari efisiensi kerja",
+            "en": "Innovative at streamlining tedious tasks"
+          },
+          "weights": {
+            "O": 2,
+            "C": 1
+          },
+          "axes": {
+            "NS": 2,
+            "TF": 2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Pasang Musik & Ciptakan Suasana",
+            "en": "C · Gamify with Music & Mood"
+          },
+          "text": {
+            "id": "Nyalakan playlist seru atau podcast favorit agar prosesnya tetap menyenangkan dijalani.",
+            "en": "Blasting a favorite playlist or podcast so the process stays fun and pleasant."
+          },
+          "summary": {
+            "id": "Menjaga semangat dengan stimulus lingkungan yang tepat",
+            "en": "Energizes mundane chores with pleasant vibes"
+          },
+          "weights": {
+            "E": 1,
+            "O": 1,
+            "S": 1
+          },
+          "axes": {
+            "JP": -1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Nanti Dulu Sampai Mood Masuk",
+            "en": "D · Waiting for the Right Mood"
+          },
+          "text": {
+            "id": "Menunda sejenak melakukan hal lain dulu; kalau dipaksakan tanpa mood hasilnya malah jelek.",
+            "en": "Setting it aside temporarily; forcing it without the right mindset leads to sloppy work."
+          },
+          "summary": {
+            "id": "Bekerja berdasarkan kesiapan emosi dan suasana hati",
+            "en": "Mood-dependent worker who waits for flow"
+          },
+          "weights": {
+            "C": -2,
+            "O": 1
+          },
+          "axes": {
+            "JP": -3
+          }
+        }
+      }
+    },
+    {
+      "id": "q32",
+      "domain": {
+        "id": "Rencana Dirusak Orang Lain",
+        "en": "Plans Disrupted by Others"
+      },
+      "prompt": {
+        "id": "Rencana matang yang sudah kamu siapkan mendadak berantakan gara-gara kecerobohan orang lain:",
+        "en": "A well-crafted plan you spent hours preparing falls apart due to someone else's carelessness:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Langsung Beralih ke Rencana Cadangan",
+            "en": "A · Shift to Plan B Instantly"
+          },
+          "text": {
+            "id": "Tidak ada gunanya mengeluh; langsung aktifkan solusi alternatif dan selesaikan situasi saat itu juga.",
+            "en": "No use whining; activate contingency options immediately and stabilize the situation."
+          },
+          "summary": {
+            "id": "Sigap bertindak dan tahan banting mencari solusi",
+            "en": "Agile problem-solver under disruption"
+          },
+          "weights": {
+            "S": 3,
+            "C": 2
+          },
+          "axes": {
+            "TF": 2,
+            "JP": 2
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Kesal Batin tapi Tetap Membantu",
+            "en": "B · Frustrated Inside, Still Helping"
+          },
+          "text": {
+            "id": "Jengkel di dalam hati, tapi tetap menahan amarah demi tidak mempermalukan orang tersebut.",
+            "en": "Fuming internally, but swallowing anger to avoid humiliating the person."
+          },
+          "summary": {
+            "id": "Mampu menahan emosi demi menjaga martabat orang lain",
+            "en": "Controls irritation to preserve dignity"
+          },
+          "weights": {
+            "A": 3,
+            "S": -1
+          },
+          "axes": {
+            "TF": -2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Evaluasi & Minta Pertanggungjawaban",
+            "en": "C · Demand Clear Accountability"
+          },
+          "text": {
+            "id": "Menegaskan dengan jelas letak kesalahannya agar orang tersebut belajar dan tidak mengulanginya lagi.",
+            "en": "Clearly addressing the mistake so they take ownership and never repeat it."
+          },
+          "summary": {
+            "id": "Tegas menegakkan akuntabilitas dan standar mutu",
+            "en": "Demands accountability and clear standards"
+          },
+          "weights": {
+            "C": 2,
+            "A": -1
+          },
+          "axes": {
+            "TF": 3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Santai & Ambil Sisi Positifnya",
+            "en": "D · Relax & Find the Silver Lining"
+          },
+          "text": {
+            "id": "Tersenyum dan menganggap ini takdir seru; siapa tahu jalan yang baru ini malah lebih menyenangkan.",
+            "en": "Shrugging with a smile; maybe the unexpected detour turns out to be more fun anyway."
+          },
+          "summary": {
+            "id": "Sangat adaptif dan positif menerima ketidakpastian",
+            "en": "Deeply adaptable and embraces detours"
+          },
+          "weights": {
+            "O": 2,
+            "S": 2,
+            "C": -1
+          },
+          "axes": {
+            "JP": -3,
+            "NS": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q33",
+      "domain": {
+        "id": "Sikap Terhadap Aturan Tradisional",
+        "en": "View on Rules & Traditions"
+      },
+      "prompt": {
+        "id": "Bagaimana caramu memandang aturan lama atau tradisi yang sudah berjalan bertahun-tahun di sekitarmu?",
+        "en": "How do you view long-standing traditions and conventional rules in your environment?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Hormati & Pertahankan",
+            "en": "A · Respect & Preserve"
+          },
+          "text": {
+            "id": "Aturan ada karena alasan yang terbukti; menjaga stabilitas dan rasa hormat itu penting bagi tatanan.",
+            "en": "Rules exist for proven reasons; maintaining stability and respect sustains order."
+          },
+          "summary": {
+            "id": "Menghargai warisan stabilitas dan tradisi",
+            "en": "Values proven tradition and social order"
+          },
+          "weights": {
+            "C": 3,
+            "O": -2
+          },
+          "axes": {
+            "NS": -3,
+            "JP": 2
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Pertanyakan & Reformasi",
+            "en": "B · Question & Innovate"
+          },
+          "text": {
+            "id": "Kalau aturan sudah tidak relevan atau menghambat kemajuan, jangan ragu untuk dibongkar dan diperbarui.",
+            "en": "If a rule is outdated and hinders growth, don't hesitate to challenge and rewrite it."
+          },
+          "summary": {
+            "id": "Kritis dan berani mendobrak kebiasaan usang",
+            "en": "Forward-thinking and challenges outdated norms"
+          },
+          "weights": {
+            "O": 3,
+            "C": -1
+          },
+          "axes": {
+            "NS": 3,
+            "JP": -2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Ikuti yang Masuk Akal Saja",
+            "en": "C · Follow What Makes Sense"
+          },
+          "text": {
+            "id": "Mematuhi aturan yang logis dan fungsional, tapi mengabaikan aturan yang sekadar formalitas basa-basi.",
+            "en": "Adhering strictly to logical rules while quietly ignoring pointless ceremonial red tape."
+          },
+          "summary": {
+            "id": "Pragmatis menilai aturan berdasarkan fungsi praktis",
+            "en": "Pragmatically filters rules by actual utility"
+          },
+          "weights": {
+            "C": 1,
+            "O": 1
+          },
+          "axes": {
+            "TF": 3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Fleksibel Demi Kenyamanan Bersama",
+            "en": "D · Flexible for Collective Peace"
+          },
+          "text": {
+            "id": "Tidak terlalu ambil pusing asalkan semua orang bisa hidup berdampingan secara damai dan nyaman.",
+            "en": "Easygoing as long as everyone can coexist peacefully without friction."
+          },
+          "summary": {
+            "id": "Fleksibel dan mengutamakan ketenteraman sosial",
+            "en": "Adaptable and values communal peace"
+          },
+          "weights": {
+            "A": 3,
+            "S": 1
+          },
+          "axes": {
+            "TF": -2,
+            "JP": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q34",
+      "domain": {
+        "id": "Undangan ke Lingkungan Asing",
+        "en": "Attending Unfamiliar Circles"
+      },
+      "prompt": {
+        "id": "Seorang teman mengajakmu datang ke acara di mana hampir 90% orang di sana belum pernah kamu kenal:",
+        "en": "A friend invites you to a gathering where 90% of the attendees are total strangers to you:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Cari Alasan Halus untuk Nolak",
+            "en": "A · Polite Decline"
+          },
+          "text": {
+            "id": "Membayangkan harus basa-basi dengan banyak orang baru sudah cukup membuat energiku drop duluan.",
+            "en": "Just imagining having to make small talk with strangers already drains my battery."
+          },
+          "summary": {
+            "id": "Menjaga energi sosial dari situasi yang melelahkan",
+            "en": "Guards social battery against crowded small talk"
+          },
+          "weights": {
+            "E": -3,
+            "S": 0
+          },
+          "axes": {
+            "EI": -3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Siap Berangkat & Buka Relasi",
+            "en": "B · Excited to Network"
+          },
+          "text": {
+            "id": "Menarik! Ini kesempatan bagus untuk memperluas kenalan, mengobrol, dan mendengar cerita orang baru.",
+            "en": "Awesome! Great opportunity to make new connections, chat, and learn new perspectives."
+          },
+          "summary": {
+            "id": "Antusias membuka jejaring dan berkenalan dengan orang baru",
+            "en": "Enthusiastic about expanding personal networks"
+          },
+          "weights": {
+            "E": 3,
+            "O": 2
+          },
+          "axes": {
+            "EI": 3,
+            "NS": 1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Ikut tapi Menempel Teman Pengajak",
+            "en": "C · Buddy Anchor"
+          },
+          "text": {
+            "id": "Bersedia ikut asalkan teman yang mengajak selalu ada di dekatku dan tidak meninggalkanku sendirian.",
+            "en": "Willing to come as long as my friend stays nearby and doesn't abandon me alone."
+          },
+          "summary": {
+            "id": "Nyaman menjelajah lingkungan baru dengan pemandu terpercaya",
+            "en": "Explores new circles via a trusted anchor"
+          },
+          "weights": {
+            "E": -1,
+            "A": 2
+          },
+          "axes": {
+            "EI": -1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Datang Sebentar lalu Pamit Elegan",
+            "en": "D · Strategic Short Visit"
+          },
+          "text": {
+            "id": "Datang untuk menghargai ajakan, menyapa ramah, lalu pulang lebih awal sebelum energiku habis total.",
+            "en": "Attending to show support, mingling briefly, then taking an elegant early exit."
+          },
+          "summary": {
+            "id": "Mampu membatasi durasi sosial secara terukur",
+            "en": "Manages social presence with disciplined boundaries"
+          },
+          "weights": {
+            "C": 2,
+            "E": 0,
+            "S": 1
+          },
+          "axes": {
+            "JP": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "q35",
+      "domain": {
+        "id": "Bahasa Kasih & Kepedulian",
+        "en": "Expressing Care & Affection"
+      },
+      "prompt": {
+        "id": "Ketika kamu ingin menunjukkan bahwa kamu benar-benar peduli pada seseorang, tindakanmu yang paling tulus adalah:",
+        "en": "When you want to show someone that you genuinely care about them, your most authentic gesture is:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Bantuan Nyata & Solusi Konkret",
+            "en": "A · Concrete Acts of Service"
+          },
+          "text": {
+            "id": "Membantunya membereskan urusan berat, mengantar jemput, atau memberikan bantuan praktis tanpa diminta.",
+            "en": "Lending a real hand with chores, practical favors, or solving issues without being asked."
+          },
+          "summary": {
+            "id": "Menunjukkan cinta lewat tindakan nyata dan bantuan konkret",
+            "en": "Demonstrates care through tangible acts of service"
+          },
+          "weights": {
+            "C": 2,
+            "A": 2
+          },
+          "axes": {
+            "TF": 1,
+            "JP": 1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Hadir Mendengarkan Sepenuh Hati",
+            "en": "B · Undivided Presence & Empathy"
+          },
+          "text": {
+            "id": "Duduk bersamanya, mendengarkan semua keluh kesahnya tanpa menghakimi dan memvalidasi perasaannya.",
+            "en": "Sitting together, offering full listening presence, and warmly validating their feelings."
+          },
+          "summary": {
+            "id": "Menghadirkan kehangatan emosional dan telinga yang tulus",
+            "en": "Offers deep emotional warmth and validation"
+          },
+          "weights": {
+            "A": 3,
+            "S": 1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Kejujuran yang Membangun",
+            "en": "C · Honest Tough Love"
+          },
+          "text": {
+            "id": "Mengatakan kebenaran pahit yang orang lain takut sampaikan, agar dia tidak terjerumus pada kesalahan sama.",
+            "en": "Telling them the honest truth others fear to say, shielding them from repeated blunders."
+          },
+          "summary": {
+            "id": "Mencintai lewat kejujuran prinsipil dan integritas",
+            "en": "Shows love through honest truth and principles"
+          },
+          "weights": {
+            "C": 2,
+            "A": 0
+          },
+          "axes": {
+            "TF": 3
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Beri Kejutan Kecil Penuh Makna",
+            "en": "D · Thoughtful Personalized Surprises"
+          },
+          "text": {
+            "id": "Membelikan makanan favoritnya tiba-tiba atau memberi hadiah yang diam-diam dia butuhkan.",
+            "en": "Remembering tiny preferences and surprising them with a favorite treat or thoughtful gift."
+          },
+          "summary": {
+            "id": "Peka terhadap detail kesukaan orang lain",
+            "en": "Attentive to thoughtful personal details"
+          },
+          "weights": {
+            "O": 2,
+            "A": 2
+          },
+          "axes": {
+            "TF": -1,
+            "NS": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q36",
+      "domain": {
+        "id": "Menghadapi Orang Keras Kepala",
+        "en": "Dealing with Stubborn People"
+      },
+      "prompt": {
+        "id": "Bagaimana caramu menghadapi seseorang yang keras kepala dan tidak mau mendengar sudut pandang lain?",
+        "en": "How do you handle dealing with someone who is stubborn and refuses to consider other angles?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Biarkan Realitas yang Mengajari",
+            "en": "A · Let Reality Teach Them"
+          },
+          "text": {
+            "id": "Tidak perlu buang energi berdebat; biarkan dia mencoba caranya sendiri sampai terbukti sendiri hasilnya.",
+            "en": "No point wasting breath; let them test their way until the actual results speak."
+          },
+          "summary": {
+            "id": "Pragmatis dan membiarkan pembuktian nyata yang berbicara",
+            "en": "Pragmatically lets empirical reality do the talking"
+          },
+          "weights": {
+            "S": 2,
+            "C": 1
+          },
+          "axes": {
+            "TF": 2,
+            "JP": 1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Dekati dari Hati ke Hati",
+            "en": "B · Soft Heart-to-Heart"
+          },
+          "text": {
+            "id": "Mencari tahu ketakutan atau luka batin di balik sikap keras kepalanya dan mendekatinya dengan kelembutan.",
+            "en": "Uncovering the underlying fears or insecurities behind their walls with patient empathy."
+          },
+          "summary": {
+            "id": "Memahami akar emosional di balik penolakan orang lain",
+            "en": "Softens resistance through empathic patience"
+          },
+          "weights": {
+            "A": 3,
+            "S": 1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Ajukan Pertanyaan yang Memantik Refleksi",
+            "en": "C · Socratic Questioning"
+          },
+          "text": {
+            "id": "Bukan mendikte, melainkan melontarkan pertanyaan tajam yang membuatnya menyadari celah logikanya sendiri.",
+            "en": "Asking incisive questions that prompt them to uncover their own blind spots."
+          },
+          "summary": {
+            "id": "Cerdas membimbing orang lain lewat dialektika logis",
+            "en": "Skillful at guiding others via probing questions"
+          },
+          "weights": {
+            "O": 3,
+            "C": 1
+          },
+          "axes": {
+            "NS": 2,
+            "TF": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Jaga Batas & Tarik Diri",
+            "en": "D · Set Firm Boundaries & Step Away"
+          },
+          "text": {
+            "id": "Membatasi interaksi dengannya agar energi dan kedamaian hidupku tidak terkuras sia-sia.",
+            "en": "Firmly limiting interaction so their stubborn energy doesn't drain my personal peace."
+          },
+          "summary": {
+            "id": "Melindungi kedamaian diri dengan batas tegas",
+            "en": "Protects inner peace through healthy boundaries"
+          },
+          "weights": {
+            "S": 2,
+            "E": -2
+          },
+          "axes": {
+            "EI": -2,
+            "JP": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "q37",
+      "domain": {
+        "id": "Orientasi Tempat Baru",
+        "en": "Navigating Unfamiliar Terrain"
+      },
+      "prompt": {
+        "id": "Saat kamu pertama kali mengunjungi sebuah kota atau kawasan besar yang belum pernah kamu datangi:",
+        "en": "When visiting an unfamiliar city or sprawling district for the very first time:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Pantau GPS & Peta Terus Menerus",
+            "en": "A · Strict GPS & Map Route"
+          },
+          "text": {
+            "id": "Selalu melihat navigasi dan memastikan tidak salah jalur demi efisiensi dan keamanan.",
+            "en": "Continuously checking map navigation to stay on the exact correct route."
+          },
+          "summary": {
+            "id": "Menyukai kepastian rute dan navigasi terarah",
+            "en": "Prefers certainty and methodical navigation"
+          },
+          "weights": {
+            "C": 3,
+            "S": 1
+          },
+          "axes": {
+            "JP": 3,
+            "NS": -2
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Nikmati Momen Tersesat",
+            "en": "B · Enjoy Getting Lost"
+          },
+          "text": {
+            "id": "Menyusuri jalan kecil secara bebas; seringkali hal paling berkesan justru ditemukan saat tidak sengaja tersesat.",
+            "en": "Wandering down side streets; memorable gems are often found when pleasantly lost."
+          },
+          "summary": {
+            "id": "Suka kejutan dan eksplorasi spasial yang bebas",
+            "en": "Finds joy in spontaneous spatial discovery"
+          },
+          "weights": {
+            "O": 3,
+            "C": -2
+          },
+          "axes": {
+            "JP": -3,
+            "NS": 2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Tanya Warga Lokal & Minta Rekomendasi",
+            "en": "C · Ask Friendly Locals"
+          },
+          "text": {
+            "id": "Lebih suka mengobrol dengan pedagang atau warga sekitar untuk mendapat petunjuk jalan autentik.",
+            "en": "Prefers striking up conversations with locals for authentic tips and guidance."
+          },
+          "summary": {
+            "id": "Komunikatif dan mudah berinteraksi dengan warga baru",
+            "en": "Communicative and connects easily on the ground"
+          },
+          "weights": {
+            "E": 2,
+            "A": 2
+          },
+          "axes": {
+            "EI": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Hafalkan Pola & Patokan Geografis",
+            "en": "D · Internal Compass & Landmarks"
+          },
+          "text": {
+            "id": "Mengamati gedung tinggi, posisi matahari, dan patokan jalan utama sehingga kompas batin otomatis terbentuk.",
+            "en": "Memorizing sun angles, prominent landmarks, and instinctively forming an inner compass."
+          },
+          "summary": {
+            "id": "Memiliki kepekaan kompas spasial yang mandiri",
+            "en": "Builds an intuitive mental spatial map"
+          },
+          "weights": {
+            "S": 2,
+            "O": 1
+          },
+          "axes": {
+            "TF": 2,
+            "NS": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q38",
+      "domain": {
+        "id": "Batas Privasi & Rahasia",
+        "en": "Privacy & Keeping Secrets"
+      },
+      "prompt": {
+        "id": "Seberapa mudah kamu menceritakan kehidupan pribadimu, luka lama, atau mimpimu kepada orang lain?",
+        "en": "How readily do you share your personal struggles, past vulnerabilities, or deep dreams with others?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Sangat Tertutup & Selektif",
+            "en": "A · High Vault & Selective"
+          },
+          "text": {
+            "id": "Hanya 1-2 orang terpercaya seumur hidup yang tahu isi hatiku sebenarnya; orang luar hanya melihat kulitnya.",
+            "en": "Only one or two trusted souls know my deepest layers; others see a polite exterior."
+          },
+          "summary": {
+            "id": "Menjaga privasi dengan proteksi tinggi dan lingkaran sangat selektif",
+            "en": "Highly selective and guards vulnerability closely"
+          },
+          "weights": {
+            "E": -3,
+            "S": 1
+          },
+          "axes": {
+            "EI": -3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Cukup Terbuka & Ekspresif",
+            "en": "B · Open Book & Expressive"
+          },
+          "text": {
+            "id": "Tidak keberatan berbagi cerita atau pengalaman pahit jika itu bisa membantu orang lain merasa terhubung.",
+            "en": "Happy to share struggles authentically if it fosters deep human connection."
+          },
+          "summary": {
+            "id": "Terbuka, autentik, dan hangat menjalin relasi",
+            "en": "Authentically open and builds trust easily"
+          },
+          "weights": {
+            "E": 2,
+            "A": 2,
+            "O": 2
+          },
+          "axes": {
+            "EI": 2,
+            "TF": -1
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Terbuka Terbatas Sesuai Konteks",
+            "en": "C · Contextual Openness"
+          },
+          "text": {
+            "id": "Bisa bercerita santai tentang hobi dan opini umum, tapi ranah masalah batin tetap kuurus sendiri.",
+            "en": "Comfortable sharing opinions and hobbies, while keeping private troubles strictly solo."
+          },
+          "summary": {
+            "id": "Mampu memisahkan topik publik dengan ranah batin secara seimbang",
+            "en": "Balances pleasant sociability with internal privacy"
+          },
+          "weights": {
+            "C": 2,
+            "E": 0
+          },
+          "axes": {
+            "EI": 0,
+            "JP": 1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Lebih Suka Jadi Pendengar Rahasia Orang",
+            "en": "D · The Vault for Others"
+          },
+          "text": {
+            "id": "Banyak orang nyaman curhat rahasia terbesarnya kepadaku, sementara ceritaku sendiri jarang kubagi.",
+            "en": "People readily pour their secrets into me, while my own personal world remains private."
+          },
+          "summary": {
+            "id": "Penjaga rahasia yang setia dan dipercaya banyak orang",
+            "en": "Trusted confidant who holds space for others"
+          },
+          "weights": {
+            "A": 3,
+            "E": -1
+          },
+          "axes": {
+            "EI": -1,
+            "TF": -2
+          }
+        }
+      }
+    },
+    {
+      "id": "q39",
+      "domain": {
+        "id": "Refleksi Saat Berbuat Salah",
+        "en": "Handling Personal Mistakes"
+      },
+      "prompt": {
+        "id": "Ketika kamu menyadari bahwa kamu baru saja melakukan kesalahan fatal yang merugikan orang lain:",
+        "en": "When you realize you just made a painful blunder that impacted someone else negatively:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Langsung Minta Maaf & Ganti Rugi",
+            "en": "A · Swift Apology & Restitution"
+          },
+          "text": {
+            "id": "Mengakui kesalahan tanpa membela diri, minta maaf tulus, dan segera mengganti kerugian yang ditimbulkan.",
+            "en": "Owning the mistake without excuses, apologizing genuinely, and making immediate restitution."
+          },
+          "summary": {
+            "id": "Memiliki integritas tinggi dan bertanggung jawab penuh",
+            "en": "High integrity and takes immediate responsibility"
+          },
+          "weights": {
+            "C": 3,
+            "A": 2,
+            "S": 1
+          },
+          "axes": {
+            "TF": 1,
+            "JP": 2
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Tertekan & Menyalahkan Diri Cukup Lama",
+            "en": "B · Severe Internal Guilt"
+          },
+          "text": {
+            "id": "Rasa bersalah menghantuiku berhari-hari; sulit memaafkan diri sendiri meski orang lain sudah memaafkan.",
+            "en": "Guilt lingers heavily for days; hard to forgive myself even after others have moved on."
+          },
+          "summary": {
+            "id": "Memiliki sensitivitas moral tinggi namun rawan menanggung beban rasa bersalah",
+            "en": "Deep conscience, carries lingering guilt"
+          },
+          "weights": {
+            "S": -3,
+            "A": 2
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Analisis Akar Masalah Agar Tak Terulang",
+            "en": "C · Root Cause Post-Mortem"
+          },
+          "text": {
+            "id": "Membongkar apa yang menyebabkan kekeliruan itu terjadi dan membuat sistem agar tidak terulang di masa depan.",
+            "en": "Analyzing failure modes methodically to engineer safeguards against recurrence."
+          },
+          "summary": {
+            "id": "Fokus pada perbaikan sistemik dan pembelajaran logis",
+            "en": "Focuses on post-mortem learning and safeguards"
+          },
+          "weights": {
+            "C": 2,
+            "O": 2
+          },
+          "axes": {
+            "TF": 3,
+            "JP": 1
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Perbaiki Hubungan Lewat Sikap Hangat",
+            "en": "D · Rebuild Warmth & Amends"
+          },
+          "text": {
+            "id": "Memberikan perhatian ekstra dan membuktikan lewat perbuatan sehari-hari bahwa aku tulus memperbaiki diri.",
+            "en": "Rebuilding closeness through dedicated care and sustained everyday amends."
+          },
+          "summary": {
+            "id": "Memulihkan kepercayaan melalui kehangatan relasi",
+            "en": "Restores trust through ongoing warmth"
+          },
+          "weights": {
+            "A": 3,
+            "E": 1
+          },
+          "axes": {
+            "TF": -2,
+            "EI": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q40",
+      "domain": {
+        "id": "Mengambil Risiko & Peluang Baru",
+        "en": "Taking Risks vs Safety"
+      },
+      "prompt": {
+        "id": "Ketika muncul peluang besar yang menarik tapi penuh ketidakpastian dan risiko kegagalan nyata:",
+        "en": "When a promising opportunity arises that carries substantial uncertainty and real risk:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Ambil Risiko & Terobos",
+            "en": "A · Leap Into the Unknown"
+          },
+          "text": {
+            "id": "Lebih baik gagal mencoba daripada menyesal seumur hidup karena takut melangkah.",
+            "en": "Better to fail trying boldly than spend years regretting a timid hesitation."
+          },
+          "summary": {
+            "id": "Berani mengambil risiko demi pertumbuhan besar",
+            "en": "Courageous risk-taker for major growth"
+          },
+          "weights": {
+            "O": 3,
+            "S": 1,
+            "C": -1
+          },
+          "axes": {
+            "NS": 3,
+            "JP": -2
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Hitung Risiko & Siapkan Mitigasi",
+            "en": "B · Calculated Strategic Risk"
+          },
+          "text": {
+            "id": "Hanya melangkah jika skenario terburuk sudah dipetakan dan ada jalan keluar pengaman.",
+            "en": "Moving only when the downside is mapped and safety nets are established."
+          },
+          "summary": {
+            "id": "Mengambil risiko yang terukur dan terencana dengan matang",
+            "en": "Measured and strategic about calculated risks"
+          },
+          "weights": {
+            "C": 3,
+            "O": 1
+          },
+          "axes": {
+            "TF": 2,
+            "JP": 2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Bertahan di Jalur Pasti",
+            "en": "C · Stable Proven Course"
+          },
+          "text": {
+            "id": "Stabilitas dan ketenangan hidup jauh lebih berharga daripada perjudian yang belum tentu berhasil.",
+            "en": "Stability and peace of mind outweigh chasing turbulent gambles."
+          },
+          "summary": {
+            "id": "Menghargai stabilitas dan kepastian hidup",
+            "en": "Prioritizes steady stability over uncertainty"
+          },
+          "weights": {
+            "C": 2,
+            "O": -2,
+            "S": 1
+          },
+          "axes": {
+            "NS": -3,
+            "JP": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Minta Nasihat Orang Berpengalaman",
+            "en": "D · Consult Trusted Mentors"
+          },
+          "text": {
+            "id": "Mendiskusikan peluang tersebut dengan mentor atau orang tua sebelum mengambil keputusan final.",
+            "en": "Consulting experienced mentors and elders before locking in a decision."
+          },
+          "summary": {
+            "id": "Rendah hati mencari kebijaksanaan dari orang berpengalaman",
+            "en": "Consults wisdom and trusted guidance"
+          },
+          "weights": {
+            "A": 2,
+            "C": 1
+          },
+          "axes": {
+            "TF": -1,
+            "JP": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q41",
+      "domain": {
+        "id": "Sikap Terhadap Gosip & Drama",
+        "en": "Attitude Toward Gossip"
+      },
+      "prompt": {
+        "id": "Ketika teman-teman di sekitarmu mulai membicarakan rumor atau aib seseorang yang tidak hadir:",
+        "en": "When peers around you start gossiping or sharing rumors about someone who isn't present:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Tidak Minat & Menjauhkan Diri",
+            "en": "A · Detached Disinterest"
+          },
+          "text": {
+            "id": "Merasa buang-buang waktu dan energi; lebih baik diam atau menyibukkan diri dengan hal lain.",
+            "en": "A total waste of energy; preferring to withdraw or occupy myself elsewhere."
+          },
+          "summary": {
+            "id": "Menjaga jarak dari drama dan energi negatif",
+            "en": "Keeps a clean distance from gossip and drama"
+          },
+          "weights": {
+            "S": 2,
+            "A": 1,
+            "E": -1
+          },
+          "axes": {
+            "EI": -2,
+            "TF": 1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Bela Pihak yang Dibicarakan",
+            "en": "B · Stand Up for the Absent"
+          },
+          "text": {
+            "id": "Mengingatkan teman-teman: 'Jangan menilai sepihak kalau orangnya belum memberi klarifikasi.'",
+            "en": "Reminding peers: 'Let's not judge without hearing their side directly.'"
+          },
+          "summary": {
+            "id": "Adil dan setia menjaga nama baik orang lain di belakangnya",
+            "en": "Fair-minded defender of absent peers"
+          },
+          "weights": {
+            "A": 3,
+            "S": 1
+          },
+          "axes": {
+            "TF": -2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Dengarkan Saja Tanpa Ikut Menghakimi",
+            "en": "C · Curious Neutral Listener"
+          },
+          "text": {
+            "id": "Menyimak sekadar untuk tahu peta politik lingkungan pertemanan tanpa ikut menyebar gosipnya.",
+            "en": "Listening purely to gauge social dynamics without actively spreading rumors."
+          },
+          "summary": {
+            "id": "Penyimak netral yang membaca peta situasi sosial",
+            "en": "Neutral listener assessing social terrain"
+          },
+          "weights": {
+            "O": 1,
+            "A": 0
+          },
+          "axes": {
+            "TF": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Alihkan Topik ke Hal Lucu",
+            "en": "D · Steer Toward Laughter"
+          },
+          "text": {
+            "id": "Memotong obrolan miring tersebut dengan topik baru yang jauh lebih seru dan positif untuk dibahas.",
+            "en": "Steering the conversation toward a much lighter, positive, and fun subject."
+          },
+          "summary": {
+            "id": "Mahir menggeser atmosfer sosial ke arah positif",
+            "en": "Skillful at steering group mood toward positivity"
+          },
+          "weights": {
+            "A": 2,
+            "E": 2
+          },
+          "axes": {
+            "EI": 2,
+            "TF": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q42",
+      "domain": {
+        "id": "Daya Tarik Filosofi vs Praktis",
+        "en": "Philosophy vs Practical Reality"
+      },
+      "prompt": {
+        "id": "Di antara dua jenis perbincangan ini, mana yang lebih sering membuat matamu berbinar?",
+        "en": "Between these conversation styles, which one sparks your deepest engagement?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Makna Hidup, Alam Semesta & Masa Depan",
+            "en": "A · Existential & Future Visions"
+          },
+          "text": {
+            "id": "Membahas konsep abstrak, eksistensialisme, teori konspirasi cerdas, masa depan AI, dan hakikat realitas.",
+            "en": "Discussing existential questions, abstract concepts, future tech, and the nature of reality."
+          },
+          "summary": {
+            "id": "Sangat tertarik pada ide filosofis dan konsep visioner",
+            "en": "Enthralled by abstract and visionary philosophy"
+          },
+          "weights": {
+            "O": 3,
+            "C": 0
+          },
+          "axes": {
+            "NS": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Trik Finansial, Karir & Solusi Nyata",
+            "en": "B · Career Tactics & Real-World Utility"
+          },
+          "text": {
+            "id": "Membahas tips karir, cara menghasilkan uang, teknologi fungsional, dan hal konkret yang bisa langsung diterapkan.",
+            "en": "Discussing career progression, finance tactics, practical gear, and actionable life tools."
+          },
+          "summary": {
+            "id": "Membumi dan fokus pada kegunaan praktis sehari-hari",
+            "en": "Grounded and focused on tangible utility"
+          },
+          "weights": {
+            "C": 2,
+            "O": -1
+          },
+          "axes": {
+            "NS": -3,
+            "TF": 2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Hubungan Manusia & Psikologi Perilaku",
+            "en": "C · Human Relationships & Psychology"
+          },
+          "text": {
+            "id": "Membedah kenapa seseorang bisa bersikap tertentu, dinamika emosi cinta, dan pemahaman jiwa manusia.",
+            "en": "Deconstructing emotional motives, relationship dynamics, and human psychology."
+          },
+          "summary": {
+            "id": "Tertarik pada kedalaman batin dan dinamika emosi manusia",
+            "en": "Drawn to emotional motives and psychological depth"
+          },
+          "weights": {
+            "A": 2,
+            "O": 2
+          },
+          "axes": {
+            "NS": 2,
+            "TF": -2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Cerita Lucu & Kenangan Berkesan",
+            "en": "D · Hilarious Stories & Nostalgia"
+          },
+          "text": {
+            "id": "Nostalgia kenangan seru masa lalu, cerita konyol sehari-hari, dan hal ringan yang membuat tertawa lepas.",
+            "en": "Nostalgic memories, hilarious everyday mishaps, and lighthearted shared laughs."
+          },
+          "summary": {
+            "id": "Menyukai kehangatan canda tawa dan kenangan bersama",
+            "en": "Values joyful camaraderie and shared laughter"
+          },
+          "weights": {
+            "E": 2,
+            "A": 2
+          },
+          "axes": {
+            "EI": 2,
+            "NS": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "q43",
+      "domain": {
+        "id": "Menghadapi Rasa Diabaikan",
+        "en": "Reaction to Feeling Left Out"
+      },
+      "prompt": {
+        "id": "Ketika kamu menyadari teman-temanmu berkumpul atau membuat acara tanpa mengajakmu:",
+        "en": "When you find out your close circle met up or held a gathering without inviting you:"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Tersinggung & Menarik Diri Diam-diam",
+            "en": "A · Hurt & Quietly Distancing"
+          },
+          "text": {
+            "id": "Merasa terluka dan mulai mempertanyakan apakah aku sebenarnya benar-benar dianggap teman.",
+            "en": "Feeling wounded and questioning whether I am truly valued in this friendship."
+          },
+          "summary": {
+            "id": "Sensitif terhadap penolakan sosial dan cenderung menarik diri",
+            "en": "Sensitive to exclusion and tends to withdraw"
+          },
+          "weights": {
+            "S": -3,
+            "A": 1
+          },
+          "axes": {
+            "TF": -2,
+            "EI": -1
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Santai, Mungkin Lupa atau Beda Konteks",
+            "en": "B · Calm Benefit of the Doubt"
+          },
+          "text": {
+            "id": "Tidak ambil pusing; setiap orang punya lingkaran masing-masing dan mungkin memang acaranya spontan.",
+            "en": "Shrugging it off; everyone has different sub-circles and it was likely spontaneous."
+          },
+          "summary": {
+            "id": "Tenang dan tidak mudah terpicu kecurigaan berlebih",
+            "en": "Secure and emotionally resilient about social plans"
+          },
+          "weights": {
+            "S": 3,
+            "A": 1
+          },
+          "axes": {
+            "TF": 2
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Tanya Langsung dengan Nada Santai",
+            "en": "C · Direct Playful Inquiry"
+          },
+          "text": {
+            "id": "Bercanda menyapa: 'Wah seru nih, nggak ngajak-ngajak ya!' untuk mencairkan rasa penasaran secara sehat.",
+            "en": "Playfully calling them out: 'Looks fun, left me in the dust huh!' clearing the air."
+          },
+          "summary": {
+            "id": "Komunikatif dan mengklarifikasi suasana tanpa drama",
+            "en": "Communicates openly to clear the air casually"
+          },
+          "weights": {
+            "E": 2,
+            "A": 2
+          },
+          "axes": {
+            "EI": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Justru Senang Dapat Waktu Sendiri",
+            "en": "D · Happy for Unexpected Solo Time"
+          },
+          "text": {
+            "id": "Malah bersyukur karena malam ini bisa dinikmati sendiri tanpa harus keluar uang atau menguras baterai.",
+            "en": "Secretly relieved because it gives me an unbothered evening to enjoy alone."
+          },
+          "summary": {
+            "id": "Sangat mandiri dan menikmati ruang kesendirian",
+            "en": "Content in solitude and highly self-contained"
+          },
+          "weights": {
+            "E": -3,
+            "S": 2
+          },
+          "axes": {
+            "EI": -3
+          }
+        }
+      }
+    },
+    {
+      "id": "q44",
+      "domain": {
+        "id": "Ritme Memulai Pagi Hari",
+        "en": "Morning Routine & Kickoff"
+      },
+      "prompt": {
+        "id": "Bagaimana caramu biasanya mengawali 30 menit pertama setelah bangun tidur di pagi hari?",
+        "en": "How do you usually spend your first 30 minutes upon waking up in the morning?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Rutinitas Tetap & Cepat Beraksi",
+            "en": "A · Methodical Morning Protocol"
+          },
+          "text": {
+            "id": "Langsung bangun, minum air, merapikan kasur, dan bersiap dengan langkah-langkah yang sudah otomatis.",
+            "en": "Immediately getting up, drinking water, making the bed, and moving through routine."
+          },
+          "summary": {
+            "id": "Memiliki kebiasaan pagi yang terstruktur dan efisien",
+            "en": "Structured and disciplined morning starter"
+          },
+          "weights": {
+            "C": 3,
+            "S": 1
+          },
+          "axes": {
+            "JP": 3
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Berguling Santai & Kumpulkan Nyawa",
+            "en": "B · Slow Awakening & Scrolling"
+          },
+          "text": {
+            "id": "Masih rebahan, membuka ponsel sejenak, mengumpulkan kesadaran pelan-pelan tanpa terburu-buru.",
+            "en": "Lazing comfortably, checking phone casually, and letting awareness return gently."
+          },
+          "summary": {
+            "id": "Menyukai ritme pagi yang mengalir tanpa tekanan",
+            "en": "Gentle, unhurried starter who eases into the day"
+          },
+          "weights": {
+            "C": -2,
+            "S": 1
+          },
+          "axes": {
+            "JP": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Cek Notifikasi & Siap Terhubung",
+            "en": "C · Social Sync & News"
+          },
+          "text": {
+            "id": "Langsung mengecek pesan obrolan, media sosial, atau berita terkini untuk mengetahui kabar dunia.",
+            "en": "Quickly scanning notifications, social feeds, and headlines to connect with the world."
+          },
+          "summary": {
+            "id": "Cepat terhubung dan responsif terhadap arus informasi",
+            "en": "Eager to connect and catch up with social buzz"
+          },
+          "weights": {
+            "E": 2,
+            "O": 1
+          },
+          "axes": {
+            "EI": 2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Momen Kontemplasi Hening",
+            "en": "D · Quiet Mindful Contemplation"
+          },
+          "text": {
+            "id": "Menikmati secangkir kopi/teh dalam keheningan pagi, merenung sejenak sebelum dunia menjadi bising.",
+            "en": "Savoring a quiet coffee or tea, enjoying mindful stillness before the day gets noisy."
+          },
+          "summary": {
+            "id": "Memulai hari dengan ketenangan dan kejernihan batin",
+            "en": "Centers the day around quiet inner clarity"
+          },
+          "weights": {
+            "S": 2,
+            "E": -2
+          },
+          "axes": {
+            "EI": -2,
+            "JP": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q45",
+      "domain": {
+        "id": "Pencapaian & Jejak Hidup",
+        "en": "Legacy & Life Achievement"
+      },
+      "prompt": {
+        "id": "Jika kamu menengok ke masa depan yang jauh, apa yang paling ingin kamu tinggalkan dalam perjalanan hidupmu?",
+        "en": "Looking far into the horizon, what kind of mark or legacy do you most desire to leave behind?"
+      },
+      "options": {
+        "A": {
+          "label": {
+            "id": "A · Karya Nyata & Pengaruh Besar",
+            "en": "A · Concrete Impact & Accomplishment"
+          },
+          "text": {
+            "id": "Membangun sesuatu yang bertahan lama, mencapai puncak prestasi, dan diakui atas keahlianku.",
+            "en": "Building lasting institutions or works, reaching mastery, and being recognized for impact."
+          },
+          "summary": {
+            "id": "Berambisi tinggi dan ingin menorehkan pencapaian nyata",
+            "en": "Ambitious builder striving for tangible impact"
+          },
+          "weights": {
+            "C": 3,
+            "O": 2
+          },
+          "axes": {
+            "JP": 2,
+            "TF": 2
+          }
+        },
+        "B": {
+          "label": {
+            "id": "B · Kebaikan Hati yang Membekas",
+            "en": "B · Warm Memories of Kindness"
+          },
+          "text": {
+            "id": "Dikenang sebagai sosok hangat yang pernah meringankan beban orang lain dan selalu ada bagi sesama.",
+            "en": "Remembered as a caring soul who eased others' burdens and brought warmth to lives."
+          },
+          "summary": {
+            "id": "Menjadikan kehangatan dan kebaikan sebagai warisan utama",
+            "en": "Leaves a legacy of enduring empathy and kindness"
+          },
+          "weights": {
+            "A": 3,
+            "S": 1
+          },
+          "axes": {
+            "TF": -3
+          }
+        },
+        "C": {
+          "label": {
+            "id": "C · Kebebasan Hidup Autentik",
+            "en": "C · Authentic Freedom & Truth"
+          },
+          "text": {
+            "id": "Telah menjalani hidup dengan jujur sesuai kata hati sendiri tanpa pernah tunduk pada kepalsuan norma.",
+            "en": "Having lived boldly and genuinely on my own terms without selling out to pretension."
+          },
+          "summary": {
+            "id": "Menjunjung tinggi keaslian diri dan kebebasan batin",
+            "en": "Stands for unapologetic authenticity and inner truth"
+          },
+          "weights": {
+            "O": 3,
+            "C": -1
+          },
+          "axes": {
+            "NS": 2,
+            "JP": -2
+          }
+        },
+        "D": {
+          "label": {
+            "id": "D · Ketenangan & Keluarga Harmonis",
+            "en": "D · Peace & Cherished Sanctuary"
+          },
+          "text": {
+            "id": "Memiliki keluarga atau lingkaran terdekat yang bahagia, rumah yang damai, dan batin yang tenteram.",
+            "en": "Nurturing a peaceful sanctuary, thriving loved ones, and serene contentment."
+          },
+          "summary": {
+            "id": "Mendambakan kedamaian batin dan kebahagiaan lingkaran terdekat",
+            "en": "Cherishes domestic peace and heartfelt sanctuary"
+          },
+          "weights": {
+            "S": 3,
+            "A": 2
+          },
+          "axes": {
+            "TF": -1,
+            "JP": 1
+          }
+        }
+      }
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "strategic_architect",
+      "name": {
+        "id": "Arsitek Strategis",
+        "en": "Strategic Architect"
+      },
+      "tagline": {
+        "id": "Perancang sistematis yang memadukan visi jangka panjang dengan disiplin eksekusi.",
+        "en": "Systematic planner combining long-term vision with steady execution."
+      },
+      "preferred": {
+        "C": "high",
+        "O": "high",
+        "S": "mid_or_high"
+      }
+    },
+    {
+      "id": "visionary_catalyst",
+      "name": {
+        "id": "Katalis Visioner",
+        "en": "Visionary Catalyst"
+      },
+      "tagline": {
+        "id": "Penggerak ide baru yang penuh energi, berani mendobrak pola lama, dan menghidupkan ruang.",
+        "en": "Energetic idea sparker who challenges habits and brings rooms to life."
+      },
+      "preferred": {
+        "O": "high",
+        "E": "high"
+      }
+    },
+    {
+      "id": "empathetic_mediator",
+      "name": {
+        "id": "Mediator Empatik",
+        "en": "Empathetic Mediator"
+      },
+      "tagline": {
+        "id": "Penjaga harmoni sosial yang peka membaca nuansa hati orang dan meredam konflik dengan bijak.",
+        "en": "Warmhearted peacemaker tuned to people's feelings and quiet harmony."
+      },
+      "preferred": {
+        "A": "high",
+        "O": "mid_or_high"
+      }
+    },
+    {
+      "id": "steady_anchor",
+      "name": {
+        "id": "Jangkar Stabil",
+        "en": "Steady Anchor"
+      },
+      "tagline": {
+        "id": "Pribadi tenang di tengah badai, dapat diandalkan saat krisis, dan menjaga ritme tetap terkendali.",
+        "en": "Calm presence under pressure who keeps life steady when chaos hits."
+      },
+      "preferred": {
+        "S": "high",
+        "C": "mid_or_high"
+      }
+    },
+    {
+      "id": "reliable_executor",
+      "name": {
+        "id": "Eksekutor Andal",
+        "en": "Reliable Executor"
+      },
+      "tagline": {
+        "id": "Tulang punggung tim yang teliti, berorientasi hasil nyata, dan konsisten menuntaskan komitmen.",
+        "en": "Dependable backbone who follows through with care and tangible results."
+      },
+      "preferred": {
+        "C": "high",
+        "A": "mid_or_high"
+      }
+    },
+    {
+      "id": "deep_observer",
+      "name": {
+        "id": "Pengamat Mendalam",
+        "en": "Deep Observer"
+      },
+      "tagline": {
+        "id": "Pemikir reflektif yang menangkap pola tersembunyi, bekerja tenang, dan berbicara penuh substansi.",
+        "en": "Reflective thinker who spots quiet patterns and speaks with depth."
+      },
+      "preferred": {
+        "O": "high",
+        "E": "low"
+      }
+    },
+    {
+      "id": "harmonious_connector",
+      "name": {
+        "id": "Konektor Harmonis",
+        "en": "Harmonious Connector"
+      },
+      "tagline": {
+        "id": "Pembangun jembatan antarindividu yang hangat, luwes bergaul, dan menjaga semangat kolektif.",
+        "en": "Warm bridge-builder who makes groups feel connected and welcomed."
+      },
+      "preferred": {
+        "E": "high",
+        "A": "high"
+      }
+    },
+    {
+      "id": "adaptive_balancer",
+      "name": {
+        "id": "Navigator Adaptif",
+        "en": "Adaptive Navigator"
+      },
+      "tagline": {
+        "id": "Pribadi luwes dengan keseimbangan lintas dimensi yang mampu menyesuaikan peran sesuai situasi.",
+        "en": "Versatile balancer who adjusts smoothly across different people and moments."
+      },
+      "preferred": {}
+    }
+  ]
+}

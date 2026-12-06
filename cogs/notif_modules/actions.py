@@ -1,0 +1,122 @@
+from .common import *
+from .views import *
+
+
+class RadarActionsMixin:
+    @commands.command(name="resetcache")
+    @commands.has_permissions(administrator=True)
+    async def reset_cache(self, ctx):
+        self.config["recent_video_ids"] = []
+        self.save_config()
+
+        social_cog = self.bot.get_cog("SocialChecker")
+        if social_cog and hasattr(social_cog, "cache"):
+            social_cog.cache["posted_ids"] = []
+            if hasattr(social_cog, "live_states"):
+                social_cog.live_states.clear()
+            if hasattr(social_cog, "ig_story_states"):
+                social_cog.ig_story_states.clear()
+            social_cog.cache["active_premieres"] = {}
+            social_cog.cache["premiere_announced_ids"] = []
+            if hasattr(social_cog, "_save_cache"):
+                social_cog._save_cache()
+        else:
+            sc_file = "data/social_checker_cache.json"
+            if os.path.exists(sc_file):
+                try:
+                    with open(sc_file, "r", encoding="utf-8") as f:
+                        sc_data = json.load(f)
+                    sc_data["posted_ids"] = []
+                    sc_data["active_premieres"] = {}
+                    sc_data["premiere_announced_ids"] = []
+                    with open(sc_file, "w", encoding="utf-8") as f:
+                        json.dump(sc_data, f, indent=4)
+                except Exception:
+                    pass
+
+        await ctx.send("✅ Cache ID video (Notif & SocialChecker) berhasil dibersihkan total.")
+
+    @commands.command(name="addpath")
+    @commands.has_permissions(administrator=True)
+    async def add_notification_path(self, ctx, source_channel_id: int, target_channel_id: int):
+        if not ctx.guild:
+            await ctx.send("Perintah ini hanya dapat digunakan di dalam server.")
+            return
+
+        for path_id, data in self.config["notification_paths"].items():
+            if data["source_id"] == source_channel_id and data["target_id"] == target_channel_id:
+                return await ctx.send(f"Jalur notifikasi tersebut sudah ada dengan ID Jalur `{path_id}`.")
+
+        new_path_id = str(uuid.uuid4())
+        self.config["notification_paths"][new_path_id] = {
+            "source_id": source_channel_id,
+            "target_id": target_channel_id,
+            "custom_messages": self._get_default_messages()
+        }
+        self.save_config()
+
+        source_channel = self.bot.get_channel(source_channel_id)
+        target_channel = self.bot.get_channel(target_channel_id)
+        source_info = f"#{source_channel.name}" if source_channel else f"ID: {source_channel_id}"
+        target_info = f"#{target_channel.name}" if target_channel else f"ID: {target_channel_id}"
+
+        msg = f"Jalur notifikasi baru berhasil dibuat!\n"
+        msg += f"Sumber: **{source_info}**\n"
+        msg += f"Tujuan: **{target_info}**\n"
+        msg += f"ID Jalur: `{new_path_id}`"
+        await ctx.send(msg)
+
+    @commands.command(name="removepath")
+    @commands.has_permissions(administrator=True)
+    async def remove_notification_path(self, ctx, path_id: str):
+        if path_id in self.config["notification_paths"]:
+            del self.config["notification_paths"][path_id]
+            self.save_config()
+            await ctx.send(f"Jalur notifikasi dengan ID `{path_id}` berhasil dihapus.")
+        else:
+            await ctx.send(f"Jalur notifikasi dengan ID `{path_id}` tidak ditemukan.")
+
+    @commands.hybrid_command(name="notif", aliases=["notifstudio", "contentradar"], description="Buka studio pengaturan jalur notifikasi Discord")
+    @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))
+    async def notif_studio(self, ctx: commands.Context):
+        if not ctx.guild:
+            return await ctx.send("Perintah ini hanya dapat digunakan di server.", ephemeral=True)
+        view = ContentRadarStudioView(self, ctx.guild, ctx.author)
+        await ctx.send(embed=view.build_embed(), view=view, ephemeral=True)
+
+    @commands.command(name="config")
+    @commands.has_permissions(administrator=True)
+    async def start_config(self, ctx):
+        if not ctx.guild:
+            return await ctx.send("Perintah ini hanya dapat digunakan di dalam server.")
+        view = ContentRadarStudioView(self, ctx.guild, ctx.author)
+        await ctx.send(embed=view.build_embed(), view=view)
+
+    @commands.command(name="checkcache")
+    @commands.has_permissions(administrator=True)
+    async def check_cache(self, ctx):
+        recent_ids = self.config.get("recent_video_ids", [])
+
+        if not recent_ids:
+            await ctx.send("Cache saat ini kosong.")
+            return
+
+        embed = discord.Embed(
+            title="📦 Isi Cache Video",
+            description=f"Total {len(recent_ids)} video dalam cache:",
+            color=0x00ff00
+        )
+
+        cache_list = []
+        for i, video_id in enumerate(recent_ids[-20:], 1):
+            cache_list.append(f"{i}. `{video_id}`")
+
+        embed.add_field(
+            name="Video Terbaru (max 20)",
+            value="\n".join(cache_list) if cache_list else "Tidak ada video",
+            inline=False
+        )
+
+        embed.set_footer(text=f"Total video dalam cache: {len(recent_ids)}")
+
+        await ctx.send(embed=embed)

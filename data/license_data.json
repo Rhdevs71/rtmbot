@@ -1,0 +1,45 @@
+{
+  "system_settings": {
+    "paywall_enabled": true,
+    "updated_at": "2026-11-04T12:44:12.029327+00:00"
+  },
+  "whitelisted_guilds": {
+    "1417636227179483221": {
+      "tier": "lifetime",
+      "activated_at": "2026-11-03T11:45:03.896887+00:00",
+      "expires_at": null,
+      "notes": "Registered by Bot Owner",
+      "bound_guild_id": null,
+      "bound_guild_name": null,
+      "last_checked": 1793796252.029327
+    },
+    "765138959625486357": {
+      "tier": "lifetime",
+      "activated_at": "2026-11-03T15:16:07.954442+00:00",
+      "expires_at": null,
+      "notes": "Manual Owner Activation",
+      "bound_guild_id": null,
+      "bound_guild_name": null,
+      "last_checked": 1793796252.029327
+    },
+    "788337048997199882": {
+      "tier": "lifetime",
+      "activated_at": "2026-11-03T15:35:25.937526+00:00",
+      "expires_at": null,
+      "notes": "Manual Owner Activation",
+      "bound_guild_id": null,
+      "bound_guild_name": null,
+      "last_checked": 1793796252.029327
+    },
+    "722619465644113962": {
+      "tier": "lifetime",
+      "activated_at": "2026-11-03T15:35:43.591881+00:00",
+      "expires_at": null,
+      "notes": "Manual Owner Activation",
+      "bound_guild_id": null,
+      "bound_guild_name": null,
+      "last_checked": 1793796252.029327
+    }
+  },
+  "premium_users": {}
+}

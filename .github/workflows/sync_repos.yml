@@ -1,0 +1,32 @@
+name: Sync Mirror Repositories
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  sync:
+    if: github.repository == 'nanamaulana0407/dc'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to Mirror Repositories
+        env:
+          SYNC_PAT: ${{ secrets.SYNC_PAT }}
+        run: |
+          if [ -n "$SYNC_PAT" ]; then
+            git push --force https://x-access-token:${SYNC_PAT}@github.com/Abogoboga04/RTmbot.git main || true
+            git push --force https://x-access-token:${SYNC_PAT}@github.com/Rhdevs71/rtmbot.git main || true
+            git push --force https://x-access-token:${SYNC_PAT}@github.com/Kawansejalanproduction2019/reswan.git main || true
+            git push --force https://x-access-token:${SYNC_PAT}@github.com/Rhmager/RTM.git main || true
+            git push --force https://x-access-token:${SYNC_PAT}@github.com/drh7155/rtmbot.git main || true
+            echo "Mirror sync completed."
+          else
+            echo "SYNC_PAT secret not provided; skipping mirror push."
+          fi

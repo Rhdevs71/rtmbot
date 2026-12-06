@@ -1,0 +1,2676 @@
+[
+  {
+    "id": "major_00_fool",
+    "name": "The Fool",
+    "name_id": "Sang Pengelana",
+    "number": 0,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Udara",
+    "emoji": "🎴",
+    "upright": {
+      "keywords": [
+        "Awal Baru",
+        "Kepolosan",
+        "Spontanitas",
+        "Petualangan",
+        "Potensi Tak Terbatas"
+      ],
+      "meaning": "Langkah berani memasuki fase baru tanpa rasa takut. Peluang besar terbuka jika kamu berani melompat dengan keyakinan hati murni.",
+      "advice": "Beranilah melangkah keluar dari kebiasaan lama; percayalah pada panggilan jiwamu dengan kepolosan hati."
+    },
+    "reversed": {
+      "keywords": [
+        "Kecerobohan",
+        "Risiko Buta",
+        "Ragu Memulai",
+        "Naif Berlebihan",
+        "Kehilangan Arah"
+      ],
+      "meaning": "Tindakan impulsif tanpa perhitungan matang, atau sebaliknya ketakutan berlebihan yang membuatmu mandek dan takut melangkah.",
+      "warning": "Waspadai tindakan gegabah tanpa perhitungan matang, atau rasa takut berlebihan yang membuatmu mandek total."
+    },
+    "visual": "Pemuda riang melangkah di tepi tebing curam dengan mawar putih murni di tangan, ransel kecil di tongkat, dan anjing kecil yang melompat di bawah mentari keemasan.",
+    "astrology": "Planet Uranus • Elemen Udara Murni",
+    "archetype": "Sang Pengembara & Langkah Pertama Jiwa"
+  },
+  {
+    "id": "major_01_magician",
+    "name": "The Magician",
+    "name_id": "Sang Penyihir",
+    "number": 1,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Udara / Merkurius",
+    "emoji": "🪄",
+    "upright": {
+      "keywords": [
+        "Manifestasi",
+        "Keahlian",
+        "Kekuatan Kehendak",
+        "Fokus",
+        "Kreativitas Nyata"
+      ],
+      "meaning": "Kamu memiliki semua sumber daya dan kemampuan yang dibutuhkan untuk mewujudkan ide menjadi kenyataan saat ini juga.",
+      "advice": "Kamu sudah memiliki semua alat dan bakat yang dibutuhkan; fokuskan kehendakmu dan wujudkan idemu sekarang."
+    },
+    "reversed": {
+      "keywords": [
+        "Manipulasi",
+        "Bakat Terpendam",
+        "Kurang Rencana",
+        "Ilusi",
+        "Kecurangan"
+      ],
+      "meaning": "Potensi besar yang disia-siakan, keraguan atas kemampuan diri sendiri, atau kecenderungan menggunakan tipu muslihat.",
+      "warning": "Hati-hati dengan godaan manipulasi, janji manis palsu, atau keraguan yang menyia-nyiakan bakat besarmu."
+    },
+    "visual": "Sosok berjubah merah-putih dengan tangan kanan menunjuk ke langit dan tangan kiri ke bumi, di hadapannya terbentang meja dengan tongkat, cawan, pedang, dan koin di bawah simbol infinity (lemniscate).",
+    "astrology": "Planet Merkurius • Elemen Udara & Api",
+    "archetype": "Sang Pencipta & Manifestasi Kehendak"
+  },
+  {
+    "id": "major_02_high_priestess",
+    "name": "The High Priestess",
+    "name_id": "Pendeta Wanita",
+    "number": 2,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Air / Bulan",
+    "emoji": "🌙",
+    "upright": {
+      "keywords": [
+        "Intuisi Tajam",
+        "Misteri",
+        "Suara Batin",
+        "Kebijaksanaan Tenang",
+        "Dunia Bawah Sadar"
+      ],
+      "meaning": "Percayai firasat dan intuisimu. Jawaban atas kebingunganmu tidak ada di luar sana, melainkan di dalam keheningan jiwamu.",
+      "advice": "Dengarkan firasat dan intuisimu yang paling dalam; jawaban sejati berada dalam keheningan jiwamu."
+    },
+    "reversed": {
+      "keywords": [
+        "Mengabaikan Firasat",
+        "Rahasia Tersembunyi",
+        "Kekeringan Batin",
+        "Kekacauan Emosi",
+        "Gosip"
+      ],
+      "meaning": "Terlalu mengabaikan insting batin, terjebak dalam prasangka subjektif, atau ada rahasia penting yang sengaja ditutupi.",
+      "warning": "Jangan abaikan tanda-tanda halus dari intuisimu, dan waspadai rahasia atau prasangka tersembunyi yang mengaburkan pandanganmu."
+    },
+    "visual": "Wanita bermahkota duduk tenang di antara dua pilar kuil Salomo (pilar hitam Boaz dan pilar putih Jachin), tirai bertabur buah delima, gulungan Taurat di pangkuan, dan bulan sabit di kakinya.",
+    "astrology": "Bulan • Elemen Air Murni",
+    "archetype": "Penjaga Tabir Batin & Suara Hati"
+  },
+  {
+    "id": "major_03_empress",
+    "name": "The Empress",
+    "name_id": "Sang Ratu Kesuburan",
+    "number": 3,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Tanah / Venus",
+    "emoji": "👑",
+    "upright": {
+      "keywords": [
+        "Kelimpahan",
+        "Kasih Sayang",
+        "Kreativitas",
+        "Keibuan",
+        "Kenyamanan Hidup"
+      ],
+      "meaning": "Periode subur di mana karya, cinta, dan rezekimu tumbuh subur. Berikan perhatian dan rawat hal-hal yang sedang kamu bangun.",
+      "advice": "Rawat dan beri kasih sayang pada hal-hal yang sedang kamu bangun; biarkan kreativitas dan rezekimu tumbuh secara alami."
+    },
+    "reversed": {
+      "keywords": [
+        "Ketergantungan",
+        "Kreativitas Tersumbat",
+        "Terlalu Protektif",
+        "Kelelahan Mengurus Orang",
+        "Kekosongan"
+      ],
+      "meaning": "Lupa merawat diri sendiri karena terlalu memaksakan membahagiakan orang lain, atau mengalami kebuntuan ide kreatif.",
+      "warning": "Jangan terlalu memaksakan diri merawat orang lain hingga lupa mencintai diri sendiri, atau merasa kering secara emosional."
+    },
+    "visual": "Wanita anggun bersandar di singgasana megah di tengah ladang gandum emas yang subur, bermahkota dua belas bintang, dikelilingi hutan lebat dan air terjun mengalir.",
+    "astrology": "Planet Venus • Elemen Tanah & Air",
+    "archetype": "Ibu Pertiwi & Kelimpahan Kreatif"
+  },
+  {
+    "id": "major_04_emperor",
+    "name": "The Emperor",
+    "name_id": "Sang Kaisar",
+    "number": 4,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Api / Aries",
+    "emoji": "🏛️",
+    "upright": {
+      "keywords": [
+        "Stabilitas",
+        "Struktur",
+        "Disiplin",
+        "Kepemimpinan",
+        "Perlindungan Kokoh"
+      ],
+      "meaning": "Fondasi yang kokoh membutuhkan ketegasan, aturan jelas, dan logika rasional. Jadilah pemimpin bagi hidupmu sendiri.",
+      "advice": "Terapkan disiplin, struktur yang jelas, dan kepemimpinan yang berwibawa atas hidup dan pekerjaanmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Otoriter",
+        "Kaku Berlebihan",
+        "Hilang Kontrol",
+        "Ketidakdewasaan",
+        "Penyalahgunaan Wewenang"
+      ],
+      "meaning": "Sikap terlalu keras kepala yang merusak hubungan, dominasi yang menindas, atau ketidakmampuan mendisiplinkan diri.",
+      "warning": "Hindari sikap keras kepala yang menindas orang lain, atau sebaliknya ketidaktegasan yang membuat situasimu kacau."
+    },
+    "visual": "Kaisar berjanggut putih duduk di singgasana batu berukir empat kepala domba jantan, memegang tongkat ankh dan bola dunia di hadapan pegunungan merah tandus yang kokoh.",
+    "astrology": "Zodiak Aries • Elemen Api",
+    "archetype": "Sang Pelindung, Aturan & Fondasi Kekuasaan"
+  },
+  {
+    "id": "major_05_hierophant",
+    "name": "The Hierophant",
+    "name_id": "Sang Penasihat Spiritual",
+    "number": 5,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Tanah / Taurus",
+    "emoji": "📜",
+    "upright": {
+      "keywords": [
+        "Tradisi",
+        "Bimbingan Guru",
+        "Nilai Moral",
+        "Institusi",
+        "Pencarian Makna"
+      ],
+      "meaning": "Mencari petuah dari orang yang lebih berpengalaman, mengikuti etika yang benar, dan bersandar pada prinsip moral yang kokoh.",
+      "advice": "Bersandarlah pada etika, nilai moral yang teruji, atau mintalah bimbingan dari mentor yang berpengalaman."
+    },
+    "reversed": {
+      "keywords": [
+        "Pemberontakan",
+        "Dogma Kuno",
+        "Kritik Terhadap Sistem",
+        "Kebebasan Berpikir",
+        "Hipokrisi"
+      ],
+      "meaning": "Waktunya mempertanyakan aturan lama yang sudah usang dan mencari jalan keyakinan independen yang sesuai nilai aslimu.",
+      "warning": "Jangan terjebak dalam aturan kolot yang membelenggu jiwamu; beranilah mencari kebenaran otentikmu sendiri."
+    },
+    "visual": "Pemimpin spiritual duduk di antara dua pilar suci memegang tongkat salib bertingkat tiga, memberikan restu kepada dua inisiat yang berlutut di hadapan kunci emas dan perak.",
+    "astrology": "Zodiak Taurus • Elemen Tanah",
+    "archetype": "Sang Pembimbing Moral & Tradisi Suci"
+  },
+  {
+    "id": "major_06_lovers",
+    "name": "The Lovers",
+    "name_id": "Sang Kekasih",
+    "number": 6,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Udara / Gemini",
+    "emoji": "❤️",
+    "upright": {
+      "keywords": [
+        "Kemitraan Sejati",
+        "Pilihan Penting",
+        "Harmoni Jiwa",
+        "Komitmen",
+        "Penyelarasan Nilai"
+      ],
+      "meaning": "Hubungan mendalam yang saling melengkapi, atau persimpangan jalan di mana kamu harus memilih sesuai suara hatimu yang paling jujur.",
+      "advice": "Pilihlah jalan yang selaras dengan nilai moral hatimu yang paling jujur; rawatlah kemitraan dengan komunikasi tulus."
+    },
+    "reversed": {
+      "keywords": [
+        "Ketidakharmonisan",
+        "Konflik Nilai",
+        "Pilihan Buruk",
+        "Keraguan Hubungan",
+        "Pengorbanan Diri Palsu"
+      ],
+      "meaning": "Ketidakselarasan antara apa yang kamu inginkan dan apa yang kamu jalani, godaan sesaat, atau kompromi yang merugikan jati dirimu.",
+      "warning": "Waspada terhadap konflik batin akibat kompromi palsu, atau godaan sesaat yang merusak komitmen jangka panjang."
+    },
+    "visual": "Pria dan wanita berdiri di Taman Firdaus di bawah perlindungan malaikat Raphael bersayap ungu, di belakang mereka pohon kehidupan bertabur buah dan pohon pengetahuan dengan ular melingkar.",
+    "astrology": "Zodiak Gemini • Elemen Udara",
+    "archetype": "Penyatuan Jiwa & Pilihan Nilai Hidup"
+  },
+  {
+    "id": "major_07_chariot",
+    "name": "The Chariot",
+    "name_id": "Kereta Kemenangan",
+    "number": 7,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Air / Cancer",
+    "emoji": "🛡️",
+    "upright": {
+      "keywords": [
+        "Tekad Baja",
+        "Kemenangan Melalui Fokus",
+        "Kendali Emosi",
+        "Keberanian",
+        "Kemajuan Cepat"
+      ],
+      "meaning": "Rintangan besar berhasil ditaklukkan selama kamu menjaga fokus dan tidak membiarkan emosi berlawanan memecah konsentrasimu.",
+      "advice": "Kendalikan emosi yang bertolak belakang dan tetaplah fokus pada sasaran; kemenangan diraih melalui tekad baja."
+    },
+    "reversed": {
+      "keywords": [
+        "Kehilangan Arah",
+        "Agresi Tanpa Kendali",
+        "Kelelahan Mental",
+        "Menabrak Tembok",
+        "Frustrasi"
+      ],
+      "meaning": "Memaksakan kehendak tanpa strategi, membiarkan amarah mengambil alih kemudi hidup, atau merasa kehilangan kendali total.",
+      "warning": "Jangan biarkan ego dan amarah mengambil alih kemudi; agresi membabi buta hanya akan menabrakkan dirimu ke dinding."
+    },
+    "visual": "Ksatria berzirah bintang berdiri tegap di atas kereta tempur bertudung langit malam berbintang, mengendalikan dua sfinks (hitam dan putih) bukan dengan cambuk melainkan dengan kekuatan kehendak murni.",
+    "astrology": "Zodiak Cancer • Elemen Air",
+    "archetype": "Sang Penakluk & Disiplin Kehendak"
+  },
+  {
+    "id": "major_08_strength",
+    "name": "Strength",
+    "name_id": "Kekuatan Batin",
+    "number": 8,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Api / Leo",
+    "emoji": "🦁",
+    "upright": {
+      "keywords": [
+        "Kekuatan Hati",
+        "Kesabaran Lembut",
+        "Keberanian Tenang",
+        "Pengendalian Diri",
+        "Ketabahan"
+      ],
+      "meaning": "Kekuatan sejati bukan berasal dari otot atau kekerasan, melainkan dari kelembutan hati yang mampu menjinakkan amarah dan ketakutan.",
+      "advice": "Gunakan kesabaran dan kelembutan untuk menghadapi situasi sulit; kebaikan hati jauh lebih kuat daripada amarah."
+    },
+    "reversed": {
+      "keywords": [
+        "Keraguan Diri",
+        "Kelemahan Mental",
+        "Emosi Meledak",
+        "Kurang Percaya Diri",
+        "Menyerah Cepat"
+      ],
+      "meaning": "Merasa tidak berdaya menghadapi tekanan, dikuasai rasa cemas dan ketakutan, atau membiarkan rasa frustrasi merusak ketenanganmu.",
+      "warning": "Jangan biarkan rasa minder atau ketakutan melumpuhkanmu; singkirkan ledakan emosi impulsif yang merusak diri."
+    },
+    "visual": "Wanita bermahkota bunga dengan simbol lemniscate melayang di atas kepalanya, membelai dan menutup rahang singa liar secara lembut tanpa kekerasan atau rasa takut.",
+    "astrology": "Zodiak Leo • Elemen Api",
+    "archetype": "Keberanian Batin & Penjinak Naluri Liar"
+  },
+  {
+    "id": "major_09_hermit",
+    "name": "The Hermit",
+    "name_id": "Sang Petapa",
+    "number": 9,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Tanah / Virgo",
+    "emoji": "🕯️",
+    "upright": {
+      "keywords": [
+        "Introspeksi",
+        "Pencarian Batin",
+        "Kesendirian Bermakna",
+        "Bimbingan Rohani",
+        "Refleksi Mendalam"
+      ],
+      "meaning": "Menarik diri sejenak dari kebisingan dunia luar untuk menemukan kejelasan arah dan kebijaksanaan murni dalam kesendirian.",
+      "advice": "Tarik diri sejenak dari keramaian; temukan pencerahan dalam keheningan dan jadilah lentera penunjuk jalan bagi dirimu."
+    },
+    "reversed": {
+      "keywords": [
+        "Isolasi Ekstrem",
+        "Kesepian Menyakitkan",
+        "Menutup Diri",
+        "Anti-Sosial",
+        "Menolak Bantuan"
+      ],
+      "meaning": "Terlalu mengurung diri hingga terjebak dalam kesepian dan paranoia, atau ketakutan untuk kembali berinteraksi dengan dunia.",
+      "warning": "Jangan mengisolasi diri secara berlebihan hingga menjadi antisosial atau menolak uluran tangan orang yang peduli."
+    },
+    "visual": "Orang bijak berjubah kelabu berdiri sendirian di puncak gunung bersalju, memegang lentera bersinar bintang enam sudut di satu tangan dan tongkat petapa di tangan lainnya.",
+    "astrology": "Zodiak Virgo • Elemen Tanah",
+    "archetype": "Sang Pencari Cahaya & Refleksi Batin"
+  },
+  {
+    "id": "major_10_wheel_of_fortune",
+    "name": "Wheel of Fortune",
+    "name_id": "Roda Takdir",
+    "number": 10,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Api / Jupiter",
+    "emoji": "🎡",
+    "upright": {
+      "keywords": [
+        "Perubahan Nasib",
+        "Peluang Emas",
+        "Siklus Kehidupan",
+        "Keberuntungan",
+        "Titik Balik Positif"
+      ],
+      "meaning": "Roda kehidupan sedang berputar ke atas. Sambut perubahan tak terduga yang membawa peluang baru dan perbaikan situasi.",
+      "advice": "Sambut perubahan tak terduga dengan lapang dada; roda hidup sedang berputar ke atas membawa berkah baru."
+    },
+    "reversed": {
+      "keywords": [
+        "Nasib Buruk Sementara",
+        "Penolakan Perubahan",
+        "Siklus Negatif Berulang",
+        "Ketidakberdayaan",
+        "Kemunduran"
+      ],
+      "meaning": "Menghadapi fase sulit dalam siklus hidup. Sadarilah ini hanya sementara, dan belajarlah dari pola lama agar tidak mengulangi kesalahan.",
+      "warning": "Jika sedang berada di titik bawah roda, sadarilah ini sementara; jangan melawan arus tapi belajarlah dari pola lama."
+    },
+    "visual": "Roda takdir raksasa berukir simbol alkimia berputar di langit, dinaiki Anubis dan Typhon dengan sfinks berkepala pedang di puncaknya, dikelilingi empat makhluk bersayap di sudut awan.",
+    "astrology": "Planet Jupiter • Elemen Api",
+    "archetype": "Siklus Takdir & Titik Balik Kehidupan"
+  },
+  {
+    "id": "major_11_justice",
+    "name": "Justice",
+    "name_id": "Keadilan",
+    "number": 11,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Udara / Libra",
+    "emoji": "⚖️",
+    "upright": {
+      "keywords": [
+        "Keadilan Objektif",
+        "Kebenaran Terungkap",
+        "Hukum Sebab-Akibat",
+        "Integritas",
+        "Keputusan Jujur"
+      ],
+      "meaning": "Setiap tindakan memiliki konsekuensi. Kebenaran akan menang, dan kamu diminta untuk bertindak jujur serta adil tanpa memihak.",
+      "advice": "Bertindaklah jujur, objektif, dan adil; keputusan yang kamu ambil hari ini akan membuahkan hasil setimpal."
+    },
+    "reversed": {
+      "keywords": [
+        "Ketidakadilan",
+        "Kecurangan",
+        "Menolak Tanggung Jawab",
+        "Prasangka Bias",
+        "Menyalahkan Orang Lain"
+      ],
+      "meaning": "Menghadapi perlakuan tidak adil, atau keengganan mengakui kesalahan diri sendiri dan lari dari tanggung jawab hukum moral.",
+      "warning": "Hindari sikap menyalahkan orang lain atas kesalahan sendiri; ketidakjujuran pada akhirnya akan menuntut harga mahal."
+    },
+    "visual": "Dewi Keadilan duduk di antara dua pilar dengan pedang bermata dua tegak di tangan kanan dan timbangan keseimbangan emas di tangan kiri di balik jubah merah menyala.",
+    "astrology": "Zodiak Libra • Elemen Udara",
+    "archetype": "Kebenaran Mutlak & Hukum Karma"
+  },
+  {
+    "id": "major_12_hanged_man",
+    "name": "The Hanged Man",
+    "name_id": "Sang Tergantung",
+    "number": 12,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Air / Neptunus",
+    "emoji": "🙃",
+    "upright": {
+      "keywords": [
+        "Sudut Pandang Baru",
+        "Melepaskan Kontrol",
+        "Jeda Bijak",
+        "Pengorbanan Bermakna",
+        "Penerimaan"
+      ],
+      "meaning": "Berhentilah melawan arus. Kadang tidak melakukan apa-apa dan melihat dunia dari perspektif terbalik justru memberikan pencerahan terbesar.",
+      "advice": "Lepaskan keinginan untuk memegang kendali atas segalanya; jeda bijak dan kerelaan mengalah akan membuka wawasan baru."
+    },
+    "reversed": {
+      "keywords": [
+        "Penundaan Sia-sia",
+        "Stagnasi Menyakitkan",
+        "Pengorbanan Percuma",
+        "Keras Kepala",
+        "Menolak Mengalah"
+      ],
+      "meaning": "Mengorbankan diri demi hal yang tidak bernilai, menunda-nunda keputusan penting karena takut rugi, atau terjebak dalam rasa putus asa.",
+      "warning": "Jangan menunda-nunda hal penting tanpa alasan jelas, atau mengorbankan dirimu demi situasi yang tidak membawa hasil."
+    },
+    "visual": "Pria tergantung terbalik di pohon kehidupan kayu berbentuk huruf T dengan satu kaki terikat, namun wajahnya tampak tenang damai berhiaskan lingkaran cahaya (halo) keemasan di kepalanya.",
+    "astrology": "Planet Neptunus • Elemen Air",
+    "archetype": "Pencerahan Melalui Jeda & Sudut Pandang Baru"
+  },
+  {
+    "id": "major_13_death",
+    "name": "Death",
+    "name_id": "Transformasi Suci",
+    "number": 13,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Air / Scorpio",
+    "emoji": "💀",
+    "upright": {
+      "keywords": [
+        "Akhir Siklus",
+        "Transformasi Total",
+        "Melepaskan yang Lama",
+        "Kelahiran Kembali",
+        "Transisi Baru"
+      ],
+      "meaning": "Bukan kematian fisik, melainkan penutupan bab lama dalam hidupmu. Biarkan hal yang sudah usang mati agar ruang baru yang lebih cerah bisa terbuka.",
+      "advice": "Ikhlaskan bab lama yang telah selesai; membiarkan yang usang pergi adalah syarat mutlak bagi lahirnya berkah baru."
+    },
+    "reversed": {
+      "keywords": [
+        "Takut Perubahan",
+        "Menggenggam Masa Lalu",
+        "Stagnasi Beracun",
+        "Menolak Melepaskan",
+        "Keterpaksaan"
+      ],
+      "meaning": "Bersikeras mempertahankan hubungan, pekerjaan, atau kebiasaan buruk yang sebenarnya sudah lama mati dan merusak pertumbuhan jiwamu.",
+      "warning": "Jangan bersikeras mempertahankan pola beracun yang sudah mati; ketakutan akan perubahan hanya memperpanjang penderitaan."
+    },
+    "visual": "Ksatria berzirah hitam menunggang kuda putih membawa bendera mawar mistis lima kelopak, melintasi raja yang rebah, sementara di cakrawala fajar keemasan menyingsing di antara dua menara.",
+    "astrology": "Zodiak Scorpio • Elemen Air",
+    "archetype": "Transformasi Total & Kelahiran Kembali"
+  },
+  {
+    "id": "major_14_temperance",
+    "name": "Temperance",
+    "name_id": "Keseimbangan Harmonis",
+    "number": 14,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Api / Sagitarius",
+    "emoji": "🕊️",
+    "upright": {
+      "keywords": [
+        "Keseimbangan Hidup",
+        "Kesabaran",
+        "Moderasi",
+        "Penyatuan Damai",
+        "Ketenangan Jiwa"
+      ],
+      "meaning": "Harmoni tercipta dari perpaduan dua hal yang berbeda secara seimbang. Hindari ekstremisme dan jalani hidup dengan damai serta tenang.",
+      "advice": "Jaga keseimbangan antara logika dan emosi; moderasi dan kesabaran akan merajut perdamaian dalam hidupmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Ketidakseimbangan",
+        "Ekstremisme",
+        "Konflik Batin",
+        "Ketidaksabaran",
+        "Gaya Hidup Berantakan"
+      ],
+      "meaning": "Kekacauan akibat gaya hidup berlebihan, ketidakmampuan menahan diri, atau benturan keras antara emosi dan logika.",
+      "warning": "Hentikan gaya hidup ekstrem dan ketidaksabaran yang menguras energimu; carilah titik tengah yang menenangkan."
+    },
+    "visual": "Malaikat bersayap merah menuangkan air kehidupan bolak-balik antara dua cawan emas tanpa tumpah, dengan satu kaki berpijak di air dan satu kaki di tanah di bawah jalur matahari terbit.",
+    "astrology": "Zodiak Sagitarius • Elemen Api",
+    "archetype": "Penyatuan Harmoni & Alkimia Jiwa"
+  },
+  {
+    "id": "major_15_devil",
+    "name": "The Devil",
+    "name_id": "Sang Belenggu",
+    "number": 15,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Tanah / Capricorn",
+    "emoji": "⛓️",
+    "upright": {
+      "keywords": [
+        "Keterikatan Beracun",
+        "Kecanduan",
+        "Materialisme",
+        "Ilusi Ketidakberdayaan",
+        "Nafsu Buta"
+      ],
+      "meaning": "Kamu merasa terbelenggu oleh kebiasaan buruk, hubungan toksik, atau uang. Ingatlah bahwa rantai yang membelenggumu sebenarnya longgar dan bisa kamu lepaskan sendiri.",
+      "advice": "Sadarilah bahwa rantai yang membelenggumu sebenarnya longgar; kamu memiliki kuasa penuh untuk melepaskan keterikatan beracun itu."
+    },
+    "reversed": {
+      "keywords": [
+        "Pembebasan Diri",
+        "Menyadari Kebohongan",
+        "Memutus Rantai Toksik",
+        "Kembali Berdaulat",
+        "Pemulihan"
+      ],
+      "meaning": "Titik balik luar biasa di mana kamu akhirnya muak dengan pola hidup merusak dan memutuskan untuk bebas merdeka.",
+      "warning": "Waspadai kebiasaan adiktif, obsesi materi, atau relasi toksik yang perlahan mengikis harga dirimu."
+    },
+    "visual": "Iblis bertanduk duduk di atas batu altar dengan obor terbalik, sementara sepasang pria dan wanita bertanduk kecil terbelenggu rantai longgar di leher mereka pada altar.",
+    "astrology": "Zodiak Capricorn • Elemen Tanah",
+    "archetype": "Sang Bayangan & Belenggu Ilusi"
+  },
+  {
+    "id": "major_16_tower",
+    "name": "The Tower",
+    "name_id": "Menara Runtuh",
+    "number": 16,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Api / Mars",
+    "emoji": "⚡",
+    "upright": {
+      "keywords": [
+        "Kehancuran Ilusi",
+        "Kejutan Tiba-tiba",
+        "Krisis Pembersih",
+        "Runtuhnya Fondasi Palsu",
+        "Pencerahan Radikal"
+      ],
+      "meaning": "Fondasi palsu yang kamu bangun di atas kebohongan atau kepalsuan tiba-tiba runtuh. Meski sakit dan mengejutkan, ini meruntuhkan ilusi agar kamu bisa membangun kenyataan sejati.",
+      "advice": "Biarkan ilusi runtuh agar kebenaran sejati dapat berdiri; krisis ini datang untuk membebaskanmu dari kepalsuan."
+    },
+    "reversed": {
+      "keywords": [
+        "Menunda Bencana",
+        "Ketakutan Krisis",
+        "Menolak Kenyataan Pahit",
+        "Bencana Nyaris Terjadi",
+        "Trauma Membekas"
+      ],
+      "meaning": "Mencoba menambal perahu yang sudah bocor parah karena takut menghadapi kenyataan, atau baru saja selamat tipis dari krisis besar.",
+      "warning": "Jangan berusaha menutupi retakan yang sudah parah; menolak kenyataan hanya akan membuat keruntuhan berikutnya lebih menyakitkan."
+    },
+    "visual": "Menara batu tinggi di puncak jurang disambar petir ilahi dahsyat, mahkota emasnya tercampak, kobaran api menyala dari jendela, dan sosok-sosok melompat ke kegelapan.",
+    "astrology": "Planet Mars • Elemen Api",
+    "archetype": "Runtuhnya Fondasi Palsu & Pencerahan Radikal"
+  },
+  {
+    "id": "major_17_star",
+    "name": "The Star",
+    "name_id": "Sang Bintang Harapan",
+    "number": 17,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Udara / Aquarius",
+    "emoji": "⭐",
+    "upright": {
+      "keywords": [
+        "Harapan Baru",
+        "Pemulihan Jiwa",
+        "Inspirasi",
+        "Ketenteraman",
+        "Keyakinan Masa Depan"
+      ],
+      "meaning": "Cahaya pemulihan setelah badai besar berlalu. Jiwamu sedang diisi ulang dengan inspirasi, kedamaian, dan optimisme cerah.",
+      "advice": "Pertahankan harapan dan keyakinanmu; masa-masa tergelap telah berlalu dan penyembuhan batin sedang mengalir deras untukmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Keputusasaan Sementara",
+        "Kehilangan Harapan",
+        "Pesimisme Berlebih",
+        "Kelelahan Batin",
+        "Kurang Iman"
+      ],
+      "meaning": "Merasa gelap dan meragukan masa depan. Jangan biarkan luka masa lalu menutupi bintang penunjuk arah yang sebenarnya selalu ada untukmu.",
+      "warning": "Jangan biarkan keputusasaan sementara membutakan matamu dari tanda-tanda kebaikan yang sedang mendekat."
+    },
+    "visual": "Wanita tanpa busana berlutut di tepi kolam malam menuangkan air dari dua kendi ke tanah dan air, di bawah langit berbintang bertabur tujuh bintang kecil dan satu bintang besar bersinar cemerlang.",
+    "astrology": "Zodiak Aquarius • Elemen Udara",
+    "archetype": "Sang Bintang Penunjuk Arah & Penyembuhan Murni"
+  },
+  {
+    "id": "major_18_moon",
+    "name": "The Moon",
+    "name_id": "Sang Rembulan Misteri",
+    "number": 18,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Air / Pisces",
+    "emoji": "🌕",
+    "upright": {
+      "keywords": [
+        "Ilusi",
+        "Ketakutan Bawah Sadar",
+        "Kecemasan",
+        "Ketidakpastian",
+        "Mimpi & Intuisi"
+      ],
+      "meaning": "Hal-hal terlihat tidak seperti apa adanya. Hati-hati dengan kecemasan berlebih yang menciptakan monster imajiner di kepalamu sendiri.",
+      "advice": "Waspadai kecemasan yang membesar-besarkan masalah; periksa fakta nyata dan percayai intuisimu daripada rasa takut."
+    },
+    "reversed": {
+      "keywords": [
+        "Kabut Menghilang",
+        "Mengatasi Ketakutan",
+        "Kebenaran Terungkap",
+        "Meredanya Kecemasan",
+        "Kewarasan Kembali"
+      ],
+      "meaning": "Kebingungan mulai sirna, rahasia mulai terbuka, dan kamu berhasil menguasai kembali ketakutan irasional yang sempat mengganggumu.",
+      "warning": "Hati-hati dengan delusi, kecurigaan tanpa dasar, atau kebingungan arah yang sengaja kamu ciptakan sendiri."
+    },
+    "visual": "Rembulan penuh meneteskan embun mistis di atas jalur berliku di antara dua menara kuno, di mana seekor anjing dan serigala melolong sementara seekor udang karang merangkak keluar dari air bawah sadar.",
+    "astrology": "Zodiak Pisces • Elemen Air",
+    "archetype": "Alam Bawah Sadar, Ilusi & Misteri Malam"
+  },
+  {
+    "id": "major_19_sun",
+    "name": "The Sun",
+    "name_id": "Sang Surya Kejayaan",
+    "number": 19,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Api / Matahari",
+    "emoji": "☀️",
+    "upright": {
+      "keywords": [
+        "Kebahagiaan Murni",
+        "Keberhasilan Besar",
+        "Vitalitas",
+        "Kejelasan Hidup",
+        "Optimisme Menular"
+      ],
+      "meaning": "Kartu paling positif di seluruh deck Tarot. Segala sesuatu bersinar terang, penuh pencapaian, energi hangat, dan kebahagiaan sejati.",
+      "advice": "Nikmati momen keberhasilan dan pancarkan energimu; kejujuran, optimisme, dan kehangatanmu akan membuka semua pintu rezeki."
+    },
+    "reversed": {
+      "keywords": [
+        "Optimisme Berlebihan",
+        "Keterlambatan Sukses",
+        "Kurang Bersyukur",
+        "Awan Sementara",
+        "Kelelahan Energi"
+      ],
+      "meaning": "Kebahagiaan tertunda sementara, atau kamu terlalu fokus pada setitik awan gelap hingga lupa bahwa matahari sebenarnya tetap bersinar untukmu.",
+      "warning": "Jangan biarkan setitik awan kecil menutupi rasa syukurmu, dan hindari arogansi yang membakar orang di sekitarmu."
+    },
+    "visual": "Anak kecil bertelanjang dada menunggang kuda putih tenang sambil memegang panji merah cerah, di hadapan dinding batu berhiaskan empat bunga matahari yang mekar di bawah mentari tersenyum hangat.",
+    "astrology": "Matahari • Elemen Api Murni",
+    "archetype": "Kejayaan, Vitalitas & Sukacita Murni"
+  },
+  {
+    "id": "major_20_judgement",
+    "name": "Judgement",
+    "name_id": "Panggilan Kebangkitan",
+    "number": 20,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Api / Pluto",
+    "emoji": "🎺",
+    "upright": {
+      "keywords": [
+        "Kebangkitan Spiritual",
+        "Evaluasi Diri",
+        "Panggilan Jiwa",
+        "Pengampunan Masa Lalu",
+        "Keputusan Matang"
+      ],
+      "meaning": "Waktunya terbangun dari tidur panjang. Maafkan kesalahan masa lalu, terima hikmahnya, dan sambut panggilan hidup barumu dengan kepala tegak.",
+      "advice": "Maafkan masa lalu dan evaluasi dirimu dengan jujur; sambut babak hidup baru dengan kesadaran moral yang matang."
+    },
+    "reversed": {
+      "keywords": [
+        "Menghakimi Diri Sendiri",
+        "Ragu Mengambil Keputusan",
+        "Mengabaikan Panggilan",
+        "Menyesal Berlebihan",
+        "Takut Bertanggung Jawab"
+      ],
+      "meaning": "Terjebak dalam rasa bersalah yang tidak ada ujungnya, terlalu keras menyalahkan diri sendiri, atau takut melangkah maju.",
+      "warning": "Hentikan kebiasaan menyiksa diri dengan penyesalan masa lalu; jika kamu tidak bangkit sekarang, kamu akan tertinggal."
+    },
+    "visual": "Malaikat Gabriel membunyikan terompet sangkakala berselimut panji salib merah di langit berawan ungu, sementara sosok-sosok manusia bangkit dari peti kubur batu dengan tangan terentang penuh syukur.",
+    "astrology": "Planet Pluto • Elemen Api",
+    "archetype": "Kebangkitan Jiwa & Panggilan Takdir"
+  },
+  {
+    "id": "major_21_world",
+    "name": "The World",
+    "name_id": "Sang Jagad Paripurna",
+    "number": 21,
+    "arcana": "Major Arcana",
+    "suit": null,
+    "element": "Tanah / Saturnus",
+    "emoji": "🌍",
+    "upright": {
+      "keywords": [
+        "Penyelesaian Sempurna",
+        "Pencapaian Puncak",
+        "Keutuhan Hidup",
+        "Perjalanan Berhasil",
+        "Kebebasan Sejati"
+      ],
+      "meaning": "Sebuah perjalanan besar berhasil diselesaikan dengan indah. Semua potongan teka-teki hidupmu kini menyatu dalam kesempurnaan dan kepuasan batin.",
+      "advice": "Rayakan penyelesaian siklus besar hidupmu; kamu telah bertumbuh menjadi sosok yang utuh dan siap melangkah ke semesta baru."
+    },
+    "reversed": {
+      "keywords": [
+        "Urusan Belum Tuntas",
+        "Kurang Penutupan (Closure)",
+        "Pintasan yang Gagal",
+        "Stagnasi di Garis Akhir",
+        "Ketidaklengkapan"
+      ],
+      "meaning": "Hampir mencapai garis akhir namun masih ada satu simpul masa lalu yang belum kamu selesaikan dengan tuntas.",
+      "warning": "Selesaikan simpul terakhir yang masih tertunda; jangan biarkan kemalasan di garis finish menggagalkan seluruh jerih payahmu."
+    },
+    "visual": "Sosok penari anggun berselubung kain ungu melayang di dalam lingkaran karangan bunga salam hijau (laurel wreath), memegang dua tongkat cahaya, diapit oleh empat simbol penjuru semesta.",
+    "astrology": "Planet Saturnus • Elemen Tanah Murni",
+    "archetype": "Keparipurnaan, Integrasi & Kebebasan Sejati"
+  },
+  {
+    "id": "wands_01_ace",
+    "name": "Ace of Wands",
+    "name_id": "As Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "🪵",
+    "upright": {
+      "keywords": [
+        "Percikan Ide Baru",
+        "Gairah Membara",
+        "Inisiatif",
+        "Antusiasme",
+        "Potensi Kreatif"
+      ],
+      "meaning": "Percikan energi baru yang membakar semangatmu untuk memulai proyek, karya, atau petualangan hidup yang penuh antusiasme.",
+      "advice": "Sambut peluang baru ini dengan keyakinan penuh; bibit awal Wands siap tumbuh subur di tanganmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Api Padam",
+        "Kurang Motivasi",
+        "Penundaan Rencana",
+        "Ragu Memulai",
+        "Energi Terbuang"
+      ],
+      "meaning": "Kehilangan gairah, ide cemerlang yang hanya berhenti di angan-angan tanpa realisasi, atau penundaan yang membuat api semangatmu padam.",
+      "warning": "Jangan biarkan keraguan memadamkan api semangat awalmu sebelum sempat bertunas."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Benih Murni & Percikan Awal Wands",
+    "visual": "Tangan ilahi terulur dari awan memegang sebuah Tongkat Kayu Bertunas Hidup berkilau di atas pemandangan alam terbuka."
+  },
+  {
+    "id": "wands_02",
+    "name": "Two of Wands",
+    "name_id": "Dua Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "🌐",
+    "upright": {
+      "keywords": [
+        "Perencanaan Masa Depan",
+        "Visi Luas",
+        "Eksplorasi",
+        "Keputusan Berani",
+        "Ekspansi Diri"
+      ],
+      "meaning": "Kamu sedang memegang kendali atas rencanamu. Beranilah melihat ke cakrawala yang lebih luas dan susun strategi jangka panjang.",
+      "advice": "Susun perencanaan matang dan seimbangkan dua aspek penting dalam situasi ini."
+    },
+    "reversed": {
+      "keywords": [
+        "Takut Melangkah Keluar",
+        "Rencana Tidak Jelas",
+        "Zona Nyaman Sempit",
+        "Salah Perhitungan",
+        "Ragu-ragu"
+      ],
+      "meaning": "Terlalu takut meninggalkan zona nyaman, atau rencana besar yang macet karena kamu ragu mengeksekusi langkah pertamamu.",
+      "warning": "Waspadai kebuntuan arah karena ketakutan mengambil keputusan nyata."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Dualitas, Pilihan & Keseimbangan Wands",
+    "visual": "Sosok berdiri di antara dua Tongkat Kayu Bertunas Hidup, menimbang langkah dan menjaga keseimbangan energi."
+  },
+  {
+    "id": "wands_03",
+    "name": "Three of Wands",
+    "name_id": "Tiga Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "⛵",
+    "upright": {
+      "keywords": [
+        "Kapal Berlayar",
+        "Hasil Awal Tiba",
+        "Peluang Global",
+        "Kemajuan Nyata",
+        "Percaya Diri"
+      ],
+      "meaning": "Benih yang kamu tanam mulai memperlihatkan hasil. Kapal-kapal usahamu sedang berlayar pulang membawa harapan baru.",
+      "advice": "Kembangkan kerja sama dan perluas wawasanmu; hasil awal mulai memperlihatkan tanda positif."
+    },
+    "reversed": {
+      "keywords": [
+        "Keterlambatan Hasil",
+        "Kekecewaan Ekspektasi",
+        "Hambatan Perjalanan",
+        "Frustrasi Menunggu",
+        "Strategi Meleset"
+      ],
+      "meaning": "Hasil yang diharapkan datang lebih lambat dari jadwal, memicu frustrasi dan rasa cemas akan masa depan.",
+      "warning": "Jangan terburu-buru kecewa jika hasil datang lebih lambat dari ekspektasi."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Pertumbuhan Awal & Ekspansi Wands",
+    "visual": "Tiga Tongkat Kayu Bertunas Hidup tertata harmonis, menandai kolaborasi dan penantian hasil langkah pertama."
+  },
+  {
+    "id": "wands_04",
+    "name": "Four of Wands",
+    "name_id": "Empat Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "🎉",
+    "upright": {
+      "keywords": [
+        "Perayaan",
+        "Keluarga Damai",
+        "Reuni Bahagia",
+        "Pencapaian Penting",
+        "Rumah yang Hangat"
+      ],
+      "meaning": "Momen indah untuk merayakan pencapaian bersama orang-orang tercinta. Rumah dan komunitasmu memberikan rasa aman dan sukacita.",
+      "advice": "Perkuat fondasimu dan nikmati rasa aman dari apa yang telah berhasil dibangun."
+    },
+    "reversed": {
+      "keywords": [
+        "Ketegangan Rumah",
+        "Perayaan Batal",
+        "Konflik Keluarga",
+        "Kurang Apresiasi",
+        "Ketidakcocokan Komunitas"
+      ],
+      "meaning": "Ketegangan dingin di lingkungan tempat tinggal atau keluarga, atau perasaan terasing di tengah keramaian.",
+      "warning": "Hati-hati jangan sampai zona nyaman membuatmu terjebak dalam rasa stagnan."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Stabilitas, Fondasi & Istirahat Wands",
+    "visual": "Empat Tongkat Kayu Bertunas Hidup membentuk struktur kokoh dan tempat bersandar yang aman."
+  },
+  {
+    "id": "wands_05",
+    "name": "Five of Wands",
+    "name_id": "Lima Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "⚔️",
+    "upright": {
+      "keywords": [
+        "Persaingan Sehat",
+        "Debat Hangat",
+        "Beda Pendapat",
+        "Kekacauan Ringan",
+        "Tantangan Dinamis"
+      ],
+      "meaning": "Banyak suara dan kompetisi di sekitarmu. Gunakan persaingan ini untuk mengasah kemampuanmu, bukan untuk saling menjatuhkan.",
+      "advice": "Jadikan tantangan ini sebagai batu asah untuk memperkuat karakter dan kemampuanmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Konflik Menghancurkan",
+        "Menghindari Masalah",
+        "Perang Dingin",
+        "Kelelahan Berdebat",
+        "Damai Terpaksa"
+      ],
+      "meaning": "Pertengkaran yang semakin tidak produktif dan melelahkan mental, atau kecenderungan lari dari perselisihan yang seharusnya diselesaikan.",
+      "warning": "Hindari perdebatan tak bermakna yang hanya membuang energi dan merusak hubungan."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Ujian, Tantangan & Dinamika Konflik Wands",
+    "visual": "Lima Tongkat Kayu Bertunas Hidup saling bersilangan di tengah situasi yang penuh gesekan dan dinamika."
+  },
+  {
+    "id": "wands_06",
+    "name": "Six of Wands",
+    "name_id": "Enam Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "🏆",
+    "upright": {
+      "keywords": [
+        "Kemenangan Gemilang",
+        "Pengakuan Publik",
+        "Kebanggaan Diri",
+        "Apresiasi",
+        "Prestasi Nyata"
+      ],
+      "meaning": "Kerja kerasmu diakui oleh banyak orang. Nikmati apresiasi dan rasa bangga atas keberhasilan yang telah kamu capai dengan jujur.",
+      "advice": "Rayakan kemajuan yang telah dicapai dan bagikan kebaikan kepada orang di sekitarmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Jatuh dari Puncak",
+        "Ego Terluka",
+        "Kurang Dihargai",
+        "Gagal Diakui",
+        "Pamer Palsu"
+      ],
+      "meaning": "Kecewa karena jerih payahmu tidak dipandang orang, atau sindrom kebanggaan palsu yang membuatmu arogan.",
+      "warning": "Jangan biarkan kesombongan sesaat meruntuhkan apa yang telah kamu raih."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Kemenangan, Harmoni & Transisi Positif Wands",
+    "visual": "Enam Tongkat Kayu Bertunas Hidup tersusun rapi membawa suasana kemenangan atau peralihan menuju ketenangan."
+  },
+  {
+    "id": "wands_07",
+    "name": "Seven of Wands",
+    "name_id": "Tujuh Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "🧗",
+    "upright": {
+      "keywords": [
+        "Mempertahankan Posisi",
+        "Kukuh Berdiri",
+        "Menghadapi Tekanan",
+        "Integritas Diri",
+        "Keberanian Melawan Arus"
+      ],
+      "meaning": "Kamu sedang diserang kritik dan tekanan dari banyak pihak, tapi kamu berada di posisi yang benar. Jangan mundur satu langkah pun!",
+      "advice": "Pertahankan posisi dan prinsipmu dengan teguh; kejujuran adalah perisai terbaikmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Kelelahan Bertahan",
+        "Menyerah Kalah",
+        "Kewalahan Tekanan",
+        "Kerapuhan Sikap",
+        "Kehilangan Posisi"
+      ],
+      "meaning": "Merasa kewalahan menghadapi serangan dan kritik bertubi-tubi, hingga hampir melepaskan prinsip perjuanganmu.",
+      "warning": "Waspadai kelelahan mental atau godaan mengambil jalan pintas yang merugikan."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Ketahanan, Evaluasi & Strategi Wands",
+    "visual": "Tujuh Tongkat Kayu Bertunas Hidup menggambarkan ujian ketabahan atau refleksi atas pilihan yang ada."
+  },
+  {
+    "id": "wands_08",
+    "name": "Eight of Wands",
+    "name_id": "Delapan Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "🏹",
+    "upright": {
+      "keywords": [
+        "Gerak Cepat",
+        "Kabar Gembira Kilat",
+        "Momentum Emas",
+        "Komunikasi Lancar",
+        "Perjalanan Cepat"
+      ],
+      "meaning": "Segala hal bergerak sangat cepat. Berita yang ditunggu akan segera tiba, dan momentum ini harus dimanfaatkan tanpa menunda waktu.",
+      "advice": "Fokuskan seluruh perhatianmu pada penyelesaian tugas; momentum sedang berpihak padamu."
+    },
+    "reversed": {
+      "keywords": [
+        "Hambatan Tiba-tiba",
+        "Pesan Meleset",
+        "Keputusan Terburu-buru",
+        "Kepanikan",
+        "Kehilangan Arah"
+      ],
+      "meaning": "Salah paham dalam komunikasi, keputusan gegabah karena panik, atau rencana perjalanan yang mendadak tertunda.",
+      "warning": "Hindari kepanikan dan keputusan terburu-buru yang dapat mengacaukan ritme kerjamu."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Kecepatan, Ketekunan & Pergerakan Wands",
+    "visual": "Delapan Tongkat Kayu Bertunas Hidup bergerak dinamis atau tertata rapi dalam proses pengerjaan tekun."
+  },
+  {
+    "id": "wands_09",
+    "name": "Nine of Wands",
+    "name_id": "Sembilan Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "🛡️",
+    "upright": {
+      "keywords": [
+        "Daya Tahan Terakhir",
+        "Tetap Waspada",
+        "Ujian Akhir",
+        "Benteng Pertahanan",
+        "Ketangguhan Batin"
+      ],
+      "meaning": "Kamu memang lelah dan penuh luka dari pertempuran sebelumnya, tapi garis finish tinggal sedikit lagi. Jangan menyerah sekarang!",
+      "advice": "Bertahanlah sedikit lagi; garis akhir tinggal beberapa langkah lagi dari tempatmu berdiri."
+    },
+    "reversed": {
+      "keywords": [
+        "Kelelahan Ekstrem",
+        "Paranoia Berlebihan",
+        "Menolak Bantuan",
+        "Pertahanan Runtuh",
+        "Putus Asa"
+      ],
+      "meaning": "Burnout parah, rasa curiga berlebihan terhadap semua orang, atau memaksakan diri memikul beban sendirian tanpa mau dibantu.",
+      "warning": "Jangan biarkan rasa curiga atau overthinking menguras habis energimu."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Ketahanan Puncak & Kepuasan Wands",
+    "visual": "Sembilan Tongkat Kayu Bertunas Hidup melambangkan benteng pertahanan terakhir atau kemakmuran mandiri."
+  },
+  {
+    "id": "wands_10",
+    "name": "Ten of Wands",
+    "name_id": "Sepuluh Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api",
+    "emoji": "🏋️",
+    "upright": {
+      "keywords": [
+        "Beban Berat",
+        "Tanggung Jawab Berlebih",
+        "Kelelahan Fisik",
+        "Kerja Keras Hampir Selesai",
+        "Tekanan Hidup"
+      ],
+      "meaning": "Kamu memikul terlalu banyak beban di pundakmu sendirian. Belajarlah mendelegasikan tugas sebelum tubuh dan pikiranmu ambruk.",
+      "advice": "Selesaikan kewajibanmu dengan tuntas dan belajarlah mendelegasikan beban yang berlebih."
+    },
+    "reversed": {
+      "keywords": [
+        "Melepas Beban",
+        "Pendelegasian Tugas",
+        "Hancur Tertimpa Beban",
+        "Menolak Membantu",
+        "Menyerah di Tengah Jalan"
+      ],
+      "meaning": "Kondisi di mana kamu akhirnya melepaskan beban yang bukan urusanmu, atau sebaliknya ambruk karena terlambat meminta pertolongan.",
+      "warning": "Jangan memaksakan diri memikul beban orang lain jika punggungmu sendiri sudah retak."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Puncak Siklus & Beban Akhir Wands",
+    "visual": "Sepuluh Tongkat Kayu Bertunas Hidup melambangkan hasil paripurna atau beban tanggung jawab yang menumpuk."
+  },
+  {
+    "id": "wands_11_page",
+    "name": "Page of Wands",
+    "name_id": "Hamba Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Bumi dari Api",
+    "emoji": "🔥",
+    "upright": {
+      "keywords": [
+        "Utusan Bersemangat",
+        "Rasa Ingin Tahu",
+        "Kabar Menarik",
+        "Eksplorasi Baru",
+        "Jiwa Muda Ceria"
+      ],
+      "meaning": "Kabar gembira atau tawaran baru yang menyulut rasa penasaranmu. Dekati peluang ini dengan pikiran terbuka dan semangat pembelajar.",
+      "advice": "Dekati peluang ini dengan pikiran terbuka dan antusiasme seorang pembelajar sejati."
+    },
+    "reversed": {
+      "keywords": [
+        "Gelisah Tanpa Arah",
+        "Kabar Buruk",
+        "Janji Manis Kosong",
+        "Kemalasan",
+        "Kurang Percaya Diri"
+      ],
+      "meaning": "Banyak bicara tapi nol aksi nyata, kabar yang mengecewakan, atau rasa malas yang menghalangi bakatmu untuk berkembang.",
+      "warning": "Singkirkan sikap kekanak-kanakan dan mulailah bertindak nyata daripada hanya berkhayal."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Sang Pelajar Muda & Pembawa Pesan Wands",
+    "visual": "Pemuda berbaju cerah memegang sebuah Tongkat Kayu Bertunas Hidup dengan tatapan penuh rasa ingin tahu dan semangat belajar."
+  },
+  {
+    "id": "wands_12_knight",
+    "name": "Knight of Wands",
+    "name_id": "Ksatria Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Udara dari Api",
+    "emoji": "🏇",
+    "upright": {
+      "keywords": [
+        "Aksi Berani",
+        "Energi Membara",
+        "Petualang Sejati",
+        "Dinamis & Cepat",
+        "Pesona Karismatik"
+      ],
+      "meaning": "Energi yang membara untuk langsung mengejar target tanpa ragu. Penuh pesona, percaya diri tinggi, dan tidak takut mengambil risiko.",
+      "advice": "Gunakan energimu untuk mengejar target secara berani namun tetap terarah."
+    },
+    "reversed": {
+      "keywords": [
+        "Impulsif Kasar",
+        "Mudah Marah",
+        "Meninggalkan Tugas di Tengah",
+        "Arogan Ceroboh",
+        "Hangat-hangat Tahi Ayam"
+      ],
+      "meaning": "Sikap tidak sabaran yang mudah meledak-ledak, memulai banyak hal tapi tidak ada satupun yang diselesaikan sampai tuntas.",
+      "warning": "Kendalikan sifat impulsif dan amarah; jangan tergesa-gesa tanpa memperhatikan risiko."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Sang Ksatria Pejuang & Gerak Dinamis Wands",
+    "visual": "Ksatria gagah menunggang kuda membawa Tongkat Kayu Bertunas Hidup, melaju mantap menuju misi penting."
+  },
+  {
+    "id": "wands_13_queen",
+    "name": "Queen of Wands",
+    "name_id": "Ratu Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Air dari Api",
+    "emoji": "🌻",
+    "upright": {
+      "keywords": [
+        "Percaya Diri Tinggi",
+        "Kehangatan Jiwa",
+        "Karismatik Memikat",
+        "Mandiri Kuat",
+        "Kreativitas Berkilau"
+      ],
+      "meaning": "Kamu memancarkan daya tarik positif yang memikat orang di sekitarmu. Keberanian dan kemandirianmu menjadi teladan bagi lingkunganmu.",
+      "advice": "Gunakan kecerdasan emosional dan ketenanganmu untuk memimpin dan menyelesaikan persoalan."
+    },
+    "reversed": {
+      "keywords": [
+        "Cemburu Buta",
+        "Manipulatif Emosional",
+        "Kurang Percaya Diri",
+        "Drama Berlebihan",
+        "Haus Perhatian"
+      ],
+      "meaning": "Rasa iri yang membakar batin, menuntut perhatian secara berlebihan, atau memanipulasi situasi demi memuaskan ego pribadi.",
+      "warning": "Jangan biarkan ketidakamanan batin membuatmu bersikap dingin atau manipulatif."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Sang Ratu Pengayom & Kedalaman Batin Wands",
+    "visual": "Ratu anggun bertakhta memegang Tongkat Kayu Bertunas Hidup, memancarkan wibawa batin, kasih sayang, dan kematangan jiwa."
+  },
+  {
+    "id": "wands_14_king",
+    "name": "King of Wands",
+    "name_id": "Raja Tongkat",
+    "arcana": "Minor Arcana",
+    "suit": "Wands",
+    "element": "Api dari Api",
+    "emoji": "🦁",
+    "upright": {
+      "keywords": [
+        "Pemimpin Visioner",
+        "Karismatik Kuat",
+        "Inspirator Ulung",
+        "Kewirausahaan",
+        "Pengambilan Keputusan Mantap"
+      ],
+      "meaning": "Sosok pemimpin sejati yang mampu mengubah ide besar menjadi realitas nyata serta menginspirasi orang lain untuk ikut bergerak maju.",
+      "advice": "Pegang kendali penuh atas situasi ini dengan kebijaksanaan, etika, dan integritas tinggi."
+    },
+    "reversed": {
+      "keywords": [
+        "Tiran Bertangan Besi",
+        "Sombong Tak Terkendali",
+        "Ekspektasi Tak Realistis",
+        "Keras Kepala",
+        "Menolak Saran"
+      ],
+      "meaning": "Pemimpin yang memaksakan kehendak tanpa mendengarkan bawahan, sombong, atau menetapkan target yang mustahil hingga membakar timnya.",
+      "warning": "Hindari sikap tirani, arogan, atau kaku yang menolak mendengarkan suara orang lain."
+    },
+    "astrology": "Elemen Api • Hasrat, Karier, Energi Tindakan",
+    "archetype": "Sang Raja Berdaulat & Penguasa Mahir Wands",
+    "visual": "Raja berwibawa duduk kokoh di singgasana megah memegang Tongkat Kayu Bertunas Hidup, menjadi teladan kepemimpinan."
+  },
+  {
+    "id": "cups_01_ace",
+    "name": "Ace of Cups",
+    "name_id": "As Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "🏆",
+    "upright": {
+      "keywords": [
+        "Cinta Melimpah",
+        "Awal Emosi Baru",
+        "Intuisi Murni",
+        "Kedamaian Batin",
+        "Pemberkatan Hubungan"
+      ],
+      "meaning": "Cawan hatimu dipenuhi limpahan cinta, kasih sayang, dan inspirasi emosional baru. Buka hatimu untuk menerima dan memberi kebaikan.",
+      "advice": "Sambut peluang baru ini dengan keyakinan penuh; bibit awal Cups siap tumbuh subur di tanganmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Hati Tertutup",
+        "Emosi Tersumbat",
+        "Patah Hati",
+        "Kekosongan Jiwa",
+        "Cinta Sepihak"
+      ],
+      "meaning": "Menutup diri karena takut terluka kembali, memendam perasaan hingga menjadi racun, atau merasa kering secara emosional.",
+      "warning": "Jangan biarkan keraguan memadamkan api semangat awalmu sebelum sempat bertunas."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Benih Murni & Percikan Awal Cups",
+    "visual": "Tangan ilahi terulur dari awan memegang sebuah Cawan Emas Berisi Air Suci berkilau di atas pemandangan alam terbuka."
+  },
+  {
+    "id": "cups_02",
+    "name": "Two of Cups",
+    "name_id": "Dua Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "🥂",
+    "upright": {
+      "keywords": [
+        "Koneksi Sejati",
+        "Hubungan Harmonis",
+        "Saling Menghargai",
+        "Persahabatan Erat",
+        "Cinta Bertaut"
+      ],
+      "meaning": "Hubungan dua arah yang saling melengkapi dan tulus, baik dalam asmara, persahabatan, maupun kerja sama bisnis yang harmonis.",
+      "advice": "Susun perencanaan matang dan seimbangkan dua aspek penting dalam situasi ini."
+    },
+    "reversed": {
+      "keywords": [
+        "Komunikasi Rusak",
+        "Ketidakcocokan",
+        "Ekspektasi Timpang",
+        "Pemisahan",
+        "Keretakan Hubungan"
+      ],
+      "meaning": "Ketegangan akibat ego yang tidak mau mengalah, salah paham berkepanjangan, atau hilangnya rasa saling percaya.",
+      "warning": "Waspadai kebuntuan arah karena ketakutan mengambil keputusan nyata."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Dualitas, Pilihan & Keseimbangan Cups",
+    "visual": "Sosok berdiri di antara dua Cawan Emas Berisi Air Suci, menimbang langkah dan menjaga keseimbangan energi."
+  },
+  {
+    "id": "cups_03",
+    "name": "Three of Cups",
+    "name_id": "Tiga Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "👯",
+    "upright": {
+      "keywords": [
+        "Perayaan Sahabat",
+        "Kebersamaan Hangat",
+        "Dukungan Komunitas",
+        "Reuni Penuh Tawa",
+        "Sukacita"
+      ],
+      "meaning": "Waktu yang tepat untuk berkumpul dan tertawa bersama sahabat-sahabat terbaikmu. Berbagi sukacita melipatgandakan kebahagiaanmu.",
+      "advice": "Kembangkan kerja sama dan perluas wawasanmu; hasil awal mulai memperlihatkan tanda positif."
+    },
+    "reversed": {
+      "keywords": [
+        "Pesta Berlebihan",
+        "Gosip Beracun",
+        "Orang Ketiga",
+        "Merasa Ditinggalkan",
+        "Pertemanan Palsu"
+      ],
+      "meaning": "Drama di dalam lingkaran pertemanan, kebiasaan berfoya-foya yang merusak diri, atau perasaan tersisih dari teman-temanmu.",
+      "warning": "Jangan terburu-buru kecewa jika hasil datang lebih lambat dari ekspektasi."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Pertumbuhan Awal & Ekspansi Cups",
+    "visual": "Tiga Cawan Emas Berisi Air Suci tertata harmonis, menandai kolaborasi dan penantian hasil langkah pertama."
+  },
+  {
+    "id": "cups_04",
+    "name": "Four of Cups",
+    "name_id": "Empat Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "🫥",
+    "upright": {
+      "keywords": [
+        "Apatis",
+        "Kebosanan Batin",
+        "Melewatkan Peluang",
+        "Merenung Berlebihan",
+        "Ketidakpuasan"
+      ],
+      "meaning": "Kamu terlalu fokus mengeluhkan apa yang kurang hingga tidak menyadari ada cawan berkah baru yang sedang diulurkan tepat di depan matamu.",
+      "advice": "Perkuat fondasimu dan nikmati rasa aman dari apa yang telah berhasil dibangun."
+    },
+    "reversed": {
+      "keywords": [
+        "Bangkit dari Apatis",
+        "Melihat Peluang Baru",
+        "Antusiasme Kembali",
+        "Membuka Diri",
+        "Keluar dari Kebuntuan"
+      ],
+      "meaning": "Kesadaran baru muncul untuk berhenti meratapi nasib dan kembali bersemangat menyambut hidup.",
+      "warning": "Hati-hati jangan sampai zona nyaman membuatmu terjebak dalam rasa stagnan."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Stabilitas, Fondasi & Istirahat Cups",
+    "visual": "Empat Cawan Emas Berisi Air Suci membentuk struktur kokoh dan tempat bersandar yang aman."
+  },
+  {
+    "id": "cups_05",
+    "name": "Five of Cups",
+    "name_id": "Lima Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "🌧️",
+    "upright": {
+      "keywords": [
+        "Kesedihan & Penyesalan",
+        "Kehilangan",
+        "Fokus pada yang Rusak",
+        "Duka Mendalam",
+        "Kecewa"
+      ],
+      "meaning": "Tiga cawan tumpah dan kamu meratapinya dengan duka. Tapi lihatlah ke belakang: masih ada dua cawan utuh yang menunggu untuk kamu jaga.",
+      "advice": "Jadikan tantangan ini sebagai batu asah untuk memperkuat karakter dan kemampuanmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Menerima Kenyataan",
+        "Pemulihan Hati",
+        "Memaafkan Masa Lalu",
+        "Melihat Harapan Tersisa",
+        "Melangkah Maju"
+      ],
+      "meaning": "Proses berdamai dengan kehilangan mulai tuntas. Kamu siap mengeringkan air mata dan melangkah kembali ke masa depan.",
+      "warning": "Hindari perdebatan tak bermakna yang hanya membuang energi dan merusak hubungan."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Ujian, Tantangan & Dinamika Konflik Cups",
+    "visual": "Lima Cawan Emas Berisi Air Suci saling bersilangan di tengah situasi yang penuh gesekan dan dinamika."
+  },
+  {
+    "id": "cups_06",
+    "name": "Six of Cups",
+    "name_id": "Enam Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "🌸",
+    "upright": {
+      "keywords": [
+        "Nostalgia Manis",
+        "Kenangan Masa Kecil",
+        "Kepolosan Hati",
+        "Reuni Masa Lalu",
+        "Kebaikan Tulus"
+      ],
+      "meaning": "Kenangan indah masa lalu menghangatkan hatimu kembali. Seseorang dari masa lalu mungkin hadir membawa ketulusan dan pesan bermakna.",
+      "advice": "Rayakan kemajuan yang telah dicapai dan bagikan kebaikan kepada orang di sekitarmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Terjebak Masa Lalu",
+        "Menolak Dewasa",
+        "Ekspektasi Masa Kecil",
+        "Trauma Lama",
+        "Ketidakmandirian"
+      ],
+      "meaning": "Terlalu mengagungkan masa lalu hingga tidak mampu menghadapi kenyataan hari ini, atau trauma lama yang belum diselesaikan.",
+      "warning": "Jangan biarkan kesombongan sesaat meruntuhkan apa yang telah kamu raih."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Kemenangan, Harmoni & Transisi Positif Cups",
+    "visual": "Enam Cawan Emas Berisi Air Suci tersusun rapi membawa suasana kemenangan atau peralihan menuju ketenangan."
+  },
+  {
+    "id": "cups_07",
+    "name": "Seven of Cups",
+    "name_id": "Tujuh Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "☁️",
+    "upright": {
+      "keywords": [
+        "Banyak Pilihan Ilusi",
+        "Khayalan Berlebihan",
+        "Angan-angan Kosong",
+        "Godaan Fatamorgana",
+        "Kebingungan"
+      ],
+      "meaning": "Begitu banyak pilihan dan mimpi di kepalamu, namun sebagian besar hanyalah ilusi. Pilihlah dengan akal sehat dan berpijaklah pada kenyataan.",
+      "advice": "Pertahankan posisi dan prinsipmu dengan teguh; kejujuran adalah perisai terbaikmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Kejelasan Pikiran",
+        "Memilih dengan Realistis",
+        "Fokus pada Sasaran Nyata",
+        "Bebas dari Khayalan",
+        "Keputusan Tepat"
+      ],
+      "meaning": "Kabut angan-angan sirna. Kamu akhirnya tahu dengan pasti mana pilihan nyata yang layak diperjuangkan.",
+      "warning": "Waspadai kelelahan mental atau godaan mengambil jalan pintas yang merugikan."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Ketahanan, Evaluasi & Strategi Cups",
+    "visual": "Tujuh Cawan Emas Berisi Air Suci menggambarkan ujian ketabahan atau refleksi atas pilihan yang ada."
+  },
+  {
+    "id": "cups_08",
+    "name": "Eight of Cups",
+    "name_id": "Delapan Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "🚶",
+    "upright": {
+      "keywords": [
+        "Meninggalkan yang Tak Berfungsi",
+        "Pencarian Makna Lebih Tinggi",
+        "Melepaskan",
+        "Perjalanan Jiwa",
+        "Kedewasaan Emosional"
+      ],
+      "meaning": "Meskipun sudah berinvestasi banyak, kamu sadar situasi ini tidak lagi membahagiakan jiwamu. Waktunya berbalik arah dan mencari makna sejati.",
+      "advice": "Fokuskan seluruh perhatianmu pada penyelesaian tugas; momentum sedang berpihak padamu."
+    },
+    "reversed": {
+      "keywords": [
+        "Takut Melepaskan",
+        "Bertahan di Hubungan Toksik",
+        "Ragu Mengambil Langkah",
+        "Kembali ke Masa Lalu",
+        "Kelemahan Mental"
+      ],
+      "meaning": "Memilih bertahan dalam situasi yang menyiksa hanya karena takut akan ketidakpastian sendirian.",
+      "warning": "Hindari kepanikan dan keputusan terburu-buru yang dapat mengacaukan ritme kerjamu."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Kecepatan, Ketekunan & Pergerakan Cups",
+    "visual": "Delapan Cawan Emas Berisi Air Suci bergerak dinamis atau tertata rapi dalam proses pengerjaan tekun."
+  },
+  {
+    "id": "cups_09",
+    "name": "Nine of Cups",
+    "name_id": "Sembilan Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "✨",
+    "upright": {
+      "keywords": [
+        "Permintaan Terkabul",
+        "Kepuasan Batin",
+        "Kenikmatan Hidup",
+        "Kebahagiaan Pribadi",
+        "Kemakmuran Emosi"
+      ],
+      "meaning": "'Kartu Harapan' (The Wish Card). Impian yang kamu simpan dalam hati sedang terwujud. Nikmati berkah dan kebahagiaan yang melimpah ini.",
+      "advice": "Bertahanlah sedikit lagi; garis akhir tinggal beberapa langkah lagi dari tempatmu berdiri."
+    },
+    "reversed": {
+      "keywords": [
+        "Keserakahan",
+        "Kepuasan Dangkal",
+        "Kecewa atas Keinginan",
+        "Materialisme",
+        "Kekosongan di Balik Kemewahan"
+      ],
+      "meaning": "Mendapatkan apa yang diinginkan ternyata tidak membawa kedamaian hati yang sejati, melainkan hanya kepuasan ego sesaat.",
+      "warning": "Jangan biarkan rasa curiga atau overthinking menguras habis energimu."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Ketahanan Puncak & Kepuasan Cups",
+    "visual": "Sembilan Cawan Emas Berisi Air Suci melambangkan benteng pertahanan terakhir atau kemakmuran mandiri."
+  },
+  {
+    "id": "cups_10",
+    "name": "Ten of Cups",
+    "name_id": "Sepuluh Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air",
+    "emoji": "🌈",
+    "upright": {
+      "keywords": [
+        "Kebahagiaan Keluarga Utuh",
+        "Pelangi Kedamaian",
+        "Harmoni Sempurna",
+        "Cinta Sejati Abadi",
+        "Ketenangan Jiwa"
+      ],
+      "meaning": "Puncak kebahagiaan emosional. Hubungan keluarga yang hangat, saling mendukung, dan berkah cinta tanpa syarat yang menghias langit hidupmu.",
+      "advice": "Selesaikan kewajibanmu dengan tuntas dan belajarlah mendelegasikan beban yang berlebih."
+    },
+    "reversed": {
+      "keywords": [
+        "Konflik Keluarga",
+        "Pecahnya Keharmonisan",
+        "Standar Tak Realistis",
+        "Pernikahan Goyah",
+        "Ketidakcocokan Nilai"
+      ],
+      "meaning": "Perpecahan di lingkungan rumah tangga, pertengkaran keluarga, atau kepura-puraan bahagia demi menjaga gengsi sosial.",
+      "warning": "Jangan memaksakan diri memikul beban orang lain jika punggungmu sendiri sudah retak."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Puncak Siklus & Beban Akhir Cups",
+    "visual": "Sepuluh Cawan Emas Berisi Air Suci melambangkan hasil paripurna atau beban tanggung jawab yang menumpuk."
+  },
+  {
+    "id": "cups_11_page",
+    "name": "Page of Cups",
+    "name_id": "Hamba Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Bumi dari Air",
+    "emoji": "🐟",
+    "upright": {
+      "keywords": [
+        "Pesan Cinta/Kebaikan",
+        "Intuisi Kreatif",
+        "Kepekaan Hati",
+        "Mimpi Indah",
+        "Kepolosan Emosional"
+      ],
+      "meaning": "Kabar manis atau kejutan emosional tak terduga. Bersikaplah lembut, jujur pada perasaanmu, dan dengarkan getaran halus intuisimu.",
+      "advice": "Dekati peluang ini dengan pikiran terbuka dan antusiasme seorang pembelajar sejati."
+    },
+    "reversed": {
+      "keywords": [
+        "Kekanak-kanakan Emosional",
+        "Mudah Tersinggung",
+        "Kabar Mengecewakan",
+        "Menghindar dari Realita",
+        "Drama Baper"
+      ],
+      "meaning": "Terlalu baperan menghadapi kritik, bersikap kekanak-kanakan saat emosi, atau lari ke dunia fantasi yang tidak sehat.",
+      "warning": "Singkirkan sikap kekanak-kanakan dan mulailah bertindak nyata daripada hanya berkhayal."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Sang Pelajar Muda & Pembawa Pesan Cups",
+    "visual": "Pemuda berbaju cerah memegang sebuah Cawan Emas Berisi Air Suci dengan tatapan penuh rasa ingin tahu dan semangat belajar."
+  },
+  {
+    "id": "cups_12_knight",
+    "name": "Knight of Cups",
+    "name_id": "Ksatria Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Udara dari Air",
+    "emoji": "🐴",
+    "upright": {
+      "keywords": [
+        "Ksatria Romantis",
+        "Tawaran Menarik",
+        "Pembawa Pesan Cinta",
+        "Pesona Halus",
+        "Idealisme Tinggi"
+      ],
+      "meaning": "Seseorang yang datang membawa tawaran tulus, ajakan romantis, atau undangan artistik. Ikuti kata hatimu dengan keanggunan.",
+      "advice": "Gunakan energimu untuk mengejar target secara berani namun tetap terarah."
+    },
+    "reversed": {
+      "keywords": [
+        "Pemberi Harapan Palsu (PHP)",
+        "Manipulasi Romantis",
+        "Moody Berlebihan",
+        "Cemburu Buta",
+        "Pemimpi Tanpa Aksi"
+      ],
+      "meaning": "Waspada terhadap janji manis tanpa bukti nyata, pasangan yang tidak konsisten secara emosi, atau drama cinta bertepuk sebelah tangan.",
+      "warning": "Kendalikan sifat impulsif dan amarah; jangan tergesa-gesa tanpa memperhatikan risiko."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Sang Ksatria Pejuang & Gerak Dinamis Cups",
+    "visual": "Ksatria gagah menunggang kuda membawa Cawan Emas Berisi Air Suci, melaju mantap menuju misi penting."
+  },
+  {
+    "id": "cups_13_queen",
+    "name": "Queen of Cups",
+    "name_id": "Ratu Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Air dari Air",
+    "emoji": "🪞",
+    "upright": {
+      "keywords": [
+        "Empati Mendalam",
+        "Pendengar Setia",
+        "Intuisi Kuat",
+        "Kecerdasan Emosional",
+        "Kasih Penyembuh"
+      ],
+      "meaning": "Sosok penuh kasih yang mampu merasakan apa yang orang lain rasakan tanpa menghakimi. Hatimu adalah tempat bersandar yang damai.",
+      "advice": "Gunakan kecerdasan emosional dan ketenanganmu untuk memimpin dan menyelesaikan persoalan."
+    },
+    "reversed": {
+      "keywords": [
+        "Tenggelam dalam Emosi",
+        "Ketergantungan Batin",
+        "Manipulatif Pasif-Agresif",
+        "Kelelahan Empati",
+        "Histeris"
+      ],
+      "meaning": "Tenggelam dalam gelombang emosi sendiri, bersikap pasif-agresif, atau kelelahan karena menyerap semua energi negatif orang lain.",
+      "warning": "Jangan biarkan ketidakamanan batin membuatmu bersikap dingin atau manipulatif."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Sang Ratu Pengayom & Kedalaman Batin Cups",
+    "visual": "Ratu anggun bertakhta memegang Cawan Emas Berisi Air Suci, memancarkan wibawa batin, kasih sayang, dan kematangan jiwa."
+  },
+  {
+    "id": "cups_14_king",
+    "name": "King of Cups",
+    "name_id": "Raja Cawan",
+    "arcana": "Minor Arcana",
+    "suit": "Cups",
+    "element": "Api dari Air",
+    "emoji": "🌊",
+    "upright": {
+      "keywords": [
+        "Kematangan Emosi",
+        "Pengendalian Diri",
+        "Kebijaksanaan Hangat",
+        "Diplomatis Tenang",
+        "Penasihat Bijak"
+      ],
+      "meaning": "Penguasaan emosi tingkat tinggi. Mampu tetap tenang dan bijak di tengah badai permasalahan tanpa kehilangan rasa welas asih.",
+      "advice": "Pegang kendali penuh atas situasi ini dengan kebijaksanaan, etika, dan integritas tinggi."
+    },
+    "reversed": {
+      "keywords": [
+        "Manipulasi Dingin",
+        "Ledakan Emosi Terpendam",
+        "Kecanduan Pelarian",
+        "Ketidakdewasaan",
+        "Egoisme Halus"
+      ],
+      "meaning": "Menyembunyikan kepahitan di balik senyuman palsu, menggunakan kelemahan emosional orang lain, atau lari ke kebiasaan buruk.",
+      "warning": "Hindari sikap tirani, arogan, atau kaku yang menolak mendengarkan suara orang lain."
+    },
+    "astrology": "Elemen Air • Emosi, Kasih Sayang, Hubungan Jiwa",
+    "archetype": "Sang Raja Berdaulat & Penguasa Mahir Cups",
+    "visual": "Raja berwibawa duduk kokoh di singgasana megah memegang Cawan Emas Berisi Air Suci, menjadi teladan kepemimpinan."
+  },
+  {
+    "id": "swords_01_ace",
+    "name": "Ace of Swords",
+    "name_id": "As Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "🗡️",
+    "upright": {
+      "keywords": [
+        "Kejelasan Pikiran",
+        "Kebenaran Mutlak",
+        "Terobosan Logika",
+        "Keadilan Tegas",
+        "Keputusan Cerdas"
+      ],
+      "meaning": "Pedang kebenaran membelah kebingungan. Terobosan ide cemerlang yang memberikan solusi jernih dan keadilan yang tidak terbantahkan.",
+      "advice": "Sambut peluang baru ini dengan keyakinan penuh; bibit awal Swords siap tumbuh subur di tanganmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Kebingungan Pikiran",
+        "Kata-kata Menusuk",
+        "Salah Menilai",
+        "Kekejaman Mental",
+        "Keadilan Berat Sebelah"
+      ],
+      "meaning": "Pikiran yang dipenuhi kekacauan, menggunakan kecerdasan untuk melukai orang lain, atau mengambil kesimpulan tanpa fakta akurat.",
+      "warning": "Jangan biarkan keraguan memadamkan api semangat awalmu sebelum sempat bertunas."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Benih Murni & Percikan Awal Swords",
+    "visual": "Tangan ilahi terulur dari awan memegang sebuah Pedang Baja Tajam Bermata Dua berkilau di atas pemandangan alam terbuka."
+  },
+  {
+    "id": "swords_02",
+    "name": "Two of Swords",
+    "name_id": "Dua Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "🙈",
+    "upright": {
+      "keywords": [
+        "Kebuntuan Keputusan",
+        "Mata Tertutup",
+        "Dilema Dua Arah",
+        "Gencatan Senjata",
+        "Menghindari Fakta"
+      ],
+      "meaning": "Dua pilihan sulit di depan mata yang membuatmu bimbang. Jangan menutup mata dari kenyataan; buka penutup matamu dan tentukan pilihan.",
+      "advice": "Susun perencanaan matang dan seimbangkan dua aspek penting dalam situasi ini."
+    },
+    "reversed": {
+      "keywords": [
+        "Kebenaran Terpaksa Dilihat",
+        "Keluar dari Kebuntuan",
+        "Kelebihan Beban Informasi",
+        "Konflik Pecah",
+        "Keputusan Terlambat"
+      ],
+      "meaning": "Penutup mata akhirnya terlepas dan kamu terpaksa menghadapi kenyataan pahit yang selama ini kamu hindari.",
+      "warning": "Waspadai kebuntuan arah karena ketakutan mengambil keputusan nyata."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Dualitas, Pilihan & Keseimbangan Swords",
+    "visual": "Sosok berdiri di antara dua Pedang Baja Tajam Bermata Dua, menimbang langkah dan menjaga keseimbangan energi."
+  },
+  {
+    "id": "swords_03",
+    "name": "Three of Swords",
+    "name_id": "Tiga Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "💔",
+    "upright": {
+      "keywords": [
+        "Patah Hati",
+        "Kekecewaan Mendalam",
+        "Pengkhianatan",
+        "Kesedihan Tajam",
+        "Luka Kejujuran"
+      ],
+      "meaning": "Rasa sakit emosional yang menusuk hati akibat perpisahan, penolakan, atau kebenaran yang pahit. Sadarilah rasa sakit ini adalah proses pembersihan luka.",
+      "advice": "Kembangkan kerja sama dan perluas wawasanmu; hasil awal mulai memperlihatkan tanda positif."
+    },
+    "reversed": {
+      "keywords": [
+        "Penyembuhan Hati",
+        "Memaafkan Luka Lama",
+        "Optimisme Pulih",
+        "Melepaskan Kepahitan",
+        "Berdamai"
+      ],
+      "meaning": "Luka perlahan menutup. Kamu mulai mampu melepaskan dendam dan memaafkan mereka yang pernah melukaimu.",
+      "warning": "Jangan terburu-buru kecewa jika hasil datang lebih lambat dari ekspektasi."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Pertumbuhan Awal & Ekspansi Swords",
+    "visual": "Tiga Pedang Baja Tajam Bermata Dua tertata harmonis, menandai kolaborasi dan penantian hasil langkah pertama."
+  },
+  {
+    "id": "swords_04",
+    "name": "Four of Swords",
+    "name_id": "Empat Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "🛌",
+    "upright": {
+      "keywords": [
+        "Istirahat Total",
+        "Pemulihan Mental",
+        "Meditasi Tenang",
+        "Jeda dari Pertempuran",
+        "Refleksi Diri"
+      ],
+      "meaning": "Pikiranmu sudah terlalu lelah bertempur. Ambil jeda, matikan gadget, dan pulihkan tenagamu sebelum melanjutkan perjuangan.",
+      "advice": "Perkuat fondasimu dan nikmati rasa aman dari apa yang telah berhasil dibangun."
+    },
+    "reversed": {
+      "keywords": [
+        "Burnout Mental",
+        "Terpaksa Bangkit",
+        "Kegelisahan Istirahat",
+        "Stres Berkepanjangan",
+        "Mengabaikan Kesehatan"
+      ],
+      "meaning": "Tubuh dan pikiran menolak istirahat karena kecemasan berlebih, memicu stres kronis dan kelelahan mental yang parah.",
+      "warning": "Hati-hati jangan sampai zona nyaman membuatmu terjebak dalam rasa stagnan."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Stabilitas, Fondasi & Istirahat Swords",
+    "visual": "Empat Pedang Baja Tajam Bermata Dua membentuk struktur kokoh dan tempat bersandar yang aman."
+  },
+  {
+    "id": "swords_05",
+    "name": "Five of Swords",
+    "name_id": "Lima Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "😒",
+    "upright": {
+      "keywords": [
+        "Kemenangan Hampa",
+        "Konflik Ego",
+        "Kecurangan",
+        "Kehilangan Hubungan",
+        "Harga Diri Terluka"
+      ],
+      "meaning": "Kamu mungkin memenangkan perdebatan, tapi kehilangan teman atau orang tersayang. Kemenangan yang diraih dengan cara licik atau egois tidak pernah manis.",
+      "advice": "Jadikan tantangan ini sebagai batu asah untuk memperkuat karakter dan kemampuanmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Rekonsiliasi",
+        "Berdamai Menurunkan Ego",
+        "Belajar dari Kekalahan",
+        "Mengakhiri Dendam",
+        "Penyesalan Jujur"
+      ],
+      "meaning": "Keinginan tulus untuk mengubur kapak perang, menurunkan gengsi, dan memperbaiki hubungan yang sempat retak.",
+      "warning": "Hindari perdebatan tak bermakna yang hanya membuang energi dan merusak hubungan."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Ujian, Tantangan & Dinamika Konflik Swords",
+    "visual": "Lima Pedang Baja Tajam Bermata Dua saling bersilangan di tengah situasi yang penuh gesekan dan dinamika."
+  },
+  {
+    "id": "swords_06",
+    "name": "Six of Swords",
+    "name_id": "Enam Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "🛶",
+    "upright": {
+      "keywords": [
+        "Menuju Perairan Tenang",
+        "Meninggalkan Badai",
+        "Transisi Hidup",
+        "Pemulihan Bertahap",
+        "Perjalanan Damai"
+      ],
+      "meaning": "Meninggalkan masa-masa penuh gejolak menuju tempat yang lebih tenang. Meskipun masih ada kesedihan tersisa, situasimu dipastikan membaik.",
+      "advice": "Rayakan kemajuan yang telah dicapai dan bagikan kebaikan kepada orang di sekitarmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Transisi Terhambat",
+        "Membawa Masalah Masa Lalu",
+        "Terjebak di Badai",
+        "Menolak Bantuan",
+        "Ketidakstabilan"
+      ],
+      "meaning": "Kesulitan untuk move on karena terus membawa trauma lama ke lembaran baru, atau proses adaptasi yang terasa tersendat.",
+      "warning": "Jangan biarkan kesombongan sesaat meruntuhkan apa yang telah kamu raih."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Kemenangan, Harmoni & Transisi Positif Swords",
+    "visual": "Enam Pedang Baja Tajam Bermata Dua tersusun rapi membawa suasana kemenangan atau peralihan menuju ketenangan."
+  },
+  {
+    "id": "swords_07",
+    "name": "Seven of Swords",
+    "name_id": "Tujuh Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "🦊",
+    "upright": {
+      "keywords": [
+        "Strategi Rahasia",
+        "Menghindari Konfrontasi",
+        "Kelicikan",
+        "Kewaspadaan Tipu Daya",
+        "Bekerja Diam-diam"
+      ],
+      "meaning": "Waspada terhadap musuh dalam selimut atau ketidakjujuran. Kadang strategi cerdas diperlukan, namun jangan sampai mengorbankan integritas moralmu.",
+      "advice": "Pertahankan posisi dan prinsipmu dengan teguh; kejujuran adalah perisai terbaikmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Kebohongan Terbongkar",
+        "Mengakui Kesalahan",
+        "Hati Nurani Bangkit",
+        "Saran Buruk",
+        "Gagal Bersembunyi"
+      ],
+      "meaning": "Rahasia atau kebohongan akhirnya terbongkar ke permukaan. Waktunya jujur dan menerima konsekuensi atas perbuatan masa lalu.",
+      "warning": "Waspadai kelelahan mental atau godaan mengambil jalan pintas yang merugikan."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Ketahanan, Evaluasi & Strategi Swords",
+    "visual": "Tujuh Pedang Baja Tajam Bermata Dua menggambarkan ujian ketabahan atau refleksi atas pilihan yang ada."
+  },
+  {
+    "id": "swords_08",
+    "name": "Eight of Swords",
+    "name_id": "Delapan Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "🕸️",
+    "upright": {
+      "keywords": [
+        "Terperangkap Pikiran Sendiri",
+        "Mental Korban",
+        "Keterbatasan Buatan",
+        "Ketakutan Melumpuhkan",
+        "Ilusi Lemah"
+      ],
+      "meaning": "Kamu merasa terikat dan dikelilingi pedang, namun ikatan di tanganmu longgar. Yang memenjarakanmu sebenarnya adalah ketakutan di kepalamu sendiri.",
+      "advice": "Fokuskan seluruh perhatianmu pada penyelesaian tugas; momentum sedang berpihak padamu."
+    },
+    "reversed": {
+      "keywords": [
+        "Membebaskan Pikiran",
+        "Melihat Jalan Keluar",
+        "Keberanian Baru",
+        "Keluar dari Mental Korban",
+        "Kedaulatan Diri"
+      ],
+      "meaning": "Mata batinmu terbuka untuk melihat bahwa kamu sebenarnya memiliki kekuatan penuh untuk melepaskan diri dan melangkah bebas.",
+      "warning": "Hindari kepanikan dan keputusan terburu-buru yang dapat mengacaukan ritme kerjamu."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Kecepatan, Ketekunan & Pergerakan Swords",
+    "visual": "Delapan Pedang Baja Tajam Bermata Dua bergerak dinamis atau tertata rapi dalam proses pengerjaan tekun."
+  },
+  {
+    "id": "swords_09",
+    "name": "Nine of Swords",
+    "name_id": "Sembilan Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "😱",
+    "upright": {
+      "keywords": [
+        "Kecemasan Tengah Malam",
+        "Overthinking Parah",
+        "Insomnia",
+        "Rasa Bersalah Menghantui",
+        "Mimpi Buruk"
+      ],
+      "meaning": "Pikiranmu membesar-besarkan masalah hingga membuatmu terjaga semalaman dalam kecemasan. Sebagian besar hal yang kamu takuti tidak akan pernah terjadi.",
+      "advice": "Bertahanlah sedikit lagi; garis akhir tinggal beberapa langkah lagi dari tempatmu berdiri."
+    },
+    "reversed": {
+      "keywords": [
+        "Harapan Terbit",
+        "Meredanya Kecemasan",
+        "Mencari Pertolongan",
+        "Menghadapi Kenyataan",
+        "Ketenangan Kembali"
+      ],
+      "meaning": "Keluarga atau sahabat membantu menarikmu keluar dari kegelapan overthinking. Kamu menyadari bahwa badai di kepalamu mulai reda.",
+      "warning": "Jangan biarkan rasa curiga atau overthinking menguras habis energimu."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Ketahanan Puncak & Kepuasan Swords",
+    "visual": "Sembilan Pedang Baja Tajam Bermata Dua melambangkan benteng pertahanan terakhir atau kemakmuran mandiri."
+  },
+  {
+    "id": "swords_10",
+    "name": "Ten of Swords",
+    "name_id": "Sepuluh Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara",
+    "emoji": "🌅",
+    "upright": {
+      "keywords": [
+        "Titik Terendah (Rock Bottom)",
+        "Akhir Pahit yang Tuntas",
+        "Tertusuk dari Belakang",
+        "Fajar di Ujung Derita",
+        "Kepasrahan"
+      ],
+      "meaning": "Situasi terburuk telah terjadi dan tidak bisa lebih buruk lagi. Namun di balik kegelapan malam, fajar keemasan di ujung cakrawala menandai awal yang baru.",
+      "advice": "Selesaikan kewajibanmu dengan tuntas dan belajarlah mendelegasikan beban yang berlebih."
+    },
+    "reversed": {
+      "keywords": [
+        "Bangkit dari Keterpurukan",
+        "Menolak Menyerah",
+        "Penyembuhan Perlahan",
+        "Lolos dari Kehancuran",
+        "Harapan Bangkit"
+      ],
+      "meaning": "Mencabut pedang-pedang penderitaan satu per satu dari punggungmu dan mulai merangkak bangkit membangun hidup kembali.",
+      "warning": "Jangan memaksakan diri memikul beban orang lain jika punggungmu sendiri sudah retak."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Puncak Siklus & Beban Akhir Swords",
+    "visual": "Sepuluh Pedang Baja Tajam Bermata Dua melambangkan hasil paripurna atau beban tanggung jawab yang menumpuk."
+  },
+  {
+    "id": "swords_11_page",
+    "name": "Page of Swords",
+    "name_id": "Hamba Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Bumi dari Udara",
+    "emoji": "👀",
+    "upright": {
+      "keywords": [
+        "Rasa Ingin Tahu Tajam",
+        "Kecerdasan Kritis",
+        "Pengamat Cermat",
+        "Kabar Mengejutkan",
+        "Kebenaran Lugas"
+      ],
+      "meaning": "Pikiran yang cepat, tajam, dan haus informasi. Selalu mencari fakta objektif di balik rumor dan tidak takut menyuarakan kebenaran.",
+      "advice": "Dekati peluang ini dengan pikiran terbuka dan antusiasme seorang pembelajar sejati."
+    },
+    "reversed": {
+      "keywords": [
+        "Mata-mata / Stalking",
+        "Kritik Pedas Menyakitkan",
+        "Penyebar Gosip",
+        "Sembrono Berbicara",
+        "Sok Tahu"
+      ],
+      "meaning": "Kebiasaan stalking media sosial yang merusak mental, menyebarkan fitnah, atau berbicara kasar tanpa memikirkan perasaan orang lain.",
+      "warning": "Singkirkan sikap kekanak-kanakan dan mulailah bertindak nyata daripada hanya berkhayal."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Sang Pelajar Muda & Pembawa Pesan Swords",
+    "visual": "Pemuda berbaju cerah memegang sebuah Pedang Baja Tajam Bermata Dua dengan tatapan penuh rasa ingin tahu dan semangat belajar."
+  },
+  {
+    "id": "swords_12_knight",
+    "name": "Knight of Swords",
+    "name_id": "Ksatria Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Udara dari Udara",
+    "emoji": "🏇",
+    "upright": {
+      "keywords": [
+        "Serbuan Cepat",
+        "Tegas Tanpa Ragu",
+        "Logika Tajam",
+        "Fokus Target Ekstrem",
+        "Keberanian Membela Kebenaran"
+      ],
+      "meaning": "Melesat maju seperti angin badai untuk menuntaskan misi. Mengutamakan logika dan fakta di atas sentimen emosi demi mencapai sasaran.",
+      "advice": "Gunakan energimu untuk mengejar target secara berani namun tetap terarah."
+    },
+    "reversed": {
+      "keywords": [
+        "Agresif Kasar",
+        "Keras Kepala Menyerang",
+        "Menabrak Aturan",
+        "Menyakiti Orang Lain",
+        "Kritik Membabi Buta"
+      ],
+      "meaning": "Bertindak ceroboh tanpa memikirkan keselamatan orang lain, menyerang lawan bicara dengan kata-kata kejam demi kepuasan ego.",
+      "warning": "Kendalikan sifat impulsif dan amarah; jangan tergesa-gesa tanpa memperhatikan risiko."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Sang Ksatria Pejuang & Gerak Dinamis Swords",
+    "visual": "Ksatria gagah menunggang kuda membawa Pedang Baja Tajam Bermata Dua, melaju mantap menuju misi penting."
+  },
+  {
+    "id": "swords_13_queen",
+    "name": "Queen of Swords",
+    "name_id": "Ratu Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Air dari Udara",
+    "emoji": "🦉",
+    "upright": {
+      "keywords": [
+        "Kejelasan Pikiran Mandiri",
+        "Kecerdasan Tajam",
+        "Batasan Diri yang Sehat",
+        "Kejujuran Lugas",
+        "Objektivitas Murni"
+      ],
+      "meaning": "Sosok mandiri yang telah melewati banyak cobaan hidup sehingga memiliki intuisi dan logika yang sangat tajam dalam menilai watak manusia.",
+      "advice": "Gunakan kecerdasan emosional dan ketenanganmu untuk memimpin dan menyelesaikan persoalan."
+    },
+    "reversed": {
+      "keywords": [
+        "Hati Dingin Membatu",
+        "Sinisme Menusuk",
+        "Pendendam Pahit",
+        "Menghakimi Tanpa Belas Kasih",
+        "Isolasi Emosi"
+      ],
+      "meaning": "Menjadi terlalu sinis dan dingin karena trauma masa lalu, menolak kehangatan cinta, serta suka mencaci kelemahan orang lain.",
+      "warning": "Jangan biarkan ketidakamanan batin membuatmu bersikap dingin atau manipulatif."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Sang Ratu Pengayom & Kedalaman Batin Swords",
+    "visual": "Ratu anggun bertakhta memegang Pedang Baja Tajam Bermata Dua, memancarkan wibawa batin, kasih sayang, dan kematangan jiwa."
+  },
+  {
+    "id": "swords_14_king",
+    "name": "King of Swords",
+    "name_id": "Raja Pedang",
+    "arcana": "Minor Arcana",
+    "suit": "Swords",
+    "element": "Api dari Udara",
+    "emoji": "⚖️",
+    "upright": {
+      "keywords": [
+        "Otoritas Intelektual",
+        "Kebenaran Etis",
+        "Keadilan Tanpa Kompromi",
+        "Pemikiran Strategis",
+        "Disiplin Mental"
+      ],
+      "meaning": "Hakim yang adil dan berwibawa tinggi. Mengambil keputusan berdasarkan kebenaran hukum, integritas moral, dan logika yang tidak terbantahkan.",
+      "advice": "Pegang kendali penuh atas situasi ini dengan kebijaksanaan, etika, dan integritas tinggi."
+    },
+    "reversed": {
+      "keywords": [
+        "Tiran Dingin",
+        "Manipulasi Aturan",
+        "Kekejaman Mental",
+        "Arogansi Intelektual",
+        "Bicara Menindas"
+      ],
+      "meaning": "Menyalahgunakan kecerdasan untuk menindas orang yang lebih lemah, bersikap kejam tanpa peri kemanusiaan, atau munafik dalam menegakkan aturan.",
+      "warning": "Hindari sikap tirani, arogan, atau kaku yang menolak mendengarkan suara orang lain."
+    },
+    "astrology": "Elemen Udara • Logika, Pikiran, Kebenaran & Konflik",
+    "archetype": "Sang Raja Berdaulat & Penguasa Mahir Swords",
+    "visual": "Raja berwibawa duduk kokoh di singgasana megah memegang Pedang Baja Tajam Bermata Dua, menjadi teladan kepemimpinan."
+  },
+  {
+    "id": "pentacles_01_ace",
+    "name": "Ace of Pentacles",
+    "name_id": "As Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "🪙",
+    "upright": {
+      "keywords": [
+        "Peluang Finansial Emas",
+        "Karier Baru Nyata",
+        "Kemakmuran Materi",
+        "Kesehatan Prima",
+        "Fondasi Rezeki"
+      ],
+      "meaning": "Tawaran rezeki nyata, proyek bisnis baru, atau peningkatan finansial yang memberikan kestabilan hidup jangka panjang.",
+      "advice": "Sambut peluang baru ini dengan keyakinan penuh; bibit awal Pentacles siap tumbuh subur di tanganmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Peluang Terbuang",
+        "Kerugian Finansial",
+        "Investasi Bodong",
+        "Keserakahan",
+        "Kurang Perencanaan Anggaran"
+      ],
+      "meaning": "Kehilangan kesempatan rezeki karena keraguan, pemborosan uang tanpa perhitungan, atau tergiur janji keuntungan instan yang mencurigakan.",
+      "warning": "Jangan biarkan keraguan memadamkan api semangat awalmu sebelum sempat bertunas."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Benih Murni & Percikan Awal Pentacles",
+    "visual": "Tangan ilahi terulur dari awan memegang sebuah Koin Emas Berukir Bintang Pentagram berkilau di atas pemandangan alam terbuka."
+  },
+  {
+    "id": "pentacles_02",
+    "name": "Two of Pentacles",
+    "name_id": "Dua Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "🤹",
+    "upright": {
+      "keywords": [
+        "Keseimbangan Anggaran",
+        "Fleksibilitas Kerja",
+        "Multitasking Cerdas",
+        "Manajemen Prioritas",
+        "Adaptasi"
+      ],
+      "meaning": "Menyeimbangkan dua pekerjaan, pemasukan-pengeluaran, atau kehidupan pribadi dengan karier secara lincah dan terkendali.",
+      "advice": "Susun perencanaan matang dan seimbangkan dua aspek penting dalam situasi ini."
+    },
+    "reversed": {
+      "keywords": [
+        "Kewalahan Mengatur Waktu",
+        "Ketidakseimbangan Finansial",
+        "Gali Lubang Tutup Lubang",
+        "Stres Prioritas",
+        "Kekacauan Kas"
+      ],
+      "meaning": "Kehilangan kendali atas pengeluaran, terjebak hutang, atau stres berat karena memaksakan mengerjakan terlalu banyak hal sekaligus.",
+      "warning": "Waspadai kebuntuan arah karena ketakutan mengambil keputusan nyata."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Dualitas, Pilihan & Keseimbangan Pentacles",
+    "visual": "Sosok berdiri di antara dua Koin Emas Berukir Bintang Pentagram, menimbang langkah dan menjaga keseimbangan energi."
+  },
+  {
+    "id": "pentacles_03",
+    "name": "Three of Pentacles",
+    "name_id": "Tiga Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "🏛️",
+    "upright": {
+      "keywords": [
+        "Kolaborasi Tim Solid",
+        "Keahlian Profesional",
+        "Membangun Bersama",
+        "Apresiasi Hasil Kerja",
+        "Belajar Skill Baru"
+      ],
+      "meaning": "Kerja sama tim yang saling melengkapi keahlian masing-masing. Proyek besar berhasil dibangun berkat dedikasi dan profesionalisme tinggi.",
+      "advice": "Kembangkan kerja sama dan perluas wawasanmu; hasil awal mulai memperlihatkan tanda positif."
+    },
+    "reversed": {
+      "keywords": [
+        "Kerja Tim Buruk",
+        "Kurang Koordinasi",
+        "Kualitas Kerja Asal-asalan",
+        "Egoisme Rekan Kerja",
+        "Konflik Proyek"
+      ],
+      "meaning": "Rekan kerja yang saling lempar tanggung jawab, kurangnya komunikasi dalam tim, atau hasil kerja yang mengecewakan karena dikerjakan terburu-buru.",
+      "warning": "Jangan terburu-buru kecewa jika hasil datang lebih lambat dari ekspektasi."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Pertumbuhan Awal & Ekspansi Pentacles",
+    "visual": "Tiga Koin Emas Berukir Bintang Pentagram tertata harmonis, menandai kolaborasi dan penantian hasil langkah pertama."
+  },
+  {
+    "id": "pentacles_04",
+    "name": "Four of Pentacles",
+    "name_id": "Empat Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "🔒",
+    "upright": {
+      "keywords": [
+        "Menjaga Kestabilan",
+        "Hemat Finansial",
+        "Menabung Aman",
+        "Konservatif",
+        "Fondasi Keuangan Terjaga"
+      ],
+      "meaning": "Kamu berhasil mengamankan kestabilan keuanganmu. Bagus untuk menabung, namun jangan sampai menjadi kikir dan takut menikmati hidup.",
+      "advice": "Perkuat fondasimu dan nikmati rasa aman dari apa yang telah berhasil dibangun."
+    },
+    "reversed": {
+      "keywords": [
+        "Pelit Berlebihan",
+        "Keserakahan Materialis",
+        "Takut Kehilangan Uang",
+        "Pengeluaran Bocor",
+        "Kehilangan Harta"
+      ],
+      "meaning": "Ketakutan berlebihan menjadi miskin hingga menutup tangan dari menolong orang lain, atau sebaliknya kehilangan kendali hingga boros tiba-tiba.",
+      "warning": "Hati-hati jangan sampai zona nyaman membuatmu terjebak dalam rasa stagnan."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Stabilitas, Fondasi & Istirahat Pentacles",
+    "visual": "Empat Koin Emas Berukir Bintang Pentagram membentuk struktur kokoh dan tempat bersandar yang aman."
+  },
+  {
+    "id": "pentacles_05",
+    "name": "Five of Pentacles",
+    "name_id": "Lima Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "❄️",
+    "upright": {
+      "keywords": [
+        "Krisis Finansial Sementara",
+        "Merasa Ditinggalkan di Dingin",
+        "Kesulitan Rezeki",
+        "Kesehatan Menurun",
+        "Ujian Kemiskinan"
+      ],
+      "meaning": "Menghadapi masa sulit dalam hal materi atau kesehatan. Namun perhatikan: ada jendela gereja yang hangat di dekatmu; pertolongan selalu tersedia jika kamu mau memintanya.",
+      "advice": "Jadikan tantangan ini sebagai batu asah untuk memperkuat karakter dan kemampuanmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Pemulihan Finansial",
+        "Bantuan Tiba",
+        "Mendapatkan Pekerjaan",
+        "Kesehatan Membaik",
+        "Harapan Bangkit"
+      ],
+      "meaning": "Masa paceklik perlahan berakhir. Kamu mulai mendapatkan penghasilan baru, tempat tinggal yang layak, atau pemulihan fisik yang signifikan.",
+      "warning": "Hindari perdebatan tak bermakna yang hanya membuang energi dan merusak hubungan."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Ujian, Tantangan & Dinamika Konflik Pentacles",
+    "visual": "Lima Koin Emas Berukir Bintang Pentagram saling bersilangan di tengah situasi yang penuh gesekan dan dinamika."
+  },
+  {
+    "id": "pentacles_06",
+    "name": "Six of Pentacles",
+    "name_id": "Enam Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "🤝",
+    "upright": {
+      "keywords": [
+        "Kedermawanan Tulus",
+        "Berbagi Berkah",
+        "Menerima Bantuan Adil",
+        "Keseimbangan Memberi & Menerima",
+        "Amal Ikhlas"
+      ],
+      "meaning": "Kekayaan sejati bertambah saat dibagikan. Jika kamu berkecukupan, bantulah mereka yang membutuhkan. Jika kamu sedang kurang, terimalah bantuan dengan rendah hati.",
+      "advice": "Rayakan kemajuan yang telah dicapai dan bagikan kebaikan kepada orang di sekitarmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Amal Bersyarat (Pamer)",
+        "Hutang Menjerat",
+        "Ketidakadilan Pembagian",
+        "Pemanfaatan Kebaikan",
+        "Ego Dermawan"
+      ],
+      "meaning": "Memberi sedekah demi mencari pujian, bantuan yang memiliki motif tersembunyi untuk mengontrolmu, atau kebaikanmu dimanfaatkan orang tamak.",
+      "warning": "Jangan biarkan kesombongan sesaat meruntuhkan apa yang telah kamu raih."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Kemenangan, Harmoni & Transisi Positif Pentacles",
+    "visual": "Enam Koin Emas Berukir Bintang Pentagram tersusun rapi membawa suasana kemenangan atau peralihan menuju ketenangan."
+  },
+  {
+    "id": "pentacles_07",
+    "name": "Seven of Pentacles",
+    "name_id": "Tujuh Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "🌱",
+    "upright": {
+      "keywords": [
+        "Evaluasi Hasil Panen",
+        "Kesabaran Menunggu Hasil",
+        "Investasi Jangka Panjang",
+        "Kerja Keras Berbuah",
+        "Melihat Progres"
+      ],
+      "meaning": "Pohon yang kamu rawat sedang tumbuh subur. Jangan tergesa-gesa memetik buahnya sebelum matang; bersabarlah karena hasil manis butuh proses.",
+      "advice": "Pertahankan posisi dan prinsipmu dengan teguh; kejujuran adalah perisai terbaikmu."
+    },
+    "reversed": {
+      "keywords": [
+        "Kerja Keras Sia-sia",
+        "Ketidaksabaran",
+        "Investasi Merugi",
+        "Malas di Garis Tengah",
+        "Menunda Panen"
+      ],
+      "meaning": "Merasa frustrasi karena hasil tak sebanding dengan tenaga yang dikeluarkan, atau menyerah tepat sebelum usahamu membuahkan hasil nyata.",
+      "warning": "Waspadai kelelahan mental atau godaan mengambil jalan pintas yang merugikan."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Ketahanan, Evaluasi & Strategi Pentacles",
+    "visual": "Tujuh Koin Emas Berukir Bintang Pentagram menggambarkan ujian ketabahan atau refleksi atas pilihan yang ada."
+  },
+  {
+    "id": "pentacles_08",
+    "name": "Eight of Pentacles",
+    "name_id": "Delapan Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "🔨",
+    "upright": {
+      "keywords": [
+        "Ketekunan Mengasah Skill",
+        "Dedikasi Profesional",
+        "Fokus Detail",
+        "Keahlian Tinggi",
+        "Belajar Disiplin"
+      ],
+      "meaning": "Fokus mengasah keahlian dan keahlianmu hari demi hari. Kerja keras dan ketelitianmu akan menjadikanmu pakar yang dicari banyak orang.",
+      "advice": "Fokuskan seluruh perhatianmu pada penyelesaian tugas; momentum sedang berpihak padamu."
+    },
+    "reversed": {
+      "keywords": [
+        "Perfeksionisme Melelahkan",
+        "Kerja Monoton Tanpa Jiwa",
+        "Kurang Ambisi",
+        "Kualitas Menurun",
+        "Pintasan Buruk"
+      ],
+      "meaning": "Terjebak dalam rutinitas kerja yang membosankan tanpa tujuan yang jelas, atau mengambil jalan pintas murahan yang merusak reputasimu.",
+      "warning": "Hindari kepanikan dan keputusan terburu-buru yang dapat mengacaukan ritme kerjamu."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Kecepatan, Ketekunan & Pergerakan Pentacles",
+    "visual": "Delapan Koin Emas Berukir Bintang Pentagram bergerak dinamis atau tertata rapi dalam proses pengerjaan tekun."
+  },
+  {
+    "id": "pentacles_09",
+    "name": "Nine of Pentacles",
+    "name_id": "Sembilan Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "🍇",
+    "upright": {
+      "keywords": [
+        "Kemandirian Finansial",
+        "Menikmati Hasil Keringat",
+        "Keanggunan Hidup",
+        "Kedamaian Materi",
+        "Prestasi Pribadi"
+      ],
+      "meaning": "Kamu menikmati kemakmuran dan kenyamanan hidup berkat disiplin dan kerja kerasmu sendiri. Berdirilah tegak dengan rasa syukur mendalam.",
+      "advice": "Bertahanlah sedikit lagi; garis akhir tinggal beberapa langkah lagi dari tempatmu berdiri."
+    },
+    "reversed": {
+      "keywords": [
+        "Ketergantungan Materi",
+        "Gaya Hidup Mewah Palsu",
+        "Kesepian di Balik Harta",
+        "Kerugian Tak Terduga",
+        "Salah Urus Uang"
+      ],
+      "meaning": "Menampilkan gaya hidup glamor di media sosial demi gengsi padahal tabungan terkuras, atau merasa hampa meski materi berlimpah.",
+      "warning": "Jangan biarkan rasa curiga atau overthinking menguras habis energimu."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Ketahanan Puncak & Kepuasan Pentacles",
+    "visual": "Sembilan Koin Emas Berukir Bintang Pentagram melambangkan benteng pertahanan terakhir atau kemakmuran mandiri."
+  },
+  {
+    "id": "pentacles_10",
+    "name": "Ten of Pentacles",
+    "name_id": "Sepuluh Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Tanah",
+    "emoji": "🏰",
+    "upright": {
+      "keywords": [
+        "Warisan Kekayaan Abadi",
+        "Kesejahteraan Lintas Generasi",
+        "Keluarga Sukses",
+        "Kemakmuran Jangka Panjang",
+        "Fondasi Kuat"
+      ],
+      "meaning": "Puncak kemakmuran materi dan kestabilan keluarga. Upaya yang kamu bangun akan menjadi warisan berharga bagi generasi masa depan.",
+      "advice": "Selesaikan kewajibanmu dengan tuntas dan belajarlah mendelegasikan beban yang berlebih."
+    },
+    "reversed": {
+      "keywords": [
+        "Sengketa Warisan",
+        "Kerugian Bisnis Keluarga",
+        "Kerapuhan Fondasi Materi",
+        "Konflik Tradisi",
+        "Utang Keluarga"
+      ],
+      "meaning": "Pertengkaran keluarga akibat perebutan harta atau warisan, kegagalan bisnis turun-temurun, atau krisis keuangan yang mengguncang rumah.",
+      "warning": "Jangan memaksakan diri memikul beban orang lain jika punggungmu sendiri sudah retak."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Puncak Siklus & Beban Akhir Pentacles",
+    "visual": "Sepuluh Koin Emas Berukir Bintang Pentagram melambangkan hasil paripurna atau beban tanggung jawab yang menumpuk."
+  },
+  {
+    "id": "pentacles_11_page",
+    "name": "Page of Pentacles",
+    "name_id": "Hamba Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Bumi dari Tanah",
+    "emoji": "📖",
+    "upright": {
+      "keywords": [
+        "Peluang Belajar Nyata",
+        "Rencana Usaha Baru",
+        "Kerajinan",
+        "Fokus Praktis",
+        "Kabar Keuangan Positif"
+      ],
+      "meaning": "Kabar baik terkait pendidikan, sertifikasi, atau tawaran magang/pekerjaan baru. Dekati kesempatan ini dengan tekad belajar yang rajin.",
+      "advice": "Dekati peluang ini dengan pikiran terbuka dan antusiasme seorang pembelajar sejati."
+    },
+    "reversed": {
+      "keywords": [
+        "Kemalasan",
+        "Prokrastinasi Rencana",
+        "Kurang Disiplin Belajar",
+        "Angan-angan Tanpa Kerja",
+        "Kabar Rezeki Mandek"
+      ],
+      "meaning": "Terlalu banyak menunda belajar atau bekerja, membuang-buang uang kuliah/kursus, atau kurang serius membangun masa depan.",
+      "warning": "Singkirkan sikap kekanak-kanakan dan mulailah bertindak nyata daripada hanya berkhayal."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Sang Pelajar Muda & Pembawa Pesan Pentacles",
+    "visual": "Pemuda berbaju cerah memegang sebuah Koin Emas Berukir Bintang Pentagram dengan tatapan penuh rasa ingin tahu dan semangat belajar."
+  },
+  {
+    "id": "pentacles_12_knight",
+    "name": "Knight of Pentacles",
+    "name_id": "Ksatria Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Udara dari Tanah",
+    "emoji": "🐂",
+    "upright": {
+      "keywords": [
+        "Kerja Keras Metodis",
+        "Kesetiaan Terpercaya",
+        "Tanggung Jawab Penuh",
+        "Ketekunan Rutin",
+        "Hasil Pasti"
+      ],
+      "meaning": "Bukan yang paling cepat, tapi yang paling pasti dan konsisten. Langkah lambat namun mantap memastikan kesuksesan yang kokoh dan tahan lama.",
+      "advice": "Gunakan energimu untuk mengejar target secara berani namun tetap terarah."
+    },
+    "reversed": {
+      "keywords": [
+        "Malas Berlebihan",
+        "Keras Kepala Kaku",
+        "Terjebak Rutinitas Mati",
+        "Mengabaikan Tanggung Jawab",
+        "Pesimisme"
+      ],
+      "meaning": "Sikap terlalu kaku yang menolak inovasi, atau kebiasaan malas yang menolak menyelesaikan tanggung jawab pekerjaan dasar.",
+      "warning": "Kendalikan sifat impulsif dan amarah; jangan tergesa-gesa tanpa memperhatikan risiko."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Sang Ksatria Pejuang & Gerak Dinamis Pentacles",
+    "visual": "Ksatria gagah menunggang kuda membawa Koin Emas Berukir Bintang Pentagram, melaju mantap menuju misi penting."
+  },
+  {
+    "id": "pentacles_13_queen",
+    "name": "Queen of Pentacles",
+    "name_id": "Ratu Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Air dari Tanah",
+    "emoji": "🪴",
+    "upright": {
+      "keywords": [
+        "Ibu Rumah yang Hangat",
+        "Manajemen Keuangan Cerdas",
+        "Merawat dengan Kasih",
+        "Kenyamanan Praktis",
+        "Kemurahan Hati"
+      ],
+      "meaning": "Kemampuan luar biasa dalam mengelola rezeki, menjaga kesehatan keluarga, dan menciptakan lingkungan rumah yang nyaman dan berlimpah.",
+      "advice": "Gunakan kecerdasan emosional dan ketenanganmu untuk memimpin dan menyelesaikan persoalan."
+    },
+    "reversed": {
+      "keywords": [
+        "Kecemasan Keuangan",
+        "Mengabaikan Keluarga",
+        "Materialistik Dangkal",
+        "Kelelahan Fisik",
+        "Kekacauan Domestik"
+      ],
+      "meaning": "Terlalu sibuk mengejar uang hingga mengabaikan kesehatan diri dan kehangatan keluarga di rumah.",
+      "warning": "Jangan biarkan ketidakamanan batin membuatmu bersikap dingin atau manipulatif."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Sang Ratu Pengayom & Kedalaman Batin Pentacles",
+    "visual": "Ratu anggun bertakhta memegang Koin Emas Berukir Bintang Pentagram, memancarkan wibawa batin, kasih sayang, dan kematangan jiwa."
+  },
+  {
+    "id": "pentacles_14_king",
+    "name": "King of Pentacles",
+    "name_id": "Raja Koin",
+    "arcana": "Minor Arcana",
+    "suit": "Pentacles",
+    "element": "Api dari Tanah",
+    "emoji": "👑",
+    "upright": {
+      "keywords": [
+        "Kaisar Bisnis Sukses",
+        "Kekayaan Stabil",
+        "Kemurahan Hati Pelindung",
+        "Kepemimpinan Materi",
+        "Pencapaian Puncak Finansial"
+      ],
+      "meaning": "Pemberi nafkah dan pengusaha sukses yang bijaksana. Memiliki insting bisnis tajam, stabilitas keuangan luar biasa, dan kepedulian sosial tinggi.",
+      "advice": "Pegang kendali penuh atas situasi ini dengan kebijaksanaan, etika, dan integritas tinggi."
+    },
+    "reversed": {
+      "keywords": [
+        "Keserakahan Ekstrem",
+        "Bangkrut Karena Spekulasi",
+        "Materialisme Buta",
+        "Korupsi Moral",
+        "Pelit Menindas"
+      ],
+      "meaning": "Mengukur segala hal hanya dari nilai uang, mengeksploitasi orang demi keuntungan pribadi, atau terancam bangkrut karena perjudian bisnis spekulatif.",
+      "warning": "Hindari sikap tirani, arogan, atau kaku yang menolak mendengarkan suara orang lain."
+    },
+    "astrology": "Elemen Tanah • Materi, Finansial, Kerja Keras & Stabilitas",
+    "archetype": "Sang Raja Berdaulat & Penguasa Mahir Pentacles",
+    "visual": "Raja berwibawa duduk kokoh di singgasana megah memegang Koin Emas Berukir Bintang Pentagram, menjadi teladan kepemimpinan."
+  }
+]

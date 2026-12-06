@@ -1,0 +1,2862 @@
+[
+  {
+    "id": "r001",
+    "question_id": "Aku punya banyak tombol, tetapi tidak membuka satu pintu pun. Aku bisa membantumu menulis. Apakah aku?",
+    "question_en": "I have many keys, but none opens a door. I help you write. What am I?",
+    "hint_id": "Aku sering ada di meja komputer.",
+    "hint_en": "I am often found on a computer desk.",
+    "answers_id": [
+      "keyboard",
+      "papan ketik",
+      "papan tombol"
+    ],
+    "answers_en": [
+      "keyboard"
+    ]
+  },
+  {
+    "id": "r002",
+    "question_id": "Aku mengelilingi dunia, tetapi sering diam di sudut amplop. Apakah aku?",
+    "question_en": "I travel around the world but often stay in the corner of an envelope. What am I?",
+    "hint_id": "Aku ditempel sebelum surat dikirim.",
+    "hint_en": "I am attached before a letter is mailed.",
+    "answers_id": [
+      "perangko",
+      "prangko",
+      "stamp"
+    ],
+    "answers_en": [
+      "stamp",
+      "postage stamp"
+    ]
+  },
+  {
+    "id": "r003",
+    "question_id": "Semakin banyak aku diambil, semakin banyak pula yang tertinggal. Apakah aku?",
+    "question_en": "The more of me you take, the more you leave behind. What am I?",
+    "hint_id": "Kamu membuatnya saat berjalan.",
+    "hint_en": "You make them when you walk.",
+    "answers_id": [
+      "langkah",
+      "jejak langkah",
+      "footsteps"
+    ],
+    "answers_en": [
+      "footsteps",
+      "steps"
+    ]
+  },
+  {
+    "id": "r004",
+    "question_id": "Aku punya wajah dan dua tangan, tetapi tidak punya kaki. Aku membantu mengetahui waktu. Apakah aku?",
+    "question_en": "I have a face and two hands but no legs. I help you tell the time. What am I?",
+    "hint_id": "Aku bisa dipakai di pergelangan tangan atau dipasang di dinding.",
+    "hint_en": "I can be worn on a wrist or hung on a wall.",
+    "answers_id": [
+      "jam",
+      "arloji",
+      "jam tangan",
+      "clock",
+      "watch"
+    ],
+    "answers_en": [
+      "clock",
+      "watch"
+    ]
+  },
+  {
+    "id": "r005",
+    "question_id": "Aku penuh lubang, tetapi bisa menahan air. Apakah aku?",
+    "question_en": "I am full of holes, yet I can hold water. What am I?",
+    "hint_id": "Aku sering dipakai untuk mencuci piring.",
+    "hint_en": "I am often used to wash dishes.",
+    "answers_id": [
+      "spons",
+      "sponge"
+    ],
+    "answers_en": [
+      "sponge"
+    ]
+  },
+  {
+    "id": "r006",
+    "question_id": "Aku punya satu mata, tetapi tidak bisa melihat. Apakah aku?",
+    "question_en": "I have one eye but cannot see. What am I?",
+    "hint_id": "Benang sering melewati tubuhku.",
+    "hint_en": "Thread often passes through me.",
+    "answers_id": [
+      "jarum",
+      "jarum jahit",
+      "needle"
+    ],
+    "answers_en": [
+      "needle",
+      "sewing needle"
+    ]
+  },
+  {
+    "id": "r007",
+    "question_id": "Aku bisa naik, tetapi tidak pernah turun. Apakah aku?",
+    "question_en": "I can go up, but I never come down. What am I?",
+    "hint_id": "Angkanya bertambah setiap tahun.",
+    "hint_en": "Its number increases every year.",
+    "answers_id": [
+      "umur",
+      "usia",
+      "age"
+    ],
+    "answers_en": [
+      "age"
+    ]
+  },
+  {
+    "id": "r008",
+    "question_id": "Aku punya leher, tetapi tidak punya kepala. Apakah aku?",
+    "question_en": "I have a neck but no head. What am I?",
+    "hint_id": "Aku bisa diisi air atau minuman.",
+    "hint_en": "I can be filled with water or another drink.",
+    "answers_id": [
+      "botol",
+      "bottle"
+    ],
+    "answers_en": [
+      "bottle"
+    ]
+  },
+  {
+    "id": "r009",
+    "question_id": "Aku punya banyak gigi, tetapi tidak pernah makan. Apakah aku?",
+    "question_en": "I have many teeth, but I never eat. What am I?",
+    "hint_id": "Aku membantu merapikan rambut.",
+    "hint_en": "I help keep hair neat.",
+    "answers_id": [
+      "sisir",
+      "comb"
+    ],
+    "answers_en": [
+      "comb"
+    ]
+  },
+  {
+    "id": "r010",
+    "question_id": "Aku mengikuti setiap gerakanmu saat matahari bersinar, tetapi lenyap dalam gelap. Apakah aku?",
+    "question_en": "I follow your every move in the sunlight but disappear in the dark. What am I?",
+    "hint_id": "Aku terbentuk saat cahaya terhalang.",
+    "hint_en": "I form when light is blocked.",
+    "answers_id": [
+      "bayangan",
+      "shadow"
+    ],
+    "answers_en": [
+      "shadow"
+    ]
+  },
+  {
+    "id": "r011",
+    "question_id": "Aku punya banyak halaman, tetapi bukan rumah. Aku menyimpan cerita dan pengetahuan. Apakah aku?",
+    "question_en": "I have many pages but am not a house. I hold stories and knowledge. What am I?",
+    "hint_id": "Kamu bisa membacaku.",
+    "hint_en": "You can read me.",
+    "answers_id": [
+      "buku",
+      "book"
+    ],
+    "answers_en": [
+      "book"
+    ]
+  },
+  {
+    "id": "r012",
+    "question_id": "Aku punya kota tanpa rumah, sungai tanpa air, dan jalan tanpa kendaraan. Apakah aku?",
+    "question_en": "I have cities without houses, rivers without water, and roads without cars. What am I?",
+    "hint_id": "Aku membantu orang mencari arah.",
+    "hint_en": "I help people find their way.",
+    "answers_id": [
+      "peta",
+      "map"
+    ],
+    "answers_en": [
+      "map"
+    ]
+  },
+  {
+    "id": "r013",
+    "question_id": "Aku punya empat kaki, tetapi tidak bisa berjalan. Orang meletakkan makanan di atasku. Apakah aku?",
+    "question_en": "I have four legs but cannot walk. People put food on me. What am I?",
+    "hint_id": "Kursi sering berada di sekelilingku.",
+    "hint_en": "Chairs are often placed around me.",
+    "answers_id": [
+      "meja",
+      "table"
+    ],
+    "answers_en": [
+      "table"
+    ]
+  },
+  {
+    "id": "r014",
+    "question_id": "Aku selalu datang, tetapi tidak pernah tiba. Apakah aku?",
+    "question_en": "I am always coming, but I never arrive. What am I?",
+    "hint_id": "Aku adalah hari setelah hari ini.",
+    "hint_en": "I am the day after today.",
+    "answers_id": [
+      "besok",
+      "hari esok",
+      "tomorrow"
+    ],
+    "answers_en": [
+      "tomorrow"
+    ]
+  },
+  {
+    "id": "r015",
+    "question_id": "Aku semakin pendek setiap kali bekerja. Aku bisa menerangi ruangan. Apakah aku?",
+    "question_en": "I get shorter every time I work. I can light up a room. What am I?",
+    "hint_id": "Aku meleleh saat menyala.",
+    "hint_en": "I melt while I am lit.",
+    "answers_id": [
+      "lilin",
+      "candle"
+    ],
+    "answers_en": [
+      "candle"
+    ]
+  },
+  {
+    "id": "r016",
+    "question_id": "Aku punya satu kaki dan sebuah topi, tetapi bukan manusia. Aku bisa tumbuh di hutan. Apakah aku?",
+    "question_en": "I have one foot and a hat, but I am not a person. I can grow in a forest. What am I?",
+    "hint_id": "Aku sering muncul setelah hujan.",
+    "hint_en": "I often appear after rain.",
+    "answers_id": [
+      "jamur",
+      "mushroom"
+    ],
+    "answers_en": [
+      "mushroom"
+    ]
+  },
+  {
+    "id": "r017",
+    "question_id": "Aku bisa memenuhi ruangan, tetapi tidak mengambil tempat. Apakah aku?",
+    "question_en": "I can fill a room but take up no space. What am I?",
+    "hint_id": "Sakelar bisa membuatku muncul atau hilang.",
+    "hint_en": "A switch can make me appear or disappear.",
+    "answers_id": [
+      "cahaya",
+      "light"
+    ],
+    "answers_en": [
+      "light"
+    ]
+  },
+  {
+    "id": "r018",
+    "question_id": "Aku punya kepala dan ekor, tetapi tidak punya badan. Apakah aku?",
+    "question_en": "I have a head and a tail but no body. What am I?",
+    "hint_id": "Aku bisa dilempar saat menentukan pilihan.",
+    "hint_en": "I can be flipped to make a choice.",
+    "answers_id": [
+      "koin",
+      "uang logam",
+      "coin"
+    ],
+    "answers_en": [
+      "coin"
+    ]
+  },
+  {
+    "id": "r019",
+    "question_id": "Aku punya banyak cincin, tetapi tidak punya jari. Aku bisa menunjukkan umur sebuah pohon. Apakah aku?",
+    "question_en": "I have many rings but no fingers. I can show a tree's age. What am I?",
+    "hint_id": "Kamu bisa melihatnya pada potongan batang pohon.",
+    "hint_en": "You can see them in a cross-section of a tree trunk.",
+    "answers_id": [
+      "lingkaran tahun",
+      "cincin tahun",
+      "tree rings"
+    ],
+    "answers_en": [
+      "tree rings",
+      "rings"
+    ]
+  },
+  {
+    "id": "r020",
+    "question_id": "Aku bisa pecah tanpa pernah jatuh dan bisa diberikan tanpa disentuh. Apakah aku?",
+    "question_en": "I can be broken without falling and given without being touched. What am I?",
+    "hint_id": "Orang membuatnya sebelum melakukan sesuatu.",
+    "hint_en": "People make one before doing something.",
+    "answers_id": [
+      "janji",
+      "promise"
+    ],
+    "answers_en": [
+      "promise"
+    ]
+  },
+  {
+    "id": "r021",
+    "question_id": "Aku punya jempol dan empat jari, tetapi tidak punya tulang. Apakah aku?",
+    "question_en": "I have a thumb and four fingers, but no bones. What am I?",
+    "hint_id": "Aku dipakai untuk menjaga tangan tetap hangat.",
+    "hint_en": "I am worn to keep a hand warm.",
+    "answers_id": [
+      "sarung tangan",
+      "glove"
+    ],
+    "answers_en": [
+      "glove"
+    ]
+  },
+  {
+    "id": "r022",
+    "question_id": "Aku punya banyak kunci, tetapi tidak punya gembok. Aku bisa menghasilkan melodi. Apakah aku?",
+    "question_en": "I have many keys but no locks. I can make melodies. What am I?",
+    "hint_id": "Aku dimainkan dengan menekan tuts.",
+    "hint_en": "I am played by pressing keys.",
+    "answers_id": [
+      "piano"
+    ],
+    "answers_en": [
+      "piano"
+    ]
+  },
+  {
+    "id": "r023",
+    "question_id": "Aku basah saat membantu sesuatu menjadi kering. Apakah aku?",
+    "question_en": "I get wet while helping something become dry. What am I?",
+    "hint_id": "Kamu menggunakanku setelah mandi.",
+    "hint_en": "You use me after taking a shower.",
+    "answers_id": [
+      "handuk",
+      "towel"
+    ],
+    "answers_en": [
+      "towel"
+    ]
+  },
+  {
+    "id": "r024",
+    "question_id": "Aku punya banyak cabang, tetapi tidak punya daun. Orang menyimpan uang di tempatku. Apakah aku?",
+    "question_en": "I have many branches but no leaves. People keep their money with me. What am I?",
+    "hint_id": "Aku mengelola tabungan dan pinjaman.",
+    "hint_en": "I handle savings and loans.",
+    "answers_id": [
+      "bank"
+    ],
+    "answers_en": [
+      "bank"
+    ]
+  },
+  {
+    "id": "r025",
+    "question_id": "Aku punya dua sisi, tetapi tidak punya wajah. Aku bisa menunjukkan utara. Apakah aku?",
+    "question_en": "I have two poles but no face. I can point north. What am I?",
+    "hint_id": "Jarumku bergerak mengikuti medan magnet.",
+    "hint_en": "My needle moves with the magnetic field.",
+    "answers_id": [
+      "kompas",
+      "compass"
+    ],
+    "answers_en": [
+      "compass"
+    ]
+  },
+  {
+    "id": "r026",
+    "question_id": "Aku bisa membawamu ke lantai atas dan bawah, tetapi aku tidak pernah bergerak dari tempatku. Apakah aku?",
+    "question_en": "I can take you up and down floors, yet I never move from my place. What am I?",
+    "hint_id": "Kamu menginjak anak tanggaku.",
+    "hint_en": "You step on my steps.",
+    "answers_id": [
+      "tangga",
+      "staircase",
+      "stairs"
+    ],
+    "answers_en": [
+      "stairs",
+      "staircase"
+    ]
+  },
+  {
+    "id": "r027",
+    "question_id": "Aku punya banyak mata, tetapi tidak bisa melihat. Aku tumbuh di tanah dan bisa dimakan. Apakah aku?",
+    "question_en": "I have many eyes but cannot see. I grow in the ground and can be eaten. What am I?",
+    "hint_id": "Aku sering digoreng menjadi kentang goreng.",
+    "hint_en": "I am often fried into chips or fries.",
+    "answers_id": [
+      "kentang",
+      "potato"
+    ],
+    "answers_en": [
+      "potato"
+    ]
+  },
+  {
+    "id": "r028",
+    "question_id": "Aku punya lidah, tetapi tidak bisa berbicara. Aku sering melindungi kaki. Apakah aku?",
+    "question_en": "I have a tongue but cannot speak. I often protect a foot. What am I?",
+    "hint_id": "Kamu memasukkan kakimu ke dalamku.",
+    "hint_en": "You put your foot inside me.",
+    "answers_id": [
+      "sepatu",
+      "shoe"
+    ],
+    "answers_en": [
+      "shoe"
+    ]
+  },
+  {
+    "id": "r029",
+    "question_id": "Aku punya ekor yang panjang dan bisa terbang tanpa sayap. Anak-anak suka menerbangkanku. Apakah aku?",
+    "question_en": "I have a long tail and can fly without wings. Children like to fly me. What am I?",
+    "hint_id": "Aku terhubung ke tangan dengan seutas tali.",
+    "hint_en": "A string connects me to a hand.",
+    "answers_id": [
+      "layang-layang",
+      "layangan",
+      "kite"
+    ],
+    "answers_en": [
+      "kite"
+    ]
+  },
+  {
+    "id": "r030",
+    "question_id": "Aku punya banyak gigi dan bergerak naik turun, tetapi tidak pernah mengunyah. Apakah aku?",
+    "question_en": "I have many teeth and move up and down, but I never chew. What am I?",
+    "hint_id": "Aku menutup atau membuka pakaian dan tas.",
+    "hint_en": "I close or open clothes and bags.",
+    "answers_id": [
+      "resleting",
+      "ritsleting",
+      "zipper"
+    ],
+    "answers_en": [
+      "zipper"
+    ]
+  },
+  {
+    "id": "r031",
+    "question_id": "Aku punya wajah yang bisa menunjukkan dirimu, tetapi aku bukan foto. Apakah aku?",
+    "question_en": "I have a face that can show you yourself, but I am not a photo. What am I?",
+    "hint_id": "Kamu bisa bercermin di depanku.",
+    "hint_en": "You can see your reflection in me.",
+    "answers_id": [
+      "cermin",
+      "mirror"
+    ],
+    "answers_en": [
+      "mirror"
+    ]
+  },
+  {
+    "id": "r032",
+    "question_id": "Aku punya satu kepala dan banyak gigi, tetapi tidak bisa makan. Aku bisa mengunci pintu. Apakah aku?",
+    "question_en": "I have one head and many teeth, but cannot eat. I can lock a door. What am I?",
+    "hint_id": "Aku diputar di dalam lubang kunci.",
+    "hint_en": "I turn inside a keyhole.",
+    "answers_id": [
+      "kunci",
+      "key"
+    ],
+    "answers_en": [
+      "key"
+    ]
+  },
+  {
+    "id": "r033",
+    "question_id": "Aku punya dua tangan yang tidak pernah bertepuk tangan, dan selalu berputar tanpa berjalan. Apakah aku?",
+    "question_en": "I have two hands that never clap, and I keep turning without walking. What am I?",
+    "hint_id": "Aku punya jarum penunjuk waktu.",
+    "hint_en": "I have hands that point to the time.",
+    "answers_id": [
+      "jam",
+      "jam dinding",
+      "clock"
+    ],
+    "answers_en": [
+      "clock"
+    ]
+  },
+  {
+    "id": "r034",
+    "question_id": "Aku bisa menangkap suara dan mengulanginya, tetapi aku tidak punya telinga. Apakah aku?",
+    "question_en": "I can capture a sound and play it back, but I have no ears. What am I?",
+    "hint_id": "Aku bisa ada di ponsel atau studio musik.",
+    "hint_en": "I can be found in a phone or a recording studio.",
+    "answers_id": [
+      "perekam",
+      "alat perekam",
+      "voice recorder",
+      "recorder"
+    ],
+    "answers_en": [
+      "recorder",
+      "voice recorder"
+    ]
+  },
+  {
+    "id": "r035",
+    "question_id": "Aku turun dari langit tanpa terluka dan membuat tanaman senang. Apakah aku?",
+    "question_en": "I fall from the sky unharmed and make plants happy. What am I?",
+    "hint_id": "Aku membuat jalanan basah.",
+    "hint_en": "I make roads wet.",
+    "answers_id": [
+      "hujan",
+      "rain"
+    ],
+    "answers_en": [
+      "rain"
+    ]
+  },
+  {
+    "id": "r036",
+    "question_id": "Aku punya akar yang tidak tumbuh di tanah dan cabang yang tidak punya daun. Aku bisa menyimpan foto. Apakah aku?",
+    "question_en": "I have roots that do not grow in soil and branches without leaves. I can store photos. What am I?",
+    "hint_id": "Aku ada di komputer dan mengatur berkas.",
+    "hint_en": "I am on a computer and organize files.",
+    "answers_id": [
+      "folder",
+      "direktori",
+      "folder komputer"
+    ],
+    "answers_en": [
+      "folder",
+      "directory"
+    ]
+  },
+  {
+    "id": "r037",
+    "question_id": "Aku punya banyak lapisan, dan membuat orang menangis saat dipotong. Apakah aku?",
+    "question_en": "I have many layers and make people cry when cut. What am I?",
+    "hint_id": "Aku sering dipakai untuk memasak.",
+    "hint_en": "I am often used in cooking.",
+    "answers_id": [
+      "bawang",
+      "bawang bombai",
+      "onion"
+    ],
+    "answers_en": [
+      "onion"
+    ]
+  },
+  {
+    "id": "r038",
+    "question_id": "Aku bisa membuka banyak hal, tetapi tidak punya tangan. Aku tersimpan di dalam ponsel. Apakah aku?",
+    "question_en": "I can unlock many things but have no hands. I am stored in a phone. What am I?",
+    "hint_id": "Kamu memasukkanku untuk masuk ke akun.",
+    "hint_en": "You enter me to access an account.",
+    "answers_id": [
+      "kata sandi",
+      "password",
+      "kata kunci"
+    ],
+    "answers_en": [
+      "password",
+      "passcode"
+    ]
+  },
+  {
+    "id": "r039",
+    "question_id": "Aku punya sayap, tetapi bukan burung. Aku bisa membawa banyak orang melintasi langit. Apakah aku?",
+    "question_en": "I have wings but am not a bird. I can carry many people across the sky. What am I?",
+    "hint_id": "Aku berangkat dari bandara.",
+    "hint_en": "I depart from an airport.",
+    "answers_id": [
+      "pesawat",
+      "pesawat terbang",
+      "airplane",
+      "plane"
+    ],
+    "answers_en": [
+      "airplane",
+      "plane"
+    ]
+  },
+  {
+    "id": "r040",
+    "question_id": "Aku punya banyak angka dan tombol, tetapi bukan telepon. Aku membantumu menghitung. Apakah aku?",
+    "question_en": "I have many numbers and buttons but am not a phone. I help you calculate. What am I?",
+    "hint_id": "Aku sering dipakai saat mengerjakan soal matematika.",
+    "hint_en": "I am often used to solve math problems.",
+    "answers_id": [
+      "kalkulator",
+      "calculator"
+    ],
+    "answers_en": [
+      "calculator"
+    ]
+  },
+  {
+    "id": "daily-001",
+    "question_id": "Aku punya cabang tapi tak punya batang, daun, atau buah. Siapakah aku?",
+    "question_en": "I have branches but no stems, leaves, or fruit. Who am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "bank"
+    ],
+    "answers_en": [
+      "bank"
+    ]
+  },
+  {
+    "id": "daily-002",
+    "question_id": "Aku punya banyak gigi tapi tidak bisa mengunyah makanan sedikit pun. Siapakah aku?",
+    "question_en": "I have lots of teeth but can't chew any food. Who am I?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "sisir"
+    ],
+    "answers_en": [
+      "comb"
+    ]
+  },
+  {
+    "id": "daily-003",
+    "question_id": "Aku selalu basah saat mengeringkan sesuatu. Siapakah aku?",
+    "question_en": "I always get wet when drying things. Who am I?",
+    "hint_id": "Jawabannya diawali huruf H.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "handuk"
+    ],
+    "answers_en": [
+      "towel"
+    ]
+  },
+  {
+    "id": "daily-005",
+    "question_id": "Makin banyak yang kamu ambil dariku, makin besar jadinya aku. Apakah aku?",
+    "question_en": "The more you take from me, the greater I become. Am I?",
+    "hint_id": "Jawabannya diawali huruf L.",
+    "hint_en": "The answer starts with the letter H.",
+    "answers_id": [
+      "lubang"
+    ],
+    "answers_en": [
+      "hole"
+    ]
+  },
+  {
+    "id": "daily-006",
+    "question_id": "Aku selalu datang tapi tidak pernah benar-benar tiba hari ini. Siapakah aku?",
+    "question_en": "I always come but never actually arrive today. Who am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "besok"
+    ],
+    "answers_en": [
+      "tomorrow"
+    ]
+  },
+  {
+    "id": "daily-007",
+    "question_id": "Aku bisa terbang tanpa sayap dan bisa menangis tanpa mata. Siapakah aku?",
+    "question_en": "I can fly without wings and I can cry without eyes. Who am I?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "awan"
+    ],
+    "answers_en": [
+      "cloud"
+    ]
+  },
+  {
+    "id": "daily-008",
+    "question_id": "Aku punya kota tanpa gedung, hutan tanpa pohon, dan laut tanpa air. Siapakah aku?",
+    "question_en": "I have a city without buildings, a forest without trees, and a sea without water. Who am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter M.",
+    "answers_id": [
+      "peta"
+    ],
+    "answers_en": [
+      "map"
+    ]
+  },
+  {
+    "id": "daily-009",
+    "question_id": "Aku punya puluhan kunci tapi tak bisa membuka satu pintu pun. Siapakah aku?",
+    "question_en": "I have dozens of keys but can't open a single door. Who am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "piano"
+    ],
+    "answers_en": [
+      "piano"
+    ]
+  },
+  {
+    "id": "daily-010",
+    "question_id": "Jika kamu menyebut namaku, aku akan lenyap seketika. Siapakah aku?",
+    "question_en": "If you say my name, I will disappear instantly. Who am I?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "keheningan"
+    ],
+    "answers_en": [
+      "silence"
+    ]
+  },
+  {
+    "id": "daily-012",
+    "question_id": "Aku selalu berada tepat di depan matamu tapi tak pernah bisa kamu sentuh. Apakah aku?",
+    "question_en": "I'm always right in front of your eyes but you can never touch me. Am I?",
+    "hint_id": "Jawabannya diawali huruf M.",
+    "hint_en": "The answer starts with the letter F.",
+    "answers_id": [
+      "masa depan"
+    ],
+    "answers_en": [
+      "future"
+    ]
+  },
+  {
+    "id": "daily-013",
+    "question_id": "Aku sangat ringan seperti kapas, tapi orang terkuat di dunia pun tak bisa menahanku lebih dari beberapa menit. Apakah aku?",
+    "question_en": "I'm as light as cotton, but even the strongest man in the world can't hold me for more than a few minutes. Am I?",
+    "hint_id": "Jawabannya diawali huruf N.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "napas"
+    ],
+    "answers_en": [
+      "breath"
+    ]
+  },
+  {
+    "id": "daily-014",
+    "question_id": "Aku bisa hancur berkeping-keping tanpa disentuh atau dijatuhkan. Apakah aku?",
+    "question_en": "I can be crushed to pieces without being touched or dropped. Am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "janji"
+    ],
+    "answers_en": [
+      "promise"
+    ]
+  },
+  {
+    "id": "daily-015",
+    "question_id": "Aku bisa berkeliling dunia tapi tetap setia menempel di satu sudut. Siapakah aku?",
+    "question_en": "I can travel the world but still stick to one corner. Who am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "perangko"
+    ],
+    "answers_en": [
+      "stamp"
+    ]
+  },
+  {
+    "id": "daily-016",
+    "question_id": "Aku adalah milikmu seutuhnya, tapi orang lain yang jauh lebih sering menggunakannya. Apakah itu?",
+    "question_en": "I am all yours, but someone else uses it much more often. What's that?",
+    "hint_id": "Jawabannya diawali huruf N.",
+    "hint_en": "The answer starts with the letter N.",
+    "answers_id": [
+      "nama"
+    ],
+    "answers_en": [
+      "name"
+    ]
+  },
+  {
+    "id": "daily-017",
+    "question_id": "Aku berwarna hitam saat baru dibeli, merah saat digunakan, dan abu-abu saat dibuang. Apakah aku?",
+    "question_en": "I was black when I just bought it, red when I used it, and gray when I threw it away. Am I?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "arang"
+    ],
+    "answers_en": [
+      "charcoal"
+    ]
+  },
+  {
+    "id": "daily-018",
+    "question_id": "Aku akan naik dan terbuka lebar saat hujan turun. Siapakah aku?",
+    "question_en": "I'll ride and open wide when the rain falls. Who am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter U.",
+    "answers_id": [
+      "payung"
+    ],
+    "answers_en": [
+      "umbrella"
+    ]
+  },
+  {
+    "id": "daily-019",
+    "question_id": "Aku bisa berdetik dan berjalan tanpa kaki, serta berbunyi tanpa mulut. Siapakah aku?",
+    "question_en": "I can tick and walk without legs, and make sounds without a mouth. Who am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "jam"
+    ],
+    "answers_en": [
+      "clock"
+    ]
+  },
+  {
+    "id": "daily-020",
+    "question_id": "Aku punya satu mata tajam di ujung tapi tidak bisa melihat apa-apa. Apakah aku?",
+    "question_en": "I have one sharp eye at the end but can't see anything. Am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter N.",
+    "answers_id": [
+      "jarum"
+    ],
+    "answers_en": [
+      "needle"
+    ]
+  },
+  {
+    "id": "daily-021",
+    "question_id": "Tubuhku makin pendek dan mencair saat aku memberikan cahaya terang. Siapakah aku?",
+    "question_en": "My body shortens and melts as I shine bright light. Who am I?",
+    "hint_id": "Jawabannya diawali huruf L.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "lilin"
+    ],
+    "answers_en": [
+      "candle"
+    ]
+  },
+  {
+    "id": "daily-022",
+    "question_id": "Aku setia mengikutimu di tempat terang, tapi langsung menghilang saat gelap gulita datang. Siapakah aku?",
+    "question_en": "I faithfully followed you in the light, but immediately disappeared when complete darkness came. Who am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "bayangan"
+    ],
+    "answers_en": [
+      "shadow"
+    ]
+  },
+  {
+    "id": "daily-023",
+    "question_id": "Aku harus dipecahkan terlebih dahulu sebelum bisa dimasak atau dimakan. Apakah aku?",
+    "question_en": "I have to be solved first before it can be cooked or eaten. Am I?",
+    "hint_id": "Jawabannya diawali huruf T.",
+    "hint_en": "The answer starts with the letter E.",
+    "answers_id": [
+      "telur"
+    ],
+    "answers_en": [
+      "eggs"
+    ]
+  },
+  {
+    "id": "daily-024",
+    "question_id": "Aku punya banyak lembaran halaman dan cerita berharga tapi tak bersuara. Siapakah aku?",
+    "question_en": "I have many pages and stories that are precious but have no sound. Who am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "buku"
+    ],
+    "answers_en": [
+      "books"
+    ]
+  },
+  {
+    "id": "daily-025",
+    "question_id": "Jika kamu memberiku makan kayu aku akan membesar, tapi jika memberiku minum air aku akan mati. Siapakah aku?",
+    "question_en": "If you feed me wood I will grow, but if you give me water to drink I will die. Who am I?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter F.",
+    "answers_id": [
+      "api"
+    ],
+    "answers_en": [
+      "fire"
+    ]
+  },
+  {
+    "id": "daily-026",
+    "question_id": "Aku punya tempat tidur tapi tak pernah tidur, dan punya mulut tapi tak pernah berbicara. Apakah aku?",
+    "question_en": "I have a bed but never sleep, and a mouth but never speak. Am I?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter R.",
+    "answers_id": [
+      "sungai"
+    ],
+    "answers_en": [
+      "river"
+    ]
+  },
+  {
+    "id": "daily-027",
+    "question_id": "Benda apakah yang kalau diikat erat justru baru bisa berjalan?",
+    "question_en": "What object can only walk if it is tied tightly?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "sepatu"
+    ],
+    "answers_en": [
+      "shoes"
+    ]
+  },
+  {
+    "id": "daily-028",
+    "question_id": "Aku selalu memantulkan wajah dan gerakan orang yang melihatku. Siapakah aku?",
+    "question_en": "I always reflect the faces and movements of people who look at me. Who am I?",
+    "hint_id": "Jawabannya diawali huruf C.",
+    "hint_en": "The answer starts with the letter M.",
+    "answers_id": [
+      "cermin"
+    ],
+    "answers_en": [
+      "mirror"
+    ]
+  },
+  {
+    "id": "daily-029",
+    "question_id": "Aku berhembus menyejukkan tapi wujudku tak kasat mata. Siapakah aku?",
+    "question_en": "I blow cool air but my form is invisible. Who am I?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter W.",
+    "answers_id": [
+      "angin"
+    ],
+    "answers_en": [
+      "wind"
+    ]
+  },
+  {
+    "id": "daily-030",
+    "question_id": "Aku muncul melengkung indah dengan tujuh warna di langit setelah hujan reda. Siapakah aku?",
+    "question_en": "I appeared in a beautiful arc of seven colors in the sky after the rain stopped. Who am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter R.",
+    "answers_id": [
+      "pelangi"
+    ],
+    "answers_en": [
+      "rainbow"
+    ]
+  },
+  {
+    "id": "daily-031",
+    "question_id": "Aku bersinar terang di malam hari tapi bukan bintang dan tidak memancarkan panas. Siapakah aku?",
+    "question_en": "I shine brightly at night but am not a star and do not emit heat. Who am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter M.",
+    "answers_id": [
+      "bulan"
+    ],
+    "answers_en": [
+      "moon"
+    ]
+  },
+  {
+    "id": "daily-032",
+    "question_id": "Aku bisa menampung banyak air meskipun tubuhku dipenuhi lubang-lubang kecil. Siapakah aku?",
+    "question_en": "I can hold a lot of water even though my body is covered in small holes. Who am I?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "spons"
+    ],
+    "answers_en": [
+      "sponge"
+    ]
+  },
+  {
+    "id": "daily-033",
+    "question_id": "Makin cepat kamu berlari mengejarku, makin banyak yang kamu tinggalkan di belakangmu. Apakah aku?",
+    "question_en": "The faster you run after me, the more you leave behind you. Am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter F.",
+    "answers_id": [
+      "jejak kaki"
+    ],
+    "answers_en": [
+      "footprints"
+    ]
+  },
+  {
+    "id": "daily-034",
+    "question_id": "Jika kamu membagikanku, kamu tidak lagi memilikiku secara utuh. Apakah aku?",
+    "question_en": "If you share me, you no longer own me completely. Am I?",
+    "hint_id": "Jawabannya diawali huruf R.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "rahasia"
+    ],
+    "answers_en": [
+      "secret"
+    ]
+  },
+  {
+    "id": "daily-035",
+    "question_id": "Aku naik dan bertambah setiap tahun tapi tidak pernah berkurang sedikit pun. Apakah aku?",
+    "question_en": "I increase and increase every year but never decrease one bit. Am I?",
+    "hint_id": "Jawabannya diawali huruf U.",
+    "hint_en": "The answer starts with the letter A.",
+    "answers_id": [
+      "umur"
+    ],
+    "answers_en": [
+      "age"
+    ]
+  },
+  {
+    "id": "daily-036",
+    "question_id": "Aku punya daun tapi bukan pohon, punya punggung tapi bukan manusia. Siapakah aku?",
+    "question_en": "I have leaves but not a tree, I have a back but not a person. Who am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "buku"
+    ],
+    "answers_en": [
+      "books"
+    ]
+  },
+  {
+    "id": "daily-037",
+    "question_id": "Aku punya lidah tapi tak bisa bicara, punya alas tapi tak punya kaki. Siapakah aku?",
+    "question_en": "I have a tongue but I can't speak, I have a base but I don't have legs. Who am I?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "sepatu"
+    ],
+    "answers_en": [
+      "shoes"
+    ]
+  },
+  {
+    "id": "daily-038",
+    "question_id": "Aku dilempar ke dasar laut saat dibutuhkan dan ditarik kembali saat kapal hendak pergi. Siapakah aku?",
+    "question_en": "I was thrown to the bottom of the sea when needed and pulled back when the ship was about to leave. Who am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter A.",
+    "answers_id": [
+      "jangkar"
+    ],
+    "answers_en": [
+      "anchor"
+    ]
+  },
+  {
+    "id": "daily-039",
+    "question_id": "Aku tidak punya organ tubuh, tidak bernyawa, tapi jika dayaku habis aku bisa mati. Siapakah aku?",
+    "question_en": "I have no organs, I'm lifeless, but if my power runs out I could die. Who am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "baterai"
+    ],
+    "answers_en": [
+      "battery"
+    ]
+  },
+  {
+    "id": "daily-040",
+    "question_id": "Aku bisa diisi surat atau dokumen berharga sebelum direkatkan dan dikirim. Siapakah aku?",
+    "question_en": "I can fill in letters or valuable documents before being glued and sent. Who am I?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter E.",
+    "answers_id": [
+      "amplop"
+    ],
+    "answers_en": [
+      "envelope"
+    ]
+  },
+  {
+    "id": "daily-041",
+    "question_id": "Aku bisa mengukur suhu panas dan dingin tubuh manusia. Siapakah aku?",
+    "question_en": "I can measure the hot and cold temperature of the human body. Who am I?",
+    "hint_id": "Jawabannya diawali huruf T.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "termometer"
+    ],
+    "answers_en": [
+      "thermometer"
+    ]
+  },
+  {
+    "id": "daily-042",
+    "question_id": "Aku alat petunjuk arah bermagnet yang selalu menunjuk ke arah utara dan selatan. Siapakah aku?",
+    "question_en": "I'm a magnetic direction device that always points north and south. Who am I?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "kompas"
+    ],
+    "answers_en": [
+      "compass"
+    ]
+  },
+  {
+    "id": "daily-043",
+    "question_id": "Aku berdering membangunkanmu di pagi hari agar tidak terlambat. Siapakah aku?",
+    "question_en": "I rang to wake you up in the morning so you wouldn't be late. Who am I?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter A.",
+    "answers_id": [
+      "alarm"
+    ],
+    "answers_en": [
+      "alarm"
+    ]
+  },
+  {
+    "id": "daily-044",
+    "question_id": "Aku punya roda dua dan pedal yang harus kamu gowes untuk melaju santai. Apakah aku?",
+    "question_en": "I have two wheels and pedals that you have to ride to ride at a leisurely pace. Am I?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "sepeda"
+    ],
+    "answers_en": [
+      "bicycle"
+    ]
+  },
+  {
+    "id": "daily-045",
+    "question_id": "Aku alat komunikasi pintar yang ada di genggaman tanganmu sepanjang hari. Apakah aku?",
+    "question_en": "I'm the smart communication tool that's in the palm of your hand all day long. Am I?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "smartphone"
+    ],
+    "answers_en": [
+      "smartphones"
+    ]
+  },
+  {
+    "id": "daily-046",
+    "question_id": "Aku benda bening di jendela yang membiarkan cahaya matahari masuk ke dalam ruangan. Apakah aku?",
+    "question_en": "I'm the clear thing in the window that lets sunlight into the room. Am I?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter G.",
+    "answers_id": [
+      "kaca"
+    ],
+    "answers_en": [
+      "glass"
+    ]
+  },
+  {
+    "id": "daily-047",
+    "question_id": "Aku benda bundar yang ditendang dan diperebutkan oleh 22 pemain di lapangan hijau. Apakah aku?",
+    "question_en": "I am a round object that is kicked and fought over by 22 players on the green field. Am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "bola"
+    ],
+    "answers_en": [
+      "ball"
+    ]
+  },
+  {
+    "id": "daily-048",
+    "question_id": "Aku memuat ribuan kata beserta definisinya dari A sampai Z. Apakah aku?",
+    "question_en": "I contain thousands of words and their definitions from A to Z. Am I?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter D.",
+    "answers_id": [
+      "kamus"
+    ],
+    "answers_en": [
+      "dictionary"
+    ]
+  },
+  {
+    "id": "daily-049",
+    "question_id": "Aku punya dua jarum yang berputar terus-menerus mengelilingi lingkaran angka. Apakah aku?",
+    "question_en": "I have two hands that rotate continuously around the number circle. Am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter W.",
+    "answers_id": [
+      "jam dinding"
+    ],
+    "answers_en": [
+      "wall clock"
+    ]
+  },
+  {
+    "id": "daily-050",
+    "question_id": "Aku adalah pelindung matamu dari silau terik sinar matahari tropis. Apakah aku?",
+    "question_en": "I am your eye protector from the bright rays of the tropical sun. Am I?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter G.",
+    "answers_id": [
+      "kacamata"
+    ],
+    "answers_en": [
+      "glasses"
+    ]
+  },
+  {
+    "id": "daily-051",
+    "question_id": "Semakin banyak kamu mengambil dariku, semakin besar aku jadinya. Siapakah aku?",
+    "question_en": "The more you take from me, the greater I become. Who am I?",
+    "hint_id": "Jawabannya diawali huruf L.",
+    "hint_en": "The answer starts with the letter H.",
+    "answers_id": [
+      "lubang"
+    ],
+    "answers_en": [
+      "hole"
+    ]
+  },
+  {
+    "id": "daily-052",
+    "question_id": "Aku punya leher tapi tak punya kepala, punya badan tapi tak punya kaki. Siapakah aku?",
+    "question_en": "I have a neck but no head, I have a body but no legs. Who am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "botol"
+    ],
+    "answers_en": [
+      "bottle"
+    ]
+  },
+  {
+    "id": "daily-054",
+    "question_id": "Aku selalu di depanmu tapi kamu tak pernah bisa melihatku secara langsung di masa kini. Siapakah aku?",
+    "question_en": "I'm always in front of you but you can never see me directly in the present. Who am I?",
+    "hint_id": "Jawabannya diawali huruf M.",
+    "hint_en": "The answer starts with the letter F.",
+    "answers_id": [
+      "masa depan"
+    ],
+    "answers_en": [
+      "future"
+    ]
+  },
+  {
+    "id": "daily-055",
+    "question_id": "Benda apa yang selalu basah saat sedang mengeringkan sesuatu?",
+    "question_en": "What things always get wet when you're drying something?",
+    "hint_id": "Jawabannya diawali huruf H.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "handuk"
+    ],
+    "answers_en": [
+      "towel"
+    ]
+  },
+  {
+    "id": "daily-056",
+    "question_id": "Jika kamu memilikiku, kamu ingin membagikanku. Namun jika kamu membagikanku, kamu kehilanganku. Siapakah aku?",
+    "question_en": "If you had me, you'd want to share me. But if you share me, you lose me. Who am I?",
+    "hint_id": "Jawabannya diawali huruf R.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "rahasia"
+    ],
+    "answers_en": [
+      "secret"
+    ]
+  },
+  {
+    "id": "daily-057",
+    "question_id": "Aku punya kota tapi tak punya rumah, punya gunung tapi tak punya pohon, punya laut tapi tak punya air. Siapakah aku?",
+    "question_en": "I have a city but no houses, I have mountains but no trees, I have a sea but no water. Who am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter M.",
+    "answers_id": [
+      "peta"
+    ],
+    "answers_en": [
+      "map"
+    ]
+  },
+  {
+    "id": "daily-058",
+    "question_id": "Aku bisa mengisi seluruh ruangan tanpa memakan tempat satu sentimeter pun. Siapakah aku?",
+    "question_en": "I can fill an entire room without taking up a single centimeter of space. Who am I?",
+    "hint_id": "Jawabannya diawali huruf C.",
+    "hint_en": "The answer starts with the letter L.",
+    "answers_id": [
+      "cahaya"
+    ],
+    "answers_en": [
+      "light"
+    ]
+  },
+  {
+    "id": "daily-059",
+    "question_id": "Benda apa yang jika dibeli warnanya hitam, saat dipakai warnanya merah, dan saat dibuang warnanya abu-abu?",
+    "question_en": "What object is black when you buy it, red when you wear it, and gray when you throw it away?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "arang"
+    ],
+    "answers_en": [
+      "charcoal"
+    ]
+  },
+  {
+    "id": "daily-060",
+    "question_id": "Bila disebutkan namaku, aku langsung hilang lenyap. Siapakah aku?",
+    "question_en": "When my name is mentioned, I immediately disappear. Who am I?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "keheningan"
+    ],
+    "answers_en": [
+      "silence"
+    ]
+  },
+  {
+    "id": "daily-061",
+    "question_id": "Aku punya gigi yang banyak tapi tidak pernah menggigit atau makan makanan. Siapakah aku?",
+    "question_en": "I have lots of teeth but never bite or eat food. Who am I?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "sisir"
+    ],
+    "answers_en": [
+      "comb"
+    ]
+  },
+  {
+    "id": "daily-062",
+    "question_id": "Aku bisa berlari kencang tanpa punya kaki, dan menangis tersedu-sedu tanpa punya mata. Siapakah aku?",
+    "question_en": "I can run fast without having legs, and cry bitterly without having eyes. Who am I?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "awan"
+    ],
+    "answers_en": [
+      "cloud"
+    ]
+  },
+  {
+    "id": "daily-063",
+    "question_id": "Aku punya satu mata di ujung tubuhku tapi sama sekali buta tidak bisa melihat apa-apa. Siapakah aku?",
+    "question_en": "I have one eye at the end of my body but am completely blind and can't see anything. Who am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter N.",
+    "answers_id": [
+      "jarum"
+    ],
+    "answers_en": [
+      "needle"
+    ]
+  },
+  {
+    "id": "daily-064",
+    "question_id": "Semakin kencang kamu menarikku, semakin pendek umurku jadinya. Siapakah aku?",
+    "question_en": "The tighter you pull me, the shorter my lifespan will be. Who am I?",
+    "hint_id": "Jawabannya diawali huruf R.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "rokok"
+    ],
+    "answers_en": [
+      "cigarette"
+    ]
+  },
+  {
+    "id": "daily-065",
+    "question_id": "Aku selalu naik ke atas tapi tidak pernah bisa turun kembali ke bawah. Siapakah aku?",
+    "question_en": "I always go up but can never get back down. Who am I?",
+    "hint_id": "Jawabannya diawali huruf U.",
+    "hint_en": "The answer starts with the letter A.",
+    "answers_id": [
+      "umur"
+    ],
+    "answers_en": [
+      "age"
+    ]
+  },
+  {
+    "id": "daily-066",
+    "question_id": "Benda apa yang punya jempol dan empat jari, tapi tidak punya daging atau tulang?",
+    "question_en": "What object has a thumb and four fingers, but no flesh or bones?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter G.",
+    "answers_id": [
+      "sarung tangan"
+    ],
+    "answers_en": [
+      "gloves"
+    ]
+  },
+  {
+    "id": "daily-067",
+    "question_id": "Aku bisa pecah berkeping-keping tanpa perlu dijatuhkan atau disentuh oleh tangan. Siapakah aku?",
+    "question_en": "I can break into pieces without needing to be dropped or touched by hands. Who am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "janji"
+    ],
+    "answers_en": [
+      "promise"
+    ]
+  },
+  {
+    "id": "daily-068",
+    "question_id": "Pintu apa yang didorong oleh sepuluh orang pun tidak akan pernah terbuka?",
+    "question_en": "What door that even ten people push against will never open?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "pintu geser"
+    ],
+    "answers_en": [
+      "sliding door"
+    ]
+  },
+  {
+    "id": "daily-069",
+    "question_id": "Aku mengikuti langkahmu ke mana pun kamu pergi di siang hari, tapi lenyap seketika dalam gelap gulita. Siapakah aku?",
+    "question_en": "I followed your steps wherever you went during the day, but disappeared instantly in the pitch darkness. Who am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "bayangan"
+    ],
+    "answers_en": [
+      "shadow"
+    ]
+  },
+  {
+    "id": "daily-070",
+    "question_id": "Benda apa yang punya kepala dan ekor, tapi tidak punya badan sama sekali?",
+    "question_en": "What object has a head and a tail, but no body at all?",
+    "hint_id": "Jawabannya diawali huruf U.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "uang koin"
+    ],
+    "answers_en": [
+      "coins"
+    ]
+  },
+  {
+    "id": "daily-071",
+    "question_id": "Benda apa yang harus dipukul berkali-kali di kepalanya agar bisa bekerja menancap erat?",
+    "question_en": "What object must be hit repeatedly on the head to get it to stick firmly?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "paku"
+    ],
+    "answers_en": [
+      "spike"
+    ]
+  },
+  {
+    "id": "daily-072",
+    "question_id": "Jika ada 5 burung di pohon, lalu ditembak 1 ekor oleh pemburu, berapa burung yang tersisa di pohon?",
+    "question_en": "If there are 5 birds in a tree, and 1 bird is shot by a hunter, how many birds are left in the tree?",
+    "hint_id": "Jawabannya diawali huruf N.",
+    "hint_en": "The answer starts with the letter Z.",
+    "answers_id": [
+      "nol"
+    ],
+    "answers_en": [
+      "zero"
+    ]
+  },
+  {
+    "id": "daily-073",
+    "question_id": "Benda apa yang jika diiris dan dipotong bagian tengahnya, justru yang mengiris yang meneteskan air mata?",
+    "question_en": "What object if it is sliced ​​and cut in the middle, is the slice that sheds tears?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "bawang merah"
+    ],
+    "answers_en": [
+      "shallots"
+    ]
+  },
+  {
+    "id": "daily-074",
+    "question_id": "Aku punya jarum yang selalu berputar tapi tak pernah menjahit pakaian satu lembar pun. Siapakah aku?",
+    "question_en": "I have a needle that keeps spinning but never sews a single piece of clothing. Who am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter W.",
+    "answers_id": [
+      "jam dinding"
+    ],
+    "answers_en": [
+      "wall clock"
+    ]
+  },
+  {
+    "id": "daily-075",
+    "question_id": "Benda apa yang kalau dibalik posisinya akan berkurang nilainya tepat sebesar 3 angka?",
+    "question_en": "What object, if reversed, will decrease in value by exactly 3 points?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter F.",
+    "answers_id": [
+      "angka 9"
+    ],
+    "answers_en": [
+      "figure 9"
+    ]
+  },
+  {
+    "id": "daily-076",
+    "question_id": "Aku tidak punya lidah tapi bisa menjawab semua panggilan bicaramu dalam sekejap. Siapakah aku?",
+    "question_en": "I have no tongue but can answer all your speaking calls in an instant. Who am I?",
+    "hint_id": "Jawabannya diawali huruf G.",
+    "hint_en": "The answer starts with the letter E.",
+    "answers_id": [
+      "gema"
+    ],
+    "answers_en": [
+      "echo"
+    ]
+  },
+  {
+    "id": "daily-077",
+    "question_id": "Benda apa yang kalau kamu buang ke sungai akan semakin ringan membumbung ke atas?",
+    "question_en": "What object, if you throw it into a river, will rise more easily?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter A.",
+    "answers_id": [
+      "jangkar"
+    ],
+    "answers_en": [
+      "anchor"
+    ]
+  },
+  {
+    "id": "daily-078",
+    "question_id": "Benda apa yang hanya bisa dipakai dengan baik setelah kamu memecahkan cangkangnya?",
+    "question_en": "What item can only be used well after you break the shell?",
+    "hint_id": "Jawabannya diawali huruf T.",
+    "hint_en": "The answer starts with the letter E.",
+    "answers_id": [
+      "telur"
+    ],
+    "answers_en": [
+      "eggs"
+    ]
+  },
+  {
+    "id": "daily-079",
+    "question_id": "Rumah apa yang paling dihindari oleh semua orang kaya maupun miskin di dunia?",
+    "question_en": "What house is most avoided by all rich and poor people in the world?",
+    "hint_id": "Jawabannya diawali huruf R.",
+    "hint_en": "The answer starts with the letter H.",
+    "answers_id": [
+      "rumah sakit"
+    ],
+    "answers_en": [
+      "hospital"
+    ]
+  },
+  {
+    "id": "daily-080",
+    "question_id": "Hewan apa yang paling banyak membawa buku ke mana-mana?",
+    "question_en": "Which animal carries the most books everywhere?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "kutu buku"
+    ],
+    "answers_en": [
+      "bookworm"
+    ]
+  },
+  {
+    "id": "daily-081",
+    "question_id": "Aku bisa berjalan mengelilingi dunia tanpa pernah meninggalkan sudut kecil di amplop surat. Siapakah aku?",
+    "question_en": "I can walk around the world without ever leaving a small corner of a mailing envelope. Who am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "prangko"
+    ],
+    "answers_en": [
+      "stamps"
+    ]
+  },
+  {
+    "id": "daily-082",
+    "question_id": "Benda apa yang bisa menyanyikan lagu merdu tapi tidak memiliki mulut dan pita suara?",
+    "question_en": "What thing can sing a sweet song but has no mouth or vocal cords?",
+    "hint_id": "Jawabannya diawali huruf R.",
+    "hint_en": "The answer starts with the letter R.",
+    "answers_id": [
+      "radio"
+    ],
+    "answers_en": [
+      "radio"
+    ]
+  },
+  {
+    "id": "daily-083",
+    "question_id": "Aku punya lubang di bagian atas, lubang di bagian bawah, lubang di sisi kiri dan kanan, tapi tetap bisa menampung air. Siapakah aku?",
+    "question_en": "I have holes at the top, holes at the bottom, holes on the left and right sides, but it can still hold water. Who am I?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "spons"
+    ],
+    "answers_en": [
+      "sponge"
+    ]
+  },
+  {
+    "id": "daily-084",
+    "question_id": "Benda apa yang paling rajin mengantar anak sekolah di pagi hari tapi tidak pernah masuk ke dalam kelas?",
+    "question_en": "What object most diligently takes children to school in the morning but never goes to class?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "sepatu"
+    ],
+    "answers_en": [
+      "shoes"
+    ]
+  },
+  {
+    "id": "daily-085",
+    "question_id": "Kapal apa yang memiliki ban roda dan melaju di jalan raya kota?",
+    "question_en": "What vessel is designed to excavate sediment from the bottom of rivers or harbors?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter D.",
+    "answers_id": [
+      "kapal keruk"
+    ],
+    "answers_en": [
+      "dredger"
+    ]
+  },
+  {
+    "id": "daily-086",
+    "question_id": "Gajah naik becak yang kelihatan apanya?",
+    "question_en": "What does an elephant riding a rickshaw look like?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter L.",
+    "answers_id": [
+      "kelihatan bohongnya"
+    ],
+    "answers_en": [
+      "looks like a lie"
+    ]
+  },
+  {
+    "id": "daily-087",
+    "question_id": "Benda apa yang selalu diinjak-injak setiap hari oleh ratusan orang tapi tidak pernah mengeluh sakit?",
+    "question_en": "What object is trampled on every day by hundreds of people but never complains of pain?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter D.",
+    "answers_id": [
+      "keset"
+    ],
+    "answers_en": [
+      "doormat"
+    ]
+  },
+  {
+    "id": "daily-088",
+    "question_id": "Benda apa yang ditarik talinya justru malah menutup pintu?",
+    "question_en": "What object is pulled by the string that actually closes the door?",
+    "hint_id": "Jawabannya diawali huruf R.",
+    "hint_en": "The answer starts with the letter Z.",
+    "answers_id": [
+      "ritsleting"
+    ],
+    "answers_en": [
+      "zipper"
+    ]
+  },
+  {
+    "id": "daily-089",
+    "question_id": "Bila kamu memotongnya menjadi dua, hasilnya justru menjadi lebih panjang. Benda apakah itu?",
+    "question_en": "If you cut it in half, it actually ends up being longer. What is that thing?",
+    "hint_id": "Jawabannya diawali huruf T.",
+    "hint_en": "The answer starts with the letter R.",
+    "answers_id": [
+      "tali"
+    ],
+    "answers_en": [
+      "rope"
+    ]
+  },
+  {
+    "id": "daily-090",
+    "question_id": "Pohon apa yang paling ditakuti oleh orang-orang saat melintas di malam Jumat?",
+    "question_en": "What tree are people most afraid of when passing by on a Friday night?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter H.",
+    "answers_id": [
+      "pohon angker"
+    ],
+    "answers_en": [
+      "haunted tree"
+    ]
+  },
+  {
+    "id": "daily-091",
+    "question_id": "Kucing apa yang warnanya hitam putih dan bisa memainkan bola bambu di hutan Tiongkok?",
+    "question_en": "What cat is black and white and can play with bamboo balls in the forests of China?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "panda"
+    ],
+    "answers_en": [
+      "pandas"
+    ]
+  },
+  {
+    "id": "daily-092",
+    "question_id": "Benda apa yang dimasukkan miring, tapi saat keluar tegak lurus?",
+    "question_en": "What object is inserted at an angle, but comes out straight?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "kancing baju"
+    ],
+    "answers_en": [
+      "shirt buttons"
+    ]
+  },
+  {
+    "id": "daily-093",
+    "question_id": "Kue apa yang tidak boleh dimakan dan membuat orang terluka parah jika terkena?",
+    "question_en": "What cake should not be eaten and will seriously injure people if it comes into contact with it?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "kue klepon beracun"
+    ],
+    "answers_en": [
+      "poisonous klepon cake"
+    ]
+  },
+  {
+    "id": "daily-094",
+    "question_id": "Benda apa yang bisa berputar ratusan kali setiap menit tanpa pernah merasa pusing mual?",
+    "question_en": "What object can spin hundreds of times every minute without ever feeling dizzy and nauseous?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter F.",
+    "answers_id": [
+      "kipas angin"
+    ],
+    "answers_en": [
+      "fan"
+    ]
+  },
+  {
+    "id": "daily-095",
+    "question_id": "Apa persamaan tukang sate keliling dengan tukang soto gerobak?",
+    "question_en": "What do mobile satay sellers have in common with soto cart sellers?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "sama-sama jualan makanan"
+    ],
+    "answers_en": [
+      "both sell food"
+    ]
+  },
+  {
+    "id": "daily-096",
+    "question_id": "Ban apa yang tidak bisa dipompa dengan angin kompresor?",
+    "question_en": "What place has the word \"air\" in its Indonesian name, but is not a tire you can inflate?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter A.",
+    "answers_id": [
+      "bandara"
+    ],
+    "answers_en": [
+      "airport"
+    ]
+  },
+  {
+    "id": "daily-097",
+    "question_id": "Benda apa yang jika dipegang terasa dingin, tapi jika dibakar api langsung mencair hilang?",
+    "question_en": "What object feels cold when you hold it, but when it is burned the fire immediately disappears?",
+    "hint_id": "Jawabannya diawali huruf E.",
+    "hint_en": "The answer starts with the letter I.",
+    "answers_id": [
+      "es batu"
+    ],
+    "answers_en": [
+      "ice cube"
+    ]
+  },
+  {
+    "id": "daily-098",
+    "question_id": "Kota apa yang paling sering disayangi dan dicintai oleh banyak orang di Indonesia?",
+    "question_en": "Which Indonesian city is famous for its signature Padang cuisine?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "kota padang"
+    ],
+    "answers_en": [
+      "padang"
+    ]
+  },
+  {
+    "id": "daily-099",
+    "question_id": "Mata apa yang ukurannya sebesar rumah dan memancarkan sinar hangat ke seluruh dunia?",
+    "question_en": "What eyes are the size of a house and radiate warm light all over the world?",
+    "hint_id": "Jawabannya diawali huruf M.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "matahari"
+    ],
+    "answers_en": [
+      "sun"
+    ]
+  },
+  {
+    "id": "daily-100",
+    "question_id": "Gigi apa yang tidak ada di dalam mulut manusia maupun hewan?",
+    "question_en": "What teeth are not present in the mouths of humans and animals?",
+    "hint_id": "Jawabannya diawali huruf G.",
+    "hint_en": "The answer starts with the letter G.",
+    "answers_id": [
+      "gigi roda"
+    ],
+    "answers_en": [
+      "gear"
+    ]
+  },
+  {
+    "id": "daily-101",
+    "question_id": "Benda apa yang memiliki ratusan bilah daun tapi tidak memiliki batang atau akar satu pun?",
+    "question_en": "What object has hundreds of leaves but not a single stem or root?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "buku"
+    ],
+    "answers_en": [
+      "book"
+    ]
+  },
+  {
+    "id": "daily-102",
+    "question_id": "Minyak apa yang paling disukai oleh semua anak muda di malam hari?",
+    "question_en": "What do young people enjoy watching at night when their favorite band is playing?",
+    "hint_id": "Jawabannya diawali huruf M.",
+    "hint_en": "The answer starts with the letter W.",
+    "answers_id": [
+      "menyaksikan konser musik"
+    ],
+    "answers_en": [
+      "watching a music concert"
+    ]
+  },
+  {
+    "id": "daily-103",
+    "question_id": "Benda apa yang punya lidah tapi tidak bisa mengecap rasa asin, manis, atau pahit?",
+    "question_en": "What object has a tongue but cannot taste salty, sweet, or bitter?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "sepatu"
+    ],
+    "answers_en": [
+      "shoes"
+    ]
+  },
+  {
+    "id": "daily-104",
+    "question_id": "Daun apa yang tidak pernah gugur rontok ke tanah saat ditiup angin badai?",
+    "question_en": "What body part hangs on both sides of your head but is not a leaf?",
+    "hint_id": "Jawabannya diawali huruf D.",
+    "hint_en": "The answer starts with the letter E.",
+    "answers_id": [
+      "daun telinga"
+    ],
+    "answers_en": [
+      "earlobes"
+    ]
+  },
+  {
+    "id": "daily-105",
+    "question_id": "Kaki apa yang tidak bisa dipakai untuk melangkah berjalan ke mana pun?",
+    "question_en": "What foot can't be used to walk anywhere?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "kaki meja"
+    ],
+    "answers_en": [
+      "table legs"
+    ]
+  },
+  {
+    "id": "daily-106",
+    "question_id": "Aku punya mata tapi tak bisa melihat, punya kulit tapi tak punya daging. Apakah aku?",
+    "question_en": "I have eyes but cannot see, have skin but no flesh. Am I?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "kentang"
+    ],
+    "answers_en": [
+      "potatoes"
+    ]
+  },
+  {
+    "id": "daily-108",
+    "question_id": "Aku punya leher tapi tak punya kepala, dan memakai topi tapi tak punya rambut. Apakah aku?",
+    "question_en": "I have a neck but no head, and wear a hat but no hair. Am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "botol"
+    ],
+    "answers_en": [
+      "bottle"
+    ]
+  },
+  {
+    "id": "daily-110",
+    "question_id": "Aku bisa pecah tanpa disentuh, dan bisa hilang saat kamu menyebut namaku. Apakah aku?",
+    "question_en": "I can break without being touched, and can disappear when you say my name. Am I?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "keheningan"
+    ],
+    "answers_en": [
+      "silence"
+    ]
+  },
+  {
+    "id": "daily-111",
+    "question_id": "Aku bisa terbang tanpa sayap, menangis tanpa mata, dan berlari tanpa kaki. Apakah aku?",
+    "question_en": "I can fly without wings, cry without eyes, and run without legs. Am I?",
+    "hint_id": "Jawabannya diawali huruf A.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "awan"
+    ],
+    "answers_en": [
+      "cloud"
+    ]
+  },
+  {
+    "id": "daily-112",
+    "question_id": "Aku punya gigi banyak tapi tidak bisa menggigit, tugasku merapikan sesuatu. Apakah aku?",
+    "question_en": "I have lots of teeth but I can't bite, my job is to tidy things up. Am I?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "sisir"
+    ],
+    "answers_en": [
+      "comb"
+    ]
+  },
+  {
+    "id": "daily-114",
+    "question_id": "Aku selalu mengikutimu ke mana pun kamu pergi saat siang, tetapi hilang saat malam gelap gulita. Apakah aku?",
+    "question_en": "I always follow you wherever you go during the day, but disappear when it's pitch black at night. Am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "bayangan"
+    ],
+    "answers_en": [
+      "shadow"
+    ]
+  },
+  {
+    "id": "daily-116",
+    "question_id": "Aku punya punggung dan kaki, tetapi tidak bisa berjalan. Apakah aku?",
+    "question_en": "I have a back and legs, but I can't walk. Am I?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "kursi"
+    ],
+    "answers_en": [
+      "chair"
+    ]
+  },
+  {
+    "id": "daily-117",
+    "question_id": "Aku naik saat hujan turun, dan turun saat hujan reda. Apakah aku?",
+    "question_en": "I go up when it rains, and go down when it stops. Am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter U.",
+    "answers_id": [
+      "payung"
+    ],
+    "answers_en": [
+      "umbrella"
+    ]
+  },
+  {
+    "id": "daily-118",
+    "question_id": "Aku punya kunci banyak tapi tak bisa membuka pintu satu pun. Apakah aku?",
+    "question_en": "I have lots of keys but can't open any of the doors. Am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "piano"
+    ],
+    "answers_en": [
+      "piano"
+    ]
+  },
+  {
+    "id": "daily-119",
+    "question_id": "Apa yang bisa dipegang dengan tangan kiri tapi tidak pernah bisa dipegang dengan tangan kanan?",
+    "question_en": "What can be held with the left hand but never with the right?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter R.",
+    "answers_id": [
+      "siku kanan"
+    ],
+    "answers_en": [
+      "right elbow"
+    ]
+  },
+  {
+    "id": "daily-120",
+    "question_id": "Aku punya jarum tapi tidak bisa menjahit, punya muka tapi tidak punya hidung. Apakah aku?",
+    "question_en": "I have a needle but can't sew, I have a face but no nose. Am I?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "jam"
+    ],
+    "answers_en": [
+      "clock"
+    ]
+  },
+  {
+    "id": "daily-121",
+    "question_id": "Apa yang bertambah basah jika air mengeringkannya?",
+    "question_en": "What gets wetter if water dries it out?",
+    "hint_id": "Jawabannya diawali huruf H.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "handuk"
+    ],
+    "answers_en": [
+      "towel"
+    ]
+  },
+  {
+    "id": "daily-122",
+    "question_id": "Apa yang semakin ditarik malah semakin pendek?",
+    "question_en": "Is it that the more you pull it, the shorter it gets?",
+    "hint_id": "Jawabannya diawali huruf R.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "rokok"
+    ],
+    "answers_en": [
+      "cigarette"
+    ]
+  },
+  {
+    "id": "daily-123",
+    "question_id": "Aku punya kota tanpa rumah, punya hutan tanpa pohon, dan punya sungai tanpa air. Apakah aku?",
+    "question_en": "I have a city without houses, a forest without trees, and a river without water. Am I?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter M.",
+    "answers_id": [
+      "peta"
+    ],
+    "answers_en": [
+      "map"
+    ]
+  },
+  {
+    "id": "daily-125",
+    "question_id": "Benda apa yang selalu datang tapi tak pernah tiba hari ini?",
+    "question_en": "What thing always comes but never arrives today?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "besok"
+    ],
+    "answers_en": [
+      "tomorrow"
+    ]
+  },
+  {
+    "id": "daily-126",
+    "question_id": "Pintu apa yang tidak bisa dimasuki oleh seratus orang tetapi bisa didorong oleh satu jari saja?",
+    "question_en": "What door cannot be entered by a hundred people but can be pushed open by just one finger?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter E.",
+    "answers_id": [
+      "pintu keluar"
+    ],
+    "answers_en": [
+      "exit"
+    ]
+  },
+  {
+    "id": "daily-127",
+    "question_id": "Apa yang berjalan dengan empat kaki di pagi hari, dua kaki di siang hari, dan tiga kaki di sore hari?",
+    "question_en": "What walks on four legs in the morning, two legs in the afternoon, and three legs in the evening?",
+    "hint_id": "Jawabannya diawali huruf M.",
+    "hint_en": "The answer starts with the letter H.",
+    "answers_id": [
+      "manusia"
+    ],
+    "answers_en": [
+      "human"
+    ]
+  },
+  {
+    "id": "daily-129",
+    "question_id": "Jika kamu memotongku, aku tidak akan berdarah, tetapi yang memotongku justru yang akan menangis. Apakah aku?",
+    "question_en": "If you cut me, I won't bleed, but the one who cuts me will cry. Am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter O.",
+    "answers_id": [
+      "bawang"
+    ],
+    "answers_en": [
+      "onions"
+    ]
+  },
+  {
+    "id": "daily-130",
+    "question_id": "Apa yang memiliki ibu jari dan empat jari tetapi bukan bagian dari makhluk hidup?",
+    "question_en": "What has a thumb and four fingers but is not part of a living creature?",
+    "hint_id": "Jawabannya diawali huruf S.",
+    "hint_en": "The answer starts with the letter G.",
+    "answers_id": [
+      "sarung tangan"
+    ],
+    "answers_en": [
+      "gloves"
+    ]
+  },
+  {
+    "id": "daily-131",
+    "question_id": "Hewan apa yang bersaudara tapi bersaudara?",
+    "question_en": "Which animals are brothers but sisters?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter F.",
+    "answers_id": [
+      "katak beradik"
+    ],
+    "answers_en": [
+      "frog brothers"
+    ]
+  },
+  {
+    "id": "daily-132",
+    "question_id": "Aku memiliki ratusan halaman tetapi tidak bisa membaca satu huruf pun. Apakah aku?",
+    "question_en": "I have hundreds of pages but can't read a single letter. Am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "buku"
+    ],
+    "answers_en": [
+      "books"
+    ]
+  },
+  {
+    "id": "daily-133",
+    "question_id": "Semakin kencang kamu meniupku, semakin cepat aku melayang dan meletus. Apakah aku?",
+    "question_en": "The harder you blow me, the faster I float and pop. Am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "balon"
+    ],
+    "answers_en": [
+      "balloon"
+    ]
+  },
+  {
+    "id": "daily-134",
+    "question_id": "Apa yang jatuh tapi tidak pernah terluka, dan naik tapi tidak pernah berjalan?",
+    "question_en": "What falls but never hurts, and rises but never walks?",
+    "hint_id": "Jawabannya diawali huruf H.",
+    "hint_en": "The answer starts with the letter R.",
+    "answers_id": [
+      "hujan"
+    ],
+    "answers_en": [
+      "rain"
+    ]
+  },
+  {
+    "id": "daily-135",
+    "question_id": "Ban apa yang paling basah di dunia?",
+    "question_en": "What is the wettest tire in the world?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter F.",
+    "answers_id": [
+      "banjir"
+    ],
+    "answers_en": [
+      "flood"
+    ]
+  },
+  {
+    "id": "daily-137",
+    "question_id": "Apa yang ada di ujung pelangi?",
+    "question_en": "What's at the end of the rainbow?",
+    "hint_id": "Jawabannya diawali huruf H.",
+    "hint_en": "The answer starts with the letter L.",
+    "answers_id": [
+      "huruf i"
+    ],
+    "answers_en": [
+      "letter i"
+    ]
+  },
+  {
+    "id": "daily-138",
+    "question_id": "Rumah apa yang paling dingin di dunia?",
+    "question_en": "What is the coldest house in the world?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter R.",
+    "answers_id": [
+      "kulkas"
+    ],
+    "answers_en": [
+      "refrigerator"
+    ]
+  },
+  {
+    "id": "daily-139",
+    "question_id": "Bisa dibuka tapi tidak bisa ditutup kembali setelah digunakan. Apakah aku?",
+    "question_en": "Can be opened but cannot be closed again after use. Am I?",
+    "hint_id": "Jawabannya diawali huruf T.",
+    "hint_en": "The answer starts with the letter E.",
+    "answers_id": [
+      "telur"
+    ],
+    "answers_en": [
+      "eggs"
+    ]
+  },
+  {
+    "id": "daily-140",
+    "question_id": "Pohon apa yang paling ditakuti orang karena bikin pusing?",
+    "question_en": "What tree are people most afraid of because it makes them dizzy?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "pohon taruhan"
+    ],
+    "answers_en": [
+      "betting tree"
+    ]
+  },
+  {
+    "id": "daily-141",
+    "question_id": "Jika diucapkan sekali jaraknya jauh, tapi jika diucapkan dua kali jaraknya dekat. Apakah itu?",
+    "question_en": "If you say it once, the distance is far, but if you say it twice, it's close. What's that?",
+    "hint_id": "Jawabannya diawali huruf L.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "langit"
+    ],
+    "answers_en": [
+      "sky"
+    ]
+  },
+  {
+    "id": "daily-143",
+    "question_id": "Apa yang selalu berada di depan matamu tetapi kamu tidak pernah bisa melihatnya langsung?",
+    "question_en": "What is always in front of your eyes but you can never see it directly?",
+    "hint_id": "Jawabannya diawali huruf M.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "masa depan"
+    ],
+    "answers_en": [
+      "the future",
+      "future"
+    ]
+  },
+  {
+    "id": "daily-144",
+    "question_id": "Makin diisi makin ringan. Apakah aku?",
+    "question_en": "The more it is filled, the lighter it is. Am I?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter G.",
+    "answers_id": [
+      "balon gas"
+    ],
+    "answers_en": [
+      "gas balloon"
+    ]
+  },
+  {
+    "id": "daily-145",
+    "question_id": "Punya ekor tidak punya kepala, punya sayap tidak punya bulu. Apakah itu?",
+    "question_en": "Has a tail, no head, has wings, no feathers. What's that?",
+    "hint_id": "Jawabannya diawali huruf L.",
+    "hint_en": "The answer starts with the letter K.",
+    "answers_id": [
+      "layang-layang"
+    ],
+    "answers_en": [
+      "kite"
+    ]
+  },
+  {
+    "id": "daily-146",
+    "question_id": "Selalu melihat ke atas saat kamu berjalan turun, dan melihat ke bawah saat kamu berjalan naik. Apakah itu?",
+    "question_en": "Always look up when you walk down, and look down when you walk up. What's that?",
+    "hint_id": "Jawabannya diawali huruf T.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "tangga"
+    ],
+    "answers_en": [
+      "stairs"
+    ]
+  },
+  {
+    "id": "daily-147",
+    "question_id": "Siapakah yang selalu memakai topi seragam bahkan saat tidur?",
+    "question_en": "Who always wears a uniform hat even when sleeping?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "paku"
+    ],
+    "answers_en": [
+      "spike"
+    ]
+  },
+  {
+    "id": "daily-148",
+    "question_id": "Kue apa yang paling menyebalkan dan bikin emosi?",
+    "question_en": "What cake is the most annoying and makes you emotional?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter I.",
+    "answers_id": [
+      "kuecewakan"
+    ],
+    "answers_en": [
+      "i'm disappointed"
+    ]
+  },
+  {
+    "id": "daily-149",
+    "question_id": "Hewan apa yang paling banyak memiliki angka di tubuhnya?",
+    "question_en": "Which animal has the most numbers on its body?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter M.",
+    "answers_id": [
+      "kaki seribu"
+    ],
+    "answers_en": [
+      "millipedes"
+    ]
+  },
+  {
+    "id": "daily-150",
+    "question_id": "Kera apa yang bisa membuat kamu terluka dan masuk rumah sakit?",
+    "question_en": "What monkey could make you hurt and end up in the hospital?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "keracunan"
+    ],
+    "answers_en": [
+      "poisoning"
+    ]
+  },
+  {
+    "id": "daily-151",
+    "question_id": "Gajah apa yang belalainya sangat pendek?",
+    "question_en": "Which elephant has a very short trunk?",
+    "hint_id": "Jawabannya diawali huruf G.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "gajah pesek"
+    ],
+    "answers_en": [
+      "pug elephant"
+    ]
+  },
+  {
+    "id": "daily-152",
+    "question_id": "Apa perbedaan antara apel dan semangka?",
+    "question_en": "What is the difference between an apple and a watermelon?",
+    "hint_id": "Jawabannya diawali huruf H.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "harganya"
+    ],
+    "answers_en": [
+      "the price",
+      "price"
+    ]
+  },
+  {
+    "id": "daily-153",
+    "question_id": "Bisa masuk tapi tidak bisa keluar tanpa bantuan kunci. Apakah itu?",
+    "question_en": "Can get in but can't get out without the help of a key. What's that?",
+    "hint_id": "Jawabannya diawali huruf P.",
+    "hint_en": "The answer starts with the letter P.",
+    "answers_id": [
+      "penjara"
+    ],
+    "answers_en": [
+      "prison"
+    ]
+  },
+  {
+    "id": "daily-154",
+    "question_id": "Kipas apa yang tidak mengeluarkan angin sama sekali?",
+    "question_en": "What fan produces no air at all?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "kipas sate"
+    ],
+    "answers_en": [
+      "satay fan"
+    ]
+  },
+  {
+    "id": "daily-155",
+    "question_id": "Batu apa yang paling sering dicari orang saat gelap?",
+    "question_en": "What stone do people most often look for after dark?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter B.",
+    "answers_id": [
+      "batu baterai"
+    ],
+    "answers_en": [
+      "battery stone"
+    ]
+  },
+  {
+    "id": "daily-157",
+    "question_id": "Lemari apa yang bisa dimasukkan ke dalam kantong celana?",
+    "question_en": "What wardrobe items can be put in a trouser pocket?",
+    "hint_id": "Jawabannya diawali huruf L.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "lemaribuan"
+    ],
+    "answers_en": [
+      "cabinets of thousands"
+    ]
+  },
+  {
+    "id": "daily-158",
+    "question_id": "Bulan apa yang paling ditunggu oleh karyawan di seluruh dunia?",
+    "question_en": "What month do employees around the world look forward to the most?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter M.",
+    "answers_id": [
+      "bulanan"
+    ],
+    "answers_en": [
+      "monthly"
+    ]
+  },
+  {
+    "id": "daily-159",
+    "question_id": "Telor apa yang rasanya paling ditakuti orang saat ujian?",
+    "question_en": "What kind of speech impediment are people most afraid of during exams?",
+    "hint_id": "Jawabannya diawali huruf T.",
+    "hint_en": "The answer starts with the letter E.",
+    "answers_id": [
+      "telortidur"
+    ],
+    "answers_en": [
+      "eggssleep"
+    ]
+  },
+  {
+    "id": "daily-160",
+    "question_id": "Apa yang milikmu sendiri tetapi paling sering digunakan oleh orang lain?",
+    "question_en": "What is your own but most frequently used by others?",
+    "hint_id": "Jawabannya diawali huruf N.",
+    "hint_en": "The answer starts with the letter N.",
+    "answers_id": [
+      "nama"
+    ],
+    "answers_en": [
+      "name"
+    ]
+  },
+  {
+    "id": "daily-161",
+    "question_id": "Kendaraan apa yang tidak bisa mundur selamanya?",
+    "question_en": "What vehicle cannot reverse forever?",
+    "hint_id": "Jawabannya diawali huruf W.",
+    "hint_en": "The answer starts with the letter T.",
+    "answers_id": [
+      "waktu"
+    ],
+    "answers_en": [
+      "time"
+    ]
+  },
+  {
+    "id": "daily-162",
+    "question_id": "Mata apa yang bisa memotong kayu balok?",
+    "question_en": "What blade can cut a block of wood?",
+    "hint_id": "Jawabannya diawali huruf M.",
+    "hint_en": "The answer starts with the letter S.",
+    "answers_id": [
+      "mata gergaji"
+    ],
+    "answers_en": [
+      "saw blade"
+    ]
+  },
+  {
+    "id": "daily-163",
+    "question_id": "Bel apa yang suaranya tidak pernah terdengar sama sekali?",
+    "question_en": "What is the bell whose sound is never heard at all?",
+    "hint_id": "Jawabannya diawali huruf B.",
+    "hint_en": "The answer starts with the letter N.",
+    "answers_id": [
+      "belum bunyi"
+    ],
+    "answers_en": [
+      "no sound yet"
+    ]
+  },
+  {
+    "id": "daily-164",
+    "question_id": "Jam apa yang bisa dimakan dan rasanya manis gurih?",
+    "question_en": "What time can it be eaten and does it taste sweet and savory?",
+    "hint_id": "Jawabannya diawali huruf J.",
+    "hint_en": "The answer starts with the letter G.",
+    "answers_id": [
+      "jambu"
+    ],
+    "answers_en": [
+      "guava"
+    ]
+  },
+  {
+    "id": "daily-165",
+    "question_id": "Kunci apa yang bisa bernyanyi merdu di atas panggung?",
+    "question_en": "What key can sing sweetly on stage?",
+    "hint_id": "Jawabannya diawali huruf K.",
+    "hint_en": "The answer starts with the letter C.",
+    "answers_id": [
+      "kunci nada"
+    ],
+    "answers_en": [
+      "chord"
+    ]
+  },
+  {
+    "id": "extra-001",
+    "question_id": "Apa yang bisa kamu tangkap, tetapi tidak bisa kamu lempar?",
+    "question_en": "What can you catch but not throw?",
+    "hint_id": "Biasanya membuatmu bersin.",
+    "hint_en": "It can make you sneeze.",
+    "answers_id": [
+      "pilek",
+      "selesma"
+    ],
+    "answers_en": [
+      "cold"
+    ]
+  },
+  {
+    "id": "extra-002",
+    "question_id": "Apa milikmu, tetapi lebih sering dipakai orang lain?",
+    "question_en": "What belongs to you but is used more often by other people?",
+    "hint_id": "Orang mengucapkannya saat memanggilmu.",
+    "hint_en": "People say it when they call you.",
+    "answers_id": [
+      "nama"
+    ],
+    "answers_en": [
+      "name"
+    ]
+  },
+  {
+    "id": "extra-003",
+    "question_id": "Aku bisa menirukan suaramu, tetapi tidak punya mulut. Apakah aku?",
+    "question_en": "I can repeat your voice but have no mouth. What am I?",
+    "hint_id": "Kamu sering mendengarkanku di tempat luas atau bergunung.",
+    "hint_en": "You may hear me in a large or mountainous place.",
+    "answers_id": [
+      "gema"
+    ],
+    "answers_en": [
+      "echo"
+    ]
+  },
+  {
+    "id": "extra-004",
+    "question_id": "Apa yang punya daya, bisa habis, tetapi tidak pernah makan?",
+    "question_en": "What has power, can run out, but never eats?",
+    "hint_id": "Benda kecil ini memberi tenaga pada banyak perangkat.",
+    "hint_en": "This small object powers many devices.",
+    "answers_id": [
+      "baterai"
+    ],
+    "answers_en": [
+      "battery"
+    ]
+  },
+  {
+    "id": "extra-005",
+    "question_id": "Aku punya 13 hati, tetapi tidak punya organ. Apakah aku?",
+    "question_en": "I have 13 hearts but no organs. What am I?",
+    "hint_id": "Salah satu jenis kartuku adalah hati.",
+    "hint_en": "One of my suits is hearts.",
+    "answers_id": [
+      "satu set kartu remi",
+      "kartu remi"
+    ],
+    "answers_en": [
+      "deck of cards",
+      "playing cards"
+    ]
+  },
+  {
+    "id": "extra-006",
+    "question_id": "Apa yang bisa dibuat, diceritakan, dimainkan, dan kadang dipecahkan?",
+    "question_en": "What can be made, told, played, and sometimes cracked?",
+    "hint_id": "Biasanya membuat orang tertawa.",
+    "hint_en": "It usually makes people laugh.",
+    "answers_id": [
+      "lelucon",
+      "lawakan"
+    ],
+    "answers_en": [
+      "joke"
+    ]
+  },
+  {
+    "id": "extra-007",
+    "question_id": "Jika dua adalah pasangan dan tiga adalah kerumunan, berapakah empat dan lima?",
+    "question_en": "If two is company and three is a crowd, what are four and five?",
+    "hint_id": "Jumlahkan kedua angka itu.",
+    "hint_en": "Add the two numbers together.",
+    "answers_id": [
+      "sembilan"
+    ],
+    "answers_en": [
+      "nine",
+      "9"
+    ]
+  },
+  {
+    "id": "extra-008",
+    "question_id": "Aku melewati kota dan desa, tetapi tidak pernah bergerak. Apakah aku?",
+    "question_en": "I pass through towns and villages but never move. What am I?",
+    "hint_id": "Kendaraan bergerak di atasku.",
+    "hint_en": "Vehicles travel on me.",
+    "answers_id": [
+      "jalan"
+    ],
+    "answers_en": [
+      "road"
+    ]
+  },
+  {
+    "id": "extra-009",
+    "question_id": "Apa yang hitam putih dan dibaca orang di seluruh dunia?",
+    "question_en": "What is black and white and read all over?",
+    "hint_id": "Kamu bisa membacanya untuk mengetahui berita.",
+    "hint_en": "You can read it to learn the news.",
+    "answers_id": [
+      "koran",
+      "surat kabar"
+    ],
+    "answers_en": [
+      "newspaper",
+      "paper"
+    ]
+  },
+  {
+    "id": "extra-010",
+    "question_id": "Aku punya hati, tetapi bukan manusia atau hewan. Apakah aku?",
+    "question_en": "I have a heart but am neither a person nor an animal. What am I?",
+    "hint_id": "Sayuran ini memiliki bagian yang disebut hati.",
+    "hint_en": "This vegetable has a part called its heart.",
+    "answers_id": [
+      "artichoke",
+      "jantung artichoke"
+    ],
+    "answers_en": [
+      "artichoke"
+    ]
+  },
+  {
+    "id": "extra-011",
+    "question_id": "Aku bisa direntangkan, tetapi akan kembali ke bentuk semula. Apakah aku?",
+    "question_en": "I can be stretched, but return to my original shape. What am I?",
+    "hint_id": "Benda ini sering dipakai untuk mengikat sesuatu.",
+    "hint_en": "This item is often used to bundle things.",
+    "answers_id": [
+      "karet gelang"
+    ],
+    "answers_en": [
+      "rubber band",
+      "elastic band"
+    ]
+  },
+  {
+    "id": "extra-012",
+    "question_id": "Kata apa yang dimulai dan diakhiri huruf E serta berisi satu huruf?",
+    "question_en": "What starts and ends with E and contains one letter?",
+    "hint_id": "Surat biasanya dimasukkan ke dalamnya.",
+    "hint_en": "A letter is usually put inside it.",
+    "answers_id": [
+      "amplop"
+    ],
+    "answers_en": [
+      "envelope"
+    ]
+  },
+  {
+    "id": "extra-013",
+    "question_id": "Apa yang begitu rapuh sehingga menyebut namanya saja bisa menghancurkannya?",
+    "question_en": "What is so fragile that saying its name breaks it?",
+    "hint_id": "Jawaban ini terjadi saat tidak ada suara.",
+    "hint_en": "This is what you have when there is no sound.",
+    "answers_id": [
+      "keheningan",
+      "hening"
+    ],
+    "answers_en": [
+      "silence"
+    ]
+  },
+  {
+    "id": "extra-014",
+    "question_id": "Aku bisa terbang tanpa mesin, tetapi bukan hewan; aku naik saat udara di dalamku dipanaskan. Apakah aku?",
+    "question_en": "I can fly without an engine and am not an animal; I rise when the air inside me is heated. What am I?",
+    "hint_id": "Aku biasanya membawa penumpang di bawah sebuah balon besar.",
+    "hint_en": "I usually carry passengers beneath a large balloon.",
+    "answers_id": [
+      "balon udara"
+    ],
+    "answers_en": [
+      "hot air balloon"
+    ]
+  },
+  {
+    "id": "extra-015",
+    "question_id": "Apa yang bisa kamu lihat di cermin, tetapi tidak bisa kamu sentuh secara langsung?",
+    "question_en": "What can you see in a mirror but cannot touch directly?",
+    "hint_id": "Aku meniru gerakanmu.",
+    "hint_en": "I copy your movements.",
+    "answers_id": [
+      "bayangan",
+      "pantulan",
+      "refleksi"
+    ],
+    "answers_en": [
+      "reflection",
+      "mirror image"
+    ]
+  },
+  {
+    "id": "extra-016",
+    "question_id": "Ada berapa bulan yang memiliki setidaknya 28 hari?",
+    "question_en": "How many months have at least 28 days?",
+    "hint_id": "Setiap bulan punya hari ke-28.",
+    "hint_en": "Every month has a 28th day.",
+    "answers_id": [
+      "dua belas",
+      "semua bulan",
+      "12"
+    ],
+    "answers_en": [
+      "twelve",
+      "all months",
+      "12"
+    ]
+  },
+  {
+    "id": "extra-017",
+    "question_id": "Aku punya enam sisi dan 21 titik, tetapi tidak bisa melihat. Apakah aku?",
+    "question_en": "I have six sides and 21 spots but cannot see. What am I?",
+    "hint_id": "Kamu mungkin melemparkanku saat bermain.",
+    "hint_en": "You might roll me while playing a game.",
+    "answers_id": [
+      "dadu"
+    ],
+    "answers_en": [
+      "die",
+      "dice"
+    ]
+  },
+  {
+    "id": "extra-018",
+    "question_id": "Apa yang bisa menerangi seluruh ruangan tanpa mengambil ruang?",
+    "question_en": "What can light up an entire room without taking up space?",
+    "hint_id": "Lampu adalah salah satu sumbernya.",
+    "hint_en": "A lamp is one source of it.",
+    "answers_id": [
+      "cahaya"
+    ],
+    "answers_en": [
+      "light"
+    ]
+  },
+  {
+    "id": "extra-019",
+    "question_id": "Papan apa yang punya 64 kotak, tetapi tidak punya pintu atau jendela?",
+    "question_en": "What board has 64 squares but no doors or windows?",
+    "hint_id": "Bidak-bidak bergerak di atasnya.",
+    "hint_en": "Pieces move across it.",
+    "answers_id": [
+      "papan catur"
+    ],
+    "answers_en": [
+      "chessboard"
+    ]
+  },
+  {
+    "id": "extra-020",
+    "question_id": "Aku punya banyak serat mirip jarum, tetapi tidak bisa menjahit. Apakah aku?",
+    "question_en": "I have many needle-like leaves but cannot sew. What am I?",
+    "hint_id": "Aku tetap hijau dan menghasilkan kerucut.",
+    "hint_en": "I stay green and produce cones.",
+    "answers_id": [
+      "pohon pinus",
+      "pinus"
+    ],
+    "answers_en": [
+      "pine tree"
+    ]
+  }
+]

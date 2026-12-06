@@ -1,0 +1,808 @@
+{
+    "notification_paths": {
+        "036b3527-ca02-4113-b00e-8df2380e4241": {
+            "source_id": 1419777158540296412,
+            "target_id": 723724572045737985,
+            "custom_messages": {
+                "live": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Live",
+                    "button_style": 4,
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "upload": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Video",
+                    "button_style": 2,
+                    "embed_color": "#95a5a6",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "premier": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Premiere",
+                    "button_style": 3,
+                    "embed_color": "#2ecc71",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "default": {
+                    "title": null,
+                    "description": null,
+                    "content": null,
+                    "button_label": "Tonton Konten",
+                    "button_style": 1,
+                    "embed_color": "#3498db",
+                    "use_embed": false,
+                    "embed_thumbnail": false
+                },
+                "tiktok": {
+                    "title": "[{judul}]({url})",
+                    "description": "Cek video TikTok terbaru!\n\n{url}",
+                    "content": "Ada video TikTok baru nih!",
+                    "button_label": "Tonton di TikTok",
+                    "button_style": 1,
+                    "button_color": "#000000",
+                    "embed_color": "#000000",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "tiktok_live": {
+                    "title": "[TikTok Live]({url})",
+                    "description": "Ada yang lagi live di TikTok nih!\n\n{url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Live TikTok",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "instagram": {
+                    "title": "[Instagram Post]({url})",
+                    "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Buka Instagram",
+                    "button_style": 1,
+                    "button_color": "#E1306C",
+                    "embed_color": "#E1306C",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram_live": {
+                    "title": "[Instagram Live]({url})",
+                    "description": "Yuk join Instagram Live sekarang!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton IG Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                }
+            }
+        },
+        "01baa4ec-9216-4a60-9cf0-504e8928e1b2": {
+            "source_id": 1405574966711161013,
+            "target_id": 1255234363373916232,
+            "custom_messages": {
+                "live": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Live",
+                    "button_style": 4,
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "upload": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Video",
+                    "button_style": 2,
+                    "embed_color": "#95a5a6",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "premier": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Premiere",
+                    "button_style": 3,
+                    "embed_color": "#2ecc71",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "default": {
+                    "title": null,
+                    "description": null,
+                    "content": "",
+                    "button_label": "Tonton Konten",
+                    "button_style": 1,
+                    "embed_color": "#3498db",
+                    "use_embed": false,
+                    "embed_thumbnail": false
+                },
+                "tiktok": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Konten",
+                    "button_style": 1,
+                    "button_color": "#000000",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "tiktok_live": {
+                    "title": "[TikTok Live]({url})",
+                    "description": "Ada yang lagi live di TikTok nih!\n\n{url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Live TikTok",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram": {
+                    "title": "[Instagram Post]({url})",
+                    "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Buka Instagram",
+                    "button_style": 1,
+                    "button_color": "#E1306C",
+                    "embed_color": "#E1306C",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram_live": {
+                    "title": "[Instagram Live]({url})",
+                    "description": "Yuk join Instagram Live sekarang!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton IG Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                }
+            }
+        },
+        "5c72f8c7-7ade-4d4a-8565-bf9cee961b5a": {
+            "source_id": 1417919917637898370,
+            "target_id": 771629447253590036,
+            "custom_messages": {
+                "live": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Live",
+                    "button_style": 4,
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "upload": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Video",
+                    "button_style": 2,
+                    "embed_color": "#95a5a6",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "premier": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Premiere",
+                    "button_style": 3,
+                    "embed_color": "#2ecc71",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "default": {
+                    "title": null,
+                    "description": null,
+                    "content": null,
+                    "button_label": "Tonton Konten",
+                    "button_style": 1,
+                    "embed_color": "#3498db",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "tiktok": {
+                    "title": "[{judul}]({url})",
+                    "description": "Cek video TikTok terbaru!\n\n{url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton di TikTok",
+                    "button_style": 1,
+                    "button_color": "#000000",
+                    "embed_color": "#000000",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "tiktok_live": {
+                    "title": "[TikTok Live]({url})",
+                    "description": "Ada yang lagi live di TikTok nih!\n\n{url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton Live TikTok",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "instagram": {
+                    "title": "[Instagram Post]({url})",
+                    "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Buka Instagram",
+                    "button_style": 1,
+                    "button_color": "#E1306C",
+                    "embed_color": "#E1306C",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram_live": {
+                    "title": "[Instagram Live]({url})",
+                    "description": "Yuk join Instagram Live sekarang!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton IG Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                }
+            }
+        },
+        "b526c6c5-f1ff-4434-8f9a-421d822d6d6d": {
+            "source_id": 1417919917637898370,
+            "target_id": 759210443771871252,
+            "custom_messages": {
+                "live": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Live",
+                    "button_style": 4,
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "upload": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Video",
+                    "button_style": 2,
+                    "embed_color": "#95a5a6",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "premier": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Premiere",
+                    "button_style": 3,
+                    "embed_color": "#2ecc71",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "default": {
+                    "title": null,
+                    "description": null,
+                    "content": null,
+                    "button_label": "Tonton Konten",
+                    "button_style": 1,
+                    "embed_color": "#3498db",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "tiktok": {
+                    "title": "[{judul}]({url})",
+                    "description": "Cek video TikTok terbaru!\n\n{url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton di TikTok",
+                    "button_style": 1,
+                    "button_color": "#000000",
+                    "embed_color": "#000000",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "tiktok_live": {
+                    "title": "[TikTok Live]({url})",
+                    "description": "Ada yang lagi live di TikTok nih!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Live TikTok",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "instagram": {
+                    "title": "[Instagram Post]({url})",
+                    "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Buka Instagram",
+                    "button_style": 1,
+                    "button_color": "#E1306C",
+                    "embed_color": "#E1306C",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram_live": {
+                    "title": "[Instagram Live]({url})",
+                    "description": "Yuk join Instagram Live sekarang!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton IG Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                }
+            }
+        },
+        "ba9c356f-31db-46d1-bb3f-e31a231633fe": {
+            "source_id": 1424389868636602448,
+            "target_id": 1417599133065285884,
+            "custom_messages": {
+                "live": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Live",
+                    "button_style": 4,
+                    "embed_color": "#f1c40f",
+                    "use_embed": false,
+                    "embed_thumbnail": false,
+                    "button_color": "#ed4245"
+                },
+                "upload": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Video",
+                    "button_style": 3,
+                    "embed_color": "#2ecc71",
+                    "use_embed": true,
+                    "embed_thumbnail": true,
+                    "button_color": "#57f287"
+                },
+                "premier": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Premiere",
+                    "button_style": 3,
+                    "embed_color": "#2ecc71",
+                    "use_embed": false,
+                    "embed_thumbnail": false
+                },
+                "default": {
+                    "title": null,
+                    "description": null,
+                    "content": null,
+                    "button_label": "Tonton Konten",
+                    "button_style": 1,
+                    "embed_color": "#3498db",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "tiktok": {
+                    "title": "[{judul}]({url})",
+                    "description": "Cek video TikTok terbaru!\n\n{url}",
+                    "content": "{ai_hype}",
+                    "button_label": "Tonton di TikTok",
+                    "button_style": 1,
+                    "button_color": "#000000",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "tiktok_live": {
+                    "title": "[TikTok Live]({url})",
+                    "description": "Ada yang lagi live di TikTok nih!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Live TikTok",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram": {
+                    "title": "[Instagram Post]({url})",
+                    "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Buka Instagram",
+                    "button_style": 1,
+                    "button_color": "#E1306C",
+                    "embed_color": "#E1306C",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram_live": {
+                    "title": "[Instagram Live]({url})",
+                    "description": "Yuk join Instagram Live sekarang!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton IG Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                }
+            }
+        },
+        "f4d448ef-a726-429c-8c2d-6a820906a0b4": {
+            "source_id": 1419777158540296412,
+            "target_id": 1398385406596087828,
+            "custom_messages": {
+                "live": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "<@&1563418707693281381> {ai_hype}",
+                    "button_label": "Tonton Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#f1c40f",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "upload": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "<@&1563418707693281381> {ai_hype}",
+                    "button_label": "Tonton Video",
+                    "button_style": 1,
+                    "button_color": "#5865f2",
+                    "embed_color": "#2ecc71",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "premier": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "<@&1563418707693281381> {ai_hype}",
+                    "button_label": "Tonton Premiere",
+                    "button_style": 3,
+                    "button_color": "#57f287",
+                    "embed_color": "#9b59b6",
+                    "use_embed": true,
+                    "embed_thumbnail": false,
+                    "_format_explicitly_set": true
+                },
+                "tiktok": {
+                    "title": "[{judul}]({url})",
+                    "description": "Cek video TikTok terbaru!\n\n{url}",
+                    "content": "<@&1563418707693281381> {ai_hype}",
+                    "button_label": "Tonton di TikTok",
+                    "button_style": 1,
+                    "button_color": "#000000",
+                    "embed_color": "#000000",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "tiktok_live": {
+                    "title": "[{judul}]({url})",
+                    "description": "Ada yang lagi live di TikTok nih!\n\n{url}",
+                    "content": "<@&1563418707693281381> {ai_hype}",
+                    "button_label": "Tonton Live TikTok",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "instagram": {
+                    "title": "[Instagram Post]({url})",
+                    "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Buka Instagram",
+                    "button_style": 1,
+                    "button_color": "#E1306C",
+                    "embed_color": "#E1306C",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram_live": {
+                    "title": "[Instagram Live]({url})",
+                    "description": "Yuk join Instagram Live sekarang!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton IG Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                }
+            }
+        },
+        "9243d867-84cd-4990-8bea-76c190da0e76": {
+            "source_id": 1424389868636602448,
+            "target_id": 771629447253590036,
+            "custom_messages": {
+                "live": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "<@&1498673916208746506> {ai_hype}",
+                    "button_label": "Tonton Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "upload": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi}",
+                    "content": "<@&1498673916208746506> {ai_hype}",
+                    "button_label": "Tonton Video",
+                    "button_style": 1,
+                    "button_color": "#5865f2",
+                    "embed_color": "#2ecc71",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "premier": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "<@&1498673916208746506> {ai_hype}",
+                    "button_label": "Tonton Premiere",
+                    "button_style": 3,
+                    "button_color": "#57f287",
+                    "embed_color": "#9b59b6",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "tiktok": {
+                    "title": "[{judul}]({url})",
+                    "description": "Cek video TikTok terbaru!\n\n{url}",
+                    "content": "<@&1498673916208746506> {ai_hype}",
+                    "button_label": "Tonton di TikTok",
+                    "button_style": 1,
+                    "button_color": "#000000",
+                    "embed_color": "#000000",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "tiktok_live": {
+                    "title": "[TikTok Live]({url})",
+                    "description": "Ada yang lagi live di TikTok nih!\n\n{url}",
+                    "content": "<@&1498673916208746506> {ai_hype}",
+                    "button_label": "Tonton Live TikTok",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": false
+                },
+                "instagram": {
+                    "title": "[Instagram Post]({url})",
+                    "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                    "content": "<@&1498673916208746506> {ai_hype}",
+                    "button_label": "Buka Instagram",
+                    "button_style": 1,
+                    "button_color": "#E1306C",
+                    "embed_color": "#E1306C",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram_live": {
+                    "title": "[Instagram Live]({url})",
+                    "description": "Yuk join Instagram Live sekarang!\n\n{url}",
+                    "content": "<@&1498673916208746506> {ai_hype}",
+                    "button_label": "Tonton IG Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                }
+            }
+        },
+        "d6f3161c-5a9d-40fe-b434-007c32286250": {
+            "source_id": 1417636236356485141,
+            "target_id": 1423376178156273664,
+            "custom_messages": {
+                "live": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": false,
+                    "embed_thumbnail": true
+                },
+                "upload": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Video",
+                    "button_style": 1,
+                    "button_color": "#5865f2",
+                    "embed_color": "#2ecc71",
+                    "use_embed": false,
+                    "embed_thumbnail": true
+                },
+                "premier": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Premiere",
+                    "button_style": 3,
+                    "button_color": "#57f287",
+                    "embed_color": "#9b59b6",
+                    "use_embed": false,
+                    "embed_thumbnail": true
+                },
+                "tiktok": {
+                    "title": "[{judul}]({url})",
+                    "description": "Cek video TikTok terbaru!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton di TikTok",
+                    "button_style": 1,
+                    "button_color": "#000000",
+                    "embed_color": "#000000",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "tiktok_live": {
+                    "title": "[TikTok Live]({url})",
+                    "description": "Ada yang lagi live di TikTok nih!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Live TikTok",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram": {
+                    "title": "[Instagram Post]({url})",
+                    "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Buka Instagram",
+                    "button_style": 1,
+                    "button_color": "#E1306C",
+                    "embed_color": "#E1306C",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram_live": {
+                    "title": "[Instagram Live]({url})",
+                    "description": "Yuk join Instagram Live sekarang!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton IG Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                }
+            }
+        },
+        "1ab73a56-0d8d-4c4b-9469-2737ade8ec2c": {
+            "source_id": 1562748905001848832,
+            "target_id": 1562748945178824764,
+            "custom_messages": {
+                "live": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": false,
+                    "embed_thumbnail": true
+                },
+                "upload": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Video",
+                    "button_style": 1,
+                    "button_color": "#5865f2",
+                    "embed_color": "#2ecc71",
+                    "use_embed": false,
+                    "embed_thumbnail": true
+                },
+                "premier": {
+                    "title": "[{judul}]({url})",
+                    "description": "{deskripsi} {url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Premiere",
+                    "button_style": 3,
+                    "button_color": "#57f287",
+                    "embed_color": "#9b59b6",
+                    "use_embed": false,
+                    "embed_thumbnail": true
+                },
+                "tiktok": {
+                    "title": "[{judul}]({url})",
+                    "description": "Cek video TikTok terbaru!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton di TikTok",
+                    "button_style": 1,
+                    "button_color": "#000000",
+                    "embed_color": "#000000",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "tiktok_live": {
+                    "title": "[TikTok Live]({url})",
+                    "description": "Ada yang lagi live di TikTok nih!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton Live TikTok",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram": {
+                    "title": "[Instagram Post]({url})",
+                    "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Buka Instagram",
+                    "button_style": 1,
+                    "button_color": "#E1306C",
+                    "embed_color": "#E1306C",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                },
+                "instagram_live": {
+                    "title": "[Instagram Live]({url})",
+                    "description": "Yuk join Instagram Live sekarang!\n\n{url}",
+                    "content": "@everyone {ai_hype}",
+                    "button_label": "Tonton IG Live",
+                    "button_style": 4,
+                    "button_color": "#ed4245",
+                    "embed_color": "#e74c3c",
+                    "use_embed": true,
+                    "embed_thumbnail": true
+                }
+            }
+        }
+    },
+    "recent_video_ids": [
+        "yt_V6ZMT3IKXjo",
+        "tk_7704286729666055444"
+    ],
+    "next_daily_reset_timestamp": "2026-11-04T15:34:55.043915+00:00",
+    "recent_links": [
+        "live https://www.youtube.com/watch?v=XCm2kEG5S_A",
+        "premier https://www.youtube.com/watch?v=XCm2kEG5S_A !",
+        "upload  https://www.youtube.com/watch?v=h4LXh0vSU94 !",
+        "live [youtu.be/G1xeumZN0Fw](https://youtu.be/G1xeumZN0Fw)",
+        "live https://www.youtube.com/watch?v=G1xeumZN0Fw !",
+        "upload  https://www.youtube.com/watch?v=pnu77EzMtHw !",
+        "**Njan** [tiktok.com/@rizwanfadilah.a.s/video/7554359930711575864](https://tiktok.com/@rizwanfadilah.a.s/video/7554359930711575864)",
+        "https://tiktok.com/@rizwanfadilah.a.s/video/7554359930711575864",
+        "live https://www.youtube.com/watch?v=XfIOAvzcaEk !",
+        "live [youtu.be/ky_Hg37a7sU](https://youtu.be/ky_Hg37a7sU)",
+        "live [youtu.be/XfIOAvzcaEk](https://youtu.be/XfIOAvzcaEk)",
+        "live https://www.youtube.com/watch?v=ky_Hg37a7sU !"
+    ]
+}

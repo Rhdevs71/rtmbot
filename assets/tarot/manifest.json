@@ -1,0 +1,319 @@
+{
+  "license": "Rider-Waite-Smith 1909, public domain (Wikimedia Commons)",
+  "width": 300,
+  "format": "webp",
+  "cards": {
+    "major_00_fool": {
+      "file": "major_00_fool.webp",
+      "source": "RWS Tarot 00 Fool.jpg"
+    },
+    "major_01_magician": {
+      "file": "major_01_magician.webp",
+      "source": "RWS Tarot 01 Magician.jpg"
+    },
+    "major_02_high_priestess": {
+      "file": "major_02_high_priestess.webp",
+      "source": "RWS Tarot 02 High Priestess.jpg"
+    },
+    "major_03_empress": {
+      "file": "major_03_empress.webp",
+      "source": "RWS Tarot 03 Empress.jpg"
+    },
+    "major_04_emperor": {
+      "file": "major_04_emperor.webp",
+      "source": "RWS Tarot 04 Emperor.jpg"
+    },
+    "major_05_hierophant": {
+      "file": "major_05_hierophant.webp",
+      "source": "RWS Tarot 05 Hierophant.jpg"
+    },
+    "major_06_lovers": {
+      "file": "major_06_lovers.webp",
+      "source": "RWS Tarot 06 Lovers.jpg"
+    },
+    "major_07_chariot": {
+      "file": "major_07_chariot.webp",
+      "source": "RWS Tarot 07 Chariot.jpg"
+    },
+    "major_08_strength": {
+      "file": "major_08_strength.webp",
+      "source": "RWS Tarot 08 Strength.jpg"
+    },
+    "major_09_hermit": {
+      "file": "major_09_hermit.webp",
+      "source": "RWS Tarot 09 Hermit.jpg"
+    },
+    "major_10_wheel_of_fortune": {
+      "file": "major_10_wheel_of_fortune.webp",
+      "source": "RWS Tarot 10 Wheel of Fortune.jpg"
+    },
+    "major_11_justice": {
+      "file": "major_11_justice.webp",
+      "source": "RWS Tarot 11 Justice.jpg"
+    },
+    "major_12_hanged_man": {
+      "file": "major_12_hanged_man.webp",
+      "source": "RWS Tarot 12 Hanged Man.jpg"
+    },
+    "major_13_death": {
+      "file": "major_13_death.webp",
+      "source": "RWS Tarot 13 Death.jpg"
+    },
+    "major_14_temperance": {
+      "file": "major_14_temperance.webp",
+      "source": "RWS Tarot 14 Temperance.jpg"
+    },
+    "major_15_devil": {
+      "file": "major_15_devil.webp",
+      "source": "RWS Tarot 15 Devil.jpg"
+    },
+    "major_16_tower": {
+      "file": "major_16_tower.webp",
+      "source": "RWS Tarot 16 Tower.jpg"
+    },
+    "major_17_star": {
+      "file": "major_17_star.webp",
+      "source": "RWS Tarot 17 Star.jpg"
+    },
+    "major_18_moon": {
+      "file": "major_18_moon.webp",
+      "source": "RWS Tarot 18 Moon.jpg"
+    },
+    "major_19_sun": {
+      "file": "major_19_sun.webp",
+      "source": "RWS Tarot 19 Sun.jpg"
+    },
+    "major_20_judgement": {
+      "file": "major_20_judgement.webp",
+      "source": "RWS Tarot 20 Judgement.jpg"
+    },
+    "major_21_world": {
+      "file": "major_21_world.webp",
+      "source": "RWS Tarot 21 World.jpg"
+    },
+    "wands_01_ace": {
+      "file": "wands_01_ace.webp",
+      "source": "Wands01.jpg"
+    },
+    "wands_02": {
+      "file": "wands_02.webp",
+      "source": "Wands02.jpg"
+    },
+    "wands_03": {
+      "file": "wands_03.webp",
+      "source": "Wands03.jpg"
+    },
+    "wands_04": {
+      "file": "wands_04.webp",
+      "source": "Wands04.jpg"
+    },
+    "wands_05": {
+      "file": "wands_05.webp",
+      "source": "Wands05.jpg"
+    },
+    "wands_06": {
+      "file": "wands_06.webp",
+      "source": "Wands06.jpg"
+    },
+    "wands_07": {
+      "file": "wands_07.webp",
+      "source": "Wands07.jpg"
+    },
+    "wands_08": {
+      "file": "wands_08.webp",
+      "source": "Wands08.jpg"
+    },
+    "wands_09": {
+      "file": "wands_09.webp",
+      "source": "Wands09.jpg"
+    },
+    "wands_10": {
+      "file": "wands_10.webp",
+      "source": "Wands10.jpg"
+    },
+    "wands_11_page": {
+      "file": "wands_11_page.webp",
+      "source": "Wands11.jpg"
+    },
+    "wands_12_knight": {
+      "file": "wands_12_knight.webp",
+      "source": "Wands12.jpg"
+    },
+    "wands_13_queen": {
+      "file": "wands_13_queen.webp",
+      "source": "Wands13.jpg"
+    },
+    "wands_14_king": {
+      "file": "wands_14_king.webp",
+      "source": "Wands14.jpg"
+    },
+    "cups_01_ace": {
+      "file": "cups_01_ace.webp",
+      "source": "Cups01.jpg"
+    },
+    "cups_02": {
+      "file": "cups_02.webp",
+      "source": "Cups02.jpg"
+    },
+    "cups_03": {
+      "file": "cups_03.webp",
+      "source": "Cups03.jpg"
+    },
+    "cups_04": {
+      "file": "cups_04.webp",
+      "source": "Cups04.jpg"
+    },
+    "cups_05": {
+      "file": "cups_05.webp",
+      "source": "Cups05.jpg"
+    },
+    "cups_06": {
+      "file": "cups_06.webp",
+      "source": "Cups06.jpg"
+    },
+    "cups_07": {
+      "file": "cups_07.webp",
+      "source": "Cups07.jpg"
+    },
+    "cups_08": {
+      "file": "cups_08.webp",
+      "source": "Cups08.jpg"
+    },
+    "cups_09": {
+      "file": "cups_09.webp",
+      "source": "Cups09.jpg"
+    },
+    "cups_10": {
+      "file": "cups_10.webp",
+      "source": "Cups10.jpg"
+    },
+    "cups_11_page": {
+      "file": "cups_11_page.webp",
+      "source": "Cups11.jpg"
+    },
+    "cups_12_knight": {
+      "file": "cups_12_knight.webp",
+      "source": "Cups12.jpg"
+    },
+    "cups_13_queen": {
+      "file": "cups_13_queen.webp",
+      "source": "Cups13.jpg"
+    },
+    "cups_14_king": {
+      "file": "cups_14_king.webp",
+      "source": "Cups14.jpg"
+    },
+    "swords_01_ace": {
+      "file": "swords_01_ace.webp",
+      "source": "Swords01.jpg"
+    },
+    "swords_02": {
+      "file": "swords_02.webp",
+      "source": "Swords02.jpg"
+    },
+    "swords_03": {
+      "file": "swords_03.webp",
+      "source": "Swords03.jpg"
+    },
+    "swords_04": {
+      "file": "swords_04.webp",
+      "source": "Swords04.jpg"
+    },
+    "swords_05": {
+      "file": "swords_05.webp",
+      "source": "Swords05.jpg"
+    },
+    "swords_06": {
+      "file": "swords_06.webp",
+      "source": "Swords06.jpg"
+    },
+    "swords_07": {
+      "file": "swords_07.webp",
+      "source": "Swords07.jpg"
+    },
+    "swords_08": {
+      "file": "swords_08.webp",
+      "source": "Swords08.jpg"
+    },
+    "swords_09": {
+      "file": "swords_09.webp",
+      "source": "Swords09.jpg"
+    },
+    "swords_10": {
+      "file": "swords_10.webp",
+      "source": "Swords10.jpg"
+    },
+    "swords_11_page": {
+      "file": "swords_11_page.webp",
+      "source": "Swords11.jpg"
+    },
+    "swords_12_knight": {
+      "file": "swords_12_knight.webp",
+      "source": "Swords12.jpg"
+    },
+    "swords_13_queen": {
+      "file": "swords_13_queen.webp",
+      "source": "Swords13.jpg"
+    },
+    "swords_14_king": {
+      "file": "swords_14_king.webp",
+      "source": "Swords14.jpg"
+    },
+    "pentacles_01_ace": {
+      "file": "pentacles_01_ace.webp",
+      "source": "Pents01.jpg"
+    },
+    "pentacles_02": {
+      "file": "pentacles_02.webp",
+      "source": "Pents02.jpg"
+    },
+    "pentacles_03": {
+      "file": "pentacles_03.webp",
+      "source": "Pents03.jpg"
+    },
+    "pentacles_04": {
+      "file": "pentacles_04.webp",
+      "source": "Pents04.jpg"
+    },
+    "pentacles_05": {
+      "file": "pentacles_05.webp",
+      "source": "Pents05.jpg"
+    },
+    "pentacles_06": {
+      "file": "pentacles_06.webp",
+      "source": "Pents06.jpg"
+    },
+    "pentacles_07": {
+      "file": "pentacles_07.webp",
+      "source": "Pents07.jpg"
+    },
+    "pentacles_08": {
+      "file": "pentacles_08.webp",
+      "source": "Pents08.jpg"
+    },
+    "pentacles_09": {
+      "file": "pentacles_09.webp",
+      "source": "Pents09.jpg"
+    },
+    "pentacles_10": {
+      "file": "pentacles_10.webp",
+      "source": "Pents10.jpg"
+    },
+    "pentacles_11_page": {
+      "file": "pentacles_11_page.webp",
+      "source": "Pents11.jpg"
+    },
+    "pentacles_12_knight": {
+      "file": "pentacles_12_knight.webp",
+      "source": "Pents12.jpg"
+    },
+    "pentacles_13_queen": {
+      "file": "pentacles_13_queen.webp",
+      "source": "Pents13.jpg"
+    },
+    "pentacles_14_king": {
+      "file": "pentacles_14_king.webp",
+      "source": "Pents14.jpg"
+    }
+  }
+}

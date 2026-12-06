@@ -1,0 +1,543 @@
+from .common import *
+from .views import *
+
+
+class ModerationPanelMixin:
+    def _ensure_modpanel_debounce_state(self):
+        if not hasattr(self, "_panel_debounce_tasks"):
+            self._panel_debounce_tasks = {}
+        if not hasattr(self, "_panel_dirty_guilds"):
+            self._panel_dirty_guilds = set()
+
+    def _calculate_member_counts(self, guild: discord.Guild, guild_settings: dict):
+        total_members = getattr(guild, "member_count", None) or len(guild.members)
+        known_bots = set(guild_settings.get("known_bot_ids", []))
+        for member in guild.members:
+            if member.bot:
+                known_bots.add(member.id)
+        if known_bots:
+            guild_settings["known_bot_ids"] = list(known_bots)
+            bot_members = len(known_bots)
+        elif guild_settings.get("bot_count"):
+            bot_members = guild_settings["bot_count"]
+        else:
+            bot_members = sum(1 for member in guild.members if member.bot)
+        guild_settings["bot_count"] = bot_members
+        human_members = max(0, total_members - bot_members)
+        return total_members, human_members, bot_members
+
+    def request_panel_update(self, guild_id: int):
+        self._ensure_modpanel_debounce_state()
+        self._panel_dirty_guilds.add(guild_id)
+        existing = self._panel_debounce_tasks.get(guild_id)
+        if existing and not existing.done():
+            return
+
+        async def _debounced_worker():
+            try:
+                await asyncio.sleep(15)
+                if guild_id in self._panel_dirty_guilds:
+                    self._panel_dirty_guilds.discard(guild_id)
+                    guild = self.bot.get_guild(guild_id)
+                    if guild:
+                        await self.update_panel(guild)
+            except asyncio.CancelledError:
+                pass
+            except Exception as e:
+                log.warning(f"⚠️ [MOD_PANEL] Debounce update failed for guild {guild_id}: {e}")
+            finally:
+                self._panel_debounce_tasks.pop(guild_id, None)
+
+        task = asyncio.create_task(_debounced_worker())
+        self._panel_debounce_tasks[guild_id] = task
+
+    @commands.Cog.listener()
+    async def on_voice_state_update(self, member: discord.Member, before: discord.VoiceState, after: discord.VoiceState):
+        if not member.guild:
+            return
+        if before.channel != after.channel:
+            self.request_panel_update(member.guild.id)
+
+    @commands.Cog.listener()
+    async def on_member_join(self, member: discord.Member):
+        if not member.guild:
+            return
+        guild_settings = self.get_guild_settings(member.guild.id)
+        if member.bot:
+            known = set(guild_settings.get("known_bot_ids", []))
+            known.add(member.id)
+            guild_settings["known_bot_ids"] = list(known)
+            guild_settings["bot_count"] = len(known)
+            self.save_settings()
+        self.request_panel_update(member.guild.id)
+
+    @commands.Cog.listener()
+    async def on_member_remove(self, member: discord.Member):
+        if not member.guild:
+            return
+        guild_settings = self.get_guild_settings(member.guild.id)
+        if member.bot:
+            known = set(guild_settings.get("known_bot_ids", []))
+            known.discard(member.id)
+            guild_settings["known_bot_ids"] = list(known)
+            guild_settings["bot_count"] = len(known)
+            self.save_settings()
+        self.request_panel_update(member.guild.id)
+
+    @commands.Cog.listener()
+    async def on_interaction(self, interaction: discord.Interaction):
+        try:
+            if interaction.type == discord.InteractionType.component and interaction.data:
+                custom_id = interaction.data.get("custom_id", "")
+                if custom_id == "disabled_trap_counter":
+                    await interaction.response.send_message("🔨 Fitur ini berjalan otomatis. Anda tidak perlu mengklik tombol ini.", ephemeral=True)
+                    return
+                if custom_id.startswith("roleselect_") or custom_id.startswith("rolebtn_"):
+                    if not interaction.response.is_done():
+                        await interaction.response.defer(ephemeral=True)
+        except Exception:
+            pass
+
+    @tasks.loop(minutes=15)
+    async def update_panel_task(self):
+        for guild in self.bot.guilds:
+            await self.update_panel(guild)
+
+    async def update_panel(self, guild: discord.Guild):
+        guild_settings = self.get_guild_settings(guild.id)
+        panel_id = guild_settings.get('mod_panel_message_id')
+        channel_id = guild_settings.get('mod_panel_channel_id')
+
+        if not panel_id or not channel_id:
+            return
+
+        channel = guild.get_channel(channel_id)
+        if not channel:
+            return
+
+        try:
+            panel_message = await channel.fetch_message(panel_id)
+        except discord.NotFound:
+            guild_settings['mod_panel_message_id'] = None
+            self.save_settings()
+
+            await self.create_mod_panel_if_needed(guild)
+            return
+
+        except (discord.Forbidden, discord.errors.DiscordServerError, aiohttp.ClientError, asyncio.TimeoutError) as e:
+            return
+        except Exception as e:
+            return
+
+        total_members, human_members, bot_members = self._calculate_member_counts(guild, guild_settings)
+        total_channels = len(guild.channels)
+
+        status_data = load_data(self.status_file)
+        current_status = status_data.get("status", "online")
+
+        if current_status == "online":
+            status_emoji = '🟢'
+            status_text = 'Online & Berjalan'
+        else:
+            status_emoji = '🔴'
+            status_text = 'Offline / DnD'
+
+        from cogs.v2_layout import build_v2_card, edit_v2_message
+
+        v2_fields = self._build_modpanel_fields(guild, guild_settings, total_members, human_members, bot_members, total_channels, status_emoji, status_text)
+
+        card = build_v2_card(
+            title=f"🛡️ Moderator Control Panel - {guild.name}",
+            description="Statistik real-time mengenai status server dan anggota.",
+            fields=v2_fields,
+            color=None,
+            media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
+            media_position="top",
+            buttons=self.modpanel_buttons,
+            footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
+        )
+
+        try:
+            from cogs.v2_layout import edit_v2_message
+            resp = await edit_v2_message(self.bot, channel.id, panel_message.id, [card], view=RealtimeModPanelView(self))
+            if resp is None:
+                try: await panel_message.delete()
+                except: pass
+                guild_settings['mod_panel_message_id'] = None
+                self.save_settings()
+                await self.create_mod_panel_if_needed(guild)
+        except discord.Forbidden:
+            pass
+        except Exception as e:
+            print(f"Error updating mod panel V2: {e}")
+
+    def _build_modpanel_fields(self, guild: discord.Guild, guild_settings: dict, total_members: int, human_members: int, bot_members: int, total_channels: int, status_emoji: str, status_text: str) -> list:
+        fields = [
+            {
+                "name": "📊 Statistik Server",
+                "value": f"👥 **Member:** `{total_members}` (🧍 `{human_members}` | 🤖 `{bot_members}`)\n📁 **Channel:** `{total_channels}`"
+            },
+            {
+                "name": "🌐 Status Sistem",
+                "value": f"{status_emoji} **{status_text}**"
+            }
+        ]
+
+        voice_members_count = sum(len(vc.members) for vc in guild.voice_channels)
+        busy_vc = max(guild.voice_channels, key=lambda vc: len(vc.members), default=None) if guild.voice_channels else None
+        busy_text = f"Teramai: **{busy_vc.name}** (`{len(busy_vc.members)}` member)" if (busy_vc and len(busy_vc.members) > 0) else "Status: *Hening*"
+        fields.append({
+            "name": "🎙️ Voice Pulse",
+            "value": f"🔊 **Aktif di Voice:** `{voice_members_count}` member\n📍 {busy_text}"
+        })
+
+        now_utc = datetime.now(timezone.utc)
+        timed_out_count = sum(1 for m in guild.members if m.timed_out_until and m.timed_out_until > now_utc)
+        trap_count = len(guild_settings.get("trigger_channels", []))
+        trap_status = f"`{trap_count}` aktif" if trap_count > 0 else "Nonaktif"
+        fields.append({
+            "name": "🛡️ Keamanan & Moderasi",
+            "value": f"⏳ **Timeout Aktif:** `{timed_out_count}` member\n🪤 **Honeypot Trap:** {trap_status}"
+        })
+
+        return fields
+
+    async def create_mod_panel_if_needed(self, guild: discord.Guild):
+        guild_settings = self.get_guild_settings(guild.id)
+        panel_id = guild_settings.get('mod_panel_message_id')
+        channel_id = guild_settings.get('mod_panel_channel_id')
+
+        if not panel_id and channel_id:
+            channel = guild.get_channel(channel_id)
+            if channel and channel.permissions_for(guild.me).send_messages:
+                total_members, human_members, bot_members = self._calculate_member_counts(guild, guild_settings)
+                total_channels = len(guild.channels)
+
+                status_data = load_data(self.status_file)
+                current_status = status_data.get("status", "online")
+
+                if current_status == "online":
+                    status_emoji = '🟢'
+                    status_text = 'Online & Berjalan'
+                else:
+                    status_emoji = '🔴'
+                    status_text = 'Offline / DnD'
+
+                from cogs.v2_layout import build_v2_card, send_v2_message
+
+                v2_fields = self._build_modpanel_fields(guild, guild_settings, total_members, human_members, bot_members, total_channels, status_emoji, status_text)
+
+                card = build_v2_card(
+                    title=f"🛡️ Moderator Control Panel - {guild.name}",
+                    description="Statistik real-time mengenai status server dan anggota.",
+                    fields=v2_fields,
+                    color=None,
+                    media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
+                    media_position="top",
+                    buttons=self.modpanel_buttons,
+                    footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
+                )
+
+                response = await send_v2_message(self.bot, channel.id, [card], view=RealtimeModPanelView(self))
+                if not response: return
+
+                guild_settings['mod_panel_message_id'] = int(response['id'])
+                guild_settings['mod_panel_channel_id'] = channel.id
+                self.save_settings()
+
+    @commands.hybrid_command(name="modpanel", description="Membuat panel statistik dan moderasi server.")
+    @commands.has_permissions(manage_guild=True)
+    async def modpanel(self, ctx: commands.Context):
+        try:
+            guild_settings = self.get_guild_settings(ctx.guild.id)
+            panel_id = guild_settings.get('mod_panel_message_id')
+            channel_id = guild_settings.get('mod_panel_channel_id')
+
+            if panel_id and channel_id:
+                try:
+                    channel = ctx.guild.get_channel(channel_id)
+                    if channel:
+                        await channel.fetch_message(panel_id)
+                        await ctx.send(embed=self._create_embed(description="❌ Panel moderasi sudah ada. Hapus pesan panel lama untuk membuat yang baru.", color=self.color_error), ephemeral=True)
+                        return
+                except discord.NotFound:
+                    guild_settings['mod_panel_message_id'] = None
+                    guild_settings['mod_panel_channel_id'] = None
+                    self.save_settings()
+                except discord.Forbidden:
+                    await ctx.send(embed=self._create_embed(description="❌ Bot tidak memiliki izin untuk mengakses channel panel lama. Silakan minta admin server untuk mengatasinya.", color=self.color_error), ephemeral=True)
+                    return
+
+            total_members, human_members, bot_members = self._calculate_member_counts(ctx.guild, guild_settings)
+            total_channels = len(ctx.guild.channels)
+
+            status_data = load_data(self.status_file)
+            current_status = status_data.get("status", "online")
+
+            if current_status == "online":
+                status_emoji = '🟢'
+                status_text = 'Online & Berjalan'
+            else:
+                status_emoji = '🔴'
+                status_text = 'Offline / DnD'
+
+            from cogs.v2_layout import build_v2_card, send_v2_message
+
+            v2_fields = self._build_modpanel_fields(ctx.guild, guild_settings, total_members, human_members, bot_members, total_channels, status_emoji, status_text)
+
+            card = build_v2_card(
+                title=f"🛡️ Moderator Control Panel - {ctx.guild.name}",
+                description="Statistik real-time mengenai status server dan anggota.",
+                fields=v2_fields,
+                color=self.color_info,
+                media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
+                media_position="top",
+                buttons=self.modpanel_buttons,
+                footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
+            )
+
+            response = await send_v2_message(self.bot, ctx.channel.id, [card], view=RealtimeModPanelView(self))
+            if response:
+                guild_settings['mod_panel_message_id'] = int(response['id'])
+                guild_settings['mod_panel_channel_id'] = ctx.channel.id
+                self.save_settings()
+
+
+        except discord.Forbidden:
+            await ctx.author.send(embed=self._create_embed(description="❌ Bot tidak memiliki izin `Send Messages` dan `Embed Links` di channel tersebut. Silakan minta admin server untuk memberikan izin yang sesuai.", color=self.color_error))
+
+        except Exception as e:
+            await ctx.author.send(embed=self._create_embed(description=f"❌ Terjadi kesalahan tak terduga: {e}", color=self.color_error))
+
+    @commands.command(name="toggle_status")
+    @commands.has_permissions(manage_guild=True)
+    async def toggle_status(self, ctx):
+        try:
+            await ctx.message.delete()
+        except (discord.Forbidden, discord.NotFound):
+            pass
+
+        status_data = load_data(self.status_file)
+        current_status = status_data.get("status", "online")
+
+        if current_status == "online":
+            status_data["status"] = "dnd"
+            self.status["status"] = "dnd"
+            self.save_status()
+            await ctx.send(embed=self._create_embed(description="✅ Status panel bot berhasil diubah menjadi **Offline/Do Not Disturb**.", color=self.color_success), ephemeral=True)
+        else:
+            status_data["status"] = "online"
+            self.status["status"] = "online"
+            self.save_status()
+            await ctx.send(embed=self._create_embed(description="✅ Status panel bot berhasil diubah menjadi **Online**.", color=self.color_success), ephemeral=True)
+
+        await self.update_panel(ctx.guild)
+
+    async def fetch_member_from_id_or_name(self, guild, identifier):
+        try:
+            return await guild.fetch_member(int(identifier))
+        except (ValueError, discord.NotFound):
+            return guild.get_member_named(identifier)
+
+    @commands.command(name="remove_modpanel")
+    @commands.has_permissions(manage_guild=True)
+    async def remove_modpanel(self, ctx: commands.Context):
+        guild_settings = self.get_guild_settings(ctx.guild.id)
+        panel_id = guild_settings.get('mod_panel_message_id')
+        channel_id = guild_settings.get('mod_panel_channel_id')
+
+        if panel_id and channel_id:
+            try:
+                channel = ctx.guild.get_channel(channel_id)
+                if channel:
+                    message = await channel.fetch_message(panel_id)
+                    await message.delete()
+            except Exception:
+                pass
+
+            guild_settings['mod_panel_message_id'] = None
+            guild_settings['mod_panel_channel_id'] = None
+            self.save_settings()
+            await ctx.send("✅ Panel moderasi berhasil dihapus dan dinonaktifkan.", ephemeral=True)
+        else:
+            await ctx.send("⚠️ Tidak ada panel moderasi aktif di server ini.", ephemeral=True)
+
+    async def warn_from_modal(self, interaction, member, reason):
+        timestamp = int(time.time())
+        warning_data = {
+            "moderator_id": interaction.user.id,
+            "timestamp": timestamp,
+            "reason": reason
+        }
+        guild_id_str = str(interaction.guild.id)
+        member_id_str = str(member.id)
+
+        self.warnings.setdefault(guild_id_str, {}).setdefault(member_id_str, []).append(warning_data)
+        self.save_warnings()
+
+        try:
+            dm_embed = self._create_embed(title=f"🚨 You Received a Warning in {interaction.guild.name}", color=self.color_warning)
+            dm_embed.add_field(name="Warning Reason", value=reason, inline=False)
+            dm_embed.set_footer(text=f"Warning issued by {interaction.user.display_name}")
+            await member.send(embed=dm_embed)
+        except discord.Forbidden:
+            pass
+
+        await self.check_and_escalate_warnings(interaction.guild, member, interaction.user)
+
+    async def timeout_from_modal(self, interaction, member, duration, reason):
+        delta = parse_duration(duration)
+        if not delta:
+            await interaction.followup.send(embed=self._create_embed(description="❌ Invalid duration format. Use `s`, `m`, `h`, `d`. Example: `10m`.", color=self.color_error), ephemeral=True)
+            return
+        if delta.total_seconds() > 2419200:
+            await interaction.followup.send(embed=self._create_embed(description="❌ Timeout duration cannot exceed 28 days.", color=self.color_error), ephemeral=True)
+            return
+
+        try:
+            await member.timeout(delta, reason=reason)
+            await self.increment_timeout_counter()
+            await interaction.followup.send(embed=self._create_embed(description=f"✅ **{member.display_name}** has been timed out for `{duration}`.", color=self.color_success), ephemeral=True)
+            await self.log_action(interaction.guild, "🤫 Member Timeout", {"Member": f"{member} ({member.id})", "Duration": duration, "Moderator": interaction.user.mention, "Reason": reason}, self.color_warning)
+        except discord.Forbidden:
+            await interaction.followup.send(embed=self._create_embed(description="❌ Bot does not have sufficient permissions to timeout this member. Ensure the bot's role is higher.", color=self.color_error), ephemeral=True)
+        except Exception as e:
+            await interaction.followup.send(embed=self._create_embed(description=f"❌ An error occurred while timing out: {e}", color=self.color_error), ephemeral=True)
+
+    async def kick_from_modal(self, interaction, member, reason):
+        try:
+            await member.kick(reason=reason)
+            await interaction.followup.send(embed=self._create_embed(description=f"✅ **{member.display_name}** has been kicked.", color=self.color_success), ephemeral=True)
+            await self.log_action(interaction.guild, "👢 Member Kicked", {"Member": f"{member} ({member.id})", "Moderator": interaction.user.mention, "Reason": reason}, self.color_warning)
+        except discord.Forbidden:
+            await interaction.followup.send(embed=self._create_embed(description="❌ Bot does not have sufficient permissions to kick this member. Ensure the bot's role is higher.", color=self.color_error), ephemeral=True)
+        except Exception as e:
+            await interaction.followup.send(embed=self._create_embed(description=f"❌ An error occurred while kicking the member: {e}", color=self.color_error), ephemeral=True)
+
+    async def ban_from_modal(self, interaction, member, reason):
+        try:
+            await member.ban(reason=reason)
+            await interaction.followup.send(embed=self._create_embed(description=f"✅ **{member.display_name}** has been banned.", color=self.color_success), ephemeral=True)
+            await self.log_action(interaction.guild, "🔨 Member Banned", {"Member": f"{member} ({member.id})", "Moderator": interaction.user.mention, "Reason": reason}, self.color_error)
+        except discord.Forbidden:
+            await interaction.followup.send(embed=self._create_embed(description="❌ Bot does not have sufficient permissions to ban this member. Ensure the bot's role is higher.", color=self.color_error), ephemeral=True)
+        except Exception as e:
+            await interaction.followup.send(embed=self._create_embed(description=f"❌ An error occurred while banning the member: {e}", color=self.color_error), ephemeral=True)
+
+    async def unban_from_modal(self, interaction, user, reason):
+        try:
+            await interaction.guild.unban(user, reason=reason)
+            await interaction.followup.send(embed=self._create_embed(description=f"✅ Ban for **{user}** has been lifted.", color=self.color_success), ephemeral=True)
+            await self.log_action(interaction.guild, "🤝 Ban Lifted", {"User": f"{user} ({user.id})", "Moderator": interaction.user.mention, "Reason": reason}, self.color_success)
+        except discord.Forbidden:
+            await interaction.followup.send(embed=self._create_embed(description="❌ Bot does not have sufficient permissions to unban this member.", color=self.color_error), ephemeral=True)
+        except discord.NotFound:
+            await interaction.followup.send(embed=self._create_embed(description=f"❌ User `{user}` not found in ban list.", color=self.color_error), ephemeral=True)
+        except Exception as e:
+            await interaction.followup.send(embed=self._create_embed(description=f"❌ An error occurred while unbanning: {e}", color=self.color_error), ephemeral=True)
+
+    async def unwarn_from_modal(self, interaction, member, warning_index, reason):
+        guild_id_str = str(interaction.guild.id)
+        member_id_str = str(member.id)
+
+        user_warnings = self.warnings.get(guild_id_str, {}).get(member_id_str, [])
+
+        if not user_warnings:
+            await interaction.followup.send(embed=self._create_embed(description=f"❌ **{member.display_name}** has no warnings.", color=self.color_error), ephemeral=True)
+            return
+
+        if not (0 < warning_index <= len(user_warnings)):
+            await interaction.followup.send(embed=self._create_embed(description=f"❌ Invalid warning index. Use `!warnings {member.display_name}` to see the warning list.", color=self.color_error), ephemeral=True)
+            return
+
+        removed_warning = self.warnings[guild_id_str][member_id_str].pop(warning_index - 1)
+        self.save_warnings()
+
+        await interaction.followup.send(embed=self._create_embed(description=f"✅ Warning #{warning_index} for **{member.display_name}** has been removed.", color=self.color_success), ephemeral=True)
+
+        log_fields = {
+            "Member": f"{member} ({member.id})",
+            "Moderator": interaction.user.mention,
+            "Reason for Removal": reason,
+            "Removed Warning": f"`{removed_warning['reason']}`"
+        }
+        await self.log_action(interaction.guild, "👍 Warning Removed", log_fields, self.color_success)
+
+    async def remove_timeout_from_modal(self, interaction, member):
+        if not member.is_timed_out():
+            await interaction.followup.send(embed=self._create_embed(description=f"❌ {member.display_name} is not currently timed out.", color=self.color_error), ephemeral=True)
+            return
+
+        try:
+            await member.timeout(None, reason=f"Timeout removed by {interaction.user.display_name}")
+            await interaction.followup.send(embed=self._create_embed(description=f"✅ Timeout for **{member.display_name}** has been removed.", color=self.color_success), ephemeral=True)
+            await self.log_action(interaction.guild, "😊 Timeout Removed", {"Member": f"{member} ({member.id})", "Moderator": interaction.user.mention}, self.color_success)
+        except discord.Forbidden:
+            await interaction.followup.send(embed=self._create_embed(description="❌ Bot does not have sufficient permissions to remove timeout for this member. Ensure the bot's role is higher.", color=self.color_error), ephemeral=True)
+        except Exception as e:
+            await interaction.followup.send(embed=self._create_embed(description=f"❌ An error occurred while removing timeout: {e}", color=self.color_error), ephemeral=True)
+
+    async def clear_from_modal(self, interaction, target_channel, deleted_count):
+        embed = self._create_embed(description=f"🗑️ Successfully deleted **{deleted_count}** messages from {target_channel.mention}.", color=self.color_success)
+        await interaction.followup.send(embed=embed, ephemeral=True)
+        await self.log_action(interaction.guild, "🗑️ Messages Deleted", {"Channel": target_channel.mention, "Amount": f"{deleted_count} messages", "Moderator": interaction.user.mention}, self.color_info)
+
+    @commands.hybrid_command(name="trap", aliases=["setjebakan", "triggerchannel"], description="Set atau hapus channel sebagai jebakan anti-spam (Honey-pot).")
+    @app_commands.describe(action="Pilih 'add' untuk tambah, 'remove' untuk hapus jebakan", channel="Channel target")
+    @commands.has_permissions(manage_guild=True)
+    async def trap(self, ctx: commands.Context, action: str, channel: discord.TextChannel = None):
+        action = action.lower()
+        if action not in ["add", "remove"]:
+            return await ctx.send("❌ Opsi tidak valid. Gunakan `add` atau `remove`.", ephemeral=True)
+
+        target_channel = channel or ctx.channel
+        guild_settings = self.get_guild_settings(ctx.guild.id)
+        trigger_channels = guild_settings.get("trigger_channels", [])
+
+        if action == "add":
+            if target_channel.id in trigger_channels:
+                return await ctx.send(f"⚠️ Channel {target_channel.mention} sudah menjadi Trigger Channel.", ephemeral=True)
+            trigger_channels.append(target_channel.id)
+            guild_settings["trigger_channels"] = trigger_channels
+            self.save_settings()
+            await ctx.send(embed=self._create_embed(description=f"✅ Channel {target_channel.mention} telah berhasil diatur sebagai jebakan anti-spam (Trap Channel).", color=self.color_success))
+
+            from cogs.v2_layout import build_v2_card, send_v2_message
+
+            global_count = self.settings.get("global_trap_count", 30)
+            buttons = [
+                {
+                    "type": 2,
+                    "style": 4,
+                    "label": f"Timeouts count: {global_count}",
+                    "custom_id": "disabled_trap_counter",
+                    "disabled": True,
+                    "emoji": {"name": "🔨"}
+                }
+            ]
+
+            card = build_v2_card(
+                title="🚨 PERINGATAN KERAS / WARNING 🚨",
+                description="**JANGAN MENGIRIM PESAN DI CHANNEL INI**\n**DO NOT SEND MESSAGES IN THIS CHANNEL**\n\nChannel ini khusus untuk mendeteksi spam & phishing. Setiap pesan yang Anda kirim di sini akan mengakibatkan sanksi **Timeout Otomatis 28 Hari**.\n\n*This channel is strictly for spam & phishing detection, any messages sent here will result in an immediate 28-day timeout.*\n\nMohon patuhi peraturan server yang ada untuk menghindari sanksi dari sistem otomatis kami.",
+                color=None,
+                buttons=buttons
+            )
+
+            try:
+                msg_data = await send_v2_message(self.bot, target_channel.id, [card])
+                if msg_data and "id" in msg_data:
+                    guild_settings[f"trap_msg_{target_channel.id}"] = int(msg_data["id"])
+
+                    if "global_trap_count" not in self.settings:
+                        self.settings["global_trap_count"] = 30
+                    self.save_settings()
+            except Exception as e:
+                print(f"Failed to send trap message: {e}")
+
+        elif action == "remove":
+            if target_channel.id not in trigger_channels:
+                return await ctx.send(f"⚠️ Channel {target_channel.mention} bukan Trigger Channel.", ephemeral=True)
+            trigger_channels.remove(target_channel.id)
+            guild_settings["trigger_channels"] = trigger_channels
+            self.save_settings()
+            await ctx.send(embed=self._create_embed(description=f"✅ Channel {target_channel.mention} telah dihapus dari daftar jebakan anti-spam.", color=self.color_success))

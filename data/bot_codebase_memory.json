@@ -1,0 +1,4481 @@
+{
+  "bot_name": "RTMBOT",
+  "description": "Multi-purpose Discord Bot untuk Moderasi, Keamanan Server, Leveling, Tiket Bantuan, Voice Sementara, Asisten AI, Catatan Keuangan, dan Party Minigames.",
+  "modules": {
+    "main.py": {
+      "metadata": {
+        "name": "main.py",
+        "category": "Modul Sistem",
+        "description": "Modul fungsional main.py",
+        "key_features": []
+      },
+      "commands_count": 4,
+      "commands": [
+        {
+          "name": "bot backupnow",
+          "raw_name": "backupnow",
+          "parent_group": "bot",
+          "aliases": [],
+          "type": "Subcommand (bot)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "bot sendbackup",
+          "raw_name": "sendbackup",
+          "parent_group": "bot",
+          "aliases": [],
+          "type": "Subcommand (bot)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "bot reload",
+          "raw_name": "reload",
+          "parent_group": "bot",
+          "aliases": [],
+          "type": "Subcommand (bot)",
+          "parameters": [
+            "cog_name"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "bot cogbackup",
+          "raw_name": "cogbackup",
+          "parent_group": "bot",
+          "aliases": [],
+          "type": "Subcommand (bot)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        }
+      ]
+    },
+    "activity.py": {
+      "metadata": {
+        "name": "Server Activity & Voice Tracker",
+        "category": "Statistik & Keaktifan",
+        "description": "Pelacak durasi keaktifan suara, streaming, dan bermain game para anggota server.",
+        "key_features": [
+          "Pencatatan jam aktif di voice channel server",
+          "Statistik aktivitas member mingguan dan bulanan"
+        ]
+      },
+      "commands_count": 1,
+      "commands": [
+        {
+          "name": "act",
+          "raw_name": "act",
+          "parent_group": null,
+          "aliases": [
+            "setact",
+            "statusbot"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Atur status aktivitas dan presence bot (Khusus Owner)"
+        }
+      ]
+    },
+    "ai_assistant.py": {
+      "metadata": {
+        "name": "Pure AI Engine & Assistant Raka",
+        "category": "Kecerdasan Buatan & Interaksi",
+        "description": "Asisten AI cerdas Raka untuk tanya jawab interaktif, Persona Pakar, Dewa Prompt, Black AI, rangkuman obrolan, dan sistem belajar kepribadian server terpadu.",
+        "key_features": [
+          "AI Chatbot percakapan alami melalui tag @RTMBOT, reply pesan, atau awalan !",
+          "Dashboard Konfigurasi Belajar (/aiconfig): Atur channel sumber belajar AI (Text, Voice, Stage, Thread)",
+          "DRY Unified Learning Engine (/ai learn now / pelajari): Merangkum log percakapan server untuk mengupdate karakter dan memori AI",
+          "Manajemen Persona & Sifat (/aisifat): atur sifat user, atur sifat global, patuh, dan ngambek",
+          "Persona Pakar (/expert): Ubah persona bot menjadi Dokter, Programmer, Chef, Pengacara, dll.",
+          "Prompt Dewa (/dewa_prompt) & Mode Black AI (/black_ai) untuk peracikan prompt dan reverse-engineering simulasi",
+          "Rangkum Obrolan (/ai rangkum) dan Mode Ngobrol Non-Stop (/ai ngobrol)"
+        ]
+      },
+      "commands_count": 55,
+      "commands": [
+        {
+          "name": "ai",
+          "raw_name": "ai",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [],
+          "description": "Panel Kontrol Induk AI Raka"
+        },
+        {
+          "name": "ai rangkum",
+          "raw_name": "rangkum",
+          "parent_group": "ai",
+          "aliases": [
+            "summary",
+            "tldr"
+          ],
+          "type": "Subcommand (ai)",
+          "parameters": [
+            "limit"
+          ],
+          "permissions": [],
+          "description": "Rangkum pesan terbaru dalam channel ini menggunakan AI"
+        },
+        {
+          "name": "ai auto_tag_toggle",
+          "raw_name": "auto_tag_toggle",
+          "parent_group": "ai",
+          "aliases": [],
+          "type": "Subcommand (ai)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Izinkan/Blokir bot untuk sewaktu-waktu nimbrung tanpa dipanggil"
+        },
+        {
+          "name": "ai ngobrol",
+          "raw_name": "ngobrol",
+          "parent_group": "ai",
+          "aliases": [],
+          "type": "Subcommand (ai)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Aktifkan mode obrolan AI non-stop di channel ini"
+        },
+        {
+          "name": "ai selesai",
+          "raw_name": "selesai",
+          "parent_group": "ai",
+          "aliases": [],
+          "type": "Subcommand (ai)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Matikan mode obrolan AI di channel ini"
+        },
+        {
+          "name": "ai reset",
+          "raw_name": "reset",
+          "parent_group": "ai",
+          "aliases": [],
+          "type": "Subcommand (ai)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Reset ingatan jangka pendek sesi obrolan di channel ini"
+        },
+        {
+          "name": "ai atur",
+          "raw_name": "atur",
+          "parent_group": "ai",
+          "aliases": [],
+          "type": "Subcommand (ai)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Set instruksi spesifik sementara (Khusus Owner)"
+        },
+        {
+          "name": "ai reset_jadwal",
+          "raw_name": "reset_jadwal",
+          "parent_group": "ai",
+          "aliases": [
+            "hapus_semua_jadwal",
+            "hj"
+          ],
+          "type": "Subcommand (ai)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Reset semua pengingat yang dibuat oleh bot"
+        },
+        {
+          "name": "ai tanya",
+          "raw_name": "tanya",
+          "parent_group": "ai",
+          "aliases": [],
+          "type": "Subcommand (ai)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Bicara atau tanyakan sesuatu langsung pada AI tanpa me-mention"
+        },
+        {
+          "name": "ai teka",
+          "raw_name": "teka",
+          "parent_group": "ai",
+          "aliases": [
+            "riddle"
+          ],
+          "type": "Subcommand (ai)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Main teka-teki bilingual bersama Raka"
+        },
+        {
+          "name": "ai teka_selesai",
+          "raw_name": "teka_selesai",
+          "parent_group": "ai",
+          "aliases": [],
+          "type": "Subcommand (ai)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Akhiri sesi teka-teki Raka di channel ini"
+        },
+        {
+          "name": "ai learn",
+          "raw_name": "learn",
+          "parent_group": "ai",
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Perintah pembelajaran karakter AI"
+        },
+        {
+          "name": "ai learn add",
+          "raw_name": "add",
+          "parent_group": "ai learn",
+          "aliases": [],
+          "type": "Subcommand (ai learn)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tambah channel sumber belajar AI (Text, Voice, Stage, Thread)"
+        },
+        {
+          "name": "ai learn remove",
+          "raw_name": "remove",
+          "parent_group": "ai learn",
+          "aliases": [],
+          "type": "Subcommand (ai learn)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Hapus channel dari daftar sumber belajar AI"
+        },
+        {
+          "name": "ai learn list",
+          "raw_name": "list",
+          "parent_group": "ai learn",
+          "aliases": [],
+          "type": "Subcommand (ai learn)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Lihat daftar channel belajar AI"
+        },
+        {
+          "name": "ai learn now",
+          "raw_name": "now",
+          "parent_group": "ai learn",
+          "aliases": [],
+          "type": "Subcommand (ai learn)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Jalankan proses belajar AI sekarang dari seluruh channel terdaftar"
+        },
+        {
+          "name": "ai learn reset",
+          "raw_name": "reset",
+          "parent_group": "ai learn",
+          "aliases": [],
+          "type": "Subcommand (ai learn)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Reset memori hasil belajar AI untuk server ini"
+        },
+        {
+          "name": "ai_aman_kata",
+          "raw_name": "ai_aman_kata",
+          "parent_group": null,
+          "aliases": [
+            "ai_whitelist_kata",
+            "aw",
+            "aman_kata"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Tambahkan kata ke dalam daftar aman (Whitelist) bot AI"
+        },
+        {
+          "name": "ai_hapus_aman",
+          "raw_name": "ai_hapus_aman",
+          "parent_group": null,
+          "aliases": [
+            "ai_unwhitelist_kata",
+            "auw",
+            "hapus_aman_kata"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus kata dari daftar aman bot AI"
+        },
+        {
+          "name": "expert",
+          "raw_name": "expert",
+          "parent_group": null,
+          "aliases": [
+            "exp",
+            "ahli",
+            "konsul"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Buka panel untuk mode AI Spesialis/Expert"
+        },
+        {
+          "name": "stop_expert",
+          "raw_name": "stop_expert",
+          "parent_group": null,
+          "aliases": [
+            "stop_konsul"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Hentikan mode AI Spesialis untuk dirimu"
+        },
+        {
+          "name": "dewa_prompt",
+          "raw_name": "dewa_prompt",
+          "parent_group": null,
+          "aliases": [
+            "dp",
+            "prompt",
+            "dewa"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Minta AI menyusun prompt berkualitas tinggi berdasarkan idemu"
+        },
+        {
+          "name": "black_ai",
+          "raw_name": "black_ai",
+          "parent_group": null,
+          "aliases": [
+            "ba",
+            "black",
+            "hack"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Simulasi Reverse-Engineering / Analisis teknis sistem (Mode Dev)"
+        },
+        {
+          "name": "balas",
+          "raw_name": "balas",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "channel_id",
+            "message_id"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Perintahkan bot membalas pesan orang lain secara rahasia"
+        },
+        {
+          "name": "aisifat",
+          "raw_name": "aisifat",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [],
+          "description": "Panel Kontrol Emosi & Persona AI"
+        },
+        {
+          "name": "aisifat ngambek",
+          "raw_name": "ngambek",
+          "parent_group": "aisifat",
+          "aliases": [],
+          "type": "Subcommand (aisifat)",
+          "parameters": [
+            "id_user",
+            "menit"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Buat AI ngambek ke user tertentu (Khusus Owner)"
+        },
+        {
+          "name": "aisifat hapus_ngambek",
+          "raw_name": "hapus_ngambek",
+          "parent_group": "aisifat",
+          "aliases": [],
+          "type": "Subcommand (aisifat)",
+          "parameters": [
+            "id_user"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hentikan bot ngambek ke user (Khusus Owner)"
+        },
+        {
+          "name": "aisifat patuh",
+          "raw_name": "patuh",
+          "parent_group": "aisifat",
+          "aliases": [],
+          "type": "Subcommand (aisifat)",
+          "parameters": [
+            "id_user",
+            "menit"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Atur bot agar sangat patuh pada user tertentu layaknya pembantu (Khusus Owner)"
+        },
+        {
+          "name": "aisifat hapus_patuh",
+          "raw_name": "hapus_patuh",
+          "parent_group": "aisifat",
+          "aliases": [],
+          "type": "Subcommand (aisifat)",
+          "parameters": [
+            "id_user"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus status patuh ke user (Khusus Owner)"
+        },
+        {
+          "name": "aisifat atur_sifat",
+          "raw_name": "atur_sifat",
+          "parent_group": "aisifat",
+          "aliases": [
+            "as",
+            "sifat"
+          ],
+          "type": "Subcommand (aisifat)",
+          "parameters": [
+            "id_user",
+            "menit"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Atur sifat khusus AI ke user tertentu (Khusus Owner)"
+        },
+        {
+          "name": "aisifat hapus_sifat",
+          "raw_name": "hapus_sifat",
+          "parent_group": "aisifat",
+          "aliases": [
+            "hs"
+          ],
+          "type": "Subcommand (aisifat)",
+          "parameters": [
+            "id_user"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus sifat khusus pada user tersebut (Khusus Owner)"
+        },
+        {
+          "name": "aisifat atur_sifat_all",
+          "raw_name": "atur_sifat_all",
+          "parent_group": "aisifat",
+          "aliases": [
+            "asa"
+          ],
+          "type": "Subcommand (aisifat)",
+          "parameters": [
+            "jam"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Terapkan sifat khusus AI ke semua user (Khusus Owner)"
+        },
+        {
+          "name": "aisifat hapus_sifat_all",
+          "raw_name": "hapus_sifat_all",
+          "parent_group": "aisifat",
+          "aliases": [
+            "hsa"
+          ],
+          "type": "Subcommand (aisifat)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Kembalikan AI ke sifat bawaan aslinya (Khusus Owner)"
+        },
+        {
+          "name": "aifilter",
+          "raw_name": "aifilter",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [],
+          "description": "Panel Kontrol Filter Keamanan & Blokir AI"
+        },
+        {
+          "name": "aifilter tambah_kata",
+          "raw_name": "tambah_kata",
+          "parent_group": "aifilter",
+          "aliases": [],
+          "type": "Subcommand (aifilter)",
+          "parameters": [
+            "kata"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tambahkan kata ke trigger filter SPAM/URL"
+        },
+        {
+          "name": "aifilter hapus_kata",
+          "raw_name": "hapus_kata",
+          "parent_group": "aifilter",
+          "aliases": [],
+          "type": "Subcommand (aifilter)",
+          "parameters": [
+            "kata"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus kata dari trigger filter"
+        },
+        {
+          "name": "aifilter tambah_tld",
+          "raw_name": "tambah_tld",
+          "parent_group": "aifilter",
+          "aliases": [],
+          "type": "Subcommand (aifilter)",
+          "parameters": [
+            "tld"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tambah akhiran domain mencurigakan (Contoh: .xyz)"
+        },
+        {
+          "name": "aifilter hapus_tld",
+          "raw_name": "hapus_tld",
+          "parent_group": "aifilter",
+          "aliases": [],
+          "type": "Subcommand (aifilter)",
+          "parameters": [
+            "tld"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus akhiran domain dari daftar hitam"
+        },
+        {
+          "name": "aifilter tambah_whitelist",
+          "raw_name": "tambah_whitelist",
+          "parent_group": "aifilter",
+          "aliases": [],
+          "type": "Subcommand (aifilter)",
+          "parameters": [
+            "domain"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tambahkan domain website aman"
+        },
+        {
+          "name": "aifilter hapus_whitelist",
+          "raw_name": "hapus_whitelist",
+          "parent_group": "aifilter",
+          "aliases": [],
+          "type": "Subcommand (aifilter)",
+          "parameters": [
+            "domain"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus domain website dari daftar aman"
+        },
+        {
+          "name": "aifilter blokir_gambar",
+          "raw_name": "blokir_gambar",
+          "parent_group": "aifilter",
+          "aliases": [],
+          "type": "Subcommand (aifilter)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Tambahkan konsep gambar yang dilarang secara manual (Khusus Owner)"
+        },
+        {
+          "name": "aifilter hapus_gambar",
+          "raw_name": "hapus_gambar",
+          "parent_group": "aifilter",
+          "aliases": [
+            "hapus_blokir_gambar"
+          ],
+          "type": "Subcommand (aifilter)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus deskripsi konsep gambar yang sebelumnya dilarang (Khusus Owner)"
+        },
+        {
+          "name": "aifilter channel_gambar",
+          "raw_name": "channel_gambar",
+          "parent_group": "aifilter",
+          "aliases": [
+            "set_channel_blokir_gambar"
+          ],
+          "type": "Subcommand (aifilter)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Set channel tempat menaruh gambar yang dilarang (Blacklist)"
+        },
+        {
+          "name": "aimemori",
+          "raw_name": "aimemori",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [],
+          "description": "Panel Kontrol Memori & Pembelajaran AI"
+        },
+        {
+          "name": "aiconfig",
+          "raw_name": "aiconfig",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Dashboard konfigurasi channel belajar AI"
+        },
+        {
+          "name": "aiconfig set_channel",
+          "raw_name": "set_channel",
+          "parent_group": "aiconfig",
+          "aliases": [
+            "set_learn_channel"
+          ],
+          "type": "Subcommand (aiconfig)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tambah channel sebagai sumber belajar AI di server ini"
+        },
+        {
+          "name": "aiconfig hapus_channel",
+          "raw_name": "hapus_channel",
+          "parent_group": "aiconfig",
+          "aliases": [
+            "hapus_learn_channel"
+          ],
+          "type": "Subcommand (aiconfig)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Hapus channel dari daftar sumber belajar AI"
+        },
+        {
+          "name": "aiconfig lihat_channel",
+          "raw_name": "lihat_channel",
+          "parent_group": "aiconfig",
+          "aliases": [],
+          "type": "Subcommand (aiconfig)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Lihat daftar channel belajar AI di server ini"
+        },
+        {
+          "name": "aiconfig reset_memori",
+          "raw_name": "reset_memori",
+          "parent_group": "aiconfig",
+          "aliases": [],
+          "type": "Subcommand (aiconfig)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus semua ingatan AI khusus server ini (Khusus Owner)"
+        },
+        {
+          "name": "aimemori pelajari",
+          "raw_name": "pelajari",
+          "parent_group": "aimemori",
+          "aliases": [
+            "learn"
+          ],
+          "type": "Subcommand (aimemori)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Picu proses AI untuk merangkum log obrolan dan mempelajari karakter server"
+        },
+        {
+          "name": "aimemori revisi_belajar",
+          "raw_name": "revisi_belajar",
+          "parent_group": "aimemori",
+          "aliases": [
+            "rb",
+            "rev"
+          ],
+          "type": "Subcommand (aimemori)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Perbaiki paksa data ingatan/konteks yang AI simpan (Khusus Owner)"
+        },
+        {
+          "name": "aimemori hasil_belajar",
+          "raw_name": "hasil_belajar",
+          "parent_group": "aimemori",
+          "aliases": [
+            "hb",
+            "summary_data"
+          ],
+          "type": "Subcommand (aimemori)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Cek apa yang AI ketahui mengenai lingkungan server ini sejauh ini"
+        },
+        {
+          "name": "aimemori ingatan",
+          "raw_name": "ingatan",
+          "parent_group": "aimemori",
+          "aliases": [
+            "otak",
+            "brain"
+          ],
+          "type": "Subcommand (aimemori)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Lihat list data teknis/kamus yang masuk ke database memori bot"
+        },
+        {
+          "name": "aimemori hapus_artikel",
+          "raw_name": "hapus_artikel",
+          "parent_group": "aimemori",
+          "aliases": [
+            "ha",
+            "delart"
+          ],
+          "type": "Subcommand (aimemori)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus dokumen yang ada di otak AI (Khusus Owner)"
+        },
+        {
+          "name": "aimemori lupakan",
+          "raw_name": "lupakan",
+          "parent_group": "aimemori",
+          "aliases": [],
+          "type": "Subcommand (aimemori)",
+          "parameters": [
+            "keyword"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus kamus kata pendek dari otak AI (Khusus Owner)"
+        }
+      ]
+    },
+    "bot_knowledge_engine.py": {
+      "metadata": {
+        "name": "bot_knowledge_engine.py",
+        "category": "Modul Sistem",
+        "description": "Modul fungsional bot_knowledge_engine.py",
+        "key_features": []
+      },
+      "commands_count": 0,
+      "commands": []
+    },
+    "card_generator.py": {
+      "metadata": {
+        "name": "Member Card Generator Engine",
+        "category": "Grafis & Sertifikasi",
+        "description": "Mesin pembuat kartu sertifikat anggota resolusi tinggi (1050x660 PNG) via Pillow dengan wax seal scalloped emas dan nomor lisensi ringkas (5 digit user ID + 4 digit server ID).",
+        "key_features": [
+          "Rendering kartu sertifikat resmi dengan foto profil pengguna konsentris",
+          "Stempel lilin mewah (luxury wax seal) scalloped 16 kelopak dan lis konsentris emas",
+          "Nomor lisensi terverifikasi berformat ringkas: 5 angka user ID + 4 angka server ID",
+          "Tanda tangan digital Owner Server dan Bot Developer (Rhdevs & RTM Team)"
+        ]
+      },
+      "commands_count": 0,
+      "commands": []
+    },
+    "fun.py": {
+      "metadata": {
+        "name": "Fun Interactions & Divination",
+        "category": "Hiburan & Interaksi",
+        "description": "Perintah interaksi sosial seru antar member, ramalan Tarot 3 kartu, kalkulator Zodiak, Lifepath numerologi, Roast, Ship, dan Confession curhat anonim.",
+        "key_features": [
+          "Tarot Card Reading (/tarot) dengan interpretasi 3 kartu",
+          "Zodiak Calculator & Lifepath Numerology",
+          "Roast (/roast) dan Love Ship Matchmaker (/ship)",
+          "Confession Curhat Anonim ke channel publik"
+        ]
+      },
+      "commands_count": 11,
+      "commands": [
+        {
+          "name": "zodiak",
+          "raw_name": "zodiak",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Lihat ramalan zodiak harian ala Raka berdasarkan nama zodiak atau tanggal lahir (contoh: 25-10)."
+        },
+        {
+          "name": "lifepath",
+          "raw_name": "lifepath",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Hitung Angka Lifepath (Numerologi) kamu berdasarkan tanggal lahir (format: DD-MM-YYYY)."
+        },
+        {
+          "name": "setcurhat",
+          "raw_name": "setcurhat",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Slash (/)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Set channel untuk menampung curhatan anonim."
+        },
+        {
+          "name": "confess_setup",
+          "raw_name": "confess_setup",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Slash (/)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Kirim pesan instruksi dengan tombol curhat anonim di channel ini."
+        },
+        {
+          "name": "confess",
+          "raw_name": "confess",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Slash (/)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Kirim curhatan anonim lewat modal."
+        },
+        {
+          "name": "pranknama",
+          "raw_name": "pranknama",
+          "parent_group": null,
+          "aliases": [
+            "hewanlucu",
+            "ubahsemua"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "duration"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Ubah nickname semua member di server menjadi nama hewan lucu!"
+        },
+        {
+          "name": "resetnama",
+          "raw_name": "resetnama",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Hapus nickname semua member agar kembali normal."
+        },
+        {
+          "name": "roast",
+          "raw_name": "roast",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "user"
+          ],
+          "permissions": [],
+          "description": "Minta Raka buat nge-roast (ngejek) seseorang atau diri sendiri."
+        },
+        {
+          "name": "ship",
+          "raw_name": "ship",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "user1",
+            "user2"
+          ],
+          "permissions": [],
+          "description": "Cek persentase kecocokan jodoh antara dua orang!"
+        },
+        {
+          "name": "8ball",
+          "raw_name": "8ball",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tanya apa saja ke Magic 8-Ball ala Raka yang sarkas."
+        },
+        {
+          "name": "tarot",
+          "raw_name": "tarot",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Lakukan sesi Tarot otentik 78 kartu Rider-Waite dengan tafsiran Raka."
+        }
+      ]
+    },
+    "info.py": {
+      "metadata": {
+        "name": "Information & Utility Specs",
+        "category": "Informasi & Diagnostik",
+        "description": "Pemeriksa profil pengguna, avatar HD, banner, informasi detail server, statistik bot, uptime, dan latensi ping.",
+        "key_features": [
+          "Informasi pengguna (/userinfo, !userinfo) dan server (/serverinfo, !serverinfo)",
+          "Unduh avatar resolusi penuh (/avatar, !avatar) dan banner (/banner, !banner)",
+          "Salin ID role via UI Dropdown (/getroleid, !idrole, !roleid) tanpa tag/mention (Anti-Ping)",
+          "Statistik bot, memory usage, uptime, dan ping (/botinfo, !ping)"
+        ]
+      },
+      "commands_count": 8,
+      "commands": [
+        {
+          "name": "faq",
+          "raw_name": "faq",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Menampilkan FAQ dengan tombol."
+        },
+        {
+          "name": "getserverasset",
+          "raw_name": "getserverasset",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "guild_id"
+          ],
+          "permissions": [],
+          "description": "Mengambil nama, icon HD, dan banner server untuk dokumentasi/web."
+        },
+        {
+          "name": "getroleid",
+          "raw_name": "getroleid",
+          "parent_group": null,
+          "aliases": [
+            "idrole",
+            "roleid"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Ambil dan salin ID role server via UI Dropdown tanpa perlu tag role."
+        },
+        {
+          "name": "help",
+          "raw_name": "help",
+          "parent_group": null,
+          "aliases": [
+            "h",
+            "bantuan"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Katalog lengkap seluruh perintah bot di website"
+        },
+        {
+          "name": "user",
+          "raw_name": "user",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "user"
+          ],
+          "permissions": [],
+          "description": "Menampilkan info profil user."
+        },
+        {
+          "name": "avatar",
+          "raw_name": "avatar",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "user"
+          ],
+          "permissions": [],
+          "description": "Menampilkan avatar user."
+        },
+        {
+          "name": "set_gender",
+          "raw_name": "set_gender",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "tulis",
+          "raw_name": "tulis",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "nama"
+          ],
+          "permissions": [],
+          "description": "Mengubah teks menjadi gambar tulisan tangan."
+        }
+      ]
+    },
+    "leveling.py": {
+      "metadata": {
+        "name": "Leveling & Luxury Member Certification",
+        "category": "Komunitas & Gamifikasi",
+        "description": "Sistem XP berbasis pesan dan voice, leaderboard server, role rewards otomatis, custom badge, dan sertifikat kartu anggota resmi.",
+        "key_features": [
+          "Perintah /rank dan !rank untuk melihat kartu keanggotaan resmi berlisensi emas dengan avatar dan stempel wax seal",
+          "Papan peringkat /leaderboard dan !top dengan visualisasi status interaktif",
+          "Pengaturan konfigurasi level (/setlevelconfig) dan badge eksklusif (/setlevelbadge)",
+          "Voice XP & Message XP tracking otomatis dengan proteksi spam XP"
+        ]
+      },
+      "commands_count": 44,
+      "commands": [
+        {
+          "name": "uangall",
+          "raw_name": "uangall",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "amount"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "xpall",
+          "raw_name": "xpall",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "amount"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "giveexp",
+          "raw_name": "giveexp",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "member",
+            "amount"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "givecoins",
+          "raw_name": "givecoins",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "member",
+            "amount"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "transfercoins",
+          "raw_name": "transfercoins",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member",
+            "amount"
+          ],
+          "permissions": [],
+          "description": "Transfer RSWN milikmu ke pengguna lain"
+        },
+        {
+          "name": "setlevel",
+          "raw_name": "setlevel",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "member",
+            "level"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "leaderboard",
+          "raw_name": "leaderboard",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Melihat peringkat 10 besar EXP di server ini"
+        },
+        {
+          "name": "weekly",
+          "raw_name": "weekly",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Melihat peringkat 10 besar EXP mingguan di server ini"
+        },
+        {
+          "name": "rank",
+          "raw_name": "rank",
+          "parent_group": null,
+          "aliases": [
+            "karturank",
+            "rankdetektif",
+            "detectiverank",
+            "level",
+            "lvl"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [],
+          "description": "Lihat kartu lisensi resmi keanggotaan server, progress level, dan status RSWN"
+        },
+        {
+          "name": "reduceuser",
+          "raw_name": "reduceuser",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "member",
+            "exp",
+            "rswn",
+            "reason"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "resetall",
+          "raw_name": "resetall",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "giveaway",
+          "raw_name": "giveaway",
+          "parent_group": null,
+          "aliases": [
+            "kocok",
+            "gstart"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "hadiah",
+            "durasi_menit",
+            "jumlah_pemenang",
+            "min_level",
+            "min_messages",
+            "req_role"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Mulai giveaway baru (ketik tanpa argumen untuk buka formulir)"
+        },
+        {
+          "name": "reroll",
+          "raw_name": "reroll",
+          "parent_group": null,
+          "aliases": [
+            "kocokulang",
+            "greroll"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "message_id"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Pilih ulang pemenang giveaway"
+        },
+        {
+          "name": "setlevelconfig",
+          "raw_name": "setlevelconfig",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "exp_per_level",
+            "max_level"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setlevelbadge",
+          "raw_name": "setlevelbadge",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "level",
+            "emoji"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "removelevelbadge",
+          "raw_name": "removelevelbadge",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "level"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "viewlevelconfig",
+          "raw_name": "viewlevelconfig",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "levelannounce",
+          "raw_name": "levelannounce",
+          "parent_group": null,
+          "aliases": [
+            "setlevelannouncement"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "channel",
+            "pesan"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "configrates",
+          "raw_name": "configrates",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setlevelrole",
+          "raw_name": "setlevelrole",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "level",
+            "role"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "removelevelrole",
+          "raw_name": "removelevelrole",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "level"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "addquest",
+          "raw_name": "addquest",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "description",
+            "reward_exp",
+            "reward_coins"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "daily_quest",
+          "raw_name": "daily_quest",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Cek deskripsi quest harian yang aktif saat ini"
+        },
+        {
+          "name": "complete_quest",
+          "raw_name": "complete_quest",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Selesaikan quest harian untuk mengambil hadiah"
+        },
+        {
+          "name": "manageitems",
+          "raw_name": "manageitems",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "shop",
+          "raw_name": "shop",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Buka antarmuka toko interaktif untuk membeli item"
+        },
+        {
+          "name": "toggleshop",
+          "raw_name": "toggleshop",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "toggleexpshop",
+          "raw_name": "toggleexpshop",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "additem",
+          "raw_name": "additem",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "category",
+            "name",
+            "price",
+            "description",
+            "emoji_or_type",
+            "stock",
+            "extra_1",
+            "extra_2"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "addcollage",
+          "raw_name": "addcollage",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "url"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "removeitem",
+          "raw_name": "removeitem",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "category",
+            "name"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setvoicerole",
+          "raw_name": "setvoicerole",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "hours",
+            "role"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "removevoicerole",
+          "raw_name": "removevoicerole",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "hours"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "listvoiceroles",
+          "raw_name": "listvoiceroles",
+          "parent_group": null,
+          "aliases": [
+            "voiceroles"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setvoiceboost",
+          "raw_name": "setvoiceboost",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "channel",
+            "multiplier"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "removevoiceboost",
+          "raw_name": "removevoiceboost",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "listvoiceboost",
+          "raw_name": "listvoiceboost",
+          "parent_group": null,
+          "aliases": [
+            "voiceboosts"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "voicepanel",
+          "raw_name": "voicepanel",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Pasang panel leaderboard dan aktivitas voice server yang otomatis ter-update."
+        },
+        {
+          "name": "removevoicepanel",
+          "raw_name": "removevoicepanel",
+          "parent_group": null,
+          "aliases": [
+            "voicepanel_remove"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Hapus dan nonaktifkan panel aktivitas voice di server ini"
+        },
+        {
+          "name": "voicetime",
+          "raw_name": "voicetime",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [],
+          "description": "Cek total durasi aktif di voice channel server ini"
+        },
+        {
+          "name": "addvoicetime",
+          "raw_name": "addvoicetime",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "jam",
+            "menit",
+            "detik",
+            "member",
+            "weekly"
+          ],
+          "permissions": [],
+          "description": "Tambahkan durasi voice untuk diri sendiri atau member lain"
+        },
+        {
+          "name": "setvoicetime",
+          "raw_name": "setvoicetime",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "jam",
+            "menit",
+            "detik",
+            "member",
+            "weekly"
+          ],
+          "permissions": [],
+          "description": "Atur total durasi voice diri sendiri atau member lain ke angka tertentu"
+        },
+        {
+          "name": "setchannelrecord",
+          "raw_name": "setchannelrecord",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "channel",
+            "jam",
+            "menit",
+            "detik",
+            "sedang_aktif"
+          ],
+          "permissions": [],
+          "description": "Atur atau adopsi rekor voice channel terlama server (bisa untuk room yang sedang berjalan)"
+        },
+        {
+          "name": "voicerecord",
+          "raw_name": "voicerecord",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Cek rekor durasi sesi voice channel terlama di server ini"
+        }
+      ]
+    },
+    "licensing.py": {
+      "metadata": {
+        "name": "licensing.py",
+        "category": "Modul Sistem",
+        "description": "Modul fungsional licensing.py",
+        "key_features": []
+      },
+      "commands_count": 15,
+      "commands": [
+        {
+          "name": "manager",
+          "raw_name": "manager",
+          "parent_group": null,
+          "aliases": [
+            "managers",
+            "pengelola"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "botguilds",
+          "raw_name": "botguilds",
+          "parent_group": null,
+          "aliases": [
+            "serverlist",
+            "servers",
+            "daftarserves"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "leaveserver",
+          "raw_name": "leaveserver",
+          "parent_group": null,
+          "aliases": [
+            "keluarserver",
+            "forceleave"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "guild_id"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "whitelist",
+          "raw_name": "whitelist",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "whitelist add",
+          "raw_name": "add",
+          "parent_group": "whitelist",
+          "aliases": [],
+          "type": "Subcommand (whitelist)",
+          "parameters": [
+            "server_id",
+            "days"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "whitelist remove",
+          "raw_name": "remove",
+          "parent_group": "whitelist",
+          "aliases": [],
+          "type": "Subcommand (whitelist)",
+          "parameters": [
+            "server_id"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "whitelist list",
+          "raw_name": "list",
+          "parent_group": "whitelist",
+          "aliases": [],
+          "type": "Subcommand (whitelist)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "pricing",
+          "raw_name": "pricing",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "pricing list",
+          "raw_name": "list",
+          "parent_group": "pricing",
+          "aliases": [],
+          "type": "Subcommand (pricing)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "pricing set",
+          "raw_name": "set",
+          "parent_group": "pricing",
+          "aliases": [],
+          "type": "Subcommand (pricing)",
+          "parameters": [
+            "plan_id",
+            "price",
+            "discount"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "pricing combo",
+          "raw_name": "combo",
+          "parent_group": "pricing",
+          "aliases": [],
+          "type": "Subcommand (pricing)",
+          "parameters": [
+            "combo_id",
+            "price",
+            "discount"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "pricing remove",
+          "raw_name": "remove",
+          "parent_group": "pricing",
+          "aliases": [],
+          "type": "Subcommand (pricing)",
+          "parameters": [
+            "plan_id"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "rtm",
+          "raw_name": "rtm",
+          "parent_group": null,
+          "aliases": [
+            "premium",
+            "lisensi",
+            "subscribe"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "monetize",
+          "raw_name": "monetize",
+          "parent_group": null,
+          "aliases": [
+            "paywall",
+            "licensepanel"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "contactowner",
+          "raw_name": "contactowner",
+          "parent_group": null,
+          "aliases": [
+            "hubungiowner",
+            "konfirmasi",
+            "supportowner"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        }
+      ]
+    },
+    "minigames.py": {
+      "metadata": {
+        "name": "Interactive Minigames Hub",
+        "category": "Hiburan & Permainan",
+        "description": "Koleksi permainan interaktif teks dan tebak-tebakan multipemain untuk menghidupkan obrolan server.",
+        "key_features": [
+          "Katalog permainan interaktif via !games",
+          "Sambung Kata berantai (!sambung / !sk)",
+          "Tebak Emoji (!tebakemoji) dengan opsi petunjuk via DM (!hintemoji)",
+          "Susun Kata / Anagram (!susunkata / !acak)",
+          "Party Game voting rahasia Si Paling (!siapapaling / !sipaling)",
+          "Kuis IPA dan pengetahuan sains (!kuisipa)"
+        ]
+      },
+      "commands_count": 22,
+      "commands": [
+        {
+          "name": "minigames",
+          "raw_name": "minigames",
+          "parent_group": null,
+          "aliases": [
+            "games",
+            "daftargame",
+            "listgame"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Pusat Arcade & Minigames interaktif server"
+        },
+        {
+          "name": "stopgame",
+          "raw_name": "stopgame",
+          "parent_group": null,
+          "aliases": [
+            "resetgame",
+            "batalgame",
+            "cancelgame",
+            "endgame"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setgamechannel",
+          "raw_name": "setgamechannel",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "game_name",
+            "action",
+            "channel"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "adddonasibtn",
+          "raw_name": "adddonasibtn",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "label",
+            "url"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "listdonasibtn",
+          "raw_name": "listdonasibtn",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "removedonasibtn",
+          "raw_name": "removedonasibtn",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "index"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "tebakemoji",
+          "raw_name": "tebakemoji",
+          "parent_group": null,
+          "aliases": [
+            "emoji",
+            "resmoji",
+            "tebakgambar"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "hintemoji",
+          "raw_name": "hintemoji",
+          "parent_group": null,
+          "aliases": [
+            "bantuanemoji",
+            "resplis"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Membeli petunjuk jawaban tebak emoji via DM."
+        },
+        {
+          "name": "hangman",
+          "raw_name": "hangman",
+          "parent_group": null,
+          "aliases": [
+            "tebakkata",
+            "resman"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "bantuanhangman",
+          "raw_name": "bantuanhangman",
+          "parent_group": null,
+          "aliases": [
+            "hmanplis",
+            "hinthangman"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Membeli bocoran jawaban Hangman via DM."
+        },
+        {
+          "name": "hitungcepat",
+          "raw_name": "hitungcepat",
+          "parent_group": null,
+          "aliases": [
+            "math",
+            "hitung",
+            "matematika"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "kuisipa",
+          "raw_name": "kuisipa",
+          "parent_group": null,
+          "aliases": [
+            "ipa",
+            "resipa",
+            "sains"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "matamata",
+          "raw_name": "matamata",
+          "parent_group": null,
+          "aliases": [
+            "spyfall",
+            "spy"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Memulai permainan peran Mata-Mata (Spyfall)."
+        },
+        {
+          "name": "tuduh",
+          "raw_name": "tuduh",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ungkap_lokasi",
+          "raw_name": "ungkap_lokasi",
+          "parent_group": null,
+          "aliases": [
+            "ulokasi"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "pernahgak",
+          "raw_name": "pernahgak",
+          "parent_group": null,
+          "aliases": [
+            "nhie",
+            "pernah"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "tekateki",
+          "raw_name": "tekateki",
+          "parent_group": null,
+          "aliases": [
+            "riddle",
+            "teka-teki",
+            "tekatekiharian"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "jawab",
+          "raw_name": "jawab",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "sambung",
+          "raw_name": "sambung",
+          "parent_group": null,
+          "aliases": [
+            "sk",
+            "sambungkata",
+            "ressambung"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Memulai permainan Sambung Kata multiplayer berantai."
+        },
+        {
+          "name": "siapaaku",
+          "raw_name": "siapaaku",
+          "parent_group": null,
+          "aliases": [
+            "tebaksiapa",
+            "siapakahaku"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Kuis petunjuk bertahap tebak tokoh, hewan, atau benda."
+        },
+        {
+          "name": "siapapaling",
+          "raw_name": "siapapaling",
+          "parent_group": null,
+          "aliases": [
+            "paling",
+            "wholikely",
+            "mostlikely",
+            "votepertanyaan",
+            "sipaling"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "susunkata",
+          "raw_name": "susunkata",
+          "parent_group": null,
+          "aliases": [
+            "acak",
+            "resacak"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Memulai permainan Susun Kata (Anagram)."
+        }
+      ]
+    },
+    "moderation.py": {
+      "metadata": {
+        "name": "Sentinel Moderation & Server Security",
+        "category": "Keamanan & Pengaturan Server",
+        "description": "Sistem keamanan 5-lapis terpadu: Honeypot Trap, Rogue Webhook Neutralizer, Visual Perceptual Hashing (dHash), Phishing Domain Neutralizer, Anti-Invite, Chat Hygiene Kata Kasar (Zero Timeout), dan Master Dashboard /setup.",
+        "key_features": [
+          "Honeypot Trap Channel (/trap): Otomatis memicu timeout 28 hari dan cross-purge pesan spammer",
+          "Rogue Webhook Killer: Deteksi kebocoran webhook phishing dan pemusnahan webhook otomatis",
+          "Visual Perceptual Hashing: Deteksi gambar terlarang atau scam via dHash (jarak Hamming <= 15)",
+          "Blokir Visual (/channelvisual, /blokirvisual, /hapusvisual)",
+          "Filter Kata Kasar Human-Centric: Hapus pesan dan notif self-destruct 8 detik tanpa timeout",
+          "Master Setup Dashboard (/setup) untuk konfigurasi kanal welcome, booster, tiket, audit log, trap spam",
+          "Panel Role (/panelrole) interaktif: buat baru, kelola role, dan atur seleksi ketat atau bebas",
+          "Sistem Tiket Terisolasi dengan tombol tutup manual countdown 5 detik dan transkrip",
+          "Welcome & Farewell V2 Container Card borderless dengan sertifikat member 1050x660 PNG"
+        ]
+      },
+      "commands_count": 42,
+      "commands": [
+        {
+          "name": "addtrapcount",
+          "raw_name": "addtrapcount",
+          "parent_group": null,
+          "aliases": [
+            "addtimeoutcount"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "amount"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "settrapcount",
+          "raw_name": "settrapcount",
+          "parent_group": null,
+          "aliases": [
+            "settimeoutcount"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "new_count"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "blokirvisual",
+          "raw_name": "blokirvisual",
+          "parent_group": null,
+          "aliases": [
+            "tambah_blokir_gambar"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tambah visual hash gambar terlarang ke database cyber"
+        },
+        {
+          "name": "hapusvisual",
+          "raw_name": "hapusvisual",
+          "parent_group": null,
+          "aliases": [
+            "hapus_blokir_gambar"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Hapus visual hash gambar terlarang dari database cyber"
+        },
+        {
+          "name": "channelvisual",
+          "raw_name": "channelvisual",
+          "parent_group": null,
+          "aliases": [
+            "set_channel_blokir_gambar"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Set channel tempat menaruh gambar yang dilarang (Blacklist Visual)"
+        },
+        {
+          "name": "modpanel",
+          "raw_name": "modpanel",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Membuat panel statistik dan moderasi server."
+        },
+        {
+          "name": "toggle_status",
+          "raw_name": "toggle_status",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "remove_modpanel",
+          "raw_name": "remove_modpanel",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "trap",
+          "raw_name": "trap",
+          "parent_group": null,
+          "aliases": [
+            "setjebakan",
+            "triggerchannel"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "action",
+            "channel"
+          ],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Set atau hapus channel sebagai jebakan anti-spam (Honey-pot)."
+        },
+        {
+          "name": "kick",
+          "raw_name": "kick",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "kick_members",
+            "kick_members"
+          ],
+          "description": "Keluarkan member dari server"
+        },
+        {
+          "name": "ban",
+          "raw_name": "ban",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "ban_members",
+            "ban_members"
+          ],
+          "description": "Blokir member dari server"
+        },
+        {
+          "name": "softban",
+          "raw_name": "softban",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "ban_members",
+            "ban_members"
+          ],
+          "description": "Ban member dan langsung unban untuk bersihkan pesan dalam 7 hari"
+        },
+        {
+          "name": "unban",
+          "raw_name": "unban",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "ban_members",
+            "ban_members"
+          ],
+          "description": "Cabut blokir member"
+        },
+        {
+          "name": "warn",
+          "raw_name": "warn",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "kick_members",
+            "kick_members"
+          ],
+          "description": "Beri peringatan tercatat pada member"
+        },
+        {
+          "name": "unwarn",
+          "raw_name": "unwarn",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member",
+            "warning_index"
+          ],
+          "permissions": [
+            "kick_members",
+            "kick_members"
+          ],
+          "description": "Hapus peringatan member"
+        },
+        {
+          "name": "warnings",
+          "raw_name": "warnings",
+          "parent_group": null,
+          "aliases": [
+            "history"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "kick_members"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setgoodbye",
+          "raw_name": "setgoodbye",
+          "parent_group": null,
+          "aliases": [
+            "sbm"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "timeout",
+          "raw_name": "timeout",
+          "parent_group": null,
+          "aliases": [
+            "mute"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member",
+            "duration"
+          ],
+          "permissions": [
+            "moderate_members",
+            "moderate_members"
+          ],
+          "description": "Bungkam member sementara"
+        },
+        {
+          "name": "removetimeout",
+          "raw_name": "removetimeout",
+          "parent_group": null,
+          "aliases": [
+            "unmute"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "moderate_members",
+            "moderate_members"
+          ],
+          "description": "Cabut status bungkam member"
+        },
+        {
+          "name": "disconnect",
+          "raw_name": "disconnect",
+          "parent_group": null,
+          "aliases": [
+            "voicedisconnect",
+            "vkick"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [],
+          "description": "Keluarkan member dari Voice Channel"
+        },
+        {
+          "name": "clear",
+          "raw_name": "clear",
+          "parent_group": null,
+          "aliases": [
+            "purge",
+            "bersihkan"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "amount",
+            "channel"
+          ],
+          "permissions": [
+            "manage_messages",
+            "manage_messages"
+          ],
+          "description": "Menghapus pesan dalam jumlah tertentu di channel teks atau voice."
+        },
+        {
+          "name": "slowmode",
+          "raw_name": "slowmode",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "seconds"
+          ],
+          "permissions": [
+            "manage_channels",
+            "manage_channels"
+          ],
+          "description": "Atur batas waktu kirim pesan channel"
+        },
+        {
+          "name": "lock",
+          "raw_name": "lock",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "manage_channels",
+            "manage_channels"
+          ],
+          "description": "Kunci channel dari member biasa"
+        },
+        {
+          "name": "unlock",
+          "raw_name": "unlock",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "manage_channels",
+            "manage_channels"
+          ],
+          "description": "Buka kembali kunci channel"
+        },
+        {
+          "name": "addrole",
+          "raw_name": "addrole",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "member",
+            "role"
+          ],
+          "permissions": [
+            "manage_roles"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "removerole",
+          "raw_name": "removerole",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "member",
+            "role"
+          ],
+          "permissions": [
+            "manage_roles"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "nick",
+          "raw_name": "nick",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "manage_nicknames"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "channelrules",
+          "raw_name": "channelrules",
+          "parent_group": null,
+          "aliases": [
+            "cr"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "manage_channels"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setwelcome",
+          "raw_name": "setwelcome",
+          "parent_group": null,
+          "aliases": [
+            "setwelcomechannel"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setspamlog",
+          "raw_name": "setspamlog",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "addwhitelistrole",
+          "raw_name": "addwhitelistrole",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "role_id"
+          ],
+          "permissions": [
+            "manage_roles"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "unwhitelistrole",
+          "raw_name": "unwhitelistrole",
+          "parent_group": null,
+          "aliases": [
+            "removewhitelistrole"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "role_id"
+          ],
+          "permissions": [
+            "manage_roles"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setreactionrole",
+          "raw_name": "setreactionrole",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "message",
+            "emoji",
+            "role"
+          ],
+          "permissions": [
+            "manage_roles"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "setup",
+          "raw_name": "setup",
+          "parent_group": null,
+          "aliases": [
+            "settings",
+            "setupserver"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Buka Master Server Control Center untuk konfigurasi terpadu"
+        },
+        {
+          "name": "panelrole",
+          "raw_name": "panelrole",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Studio panel ambil role mandiri: buat baru, kelola role & atur seleksi"
+        },
+        {
+          "name": "setuppanelrole",
+          "raw_name": "setuppanelrole",
+          "parent_group": null,
+          "aliases": [
+            "panelrolesetup",
+            "quickpanelrole"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "channel",
+            "role1",
+            "role2",
+            "role3",
+            "role4",
+            "role5",
+            "judul",
+            "deskripsi",
+            "mode",
+            "aturan"
+          ],
+          "permissions": [
+            "manage_roles"
+          ],
+          "description": "Setup kilat 1 langkah membuat panel role langsung jadi tanpa wizard"
+        },
+        {
+          "name": "addpanelrole",
+          "raw_name": "addpanelrole",
+          "parent_group": null,
+          "aliases": [
+            "tambahpanelrole"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "message_id",
+            "role",
+            "label",
+            "emoji",
+            "deskripsi"
+          ],
+          "permissions": [
+            "manage_roles"
+          ],
+          "description": "Tambah role ke dalam panel role yang sudah ada secara instan"
+        },
+        {
+          "name": "removepanelrole",
+          "raw_name": "removepanelrole",
+          "parent_group": null,
+          "aliases": [
+            "hapuspanelrole",
+            "rmpanelrole"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "message_id",
+            "role"
+          ],
+          "permissions": [
+            "manage_roles"
+          ],
+          "description": "Hapus panel role seutuhnya atau hapus role tertentu dari panel"
+        },
+        {
+          "name": "massgiverole",
+          "raw_name": "massgiverole",
+          "parent_group": null,
+          "aliases": [
+            "massrole",
+            "giveroleall"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "role"
+          ],
+          "permissions": [],
+          "description": "Bagikan role ke seluruh anggota manusia di server secara aman tanpa lag (Khusus Bot Owner)"
+        },
+        {
+          "name": "cancelmassrole",
+          "raw_name": "cancelmassrole",
+          "parent_group": null,
+          "aliases": [
+            "stopmassrole"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Batalkan proses pembagian role massal yang sedang berjalan (Khusus Bot Owner)"
+        },
+        {
+          "name": "ticket",
+          "raw_name": "ticket",
+          "parent_group": null,
+          "aliases": [
+            "tiket",
+            "setupticket"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Buka panel konfigurasi atau pasang panel tiket bantuan"
+        },
+        {
+          "name": "announce",
+          "raw_name": "announce",
+          "parent_group": null,
+          "aliases": [
+            "pengumuman",
+            "broadcast"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "channel_identifier"
+          ],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Kirim pengumuman langsung via modal (Mendukung Webhook, Polling & Voice Channel)"
+        }
+      ]
+    },
+    "notif.py": {
+      "metadata": {
+        "name": "Social Media Content Radar",
+        "category": "Notifikasi & Penyiaran",
+        "description": "Pemantau siaran langsung dan unggahan konten baru dari platform YouTube, Instagram, dan TikTok dengan fitur Auto-Publish (Crosspost) otomatis khusus siaran langsung di Announcement Channel.",
+        "key_features": [
+          "Auto-Publish Live Streaming ke server partner untuk kanal Announcement (is_news)",
+          "Setup kanal feed notifikasi via !config",
+          "Tambah dan hapus pemantauan feed via !addpath dan !removepath",
+          "Pengecekan dan reset cache feed via !checkcache dan !resetcache"
+        ]
+      },
+      "commands_count": 6,
+      "commands": [
+        {
+          "name": "resetcache",
+          "raw_name": "resetcache",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "addpath",
+          "raw_name": "addpath",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "source_channel_id",
+            "target_channel_id"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "removepath",
+          "raw_name": "removepath",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "path_id"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "notif",
+          "raw_name": "notif",
+          "parent_group": null,
+          "aliases": [
+            "notifstudio",
+            "contentradar"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Buka studio pengaturan jalur notifikasi Discord"
+        },
+        {
+          "name": "config",
+          "raw_name": "config",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "checkcache",
+          "raw_name": "checkcache",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Tidak ada deskripsi"
+        }
+      ]
+    },
+    "party_games.py": {
+      "metadata": {
+        "name": "Werewolf Multiplayer Party Game",
+        "category": "Hiburan & Permainan",
+        "description": "Permainan klasik Werewolf terintegrasi bot dengan peran Warga, Serigala, Peramal, Dokter, dan narasi malam/siang otomatis.",
+        "key_features": [
+          "Lobi antrean pemain: !ww join (gabung), !ww keluar (keluar)",
+          "Mulai permainan: !ww mulai (start oleh host/admin)",
+          "Sistem peran tersembunyi via DM bot dengan alur pemungutan suara transparan"
+        ]
+      },
+      "commands_count": 13,
+      "commands": [
+        {
+          "name": "balapan",
+          "raw_name": "balapan",
+          "parent_group": null,
+          "aliases": [
+            "race"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "taruhan",
+          "raw_name": "taruhan",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "amount",
+            "horse_num"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "stopbalapan",
+          "raw_name": "stopbalapan",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ww",
+          "raw_name": "ww",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ww join",
+          "raw_name": "join",
+          "parent_group": "ww",
+          "aliases": [],
+          "type": "Subcommand (ww)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ww keluar",
+          "raw_name": "keluar",
+          "parent_group": "ww",
+          "aliases": [],
+          "type": "Subcommand (ww)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ww set",
+          "raw_name": "set",
+          "parent_group": "ww",
+          "aliases": [],
+          "type": "Subcommand (ww)",
+          "parameters": [],
+          "permissions": [
+            "manage_guild"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ww mulai",
+          "raw_name": "mulai",
+          "parent_group": "ww",
+          "aliases": [],
+          "type": "Subcommand (ww)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ww batal",
+          "raw_name": "batal",
+          "parent_group": "ww",
+          "aliases": [],
+          "type": "Subcommand (ww)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ww status",
+          "raw_name": "status",
+          "parent_group": "ww",
+          "aliases": [],
+          "type": "Subcommand (ww)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ww help",
+          "raw_name": "help",
+          "parent_group": "ww",
+          "aliases": [],
+          "type": "Subcommand (ww)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "vote",
+          "raw_name": "vote",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "target_num"
+          ],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "stopwolfaudio",
+          "raw_name": "stopwolfaudio",
+          "parent_group": null,
+          "aliases": [
+            "stopwerewolfaudio"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Tidak ada deskripsi"
+        }
+      ]
+    },
+    "social_checker.py": {
+      "metadata": {
+        "name": "Social Media Real-Time Radar (YouTube & TikTok)",
+        "category": "Radar & Social Media",
+        "description": "Pemantau channel YouTube dan akun TikTok secara otomatis dan real-time menggunakan MongoDB untuk pelacakan status live/video baru, kartu notifikasi visual, dan Auto-Publish otomatis khusus siaran langsung.",
+        "key_features": [
+          "Auto-Publish Live Streaming otomatis di Announcement Channel (is_news)",
+          "YouTube Tracker: /yt add, /yt remove, /yt setchannel, /yt setmention, /yt setmode, /yt toggle, /yt list, /yt test, /yt check",
+          "TikTok Tracker: /tt add, /tt remove, /tt setchannel, /tt setmention, /tt setmode, /tt toggle, /tt list, /tt test, /tt check",
+          "Checker Control: /checker list, /checker check, /checker interval, /checker cache, /checker resetcache",
+          "Penyimpanan database MongoDB untuk riwayat video terakhir dan live status"
+        ]
+      },
+      "commands_count": 48,
+      "commands": [
+        {
+          "name": "ig",
+          "raw_name": "ig",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Manajemen pemantauan Instagram"
+        },
+        {
+          "name": "ig setup",
+          "raw_name": "setup",
+          "parent_group": "ig",
+          "aliases": [],
+          "type": "Subcommand (ig)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Dashboard All-in-One konfigurasi pemantauan Instagram"
+        },
+        {
+          "name": "ig studio",
+          "raw_name": "studio",
+          "parent_group": "ig",
+          "aliases": [],
+          "type": "Subcommand (ig)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Buka panel All-in-One Studio Instagram"
+        },
+        {
+          "name": "ig add",
+          "raw_name": "add",
+          "parent_group": "ig",
+          "aliases": [],
+          "type": "Subcommand (ig)",
+          "parameters": [
+            "username",
+            "target_channel"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tambah akun Instagram untuk dipantau"
+        },
+        {
+          "name": "ig remove",
+          "raw_name": "remove",
+          "parent_group": "ig",
+          "aliases": [],
+          "type": "Subcommand (ig)",
+          "parameters": [
+            "username"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus akun Instagram dari pemantauan"
+        },
+        {
+          "name": "ig config",
+          "raw_name": "config",
+          "parent_group": "ig",
+          "aliases": [],
+          "type": "Subcommand (ig)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Buka panel pengaturan All-in-One untuk akun Instagram"
+        },
+        {
+          "name": "ig clearcache",
+          "raw_name": "clearcache",
+          "parent_group": "ig",
+          "aliases": [],
+          "type": "Subcommand (ig)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Bersihkan cache riwayat postingan/reels/story Instagram agar bot mendeteksi ulang"
+        },
+        {
+          "name": "ig list",
+          "raw_name": "list",
+          "parent_group": "ig",
+          "aliases": [],
+          "type": "Subcommand (ig)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Daftar akun Instagram yang dipantau"
+        },
+        {
+          "name": "ig test",
+          "raw_name": "test",
+          "parent_group": "ig",
+          "aliases": [],
+          "type": "Subcommand (ig)",
+          "parameters": [
+            "url",
+            "channel"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Kirim uji coba notifikasi untuk URL Instagram"
+        },
+        {
+          "name": "ig check",
+          "raw_name": "check",
+          "parent_group": "ig",
+          "aliases": [],
+          "type": "Subcommand (ig)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Paksa cek pembaruan Instagram sekarang"
+        },
+        {
+          "name": "igadd",
+          "raw_name": "igadd",
+          "parent_group": null,
+          "aliases": [
+            "addig",
+            "instagramadd",
+            "tambahig"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "username",
+            "target_channel"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "igremove",
+          "raw_name": "igremove",
+          "parent_group": null,
+          "aliases": [
+            "removeig",
+            "instagramremove",
+            "delig",
+            "igdel",
+            "hapusig"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "username"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "igconfig",
+          "raw_name": "igconfig",
+          "parent_group": null,
+          "aliases": [
+            "configig",
+            "instagramconfig",
+            "settingig"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "social",
+          "raw_name": "social",
+          "parent_group": null,
+          "aliases": [
+            "sosmed",
+            "socialhub",
+            "socialstudio"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Buka studio pengaturan notifikasi media sosial"
+        },
+        {
+          "name": "socialadd",
+          "raw_name": "socialadd",
+          "parent_group": null,
+          "aliases": [
+            "addsocial",
+            "tambahsocial"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "platform",
+            "target",
+            "kanal"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "socialremove",
+          "raw_name": "socialremove",
+          "parent_group": null,
+          "aliases": [
+            "rmsocial",
+            "hapussocial"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "sociallist",
+          "raw_name": "sociallist",
+          "parent_group": null,
+          "aliases": [
+            "listsocial"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "socialtest",
+          "raw_name": "socialtest",
+          "parent_group": null,
+          "aliases": [
+            "testsocial"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "url",
+            "kanal"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "socialcheck",
+          "raw_name": "socialcheck",
+          "parent_group": null,
+          "aliases": [
+            "checksocial"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "checker",
+          "raw_name": "checker",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "checker list",
+          "raw_name": "list",
+          "parent_group": "checker",
+          "aliases": [],
+          "type": "Subcommand (checker)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "checker check",
+          "raw_name": "check",
+          "parent_group": "checker",
+          "aliases": [],
+          "type": "Subcommand (checker)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Cek pembaruan semua target secara serentak"
+        },
+        {
+          "name": "checker interval",
+          "raw_name": "interval",
+          "parent_group": "checker",
+          "aliases": [],
+          "type": "Subcommand (checker)",
+          "parameters": [
+            "seconds"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Ubah interval polling checker dalam detik"
+        },
+        {
+          "name": "checker cache",
+          "raw_name": "cache",
+          "parent_group": "checker",
+          "aliases": [],
+          "type": "Subcommand (checker)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Lihat jumlah ID tersimpan di cache"
+        },
+        {
+          "name": "checker resetcache",
+          "raw_name": "resetcache",
+          "parent_group": "checker",
+          "aliases": [],
+          "type": "Subcommand (checker)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Reset cache ID yang sudah diposting"
+        },
+        {
+          "name": "tt",
+          "raw_name": "tt",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Manajemen pemantauan TikTok"
+        },
+        {
+          "name": "tt setup",
+          "raw_name": "setup",
+          "parent_group": "tt",
+          "aliases": [],
+          "type": "Subcommand (tt)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Dashboard All-in-One konfigurasi pemantauan TikTok"
+        },
+        {
+          "name": "tt studio",
+          "raw_name": "studio",
+          "parent_group": "tt",
+          "aliases": [],
+          "type": "Subcommand (tt)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Buka panel All-in-One Studio TikTok"
+        },
+        {
+          "name": "tt add",
+          "raw_name": "add",
+          "parent_group": "tt",
+          "aliases": [],
+          "type": "Subcommand (tt)",
+          "parameters": [
+            "username",
+            "target_channel"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tambah akun TikTok untuk dipantau"
+        },
+        {
+          "name": "tt remove",
+          "raw_name": "remove",
+          "parent_group": "tt",
+          "aliases": [],
+          "type": "Subcommand (tt)",
+          "parameters": [
+            "username"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus akun TikTok dari pemantauan"
+        },
+        {
+          "name": "tt config",
+          "raw_name": "config",
+          "parent_group": "tt",
+          "aliases": [],
+          "type": "Subcommand (tt)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Buka panel pengaturan untuk akun TikTok"
+        },
+        {
+          "name": "tt clearcache",
+          "raw_name": "clearcache",
+          "parent_group": "tt",
+          "aliases": [],
+          "type": "Subcommand (tt)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Bersihkan cache riwayat video/live TikTok agar bot mendeteksi ulang"
+        },
+        {
+          "name": "tt list",
+          "raw_name": "list",
+          "parent_group": "tt",
+          "aliases": [],
+          "type": "Subcommand (tt)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Daftar akun TikTok yang dipantau"
+        },
+        {
+          "name": "tt test",
+          "raw_name": "test",
+          "parent_group": "tt",
+          "aliases": [],
+          "type": "Subcommand (tt)",
+          "parameters": [
+            "url",
+            "channel"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Kirim uji coba notifikasi untuk URL TikTok"
+        },
+        {
+          "name": "tt check",
+          "raw_name": "check",
+          "parent_group": "tt",
+          "aliases": [],
+          "type": "Subcommand (tt)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Paksa cek pembaruan TikTok sekarang"
+        },
+        {
+          "name": "ttadd",
+          "raw_name": "ttadd",
+          "parent_group": null,
+          "aliases": [
+            "addtt",
+            "tiktokadd",
+            "tambahtt"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "username",
+            "target_channel"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ttremove",
+          "raw_name": "ttremove",
+          "parent_group": null,
+          "aliases": [
+            "removett",
+            "tiktokremove",
+            "deltt",
+            "ttdel",
+            "hapustt"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "username"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "ttconfig",
+          "raw_name": "ttconfig",
+          "parent_group": null,
+          "aliases": [
+            "configtt",
+            "tiktokconfig",
+            "settingtt"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "yt",
+          "raw_name": "yt",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Manajemen pemantauan YouTube"
+        },
+        {
+          "name": "yt setup",
+          "raw_name": "setup",
+          "parent_group": "yt",
+          "aliases": [],
+          "type": "Subcommand (yt)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Dashboard All-in-One konfigurasi pemantauan YouTube"
+        },
+        {
+          "name": "yt studio",
+          "raw_name": "studio",
+          "parent_group": "yt",
+          "aliases": [],
+          "type": "Subcommand (yt)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Buka panel All-in-One Studio YouTube"
+        },
+        {
+          "name": "yt add",
+          "raw_name": "add",
+          "parent_group": "yt",
+          "aliases": [],
+          "type": "Subcommand (yt)",
+          "parameters": [
+            "identifier",
+            "target_channel"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Tambah channel YouTube untuk dipantau"
+        },
+        {
+          "name": "yt remove",
+          "raw_name": "remove",
+          "parent_group": "yt",
+          "aliases": [],
+          "type": "Subcommand (yt)",
+          "parameters": [
+            "identifier"
+          ],
+          "permissions": [
+            ""
+          ],
+          "description": "Hapus channel YouTube dari pemantauan"
+        },
+        {
+          "name": "yt config",
+          "raw_name": "config",
+          "parent_group": "yt",
+          "aliases": [],
+          "type": "Subcommand (yt)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Buka panel pengaturan untuk channel YouTube"
+        },
+        {
+          "name": "yt clearcache",
+          "raw_name": "clearcache",
+          "parent_group": "yt",
+          "aliases": [],
+          "type": "Subcommand (yt)",
+          "parameters": [
+            "target"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Bersihkan cache riwayat video YouTube agar bot mendeteksi ulang"
+        },
+        {
+          "name": "yt list",
+          "raw_name": "list",
+          "parent_group": "yt",
+          "aliases": [],
+          "type": "Subcommand (yt)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Daftar channel YouTube yang dipantau"
+        },
+        {
+          "name": "yt test",
+          "raw_name": "test",
+          "parent_group": "yt",
+          "aliases": [],
+          "type": "Subcommand (yt)",
+          "parameters": [
+            "url",
+            "channel"
+          ],
+          "permissions": [
+            "commands.is_owner("
+          ],
+          "description": "Kirim uji coba notifikasi untuk URL YouTube"
+        },
+        {
+          "name": "yt check",
+          "raw_name": "check",
+          "parent_group": "yt",
+          "aliases": [],
+          "type": "Subcommand (yt)",
+          "parameters": [],
+          "permissions": [
+            ""
+          ],
+          "description": "Paksa cek pembaruan YouTube sekarang"
+        }
+      ]
+    },
+    "temp_voice.py": {
+      "metadata": {
+        "name": "Temporary Voice Channel (Join-to-Create)",
+        "category": "Suara & Utilitas",
+        "description": "Sistem pembuatan voice room sementara otomatis saat member bergabung ke kanal trigger, lengkap dengan kontrol ruangan privat.",
+        "key_features": [
+          "Join-to-Create: Kanal otomatis dibuatkan saat masuk dan otomatis terhapus saat kosong",
+          "Kontrol suara: /vc lock (gembok), /vc unlock (buka), /vc name (ganti nama)",
+          "Pengaturan kapasitas (/vc limit), bitrate (/vc bitrate), sembunyikan (/vc hide)",
+          "Admin setup: /vcadmin settrigger (atur kanal pemicu), /vcadmin setcat (kategori)"
+        ]
+      },
+      "commands_count": 18,
+      "commands": [
+        {
+          "name": "vcadmin",
+          "raw_name": "vcadmin",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [],
+          "description": "Admin: Kelola konfigurasi channel suara sementara"
+        },
+        {
+          "name": "vcadmin help",
+          "raw_name": "help",
+          "parent_group": "vcadmin",
+          "aliases": [],
+          "type": "Subcommand (vcadmin)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Admin: Kelola konfigurasi channel suara sementara"
+        },
+        {
+          "name": "vcadmin settrigger",
+          "raw_name": "settrigger",
+          "parent_group": "vcadmin",
+          "aliases": [],
+          "type": "Subcommand (vcadmin)",
+          "parameters": [
+            "channel"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Admin: Atur channel pemicu untuk join-to-create"
+        },
+        {
+          "name": "vcadmin setcat",
+          "raw_name": "setcat",
+          "parent_group": "vcadmin",
+          "aliases": [],
+          "type": "Subcommand (vcadmin)",
+          "parameters": [
+            "category"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Admin: Atur kategori tempat channel sementara dibuat"
+        },
+        {
+          "name": "vcadmin reset",
+          "raw_name": "reset",
+          "parent_group": "vcadmin",
+          "aliases": [],
+          "type": "Subcommand (vcadmin)",
+          "parameters": [],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Admin: Hapus total/reset pengaturan trigger & kategori (Mematikan fitur Temp VC)"
+        },
+        {
+          "name": "vcadmin transfer",
+          "raw_name": "transfer",
+          "parent_group": "vcadmin",
+          "aliases": [],
+          "type": "Subcommand (vcadmin)",
+          "parameters": [
+            "channel",
+            "new_owner"
+          ],
+          "permissions": [
+            "administrator"
+          ],
+          "description": "Admin: Paksa alihkan hak milik sebuah ruangan sementara"
+        },
+        {
+          "name": "knock",
+          "raw_name": "knock",
+          "parent_group": null,
+          "aliases": [
+            "vcknock",
+            "ketukpintu"
+          ],
+          "type": "Hybrid (/ & !)",
+          "parameters": [
+            "room"
+          ],
+          "permissions": [],
+          "description": "Ketuk pintu ruangan sementara yang terkunci untuk meminta izin masuk dan berbicara"
+        },
+        {
+          "name": "vc",
+          "raw_name": "vc",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Command Group",
+          "parameters": [],
+          "permissions": [],
+          "description": "Kelola ruangan pribadimu"
+        },
+        {
+          "name": "vc help",
+          "raw_name": "help",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [],
+          "permissions": [],
+          "description": "Kelola ruangan pribadimu"
+        },
+        {
+          "name": "vc lock",
+          "raw_name": "lock",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [],
+          "permissions": [
+            "lambda ctx: ctx.cog.is_owner_vc(ctx"
+          ],
+          "description": "Gembok ruangan agar orang lain tidak bisa masuk"
+        },
+        {
+          "name": "vc unlock",
+          "raw_name": "unlock",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [],
+          "permissions": [
+            "lambda ctx: ctx.cog.is_owner_vc(ctx"
+          ],
+          "description": "Buka gembok ruangan agar siapa saja bisa masuk"
+        },
+        {
+          "name": "vc limit",
+          "raw_name": "limit",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [
+            "limit"
+          ],
+          "permissions": [
+            "lambda ctx: ctx.cog.is_owner_vc(ctx"
+          ],
+          "description": "Atur maksimal jumlah orang di ruangan"
+        },
+        {
+          "name": "vc rename",
+          "raw_name": "rename",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [],
+          "permissions": [
+            "lambda ctx: ctx.cog.is_owner_vc(ctx"
+          ],
+          "description": "Ganti papan nama ruangan"
+        },
+        {
+          "name": "vc kick",
+          "raw_name": "kick",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "lambda ctx: ctx.cog.is_owner_vc(ctx"
+          ],
+          "description": "Keluarkan penyusup dari ruangan"
+        },
+        {
+          "name": "vc grant",
+          "raw_name": "grant",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "lambda ctx: ctx.cog.is_owner_vc(ctx"
+          ],
+          "description": "Beri izin teman khusus masuk dan berbicara"
+        },
+        {
+          "name": "vc revoke",
+          "raw_name": "revoke",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [
+            "member"
+          ],
+          "permissions": [
+            "lambda ctx: ctx.cog.is_owner_vc(ctx"
+          ],
+          "description": "Cabut izin masuk dari user tertentu"
+        },
+        {
+          "name": "vc transfer",
+          "raw_name": "transfer",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [
+            "new_owner"
+          ],
+          "permissions": [
+            "lambda ctx: ctx.cog.is_owner_vc(ctx"
+          ],
+          "description": "Berikan hak milik ruangan ke temanmu"
+        },
+        {
+          "name": "vc delete",
+          "raw_name": "delete",
+          "parent_group": "vc",
+          "aliases": [],
+          "type": "Subcommand (vc)",
+          "parameters": [],
+          "permissions": [
+            "lambda ctx: ctx.cog.is_owner_vc(ctx"
+          ],
+          "description": "Tutup paksa dan hapus ruanganmu sekarang"
+        }
+      ]
+    },
+    "v2_layout.py": {
+      "metadata": {
+        "name": "Card Layout Engine",
+        "category": "Tampilan & Desain Pesan",
+        "description": "Modul pembangun struktur kartu modern interaktif, galeri media, teks berformat, dan pengirim pesan kartu resmi.",
+        "key_features": [
+          "build_v2_card: Pembuat kartu pesan modern dengan penempatan media dan footer rapi",
+          "send_v2_message: Pengirim pesan kartu interaktif ke channel server",
+          "send_v2_interaction: Pengirim respons interaksi kartu ke pengguna",
+          "register_view: Pendaftaran persistent view untuk penanganan interaksi dinamis"
+        ]
+      },
+      "commands_count": 0,
+      "commands": []
+    },
+    "webhook.py": {
+      "metadata": {
+        "name": "Webhook Dispatcher & Broadcast Engine",
+        "category": "Utilitas & Penyiaran",
+        "description": "Pengiriman pesan penyiaran, webhook interaktif, pengumuman berjadwal, dan manajemen pengumuman server.",
+        "key_features": [
+          "Kirim webhook kustom (!swh / send_webhook) dan edit siaran (!eb / edit_broadcast)",
+          "Pengumuman server resmi (!announcement)",
+          "Pengiriman media dan pesan terjadwal (!schedule)"
+        ]
+      },
+      "commands_count": 10,
+      "commands": [
+        {
+          "name": "load_config",
+          "raw_name": "load_config",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "config_name",
+            "channel_id"
+          ],
+          "permissions": [
+            "manage_webhooks"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "backup_config",
+          "raw_name": "backup_config",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "message_id"
+          ],
+          "permissions": [
+            "manage_webhooks"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "list_configs",
+          "raw_name": "list_configs",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "manage_webhooks"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "set_single_role",
+          "raw_name": "set_single_role",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "message_id",
+            "channel_id"
+          ],
+          "permissions": [
+            "manage_roles"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "send_webhook",
+          "raw_name": "send_webhook",
+          "parent_group": null,
+          "aliases": [
+            "swh"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "manage_webhooks"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "edit_broadcast",
+          "raw_name": "edit_broadcast",
+          "parent_group": null,
+          "aliases": [
+            "eb"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "msg_id",
+            "channel_id"
+          ],
+          "permissions": [
+            "manage_messages"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "announcement",
+          "raw_name": "announcement",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [
+            "channel_id"
+          ],
+          "permissions": [
+            "manage_messages"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "send_media",
+          "raw_name": "send_media",
+          "parent_group": null,
+          "aliases": [
+            "sm"
+          ],
+          "type": "Prefix (!)",
+          "parameters": [
+            "channel_id"
+          ],
+          "permissions": [
+            "manage_messages"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "schedule",
+          "raw_name": "schedule",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "manage_messages"
+          ],
+          "description": "Tidak ada deskripsi"
+        },
+        {
+          "name": "list_schedules",
+          "raw_name": "list_schedules",
+          "parent_group": null,
+          "aliases": [],
+          "type": "Prefix (!)",
+          "parameters": [],
+          "permissions": [
+            "manage_messages"
+          ],
+          "description": "Tidak ada deskripsi"
+        }
+      ]
+    }
+  },
+  "workflow_guides": [
+    {
+      "topic": "Setup Server & Dashboard Utama",
+      "keywords": [
+        "setup",
+        "dashboard",
+        "konfigurasi",
+        "atur",
+        "pengaturan",
+        "panel"
+      ],
+      "summary": "Gunakan perintah `/setup` (khusus Administrator) untuk membuka Master Setup Dashboard. Di dashboard ini kamu bisa mengatur: Welcome Channel & Pesan, Booster Channel & Pesan, Ticket Channel & Kategori, Log Channel Audit, dan Trigger Channel Anti-Spam Trap."
+    },
+    {
+      "topic": "Konfigurasi Sumber Belajar AI Raka (/aiconfig & /ai learn)",
+      "keywords": [
+        "aiconfig",
+        "ai learn",
+        "belajar",
+        "sumber belajar",
+        "voice channel",
+        "stage",
+        "thread",
+        "karakter"
+      ],
+      "summary": "Gunakan `/aiconfig` untuk membuka Dashboard Interaktif Sumber Belajar AI. Kamu bisa memilih kanal teks biasa, teks di Voice Channel (Text-in-Voice), Stage Channel, atau Thread sebagai sumber pembelajaran karakter warga server. Kamu juga bisa memicu belajar instan via `/ai learn now` atau `/aimemori pelajari`."
+    },
+    {
+      "topic": "Auto-Publish (Crosspost) Siaran Langsung (Live Streaming)",
+      "keywords": [
+        "publish",
+        "crosspost",
+        "live streaming",
+        "youtube live",
+        "tiktok live",
+        "instagram live",
+        "pengumuman",
+        "announcement"
+      ],
+      "summary": "Bot memiliki fitur Auto-Publish cerdas: Jika notifikasi siaran langsung (YouTube Live, TikTok Live, Instagram Live) dikirimkan ke Announcement Channel (News Channel), bot secara otomatis mempublikasikannya (Crosspost) agar siaran langsung tersebar ke seluruh server partner yang mengikuti channel tersebut."
+    },
+    {
+      "topic": "Sistem Keamanan Terpadu 5-Lapis (Sentinel Security)",
+      "keywords": [
+        "keamanan",
+        "trap",
+        "honeypot",
+        "phishing",
+        "scam",
+        "dhash",
+        "gambar terlarang",
+        "anti raid",
+        "invite",
+        "rogue webhook"
+      ],
+      "summary": "Sistem Sentinel Defense aktif 24/7 otomatis: Honeypot Trap (/trap) memicu timeout 28 hari dan cross-purge pesan raid; Visual Hashing (dHash) mendeteksi gambar terlarang/scam; Phishing Neutralizer menghapus link palsu; Rogue Webhook Killer menghancurkan webhook bocor; dan Filter Kata Kasar human-centric menghapus pesan tanpa auto-timeout."
+    },
+    {
+      "topic": "Social Media Real-Time Monitor (YouTube & TikTok)",
+      "keywords": [
+        "social",
+        "checker",
+        "tiktok",
+        "youtube",
+        "yt",
+        "tt",
+        "feed",
+        "cek live",
+        "mongo",
+        "notif video"
+      ],
+      "summary": "Panduan pemantauan media sosial real-time terintegrasi MongoDB: YouTube Monitor (/yt add, /yt remove, /yt list, /yt check), TikTok Monitor (/tt add, /tt remove, /tt list, /tt check), dan Hub Kontrol (/checker check, /checker interval, /checker cache)."
+    },
+    {
+      "topic": "Salin ID Role Server Tanpa Tag (Anti-Ping)",
+      "keywords": [
+        "role id",
+        "id role",
+        "getroleid",
+        "roleid",
+        "salin id",
+        "ambil id role",
+        "dropdown role",
+        "tanpa tag"
+      ],
+      "summary": "Gunakan perintah `/getroleid` (atau `!idrole`, `!roleid`) untuk membuka menu dropdown Discord Role Select. Pilih salah satu role server untuk melihat detailnya dan menyalin ID role secara langsung tanpa tag/mention."
+    },
+    {
+      "topic": "Setup Pesan Sambutan (Welcome Message & Banner)",
+      "keywords": [
+        "welcome",
+        "sambutan",
+        "member baru",
+        "banner welcome",
+        "kartu welcome",
+        "selamat datang"
+      ],
+      "summary": "1. Jalankan `/setup` -> Pilih 'Pengaturan Dasar' -> Klik tombol 'Welcome Channel'.\n2. Atur teks dan banner. Jika banner dikosongkan, bot otomatis membuatkan Kartu Sertifikat Resmi Anggota 1050x660 PNG berisi foto profil member dan stempel emas secara otomatis!"
+    },
+    {
+      "topic": "Setup Sistem Tiket Dukungan",
+      "keywords": [
+        "tiket",
+        "ticket",
+        "buka tiket",
+        "tutup tiket",
+        "modmail",
+        "support"
+      ],
+      "summary": "1. Jalankan `/setup` -> Pilih 'Tiket Support'.\n2. Atur kanal pengiriman panel tiket dan kategori tiket baru.\n3. Tiket yang dibuka oleh member bersifat privat dan hanya bisa ditutup secara aman menggunakan tombol '[ 🔒 Tutup Tiket ]' dengan countdown 5 detik."
+    },
+    {
+      "topic": "Setup Panel Pemilihan Role (Self-Role)",
+      "keywords": [
+        "panel role",
+        "panelrole",
+        "ambil role",
+        "reaction role",
+        "self role"
+      ],
+      "summary": "1. Jalankan `/panelrole` untuk membuka Studio Panel Role.\n2. Klik 'Buat Panel Baru' untuk menentukan kanal target, aturan seleksi (Ketat/Bebas), gaya tampilan (Dropdown/Tombol), serta teks judul & petunjuk.\n3. Panel bisa diedit kapan saja langsung dari studio `/panelrole`."
+    },
+    {
+      "topic": "Setup Voice Channel Sementara (Join-to-Create)",
+      "keywords": [
+        "temp voice",
+        "voice sementara",
+        "join to create",
+        "kamar suara",
+        "vc",
+        "vcadmin"
+      ],
+      "summary": "1. Admin menyiapkan kanal pemicu: `/vcadmin settrigger channel:<voice_channel>` dan kategori tujuan: `/vcadmin setcat category:<category>`.\n2. Saat member masuk, bot otomatis membuatkan ruangan suara privat baru.\n3. Pemilik ruangan bisa mengelola via `/vc lock`, `/vc unlock`, `/vc name`, `/vc limit`, dll."
+    },
+    {
+      "topic": "Sistem Leveling & Kartu Anggota Resmi",
+      "keywords": [
+        "rank",
+        "level",
+        "leveling",
+        "leaderboard",
+        "kartu member",
+        "lisensi",
+        "exp"
+      ],
+      "summary": "1. Member mengumpulkan EXP dari teks dan voice channel.\n2. Gunakan `/rank` atau `!rank` untuk menampilkan Kartu Sertifikat Resmi Anggota (1050x660 PNG) mewah berlisensi emas.\n3. Gunakan `/leaderboard` atau `!top` untuk melihat peringkat teratas di server."
+    },
+    {
+      "topic": "Pembersihan Chat DM Pribadi dengan Bot",
+      "keywords": [
+        "clear dm",
+        "cleardm",
+        "hapus dm",
+        "reset dm",
+        "bersihkan dm"
+      ],
+      "summary": "Di ruang obrolan DM pribadi dengan bot, kirim pesan `!clear` atau `!cleardm`. Bot akan secara otomatis menghapus pesan miliknya sendiri di kanal DM tersebut dan mereset riwayat memori percakapan AI."
+    }
+  ]
+}

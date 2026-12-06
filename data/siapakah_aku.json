@@ -1,0 +1,3705 @@
+[
+  {
+    "name": "Albert Einstein",
+    "category": "Tokoh Sains",
+    "clues": [
+      "Aku adalah fisikawan jenius yang lahir di Jerman.",
+      "Aku terkenal dengan teori relativitas dan rumus E=mc².",
+      "Foto ikonikku memperlihatkan aku sedang menjulurkan lidah."
+    ],
+    "name_id": "Albert Einstein",
+    "name_en": "Albert Einstein",
+    "category_id": "Tokoh Sains",
+    "category_en": "Science Figures",
+    "clues_id": [
+      "Aku adalah fisikawan jenius yang lahir di Jerman.",
+      "Aku terkenal dengan teori relativitas dan rumus E=mc².",
+      "Foto ikonikku memperlihatkan aku sedang menjulurkan lidah."
+    ],
+    "clues_en": [
+      "I am a genius physicist born in Germany.",
+      "I am famous for the theory of relativity and the formula E=mc².",
+      "My iconic photo shows me sticking my tongue out."
+    ]
+  },
+  {
+    "name": "Steve Jobs",
+    "category": "Tokoh Teknologi",
+    "clues": [
+      "Aku adalah pendiri salah satu perusahaan teknologi terbesar di dunia.",
+      "Aku selalu tampil khas mengenakan turtleneck hitam dan celana jeans.",
+      "Aku memperkenalkan iPhone dan Macintosh ke dunia."
+    ],
+    "name_id": "Steve Jobs",
+    "name_en": "Steve Jobs",
+    "category_id": "Tokoh Teknologi",
+    "category_en": "Tech Figures",
+    "clues_id": [
+      "Aku adalah pendiri salah satu perusahaan teknologi terbesar di dunia.",
+      "Aku selalu tampil khas mengenakan turtleneck hitam dan celana jeans.",
+      "Aku memperkenalkan iPhone dan Macintosh ke dunia."
+    ],
+    "clues_en": [
+      "I am the founder of one of the largest technology companies in the world.",
+      "I always look typical wearing a black turtleneck and jeans.",
+      "I introduced the iPhone and Macintosh to the world."
+    ]
+  },
+  {
+    "name": "Elon Musk",
+    "category": "Tokoh Bisnis",
+    "clues": [
+      "Aku adalah pengusaha eksentrik yang bercita-cita mengkoloni Mars.",
+      "Perusahaanku memproduksi mobil listrik Tesla dan roket SpaceX.",
+      "Aku juga sempat membeli platform media sosial Twitter dan mengubah namanya jadi X."
+    ],
+    "name_id": "Elon Musk",
+    "name_en": "Elon Musk",
+    "category_id": "Tokoh Bisnis",
+    "category_en": "Business Figure",
+    "clues_id": [
+      "Aku adalah pengusaha eksentrik yang bercita-cita mengkoloni Mars.",
+      "Perusahaanku memproduksi mobil listrik Tesla dan roket SpaceX.",
+      "Aku juga sempat membeli platform media sosial Twitter dan mengubah namanya jadi X."
+    ],
+    "clues_en": [
+      "I am an eccentric entrepreneur who dreams of colonizing Mars.",
+      "My company produces Tesla electric cars and SpaceX rockets.",
+      "I also bought the social media platform Twitter and changed the name to X."
+    ]
+  },
+  {
+    "name": "Nikola Tesla",
+    "category": "Tokoh Sains",
+    "clues": [
+      "Aku adalah penemu jenius yang mengembangkan sistem arus bolak-balik (AC).",
+      "Namaku diabadikan menjadi unit medan magnet dan merek mobil listrik.",
+      "Aku memiliki visi transmisi energi nirkabel secara global."
+    ],
+    "name_id": "Nikola Tesla",
+    "name_en": "Nikola Tesla",
+    "category_id": "Tokoh Sains",
+    "category_en": "Science Figures",
+    "clues_id": [
+      "Aku adalah penemu jenius yang mengembangkan sistem arus bolak-balik (AC).",
+      "Namaku diabadikan menjadi unit medan magnet dan merek mobil listrik.",
+      "Aku memiliki visi transmisi energi nirkabel secara global."
+    ],
+    "clues_en": [
+      "I am a genius inventor who developed the alternating current (AC) system.",
+      "My name is immortalized into a magnetic field unit and an electric car brand.",
+      "I have a vision of global wireless energy transmission."
+    ]
+  },
+  {
+    "name": "Leonardo da Vinci",
+    "category": "Tokoh Seni & Sains",
+    "clues": [
+      "Aku adalah manusia serba bisa (polymath) dari era Renaisans Italia.",
+      "Aku melukis mahakarya terkenal 'Mona Lisa' dan 'The Last Supper'.",
+      "Buku catatanku penuh dengan sketsa helikopter dan mesin perang purba."
+    ],
+    "name_id": "Leonardo da Vinci",
+    "name_en": "Leonardo da Vinci",
+    "category_id": "Tokoh Seni & Sains",
+    "category_en": "Arts & Sciences Figures",
+    "clues_id": [
+      "Aku adalah manusia serba bisa (polymath) dari era Renaisans Italia.",
+      "Aku melukis mahakarya terkenal 'Mona Lisa' dan 'The Last Supper'.",
+      "Buku catatanku penuh dengan sketsa helikopter dan mesin perang purba."
+    ],
+    "clues_en": [
+      "I am a polymath from the Italian Renaissance.",
+      "I painted the famous masterpieces 'Mona Lisa' and 'The Last Supper'.",
+      "My notebooks are full of sketches of helicopters and ancient war machines."
+    ]
+  },
+  {
+    "name": "Bill Gates",
+    "category": "Tokoh Teknologi",
+    "clues": [
+      "Aku adalah salah satu orang terkaya di dunia dari industri perangkat lunak.",
+      "Aku mendirikan Microsoft bersama Paul Allen.",
+      "Sistem operasi Windows buatanku digunakan oleh miliaran komputer."
+    ],
+    "name_id": "Bill Gates",
+    "name_en": "Bill Gates",
+    "category_id": "Tokoh Teknologi",
+    "category_en": "Tech Figures",
+    "clues_id": [
+      "Aku adalah salah satu orang terkaya di dunia dari industri perangkat lunak.",
+      "Aku mendirikan Microsoft bersama Paul Allen.",
+      "Sistem operasi Windows buatanku digunakan oleh miliaran komputer."
+    ],
+    "clues_en": [
+      "I am one of the richest people in the world from the software industry.",
+      "I founded Microsoft with Paul Allen.",
+      "My Windows operating system is used by billions of computers."
+    ]
+  },
+  {
+    "name": "Mark Zuckerberg",
+    "category": "Tokoh Teknologi",
+    "clues": [
+      "Aku mendirikan platform media sosial dari kamar asrama Harvard.",
+      "Perusahaanku kini bernama Meta dan mengelola Instagram serta WhatsApp.",
+      "Aku mempopulerkan konsep Metaverse."
+    ],
+    "name_id": "Mark Zuckerberg",
+    "name_en": "Mark Zuckerberg",
+    "category_id": "Tokoh Teknologi",
+    "category_en": "Tech Figures",
+    "clues_id": [
+      "Aku mendirikan platform media sosial dari kamar asrama Harvard.",
+      "Perusahaanku kini bernama Meta dan mengelola Instagram serta WhatsApp.",
+      "Aku mempopulerkan konsep Metaverse."
+    ],
+    "clues_en": [
+      "I founded a social media platform from my Harvard dorm room.",
+      "My company is now called Meta and manages Instagram and WhatsApp.",
+      "I popularized the Metaverse concept."
+    ]
+  },
+  {
+    "name": "Iron Man",
+    "category": "Karakter Fiksi",
+    "clues": [
+      "Aku adalah miliarder, jenius, playboy, dan dermawan bernama Tony Stark.",
+      "Aku mengenakan zirah besi berteknologi canggih berwarna merah dan emas.",
+      "Jantung buatanku ditenagai oleh Arc Reactor di dada."
+    ],
+    "name_id": "Iron Man",
+    "name_en": "Iron Man",
+    "category_id": "Karakter Fiksi",
+    "category_en": "Fictional Characters",
+    "clues_id": [
+      "Aku adalah miliarder, jenius, playboy, dan dermawan bernama Tony Stark.",
+      "Aku mengenakan zirah besi berteknologi canggih berwarna merah dan emas.",
+      "Jantung buatanku ditenagai oleh Arc Reactor di dada."
+    ],
+    "clues_en": [
+      "I am the billionaire, genius, playboy, and philanthropist named Tony Stark.",
+      "I wore red and gold technologically advanced armor.",
+      "My artificial heart is powered by the Arc Reactor in the chest."
+    ]
+  },
+  {
+    "name": "Batman",
+    "category": "Karakter Fiksi",
+    "clues": [
+      "Nama asliku adalah Bruce Wayne, pengusaha kaya raya dari Gotham City.",
+      "Aku tidak memiliki kekuatan super, hanya mengandalkan kecerdasan dan gadget canggih.",
+      "Simbolku adalah kelelawar dan aku beroperasi di kegelapan malam."
+    ],
+    "name_id": "Batman",
+    "name_en": "Batman",
+    "category_id": "Karakter Fiksi",
+    "category_en": "Fictional Characters",
+    "clues_id": [
+      "Nama asliku adalah Bruce Wayne, pengusaha kaya raya dari Gotham City.",
+      "Aku tidak memiliki kekuatan super, hanya mengandalkan kecerdasan dan gadget canggih.",
+      "Simbolku adalah kelelawar dan aku beroperasi di kegelapan malam."
+    ],
+    "clues_en": [
+      "My real name is Bruce Wayne, a wealthy businessman from Gotham City.",
+      "I don't have superpowers, just rely on intelligence and advanced gadgets.",
+      "My symbol is the bat and I operate in the dark of night."
+    ]
+  },
+  {
+    "name": "Spider-Man",
+    "category": "Karakter Fiksi",
+    "clues": [
+      "Nama asliku adalah Peter Parker, seorang remaja yang hobi fotografi.",
+      "Aku mendapat kekuatan setelah digigit oleh laba-laba radioaktif.",
+      "Prinsip hidupku: 'Dengan kekuatan besar, datang pula tanggung jawab yang besar'."
+    ],
+    "name_id": "Spider-Man",
+    "name_en": "Spider-Man",
+    "category_id": "Karakter Fiksi",
+    "category_en": "Fictional Characters",
+    "clues_id": [
+      "Nama asliku adalah Peter Parker, seorang remaja yang hobi fotografi.",
+      "Aku mendapat kekuatan setelah digigit oleh laba-laba radioaktif.",
+      "Prinsip hidupku: 'Dengan kekuatan besar, datang pula tanggung jawab yang besar'."
+    ],
+    "clues_en": [
+      "My real name is Peter Parker, a teenager whose hobby is photography.",
+      "I got powers after being bitten by a radioactive spider.",
+      "My life principle: 'With great power comes great responsibility'."
+    ]
+  },
+  {
+    "name": "Naruto",
+    "category": "Karakter Anime",
+    "clues": [
+      "Aku adalah ninja dari desa Konohagakure yang bercita-cita menjadi Hokage.",
+      "Di dalam tubuhku disegel monster rubah ekor sembilan (Kurama).",
+      "Jurus andalanku adalah Rasengan dan Kage Bunshin no Jutsu."
+    ],
+    "name_id": "Naruto",
+    "name_en": "Naruto",
+    "category_id": "Karakter Anime",
+    "category_en": "Anime Characters",
+    "clues_id": [
+      "Aku adalah ninja dari desa Konohagakure yang bercita-cita menjadi Hokage.",
+      "Di dalam tubuhku disegel monster rubah ekor sembilan (Kurama).",
+      "Jurus andalanku adalah Rasengan dan Kage Bunshin no Jutsu."
+    ],
+    "clues_en": [
+      "I am a ninja from the village of Konohagakure who dreams of becoming Hokage.",
+      "Inside my body was sealed the nine-tailed fox monster (Kurama).",
+      "My mainstay moves are Rasengan and Kage Bunshin no Jutsu."
+    ]
+  },
+  {
+    "name": "Monkey D Luffy",
+    "category": "Karakter Anime",
+    "clues": [
+      "Aku adalah kapten bajak laut Topi Jerami.",
+      "Tubuhku memiliki sifat lentur seperti karet setelah memakan Buah Iblis.",
+      "Impian besarku adalah menemukan harta karun One Piece dan menjadi Raja Bajak Laut."
+    ],
+    "name_id": "Monkey D Luffy",
+    "name_en": "Monkey D Luffy",
+    "category_id": "Karakter Anime",
+    "category_en": "Anime Characters",
+    "clues_id": [
+      "Aku adalah kapten bajak laut Topi Jerami.",
+      "Tubuhku memiliki sifat lentur seperti karet setelah memakan Buah Iblis.",
+      "Impian besarku adalah menemukan harta karun One Piece dan menjadi Raja Bajak Laut."
+    ],
+    "clues_en": [
+      "I am the captain of the Straw Hat pirates.",
+      "My body has flexible properties like rubber after eating a Devil Fruit.",
+      "My big dream is to find the treasure of One Piece and become the Pirate King."
+    ]
+  },
+  {
+    "name": "Son Goku",
+    "category": "Karakter Anime",
+    "clues": [
+      "Aku adalah bangsa Saiya yang dikirim ke bumi sejak bayi.",
+      "Aku sangat gemar makan banyak, berlatih bela diri, dan mencari lawan kuat.",
+      "Jurus pemungkasku adalah Kamehameha dan Genkidama."
+    ],
+    "name_id": "Son Goku",
+    "name_en": "Son Goku",
+    "category_id": "Karakter Anime",
+    "category_en": "Anime Characters",
+    "clues_id": [
+      "Aku adalah bangsa Saiya yang dikirim ke bumi sejak bayi.",
+      "Aku sangat gemar makan banyak, berlatih bela diri, dan mencari lawan kuat.",
+      "Jurus pemungkasku adalah Kamehameha dan Genkidama."
+    ],
+    "clues_en": [
+      "I am a Saiyan who was sent to earth as a baby.",
+      "I really like eating a lot, practicing martial arts, and looking for strong opponents.",
+      "My finishing moves are Kamehameha and Genkidama."
+    ]
+  },
+  {
+    "name": "Doraemon",
+    "category": "Karakter Anime",
+    "clues": [
+      "Aku adalah robot kucing berwarna biru dari abad ke-22.",
+      "Aku sangat takut dengan tikus dan suka sekali makan dorayaki.",
+      "Aku memiliki kantong ajaib empat dimensi di perutku."
+    ],
+    "name_id": "Doraemon",
+    "name_en": "Doraemon",
+    "category_id": "Karakter Anime",
+    "category_en": "Anime Characters",
+    "clues_id": [
+      "Aku adalah robot kucing berwarna biru dari abad ke-22.",
+      "Aku sangat takut dengan tikus dan suka sekali makan dorayaki.",
+      "Aku memiliki kantong ajaib empat dimensi di perutku."
+    ],
+    "clues_en": [
+      "I am a blue robot cat from the 22nd century.",
+      "I'm very afraid of mice and really like eating dorayaki.",
+      "I have a four-dimensional magic bag in my stomach."
+    ]
+  },
+  {
+    "name": "Pikachu",
+    "category": "Karakter Game",
+    "clues": [
+      "Aku adalah monster saku (Pokemon) bertipe listrik berwarna kuning.",
+      "Pipiku memiliki kantong merah yang bisa memancarkan sengatan listrik.",
+      "Aku adalah partner setia Ash Ketchum yang selalu menolak masuk Pokeball."
+    ],
+    "name_id": "Pikachu",
+    "name_en": "Pikachu",
+    "category_id": "Karakter Game",
+    "category_en": "Game Character",
+    "clues_id": [
+      "Aku adalah monster saku (Pokemon) bertipe listrik berwarna kuning.",
+      "Pipiku memiliki kantong merah yang bisa memancarkan sengatan listrik.",
+      "Aku adalah partner setia Ash Ketchum yang selalu menolak masuk Pokeball."
+    ],
+    "clues_en": [
+      "I am a yellow electric type pocket monster (Pokemon).",
+      "My cheeks have red pockets that can emit electric shocks.",
+      "I am Ash Ketchum's loyal partner who always refuses to enter Pokeball."
+    ]
+  },
+  {
+    "name": "Mario",
+    "category": "Karakter Game",
+    "clues": [
+      "Aku adalah tukang ledeng berkumis tebal dari Kerajaan Jamur.",
+      "Aku selalu berusaha menyelamatkan Putri Peach dari cengkeraman Bowser.",
+      "Aku mengenakan topi dan baju merah dengan celana kodok biru."
+    ],
+    "name_id": "Mario",
+    "name_en": "Mario",
+    "category_id": "Karakter Game",
+    "category_en": "Game Character",
+    "clues_id": [
+      "Aku adalah tukang ledeng berkumis tebal dari Kerajaan Jamur.",
+      "Aku selalu berusaha menyelamatkan Putri Peach dari cengkeraman Bowser.",
+      "Aku mengenakan topi dan baju merah dengan celana kodok biru."
+    ],
+    "clues_en": [
+      "I'm a plumber with a thick mustache from the Mushroom Kingdom.",
+      "I always try to save Princess Peach from Bowser's clutches.",
+      "I wore a hat and red shirt with blue jumpsuits."
+    ]
+  },
+  {
+    "name": "Lionel Messi",
+    "category": "Atlet Sepak Bola",
+    "clues": [
+      "Aku dijuluki 'La Pulga' karena tubuhku yang mungil namun lincah.",
+      "Aku memenangkan 8 trofi Ballon d'Or dan membawa Argentina juara Piala Dunia 2022.",
+      "Sebagian besar karier gemilangku dihabiskan bersama FC Barcelona."
+    ],
+    "name_id": "Lionel Messi",
+    "name_en": "Lionel Messi",
+    "category_id": "Atlet Sepak Bola",
+    "category_en": "Football Athlete",
+    "clues_id": [
+      "Aku dijuluki 'La Pulga' karena tubuhku yang mungil namun lincah.",
+      "Aku memenangkan 8 trofi Ballon d'Or dan membawa Argentina juara Piala Dunia 2022.",
+      "Sebagian besar karier gemilangku dihabiskan bersama FC Barcelona."
+    ],
+    "clues_en": [
+      "I was nicknamed 'La Pulga' because of my small but agile body.",
+      "I won 8 Ballon d'Or trophies and brought Argentina to the 2022 World Cup.",
+      "Most of my brilliant career was spent with FC Barcelona."
+    ]
+  },
+  {
+    "name": "Cristiano Ronaldo",
+    "category": "Atlet Sepak Bola",
+    "clues": [
+      "Aku adalah megabintang sepak bola asal Portugal bernomor punggung 7.",
+      "Aku terkenal dengan selebrasi ikonik lompat memutar sambil meneriakkan 'SIUUU!'.",
+      "Aku memegang rekor pencetak gol internasional terbanyak sepanjang sejarah."
+    ],
+    "name_id": "Cristiano Ronaldo",
+    "name_en": "Cristiano Ronaldo",
+    "category_id": "Atlet Sepak Bola",
+    "category_en": "Football Athlete",
+    "clues_id": [
+      "Aku adalah megabintang sepak bola asal Portugal bernomor punggung 7.",
+      "Aku terkenal dengan selebrasi ikonik lompat memutar sambil meneriakkan 'SIUUU!'.",
+      "Aku memegang rekor pencetak gol internasional terbanyak sepanjang sejarah."
+    ],
+    "clues_en": [
+      "I am a football superstar from Portugal with number 7 on my back.",
+      "I'm famous for my iconic celebration of spinning jumps while shouting 'SIUUU!'.",
+      "I hold the record for the most international goals scored in history."
+    ]
+  },
+  {
+    "name": "Michael Jordan",
+    "category": "Atlet Basket",
+    "clues": [
+      "Aku dianggap sebagai pemain bola basket terhebat sepanjang masa (GOAT).",
+      "Aku memimpin Chicago Bulls meraih enam gelar juara NBA di era 90-an.",
+      "Siluet aksiku melompat menjadi logo sepatu olahraga terkenal 'Jumpman'."
+    ],
+    "name_id": "Michael Jordan",
+    "name_en": "Michael Jordan",
+    "category_id": "Atlet Basket",
+    "category_en": "Basketball Athlete",
+    "clues_id": [
+      "Aku dianggap sebagai pemain bola basket terhebat sepanjang masa (GOAT).",
+      "Aku memimpin Chicago Bulls meraih enam gelar juara NBA di era 90-an.",
+      "Siluet aksiku melompat menjadi logo sepatu olahraga terkenal 'Jumpman'."
+    ],
+    "clues_en": [
+      "I am considered the greatest basketball player of all time (GOAT).",
+      "I led the Chicago Bulls to six NBA championships in the 90s.",
+      "My action silhouette jumps into the logo of the famous 'Jumpman' sneakers."
+    ]
+  },
+  {
+    "name": "Muhammad Ali",
+    "category": "Atlet Tinju",
+    "clues": [
+      "Aku adalah legenda tinju kelas berat dunia asal Amerika Serikat.",
+      "Gaya bertarungku digambarkan: 'Melayang seperti kupu-kupu, menyengat seperti lebah'.",
+      "Sebelum berganti nama, nama asliku adalah Cassius Clay."
+    ],
+    "name_id": "Muhammad Ali",
+    "name_en": "Muhammad Ali",
+    "category_id": "Atlet Tinju",
+    "category_en": "Boxing Athlete",
+    "clues_id": [
+      "Aku adalah legenda tinju kelas berat dunia asal Amerika Serikat.",
+      "Gaya bertarungku digambarkan: 'Melayang seperti kupu-kupu, menyengat seperti lebah'.",
+      "Sebelum berganti nama, nama asliku adalah Cassius Clay."
+    ],
+    "clues_en": [
+      "I am a world heavyweight boxing legend from the United States.",
+      "My fighting style is described as: 'Float like a butterfly, sting like a bee'.",
+      "Before changing my name, my real name was Cassius Clay."
+    ]
+  },
+  {
+    "name": "Borobudur",
+    "category": "Bangunan Bersejarah",
+    "clues": [
+      "Aku adalah monumen candi Buddha terbesar di dunia.",
+      "Aku terletak di Magelang, Jawa Tengah, dan dibangun pada abad ke-8.",
+      "Aku memiliki banyak stupa berundak dan relief batu yang megah."
+    ],
+    "name_id": "Borobudur",
+    "name_en": "Borobudur",
+    "category_id": "Bangunan Bersejarah",
+    "category_en": "Historic Building",
+    "clues_id": [
+      "Aku adalah monumen candi Buddha terbesar di dunia.",
+      "Aku terletak di Magelang, Jawa Tengah, dan dibangun pada abad ke-8.",
+      "Aku memiliki banyak stupa berundak dan relief batu yang megah."
+    ],
+    "clues_en": [
+      "I am the largest Buddhist temple monument in the world.",
+      "Aku is located in Magelang, Central Java, and was built in the 8th century.",
+      "I have many stepped stupas and magnificent stone reliefs."
+    ]
+  },
+  {
+    "name": "Menara Eiffel",
+    "category": "Bangunan Ikonik",
+    "clues": [
+      "Aku adalah menara besi kisi yang berdiri kokoh di tepi sungai Seine.",
+      "Awalnya aku dibangun sebagai pintu masuk Pameran Dunia 1889 di Paris.",
+      "Aku menjadi simbol paling romantis dan terkenal dari negara Prancis."
+    ],
+    "name_id": "Menara Eiffel",
+    "name_en": "Eiffel Tower",
+    "category_id": "Bangunan Ikonik",
+    "category_en": "Iconic Building",
+    "clues_id": [
+      "Aku adalah menara besi kisi yang berdiri kokoh di tepi sungai Seine.",
+      "Awalnya aku dibangun sebagai pintu masuk Pameran Dunia 1889 di Paris.",
+      "Aku menjadi simbol paling romantis dan terkenal dari negara Prancis."
+    ],
+    "clues_en": [
+      "I am a lattice iron tower that stands firmly on the banks of the Seine.",
+      "I was originally built as an entrance to the 1889 World's Fair in Paris.",
+      "I became the most romantic and famous symbol of the French nation."
+    ]
+  },
+  {
+    "name": "Piramida Giza",
+    "category": "Keajaiban Dunia",
+    "clues": [
+      "Aku adalah bangunan makam kuno megah peninggalan para Firaun.",
+      "Aku dijaga oleh patung berkepala manusia bertubuh singa bernama Sphinx.",
+      "Aku adalah satu-satunya dari Tujuh Keajaiban Dunia Kuno yang masih berdiri utuh."
+    ],
+    "name_id": "Piramida Giza",
+    "name_en": "Pyramids of Giza",
+    "category_id": "Keajaiban Dunia",
+    "category_en": "Wonders of the World",
+    "clues_id": [
+      "Aku adalah bangunan makam kuno megah peninggalan para Firaun.",
+      "Aku dijaga oleh patung berkepala manusia bertubuh singa bernama Sphinx.",
+      "Aku adalah satu-satunya dari Tujuh Keajaiban Dunia Kuno yang masih berdiri utuh."
+    ],
+    "clues_en": [
+      "I am a magnificent ancient tomb building left by the Pharaohs.",
+      "I was guarded by a statue with a human head and a lion body called the Sphinx.",
+      "I am the only one of the Seven Wonders of the Ancient World still standing intact."
+    ]
+  },
+  {
+    "name": "Tembok Besar Cina",
+    "category": "Keajaiban Dunia",
+    "clues": [
+      "Aku adalah struktur pertahanan militer terpanjang yang pernah dibangun manusia.",
+      "Panjangku membentang ribuan kilometer melewati pegunungan utara Tiongkok.",
+      "Awal pembangunanku dimulai pada era kaisar Qin Shi Huang."
+    ],
+    "name_id": "Tembok Besar Cina",
+    "name_en": "Great Wall of China",
+    "category_id": "Keajaiban Dunia",
+    "category_en": "Wonders of the World",
+    "clues_id": [
+      "Aku adalah struktur pertahanan militer terpanjang yang pernah dibangun manusia.",
+      "Panjangku membentang ribuan kilometer melewati pegunungan utara Tiongkok.",
+      "Awal pembangunanku dimulai pada era kaisar Qin Shi Huang."
+    ],
+    "clues_en": [
+      "I am the longest military defense structure ever built by humans.",
+      "My length stretches thousands of kilometers through the mountains of northern China.",
+      "The beginning of my development began in the era of emperor Qin Shi Huang."
+    ]
+  },
+  {
+    "name": "Colosseum",
+    "category": "Bangunan Bersejarah",
+    "clues": [
+      "Aku adalah amfiteater batu raksasa peninggalan Kekaisaran Romawi.",
+      "Di masaku, ribuan penonton bersorak menyaksikan pertarungan para gladiator.",
+      "Aku terletak di pusat kota Roma, Italia."
+    ],
+    "name_id": "Colosseum",
+    "name_en": "Colosseum",
+    "category_id": "Bangunan Bersejarah",
+    "category_en": "Historic Building",
+    "clues_id": [
+      "Aku adalah amfiteater batu raksasa peninggalan Kekaisaran Romawi.",
+      "Di masaku, ribuan penonton bersorak menyaksikan pertarungan para gladiator.",
+      "Aku terletak di pusat kota Roma, Italia."
+    ],
+    "clues_en": [
+      "I am a giant stone amphitheater left over from the Roman Empire.",
+      "In my time, thousands of spectators cheered to watch gladiator fights.",
+      "I am located in the center of Rome, Italy."
+    ]
+  },
+  {
+    "name": "Taj Mahal",
+    "category": "Bangunan Bersejarah",
+    "clues": [
+      "Aku adalah mahakarya arsitektur marmer putih berkilau di tepi sungai Yamuna.",
+      "Aku dibangun oleh Kaisar Shah Jahan sebagai monumen cinta abadi untuk istrinya.",
+      "Aku terletak di kota Agra, India."
+    ],
+    "name_id": "Taj Mahal",
+    "name_en": "Taj Mahal",
+    "category_id": "Bangunan Bersejarah",
+    "category_en": "Historic Building",
+    "clues_id": [
+      "Aku adalah mahakarya arsitektur marmer putih berkilau di tepi sungai Yamuna.",
+      "Aku dibangun oleh Kaisar Shah Jahan sebagai monumen cinta abadi untuk istrinya.",
+      "Aku terletak di kota Agra, India."
+    ],
+    "clues_en": [
+      "I am a sparkling white marble architectural masterpiece on the banks of the Yamuna river.",
+      "Aku was built by Emperor Shah Jahan as a monument of eternal love for his wife.",
+      "I am located in the city of Agra, India."
+    ]
+  },
+  {
+    "name": "Patung Liberty",
+    "category": "Monumen Terkenal",
+    "clues": [
+      "Aku adalah patung raksasa dewi kebebasan yang memegang obor dan plakat.",
+      "Aku merupakan hadiah persahabatan dari rakyat Prancis untuk Amerika Serikat.",
+      "Aku berdiri menyambut para pendatang di pelabuhan New York."
+    ],
+    "name_id": "Patung Liberty",
+    "name_en": "Statue of Liberty",
+    "category_id": "Monumen Terkenal",
+    "category_en": "Famous Monuments",
+    "clues_id": [
+      "Aku adalah patung raksasa dewi kebebasan yang memegang obor dan plakat.",
+      "Aku merupakan hadiah persahabatan dari rakyat Prancis untuk Amerika Serikat.",
+      "Aku berdiri menyambut para pendatang di pelabuhan New York."
+    ],
+    "clues_en": [
+      "I am a giant statue of the goddess of freedom holding a torch and a plaque.",
+      "I am a gift of friendship from the French people to the United States.",
+      "I stood to greet the arrivals in New York harbor."
+    ]
+  },
+  {
+    "name": "Monas",
+    "category": "Ikon Indonesia",
+    "clues": [
+      "Aku adalah tugu peringatan setinggi 132 meter di jantung ibu kota Jakarta.",
+      "Puncak lidah apiku dilapisi oleh puluhan kilogram emas murni.",
+      "Aku dibangun atas gagasan Presiden Soekarno untuk mengenang perjuangan kemerdekaan."
+    ],
+    "name_id": "Monas",
+    "name_en": "Monas",
+    "category_id": "Ikon Indonesia",
+    "category_en": "Indonesian icon",
+    "clues_id": [
+      "Aku adalah tugu peringatan setinggi 132 meter di jantung ibu kota Jakarta.",
+      "Puncak lidah apiku dilapisi oleh puluhan kilogram emas murni.",
+      "Aku dibangun atas gagasan Presiden Soekarno untuk mengenang perjuangan kemerdekaan."
+    ],
+    "clues_en": [
+      "I am a 132 meter high memorial in the heart of the capital city of Jakarta.",
+      "The top of my flame is coated with tens of kilograms of pure gold.",
+      "I was built on President Soekarno's idea to commemorate the struggle for independence."
+    ]
+  },
+  {
+    "name": "Gunung Everest",
+    "category": "Geografi & Alam",
+    "clues": [
+      "Aku adalah titik daratan tertinggi di atas permukaan laut di planet bumi.",
+      "Puncakku berada di pegunungan Himalaya di perbatasan Nepal dan Tibet.",
+      "Sir Edmund Hillary dan Tenzing Norgay adalah orang pertama yang menaklukkanku."
+    ],
+    "name_id": "Gunung Everest",
+    "name_en": "Mount Everest",
+    "category_id": "Geografi & Alam",
+    "category_en": "Geography & Nature",
+    "clues_id": [
+      "Aku adalah titik daratan tertinggi di atas permukaan laut di planet bumi.",
+      "Puncakku berada di pegunungan Himalaya di perbatasan Nepal dan Tibet.",
+      "Sir Edmund Hillary dan Tenzing Norgay adalah orang pertama yang menaklukkanku."
+    ],
+    "clues_en": [
+      "I am the highest point of land above sea level on planet Earth.",
+      "My peak is in the Himalayas on the border of Nepal and Tibet.",
+      "Sir Edmund Hillary and Tenzing Norgay were the first to conquer me."
+    ]
+  },
+  {
+    "name": "Palung Mariana",
+    "category": "Geografi & Alam",
+    "clues": [
+      "Aku adalah titik terdalam di seluruh samudera planet bumi.",
+      "Kedalamanku mencapai hampir 11.000 meter di bawah permukaan laut.",
+      "Tekanan air di duniaku ratusan kali lebih kuat dari permukaan dan abadi dalam kegelapan."
+    ],
+    "name_id": "Palung Mariana",
+    "name_en": "Mariana Trench",
+    "category_id": "Geografi & Alam",
+    "category_en": "Geography & Nature",
+    "clues_id": [
+      "Aku adalah titik terdalam di seluruh samudera planet bumi.",
+      "Kedalamanku mencapai hampir 11.000 meter di bawah permukaan laut.",
+      "Tekanan air di duniaku ratusan kali lebih kuat dari permukaan dan abadi dalam kegelapan."
+    ],
+    "clues_en": [
+      "I am the deepest point in the entire ocean of planet earth.",
+      "My depth reaches almost 11,000 meters below sea level.",
+      "The water pressure in my world is hundreds of times stronger than the surface and eternal in darkness."
+    ]
+  },
+  {
+    "name": "Hutan Amazon",
+    "category": "Geografi & Alam",
+    "clues": [
+      "Aku adalah hutan hujan tropis terluas di dunia yang membentang di Amerika Selatan.",
+      "Sungai besarku mengalirkan debit air tawar terbesar ke samudera.",
+      "Aku sering dijuluki sebagai 'Paru-paru Dunia'."
+    ],
+    "name_id": "Hutan Amazon",
+    "name_en": "Amazon Forest",
+    "category_id": "Geografi & Alam",
+    "category_en": "Geography & Nature",
+    "clues_id": [
+      "Aku adalah hutan hujan tropis terluas di dunia yang membentang di Amerika Selatan.",
+      "Sungai besarku mengalirkan debit air tawar terbesar ke samudera.",
+      "Aku sering dijuluki sebagai 'Paru-paru Dunia'."
+    ],
+    "clues_en": [
+      "I am the largest tropical rainforest in the world stretching across South America.",
+      "My big river flows the largest discharge of fresh water into the ocean.",
+      "I am often nicknamed the 'Lungs of the World'."
+    ]
+  },
+  {
+    "name": "Gurun Sahara",
+    "category": "Geografi & Alam",
+    "clues": [
+      "Aku adalah gurun panas terluas di muka bumi yang membentang di Afrika Utara.",
+      "Hamparan pasir, oasis langka, dan suhu ekstrem adalah ciri khasku.",
+      "Unta adalah hewan transportasi tradisional yang paling tangguh di wilayahu."
+    ],
+    "name_id": "Gurun Sahara",
+    "name_en": "Sahara Desert",
+    "category_id": "Geografi & Alam",
+    "category_en": "Geography & Nature",
+    "clues_id": [
+      "Aku adalah gurun panas terluas di muka bumi yang membentang di Afrika Utara.",
+      "Hamparan pasir, oasis langka, dan suhu ekstrem adalah ciri khasku.",
+      "Unta adalah hewan transportasi tradisional yang paling tangguh di wilayahu."
+    ],
+    "clues_en": [
+      "I am the largest hot desert on earth that stretches across North Africa.",
+      "Streaks of sand, rare oases and extreme temperatures are my trademark.",
+      "Camels are the toughest traditional transportation animals in the region."
+    ]
+  },
+  {
+    "name": "Wi-Fi",
+    "category": "Teknologi",
+    "clues": [
+      "Aku adalah teknologi nirkabel yang memancarkan sinyal radio frekuensi 2.4 GHz atau 5 GHz.",
+      "Tanpa keberadaanku, ponsel pintar dan laptopmu harus colok kabel LAN untuk berinternet.",
+      "Logo gelombang sinyalku selalu dicari-cari saat nongkrong di kafe."
+    ],
+    "name_id": "Wi-Fi",
+    "name_en": "Wi-Fi",
+    "category_id": "Teknologi",
+    "category_en": "Technology",
+    "clues_id": [
+      "Aku adalah teknologi nirkabel yang memancarkan sinyal radio frekuensi 2.4 GHz atau 5 GHz.",
+      "Tanpa keberadaanku, ponsel pintar dan laptopmu harus colok kabel LAN untuk berinternet.",
+      "Logo gelombang sinyalku selalu dicari-cari saat nongkrong di kafe."
+    ],
+    "clues_en": [
+      "I is a wireless technology that transmits radio frequency signals of 2.4 GHz or 5 GHz.",
+      "Without me, your smartphone and laptop have to plug in a LAN cable to surf the internet.",
+      "My signal wave logo is always looked for when hanging out in cafes."
+    ]
+  },
+  {
+    "name": "Bluetooth",
+    "category": "Teknologi",
+    "clues": [
+      "Aku adalah protokol nirkabel jarak pendek untuk menghubungkan perangkat.",
+      "Namaku diambil dari nama raja Skandinavia abad ke-10, Harald Gormsson.",
+      "Logoku merupakan kombinasi dua huruf rune kuno Nordik."
+    ],
+    "name_id": "Bluetooth",
+    "name_en": "Bluetooth",
+    "category_id": "Teknologi",
+    "category_en": "Technology",
+    "clues_id": [
+      "Aku adalah protokol nirkabel jarak pendek untuk menghubungkan perangkat.",
+      "Namaku diambil dari nama raja Skandinavia abad ke-10, Harald Gormsson.",
+      "Logoku merupakan kombinasi dua huruf rune kuno Nordik."
+    ],
+    "clues_en": [
+      "I is a short-range wireless protocol for connecting devices.",
+      "I am named after the 10th century Scandinavian king, Harald Gormsson.",
+      "My logo is a combination of two ancient Norse runes."
+    ]
+  },
+  {
+    "name": "Internet",
+    "category": "Teknologi",
+    "clues": [
+      "Awal mulaku adalah jaringan ARPANET yang dikembangkan militer Amerika.",
+      "Aku menghubungkan miliaran komputer dan perangkat di seluruh penjuru bumi.",
+      "Melaluiku, informasi, web, dan komunikasi digital dapat diakses dalam sekejap."
+    ],
+    "name_id": "Internet",
+    "name_en": "Internet",
+    "category_id": "Teknologi",
+    "category_en": "Technology",
+    "clues_id": [
+      "Awal mulaku adalah jaringan ARPANET yang dikembangkan militer Amerika.",
+      "Aku menghubungkan miliaran komputer dan perangkat di seluruh penjuru bumi.",
+      "Melaluiku, informasi, web, dan komunikasi digital dapat diakses dalam sekejap."
+    ],
+    "clues_en": [
+      "My beginnings were the ARPANET network developed by the American military.",
+      "I connect billions of computers and devices all over the earth.",
+      "Through me, information, web and digital communications can be accessed in an instant."
+    ]
+  },
+  {
+    "name": "ChatGPT",
+    "category": "Teknologi & AI",
+    "clues": [
+      "Aku adalah model kecerdasan buatan berbasis Large Language Model dari OpenAI.",
+      "Aku bisa menjawab pertanyaan, menulis kode pemrograman, hingga membuat puisi.",
+      "Peluncuranku pada akhir 2022 memicu revolusi kecerdasan buatan global."
+    ],
+    "name_id": "ChatGPT",
+    "name_en": "ChatGPT",
+    "category_id": "Teknologi & AI",
+    "category_en": "Technology & AI",
+    "clues_id": [
+      "Aku adalah model kecerdasan buatan berbasis Large Language Model dari OpenAI.",
+      "Aku bisa menjawab pertanyaan, menulis kode pemrograman, hingga membuat puisi.",
+      "Peluncuranku pada akhir 2022 memicu revolusi kecerdasan buatan global."
+    ],
+    "clues_en": [
+      "I is an artificial intelligence model based on the Large Language Model from OpenAI.",
+      "I can answer questions, write programming code, and even compose poetry.",
+      "My launch in late 2022 sparked a global artificial intelligence revolution."
+    ]
+  },
+  {
+    "name": "Bitcoin",
+    "category": "Kripto & Finansial",
+    "clues": [
+      "Aku adalah mata uang digital terdesentralisasi pertama di dunia berbasis blockchain.",
+      "Penciptaku menggunakan nama samaran misterius 'Satoshi Nakamoto'.",
+      "Jumlah total koin yang bisa ditambang dibatasi hanya 21 juta keping."
+    ],
+    "name_id": "Bitcoin",
+    "name_en": "Bitcoins",
+    "category_id": "Kripto & Finansial",
+    "category_en": "Crypto & Financials",
+    "clues_id": [
+      "Aku adalah mata uang digital terdesentralisasi pertama di dunia berbasis blockchain.",
+      "Penciptaku menggunakan nama samaran misterius 'Satoshi Nakamoto'.",
+      "Jumlah total koin yang bisa ditambang dibatasi hanya 21 juta keping."
+    ],
+    "clues_en": [
+      "Aku is the world's first blockchain-based decentralized digital currency.",
+      "My creator uses the mysterious pseudonym 'Satoshi Nakamoto'.",
+      "The total number of coins that can be mined is limited to 21 million pieces."
+    ]
+  },
+  {
+    "name": "Komodo",
+    "category": "Fauna Indonesia",
+    "clues": [
+      "Aku adalah spesies kadal purba terbesar yang masih hidup di bumi.",
+      "Aku hanya dapat ditemukan di kepulauan Nusa Tenggara Timur, Indonesia.",
+      "Gigitanku mengandung kelenjar racun dan bakteri yang melumpuhkan mangsa."
+    ],
+    "name_id": "Komodo",
+    "name_en": "Komodo",
+    "category_id": "Fauna Indonesia",
+    "category_en": "Fauna of Indonesia",
+    "clues_id": [
+      "Aku adalah spesies kadal purba terbesar yang masih hidup di bumi.",
+      "Aku hanya dapat ditemukan di kepulauan Nusa Tenggara Timur, Indonesia.",
+      "Gigitanku mengandung kelenjar racun dan bakteri yang melumpuhkan mangsa."
+    ],
+    "clues_en": [
+      "I am the largest species of ancient lizard still living on earth.",
+      "Aku can only be found in the East Nusa Tenggara islands, Indonesia.",
+      "My bite contains venom glands and bacteria that paralyze prey."
+    ]
+  },
+  {
+    "name": "Paus Biru",
+    "category": "Fauna Dunia",
+    "clues": [
+      "Aku adalah hewan terbesar yang pernah hidup di bumi, bahkan mengalahkan dinosaurus.",
+      "Meskipun hidup di laut, aku bernapas menggunakan paru-paru dan menyusui.",
+      "Makanan utamaku adalah krill kecil yang kusaring menggunakan balin."
+    ],
+    "name_id": "Paus Biru",
+    "name_en": "Blue Whale",
+    "category_id": "Fauna Dunia",
+    "category_en": "World Fauna",
+    "clues_id": [
+      "Aku adalah hewan terbesar yang pernah hidup di bumi, bahkan mengalahkan dinosaurus.",
+      "Meskipun hidup di laut, aku bernapas menggunakan paru-paru dan menyusui.",
+      "Makanan utamaku adalah krill kecil yang kusaring menggunakan balin."
+    ],
+    "clues_en": [
+      "I am the largest animal that has ever lived on earth, even beating the dinosaurs.",
+      "Even though I live in the sea, I breathe using my lungs and breastfeed.",
+      "My main food is small krill which I filter using baleen."
+    ]
+  },
+  {
+    "name": "Kopi",
+    "category": "Kuliner & Budaya",
+    "clues": [
+      "Aku berasal dari biji tanaman genus Coffea yang disangrai dan diseduh.",
+      "Kandungan kafein di dalamku sangat ampuh mengusir kantuk dan menemani begadang.",
+      "Varian popularku antara lain Arabika, Robusta, Espresso, dan Latte."
+    ],
+    "name_id": "Kopi",
+    "name_en": "Coffee",
+    "category_id": "Kuliner & Budaya",
+    "category_en": "Culinary & Culture",
+    "clues_id": [
+      "Aku berasal dari biji tanaman genus Coffea yang disangrai dan diseduh.",
+      "Kandungan kafein di dalamku sangat ampuh mengusir kantuk dan menemani begadang.",
+      "Varian popularku antara lain Arabika, Robusta, Espresso, dan Latte."
+    ],
+    "clues_en": [
+      "I come from the seeds of the Coffea genus plant which are roasted and brewed.",
+      "The caffeine content in me is very effective in getting rid of sleepiness and keeping me up late.",
+      "My popular variants include Arabica, Robusta, Espresso, and Latte."
+    ]
+  },
+  {
+    "name": "Mi Instan",
+    "category": "Kuliner Populer",
+    "clues": [
+      "Aku diciptakan pertama kali oleh Momofuku Ando di Jepang.",
+      "Cukup direbus selama 3 menit dan dicampur bumbu, aku siap dinikmati.",
+      "Di Indonesia, salah satu merekku sudah mendunia dan jadi makanan anak kos."
+    ],
+    "name_id": "Mi Instan",
+    "name_en": "Instant Noodles",
+    "category_id": "Kuliner Populer",
+    "category_en": "Popular Culinary",
+    "clues_id": [
+      "Aku diciptakan pertama kali oleh Momofuku Ando di Jepang.",
+      "Cukup direbus selama 3 menit dan dicampur bumbu, aku siap dinikmati.",
+      "Di Indonesia, salah satu merekku sudah mendunia dan jadi makanan anak kos."
+    ],
+    "clues_en": [
+      "Aku was first created by Momofuku Ando in Japan.",
+      "Just boil for 3 minutes and mix with spices, I'm ready to enjoy.",
+      "In Indonesia, one of my brands has gone global and has become food for boarding school children."
+    ]
+  },
+  {
+    "name": "Rendang",
+    "category": "Kuliner Nusantara",
+    "clues": [
+      "Aku adalah masakan daging tradisional khas Minangkabau, Sumatera Barat.",
+      "Proses memasakku membutuhkan waktu berjam-jam menggunakan santan dan rempah kaya.",
+      "Aku pernah dinobatkan sebagai makanan terlezat di dunia versi survei CNN."
+    ],
+    "name_id": "Rendang",
+    "name_en": "Rendang",
+    "category_id": "Kuliner Nusantara",
+    "category_en": "Indonesian Culinary",
+    "clues_id": [
+      "Aku adalah masakan daging tradisional khas Minangkabau, Sumatera Barat.",
+      "Proses memasakku membutuhkan waktu berjam-jam menggunakan santan dan rempah kaya.",
+      "Aku pernah dinobatkan sebagai makanan terlezat di dunia versi survei CNN."
+    ],
+    "clues_en": [
+      "Aku is a traditional meat dish typical of Minangkabau, West Sumatra.",
+      "My cooking process takes hours using coconut milk and rich spices.",
+      "I was once named the most delicious food in the world according to a CNN survey."
+    ]
+  },
+  {
+    "name": "B.J. Habibie",
+    "category": "Tokoh Nasional",
+    "clues": [
+      "Aku adalah insinyur dirgantara jenius dan presiden ke-3 Republik Indonesia.",
+      "Aku dijuluki 'Mr. Crack' karena menemukan rumus keretakan pada sayap pesawat.",
+      "Aku memimpin perancangan pesawat terbang buatan anak bangsa N-250 Gatotkaca."
+    ],
+    "name_id": "B.J. Habibie",
+    "name_en": "B.J. Habibie",
+    "category_id": "Tokoh Nasional",
+    "category_en": "National Figure",
+    "clues_id": [
+      "Aku adalah insinyur dirgantara jenius dan presiden ke-3 Republik Indonesia.",
+      "Aku dijuluki 'Mr. Crack' karena menemukan rumus keretakan pada sayap pesawat.",
+      "Aku memimpin perancangan pesawat terbang buatan anak bangsa N-250 Gatotkaca."
+    ],
+    "clues_en": [
+      "I am a genius aerospace engineer and the 3rd president of the Republic of Indonesia.",
+      "I was nicknamed 'Mr. Crack' because he discovered the formula for cracks in airplane wings.",
+      "I led the design of the nation's N-250 Gatotkaca aircraft."
+    ]
+  },
+  {
+    "name": "Soekarno",
+    "category": "Tokoh Nasional",
+    "clues": [
+      "Aku adalah Proklamator Kemerdekaan dan presiden pertama Republik Indonesia.",
+      "Pidatoku yang berapi-api mampu membakar semangat rakyat melawan penjajah.",
+      "Aku mencetuskan nama Pancasila sebagai dasar falsafah negara Indonesia."
+    ],
+    "name_id": "Soekarno",
+    "name_en": "Soekarno",
+    "category_id": "Tokoh Nasional",
+    "category_en": "National Figure",
+    "clues_id": [
+      "Aku adalah Proklamator Kemerdekaan dan presiden pertama Republik Indonesia.",
+      "Pidatoku yang berapi-api mampu membakar semangat rakyat melawan penjajah.",
+      "Aku mencetuskan nama Pancasila sebagai dasar falsafah negara Indonesia."
+    ],
+    "clues_en": [
+      "I am the Proclaimer of Independence and the first president of the Republic of Indonesia.",
+      "My fiery speech was able to ignite the people's enthusiasm against the invaders.",
+      "I coined the name Pancasila as the basic philosophy of the Indonesian state."
+    ]
+  },
+  {
+    "name": "Joker",
+    "category": "Karakter Fiksi",
+    "clues": [
+      "Aku adalah musuh bebuyutan Batman di Gotham City.",
+      "Wajahku dicat putih dengan riasan senyum badut merah yang menyeramkan.",
+      "Kutipan terkenalku antara lain: 'Why so serious?'."
+    ],
+    "name_id": "Joker",
+    "name_en": "Joker",
+    "category_id": "Karakter Fiksi",
+    "category_en": "Fictional Characters",
+    "clues_id": [
+      "Aku adalah musuh bebuyutan Batman di Gotham City.",
+      "Wajahku dicat putih dengan riasan senyum badut merah yang menyeramkan.",
+      "Kutipan terkenalku antara lain: 'Why so serious?'."
+    ],
+    "clues_en": [
+      "I am Batman's arch enemy in Gotham City.",
+      "My face was painted white with a scary red clown smile makeup.",
+      "My famous quotes include: 'Why so serious?'."
+    ]
+  },
+  {
+    "name": "Thanos",
+    "category": "Karakter Fiksi",
+    "clues": [
+      "Aku adalah bangsa Titan berbadan ungu raksasa dari jagat Marvel.",
+      "Tujuanku adalah melenyapkan separuh populasi alam semesta demi keseimbangan.",
+      "Aku mengumpulkan enam Infinity Stones dan memasangnya di Infinity Gauntlet."
+    ],
+    "name_id": "Thanos",
+    "name_en": "Thanos",
+    "category_id": "Karakter Fiksi",
+    "category_en": "Fictional Characters",
+    "clues_id": [
+      "Aku adalah bangsa Titan berbadan ungu raksasa dari jagat Marvel.",
+      "Tujuanku adalah melenyapkan separuh populasi alam semesta demi keseimbangan.",
+      "Aku mengumpulkan enam Infinity Stones dan memasangnya di Infinity Gauntlet."
+    ],
+    "clues_en": [
+      "I am a giant purple Titan from the Marvel universe.",
+      "My goal is to wipe out half the population of the universe for the sake of balance.",
+      "I gathered the six Infinity Stones and installed them in the Infinity Gauntlet."
+    ]
+  },
+  {
+    "name": "Geralt of Rivia",
+    "category": "Karakter Game",
+    "clues": [
+      "Aku adalah seorang Witcher berambut putih dari klan Serigala.",
+      "Profesi utamaku adalah pemburu monster bayaran dengan dua pedang di punggung.",
+      "Game yang menceritakan petualanganku adalah 'The Witcher 3: Wild Hunt'."
+    ],
+    "name_id": "Geralt of Rivia",
+    "name_en": "Geralt of Rivia",
+    "category_id": "Karakter Game",
+    "category_en": "Game Character",
+    "clues_id": [
+      "Aku adalah seorang Witcher berambut putih dari klan Serigala.",
+      "Profesi utamaku adalah pemburu monster bayaran dengan dua pedang di punggung.",
+      "Game yang menceritakan petualanganku adalah 'The Witcher 3: Wild Hunt'."
+    ],
+    "clues_en": [
+      "I am a white-haired Witcher from the Wolf clan.",
+      "My main profession is a mercenary monster hunter with two swords on my back.",
+      "The game that tells my adventure is 'The Witcher 3: Wild Hunt'."
+    ]
+  },
+  {
+    "name": "Kratos",
+    "category": "Karakter Game",
+    "clues": [
+      "Aku adalah pejuang Sparta yang membantai para dewa Olimpus di Yunani.",
+      "Tubuhku pucat berlumuran abu keluargaku dan memiliki tato merah di kulit.",
+      "Dalam petualangan baruku di mitologi Nordik, aku membawa kapak Leviathan."
+    ],
+    "name_id": "Kratos",
+    "name_en": "Kratos",
+    "category_id": "Karakter Game",
+    "category_en": "Game Character",
+    "clues_id": [
+      "Aku adalah pejuang Sparta yang membantai para dewa Olimpus di Yunani.",
+      "Tubuhku pucat berlumuran abu keluargaku dan memiliki tato merah di kulit.",
+      "Dalam petualangan baruku di mitologi Nordik, aku membawa kapak Leviathan."
+    ],
+    "clues_en": [
+      "I am a Spartan warrior who slaughtered the Olympian gods in Greece.",
+      "My body was pale, covered in my family's ashes and had red tattoos on my skin.",
+      "In my new adventure in Norse mythology, I carry Leviathan's axe."
+    ]
+  },
+  {
+    "name": "Arthur Morgan",
+    "category": "Karakter Game",
+    "clues": [
+      "Aku adalah koboi anggota geng Van der Linde di era senjakala Wild West.",
+      "Aku adalah protagonis utama dalam mahakarya game Red Dead Redemption 2.",
+      "Aku menunggang kuda melintasi padang rumput dan berjuang mencari penebusan dosa."
+    ],
+    "name_id": "Arthur Morgan",
+    "name_en": "Arthur Morgan",
+    "category_id": "Karakter Game",
+    "category_en": "Game Character",
+    "clues_id": [
+      "Aku adalah koboi anggota geng Van der Linde di era senjakala Wild West.",
+      "Aku adalah protagonis utama dalam mahakarya game Red Dead Redemption 2.",
+      "Aku menunggang kuda melintasi padang rumput dan berjuang mencari penebusan dosa."
+    ],
+    "clues_en": [
+      "I am a cowboy member of the Van der Linde gang in the olden days of the Wild West.",
+      "I am the main protagonist in the game masterpiece Red Dead Redemption 2.",
+      "I rode a horse across the prairie and struggled in search of atonement."
+    ]
+  },
+  {
+    "name": "Master Chief",
+    "category": "Karakter Game",
+    "clues": [
+      "Nama kodeku adalah John-117, seorang prajurit super Spartan-II.",
+      "Aku mengenakan zirah tempur hijau berhelm emas yang menutupi seluruh wajah.",
+      "Aku didampingi oleh AI setia bernama Cortana dalam franchise game Halo."
+    ],
+    "name_id": "Master Chief",
+    "name_en": "Master Chief",
+    "category_id": "Karakter Game",
+    "category_en": "Game Character",
+    "clues_id": [
+      "Nama kodeku adalah John-117, seorang prajurit super Spartan-II.",
+      "Aku mengenakan zirah tempur hijau berhelm emas yang menutupi seluruh wajah.",
+      "Aku didampingi oleh AI setia bernama Cortana dalam franchise game Halo."
+    ],
+    "clues_en": [
+      "My code name is John-117, a Spartan-II super soldier.",
+      "I wore green combat armor with a gold helmet that covered my entire face.",
+      "I was accompanied by a loyal AI named Cortana in the Halo game franchise."
+    ]
+  },
+  {
+    "name": "R.A. Kartini",
+    "category": "Pahlawan Nasional",
+    "clues": [
+      "Aku adalah pelopor emansipasi wanita pribumi di Indonesia.",
+      "Kumpulan surat-suratku diterbitkan dalam buku berjudul Habis Gelap Terbitlah Terang.",
+      "Hari lahirku diperingati setiap tanggal 21 April di seluruh Indonesia."
+    ],
+    "name_id": "R.A. Kartini",
+    "name_en": "R.A. Kartini",
+    "category_id": "Pahlawan Nasional",
+    "category_en": "National Hero",
+    "clues_id": [
+      "Aku adalah pelopor emansipasi wanita pribumi di Indonesia.",
+      "Kumpulan surat-suratku diterbitkan dalam buku berjudul Habis Gelap Terbitlah Terang.",
+      "Hari lahirku diperingati setiap tanggal 21 April di seluruh Indonesia."
+    ],
+    "clues_en": [
+      "I am a pioneer in the emancipation of indigenous women in Indonesia.",
+      "A collection of my letters was published in a book entitled After Darkness Comes Light.",
+      "My birthday is celebrated every April 21 throughout Indonesia."
+    ]
+  },
+  {
+    "name": "Thomas Alva Edison",
+    "category": "Ilmuwan & Penemu",
+    "clues": [
+      "Aku memegang lebih dari 1.000 hak paten atas berbagai penemuanku.",
+      "Aku terkenal dengan kutipan bahwa jenius adalah 1% inspirasi dan 99% kerja keras.",
+      "Penemuanku yang paling mengubah peradaban malam dunia adalah lampu pijar listrik komersial."
+    ],
+    "name_id": "Thomas Alva Edison",
+    "name_en": "Thomas Alva Edison",
+    "category_id": "Ilmuwan & Penemu",
+    "category_en": "Scientist & Inventor",
+    "clues_id": [
+      "Aku memegang lebih dari 1.000 hak paten atas berbagai penemuanku.",
+      "Aku terkenal dengan kutipan bahwa jenius adalah 1% inspirasi dan 99% kerja keras.",
+      "Penemuanku yang paling mengubah peradaban malam dunia adalah lampu pijar listrik komersial."
+    ],
+    "clues_en": [
+      "I hold more than 1,000 patents for my various inventions.",
+      "I'm famous for the quote that genius is 1% inspiration and 99% hard work.",
+      "My invention that most changed the world's nighttime civilization was the commercial electric incandescent lamp."
+    ]
+  },
+  {
+    "name": "Isaac Newton",
+    "category": "Fisikawan & Matematikawan",
+    "clues": [
+      "Aku lahir di Inggris dan menulis mahakarya ilmiah Philosophiae Naturalis Principia Mathematica.",
+      "Kisah legendaris menceritakan aku merumuskan hukum alam setelah melihat apel jatuh dari pohon.",
+      "Aku merumuskan tiga Hukum Gerak dan Hukum Gravitasi Universal."
+    ],
+    "name_id": "Isaac Newton",
+    "name_en": "Isaac Newton",
+    "category_id": "Fisikawan & Matematikawan",
+    "category_en": "Physicist & Mathematician",
+    "clues_id": [
+      "Aku lahir di Inggris dan menulis mahakarya ilmiah Philosophiae Naturalis Principia Mathematica.",
+      "Kisah legendaris menceritakan aku merumuskan hukum alam setelah melihat apel jatuh dari pohon.",
+      "Aku merumuskan tiga Hukum Gerak dan Hukum Gravitasi Universal."
+    ],
+    "clues_en": [
+      "I was born in England and wrote the scientific masterpiece Philosophiae Naturalis Principia Mathematica.",
+      "The legendary story tells that I formulated the laws of nature after seeing an apple fall from a tree.",
+      "I formulated the three Laws of Motion and the Law of Universal Gravitation."
+    ]
+  },
+  {
+    "name": "Marie Curie",
+    "category": "Ilmuwan Sains",
+    "clues": [
+      "Aku adalah wanita pertama yang memenangkan Penghargaan Nobel.",
+      "Aku adalah satu-satunya orang yang memenangkan Nobel dalam dua bidang ilmu berbeda: Fisika dan Kimia.",
+      "Penelitianku berfokus pada fenomena radioaktivitas dan aku menemukan unsur Polonium serta Radium."
+    ],
+    "name_id": "Marie Curie",
+    "name_en": "Marie Curie",
+    "category_id": "Ilmuwan Sains",
+    "category_en": "Science Scientist",
+    "clues_id": [
+      "Aku adalah wanita pertama yang memenangkan Penghargaan Nobel.",
+      "Aku adalah satu-satunya orang yang memenangkan Nobel dalam dua bidang ilmu berbeda: Fisika dan Kimia.",
+      "Penelitianku berfokus pada fenomena radioaktivitas dan aku menemukan unsur Polonium serta Radium."
+    ],
+    "clues_en": [
+      "I was the first woman to win the Nobel Prize.",
+      "I am the only person to have won the Nobel in two different fields of science: Physics and Chemistry.",
+      "My research focused on the phenomenon of radioactivity and I discovered the elements Polonium and Radium."
+    ]
+  },
+  {
+    "name": "Galileo Galilei",
+    "category": "Astronom & Fisikawan",
+    "clues": [
+      "Aku dijuluki sebagai Bapak Astronomi Observasional modern dari Italia.",
+      "Aku menyempurnakan teleskop untuk mengamati empat bulan terbesar yang mengorbit planet Yupiter.",
+      "Aku mendukung teori heliosentrisme yang menyatakan bumi mengelilingi matahari hingga diadili oleh inkuisisi."
+    ],
+    "name_id": "Galileo Galilei",
+    "name_en": "Galileo Galilei",
+    "category_id": "Astronom & Fisikawan",
+    "category_en": "Astronomers & Physicists",
+    "clues_id": [
+      "Aku dijuluki sebagai Bapak Astronomi Observasional modern dari Italia.",
+      "Aku menyempurnakan teleskop untuk mengamati empat bulan terbesar yang mengorbit planet Yupiter.",
+      "Aku mendukung teori heliosentrisme yang menyatakan bumi mengelilingi matahari hingga diadili oleh inkuisisi."
+    ],
+    "clues_en": [
+      "I am called the Italian father of modern observational astronomy.",
+      "I refined a telescope to observe the four largest moons orbiting the planet Jupiter.",
+      "I support the heliocentrism theory which states the earth revolves around the sun until it was tried by the inquisition."
+    ]
+  },
+  {
+    "name": "Alexander Graham Bell",
+    "category": "Penemu & Teknologi",
+    "clues": [
+      "Aku lahir di Skotlandia dan sangat peduli pada pendidikan bagi penyandang tunarungu.",
+      "Kata pertama yang kuucapkan melalui alat temuanku adalah: Mr. Watson, come here, I want to see you.",
+      "Aku mematenkan alat komunikasi suara jarak jauh pertama yang kita sebut Telepon."
+    ],
+    "name_id": "Alexander Graham Bell",
+    "name_en": "Alexander Graham Bell",
+    "category_id": "Penemu & Teknologi",
+    "category_en": "Inventors & Technologies",
+    "clues_id": [
+      "Aku lahir di Skotlandia dan sangat peduli pada pendidikan bagi penyandang tunarungu.",
+      "Kata pertama yang kuucapkan melalui alat temuanku adalah: Mr. Watson, come here, I want to see you.",
+      "Aku mematenkan alat komunikasi suara jarak jauh pertama yang kita sebut Telepon."
+    ],
+    "clues_en": [
+      "I was born in Scotland and care deeply about education for the deaf.",
+      "The first words I said through my invented device were: Mr. Watson, come here, I want to see you.",
+      "I patented the first long distance voice communication device which we call the Telephone."
+    ]
+  },
+  {
+    "name": "Neil Armstrong",
+    "category": "Astronot & Penjelajah",
+    "clues": [
+      "Aku adalah pilot uji coba dan astronaut asal Amerika Serikat yang menaiki wahana Apollo 11.",
+      "Kalimat terkenalku: Satu langkah kecil bagi manusia, satu lompatan raksasa bagi umat manusia.",
+      "Aku adalah manusia pertama dalam sejarah yang berhasil menginjakkan kaki di permukaan Bulan."
+    ],
+    "name_id": "Neil Armstrong",
+    "name_en": "Neil Armstrong",
+    "category_id": "Astronot & Penjelajah",
+    "category_en": "Astronauts & Explorers",
+    "clues_id": [
+      "Aku adalah pilot uji coba dan astronaut asal Amerika Serikat yang menaiki wahana Apollo 11.",
+      "Kalimat terkenalku: Satu langkah kecil bagi manusia, satu lompatan raksasa bagi umat manusia.",
+      "Aku adalah manusia pertama dalam sejarah yang berhasil menginjakkan kaki di permukaan Bulan."
+    ],
+    "clues_en": [
+      "I am a test pilot and astronaut from the United States who boarded the Apollo 11 spacecraft.",
+      "My famous line: One small step for man, one giant leap for mankind.",
+      "I am the first human in history to successfully set foot on the surface of the Moon."
+    ]
+  },
+  {
+    "name": "Alan Turing",
+    "category": "Matematikawan & Komputer",
+    "clues": [
+      "Aku adalah ahli kriptografi asal Inggris yang bekerja di Bletchley Park selama Perang Dunia II.",
+      "Aku merancang mesin Bombe untuk memecahkan kode sandi rahasia Enigma milik militer Jerman.",
+      "Aku dianggap sebagai bapak ilmu komputer modern dan kecerdasan buatan (AI)."
+    ],
+    "name_id": "Alan Turing",
+    "name_en": "Alan Turing",
+    "category_id": "Matematikawan & Komputer",
+    "category_en": "Mathematicians & Computers",
+    "clues_id": [
+      "Aku adalah ahli kriptografi asal Inggris yang bekerja di Bletchley Park selama Perang Dunia II.",
+      "Aku merancang mesin Bombe untuk memecahkan kode sandi rahasia Enigma milik militer Jerman.",
+      "Aku dianggap sebagai bapak ilmu komputer modern dan kecerdasan buatan (AI)."
+    ],
+    "clues_en": [
+      "I was a British cryptographer who worked at Bletchley Park during World War II.",
+      "I designed the Bombe machine to break the German military's secret Enigma cipher.",
+      "I am considered the father of modern computer science and artificial intelligence (AI)."
+    ]
+  },
+  {
+    "name": "Pangeran Diponegoro",
+    "category": "Pahlawan Nasional",
+    "clues": [
+      "Aku adalah bangsawan Kesultanan Yogyakarta yang memimpin perlawanan besar melawan penjajah Belanda.",
+      "Perang yang kupimpin berlangsung selama lima tahun (1825-1830) dan menguras kas keuangan kolonial.",
+      "Aku ditangkap Belanda di Magelang setelah dijebak dalam sebuah perundingan damai."
+    ],
+    "name_id": "Pangeran Diponegoro",
+    "name_en": "Prince Diponegoro",
+    "category_id": "Pahlawan Nasional",
+    "category_en": "National Hero",
+    "clues_id": [
+      "Aku adalah bangsawan Kesultanan Yogyakarta yang memimpin perlawanan besar melawan penjajah Belanda.",
+      "Perang yang kupimpin berlangsung selama lima tahun (1825-1830) dan menguras kas keuangan kolonial.",
+      "Aku ditangkap Belanda di Magelang setelah dijebak dalam sebuah perundingan damai."
+    ],
+    "clues_en": [
+      "I am a nobleman of the Yogyakarta Sultanate who led the great resistance against the Dutch colonialists.",
+      "The war I led lasted five years (1825-1830) and drained the colonial treasury.",
+      "I was arrested by the Dutch in Magelang after being trapped in a peace negotiation."
+    ]
+  },
+  {
+    "name": "Ki Hajar Dewantara",
+    "category": "Pahlawan Pendidikan",
+    "clues": [
+      "Nama asliku adalah Raden Mas Soewardi Soerjaningrat.",
+      "Aku mendirikan lembaga pendidikan Perguruan Nasional Tamansiswa bagi rakyat pribumi.",
+      "Semboyan ajaranku yang abadi hingga kini adalah: Ing Ngarsa Sung Tuladha, Ing Madya Mangun Karsa, Tut Wuri Handayani."
+    ],
+    "name_id": "Ki Hajar Dewantara",
+    "name_en": "Ki Hajar Dewantara",
+    "category_id": "Pahlawan Pendidikan",
+    "category_en": "Education Hero",
+    "clues_id": [
+      "Nama asliku adalah Raden Mas Soewardi Soerjaningrat.",
+      "Aku mendirikan lembaga pendidikan Perguruan Nasional Tamansiswa bagi rakyat pribumi.",
+      "Semboyan ajaranku yang abadi hingga kini adalah: Ing Ngarsa Sung Tuladha, Ing Madya Mangun Karsa, Tut Wuri Handayani."
+    ],
+    "clues_en": [
+      "My real name is Raden Mas Soewardi Soerjaningrat.",
+      "I founded the Tamansiswa National College educational institution for indigenous people.",
+      "The motto of my eternal teachings to this day is: Ing Ngarsa Sung Tuladha, Ing Madya Mangun Karsa, Tut Wuri Handayani."
+    ]
+  },
+  {
+    "name": "Gajah Mada",
+    "category": "Tokoh Sejarah Nusantara",
+    "clues": [
+      "Aku adalah Mahapatih legendaris dari Kerajaan Majapahit pada masa kejayaan Hayam Wuruk.",
+      "Aku bersumpah tidak akan menikmati kenikmatan dunia sebelum berhasil menyatukan seluruh Nusantara.",
+      "Sumpah terkenalku di hadapan para pembesar kerajaan dinamakan Sumpah Palapa."
+    ],
+    "name_id": "Gajah Mada",
+    "name_en": "Gajah Mada",
+    "category_id": "Tokoh Sejarah Nusantara",
+    "category_en": "Historical Figures of the Archipelago",
+    "clues_id": [
+      "Aku adalah Mahapatih legendaris dari Kerajaan Majapahit pada masa kejayaan Hayam Wuruk.",
+      "Aku bersumpah tidak akan menikmati kenikmatan dunia sebelum berhasil menyatukan seluruh Nusantara.",
+      "Sumpah terkenalku di hadapan para pembesar kerajaan dinamakan Sumpah Palapa."
+    ],
+    "clues_en": [
+      "I am the legendary Mahapatih of the Majapahit Kingdom during the heyday of Hayam Wuruk.",
+      "I swear that I will not enjoy the pleasures of the world until I succeed in uniting the entire archipelago.",
+      "My famous oath before the royal dignitaries is called the Palapa Oath."
+    ]
+  },
+  {
+    "name": "Jenderal Soedirman",
+    "category": "Pahlawan Militer",
+    "clues": [
+      "Aku adalah Panglima Besar Tentara Keamanan Rakyat (TKR) pertama di Indonesia.",
+      "Meskipun paru-paruku sedang sakit parah, aku tetap memimpin pasukanku bertempur di hutan.",
+      "Aku memimpin taktik perang gerilya dengan ditandu oleh prajurit-prajurit setiaku."
+    ],
+    "name_id": "Jenderal Soedirman",
+    "name_en": "General Sudirman",
+    "category_id": "Pahlawan Militer",
+    "category_en": "Military Hero",
+    "clues_id": [
+      "Aku adalah Panglima Besar Tentara Keamanan Rakyat (TKR) pertama di Indonesia.",
+      "Meskipun paru-paruku sedang sakit parah, aku tetap memimpin pasukanku bertempur di hutan.",
+      "Aku memimpin taktik perang gerilya dengan ditandu oleh prajurit-prajurit setiaku."
+    ],
+    "clues_en": [
+      "I am the first Commander in Chief of the People's Security Army (TKR) in Indonesia.",
+      "Even though my lungs were seriously ill, I still led my troops to fight in the forest.",
+      "I led guerrilla warfare tactics accompanied by my loyal soldiers."
+    ]
+  },
+  {
+    "name": "Lumba-lumba",
+    "category": "Mamalia Air",
+    "clues": [
+      "Aku bernapas dengan paru-paru dan melahirkan anak, bukan bertelur.",
+      "Aku menggunakan sistem ekolokasi (pantulan suara klik ultrasonik) untuk bernavigasi dan mencari makan.",
+      "Aku dikenal sangat cerdas, ramah kepada manusia, dan sering melompat akrobatik di atas permukaan air."
+    ],
+    "name_id": "Lumba-lumba",
+    "name_en": "Dolphins",
+    "category_id": "Mamalia Air",
+    "category_en": "Aquatic Mammals",
+    "clues_id": [
+      "Aku bernapas dengan paru-paru dan melahirkan anak, bukan bertelur.",
+      "Aku menggunakan sistem ekolokasi (pantulan suara klik ultrasonik) untuk bernavigasi dan mencari makan.",
+      "Aku dikenal sangat cerdas, ramah kepada manusia, dan sering melompat akrobatik di atas permukaan air."
+    ],
+    "clues_en": [
+      "I breathe with my lungs and give birth to children, not eggs.",
+      "I use an echolocation system (reflection of ultrasonic clicking sounds) to navigate and find food.",
+      "I am known to be very intelligent, friendly to people, and often jump acrobatically on the surface of the water."
+    ]
+  },
+  {
+    "name": "Bunglon",
+    "category": "Reptil & Hewan",
+    "clues": [
+      "Mataku dapat bergerak ke dua arah yang berbeda secara bersamaan dan independen.",
+      "Lidahku sangat panjang dan lengket, dapat melesat cepat untuk menangkap serangga.",
+      "Kulitku memiliki sel kromatofora yang mampu mengubah warna tubuh sesuai suasana hati dan kamuflase."
+    ],
+    "name_id": "Bunglon",
+    "name_en": "Chameleon",
+    "category_id": "Reptil & Hewan",
+    "category_en": "Reptiles & Animals",
+    "clues_id": [
+      "Mataku dapat bergerak ke dua arah yang berbeda secara bersamaan dan independen.",
+      "Lidahku sangat panjang dan lengket, dapat melesat cepat untuk menangkap serangga.",
+      "Kulitku memiliki sel kromatofora yang mampu mengubah warna tubuh sesuai suasana hati dan kamuflase."
+    ],
+    "clues_en": [
+      "My eyes can move in two different directions simultaneously and independently.",
+      "My tongue is very long and sticky, it can dart quickly to catch insects.",
+      "My skin has chromatophore cells that are able to change body color according to mood and camouflage."
+    ]
+  },
+  {
+    "name": "Pinguin",
+    "category": "Unggas & Hewan",
+    "clues": [
+      "Aku termasuk golongan burung, tetapi sayapku bermutasi menjadi sirip dan tidak bisa terbang di udara.",
+      "Aku adalah perenang dan penyelam handal di perairan dingin bersalju.",
+      "Bulu hitam-putihku terlihat seperti setelan jas tuksedo yang sangat rapi."
+    ],
+    "name_id": "Pinguin",
+    "name_en": "Penguin",
+    "category_id": "Unggas & Hewan",
+    "category_en": "Poultry & Animals",
+    "clues_id": [
+      "Aku termasuk golongan burung, tetapi sayapku bermutasi menjadi sirip dan tidak bisa terbang di udara.",
+      "Aku adalah perenang dan penyelam handal di perairan dingin bersalju.",
+      "Bulu hitam-putihku terlihat seperti setelan jas tuksedo yang sangat rapi."
+    ],
+    "clues_en": [
+      "I am a bird, but my wings have mutated into flippers and I cannot fly in the air.",
+      "I am an excellent swimmer and diver in cold, snowy waters.",
+      "My black-and-white fur looks like a really neat tuxedo suit."
+    ]
+  },
+  {
+    "name": "Kelelawar",
+    "category": "Mamalia Nokturnal",
+    "clues": [
+      "Aku adalah satu-satunya mamalia sejati yang memiliki kemampuan terbang aktif.",
+      "Aku aktif berburu buah atau serangga di malam hari dan tidur bergelantungan terbalik di siang hari.",
+      "Aku memanfaatkan pantulan gelombang suara ultrasonik (ekolokasi) untuk terbang di kegelapan gua."
+    ],
+    "name_id": "Kelelawar",
+    "name_en": "Bat",
+    "category_id": "Mamalia Nokturnal",
+    "category_en": "Nocturnal Mammals",
+    "clues_id": [
+      "Aku adalah satu-satunya mamalia sejati yang memiliki kemampuan terbang aktif.",
+      "Aku aktif berburu buah atau serangga di malam hari dan tidur bergelantungan terbalik di siang hari.",
+      "Aku memanfaatkan pantulan gelombang suara ultrasonik (ekolokasi) untuk terbang di kegelapan gua."
+    ],
+    "clues_en": [
+      "I am the only true mammal that has the ability to fly actively.",
+      "I actively hunt fruit or insects at night and sleep hanging upside down during the day.",
+      "I use the reflection of ultrasonic sound waves (echolocation) to fly in the darkness of the cave."
+    ]
+  },
+  {
+    "name": "Gurita",
+    "category": "Fauna Laut",
+    "clues": [
+      "Tubuhku tidak memiliki tulang punggung dan memiliki tiga buah jantung.",
+      "Aku memiliki darah berwarna biru dan delapan lengan tentakel dengan mangkuk penghisap.",
+      "Jika terancam bahaya, aku menyemprotkan cairan tinta hitam pekat untuk melarikan diri."
+    ],
+    "name_id": "Gurita",
+    "name_en": "Octopus",
+    "category_id": "Fauna Laut",
+    "category_en": "Marine Fauna",
+    "clues_id": [
+      "Tubuhku tidak memiliki tulang punggung dan memiliki tiga buah jantung.",
+      "Aku memiliki darah berwarna biru dan delapan lengan tentakel dengan mangkuk penghisap.",
+      "Jika terancam bahaya, aku menyemprotkan cairan tinta hitam pekat untuk melarikan diri."
+    ],
+    "clues_en": [
+      "My body has no backbone and has three hearts.",
+      "I have blue blood and eight tentacle arms with suction cups.",
+      "If in danger, I spray a jet black ink liquid to escape."
+    ]
+  },
+  {
+    "name": "Cheetah",
+    "category": "Mamalia Darat",
+    "clues": [
+      "Tubuhku ramping dengan cakar semi-retraktil yang berfungsi seperti paku sepatu atlet lari.",
+      "Aku memiliki pola garis hitam unik seperti tetesan air mata dari sudut mata hingga mulut.",
+      "Aku adalah hewan darat tercepat di dunia yang bisa melesat dari 0 hingga 100 km/jam dalam 3 detik."
+    ],
+    "name_id": "Cheetah",
+    "name_en": "Cheetah",
+    "category_id": "Mamalia Darat",
+    "category_en": "Land Mammals",
+    "clues_id": [
+      "Tubuhku ramping dengan cakar semi-retraktil yang berfungsi seperti paku sepatu atlet lari.",
+      "Aku memiliki pola garis hitam unik seperti tetesan air mata dari sudut mata hingga mulut.",
+      "Aku adalah hewan darat tercepat di dunia yang bisa melesat dari 0 hingga 100 km/jam dalam 3 detik."
+    ],
+    "clues_en": [
+      "I have a slender body with semi-retractile claws that function like the spikes of a track athlete's shoes.",
+      "I have a unique black line pattern like teardrops from the corners of my eyes to my mouth.",
+      "I am the fastest land animal in the world that can accelerate from 0 to 100 km/h in 3 seconds."
+    ]
+  },
+  {
+    "name": "Unta",
+    "category": "Mamalia Gurun",
+    "clues": [
+      "Aku memiliki bulu mata panjang lentik dan lubang hidung yang dapat menutup rapat dari badai pasir.",
+      "Aku sanggup berjalan ratusan kilometer di padang pasir terik tanpa minum air selama berminggu-minggu.",
+      "Punggungku memiliki satu atau dua punuk yang menyimpan cadangan lemak energi."
+    ],
+    "name_id": "Unta",
+    "name_en": "Camel",
+    "category_id": "Mamalia Gurun",
+    "category_en": "Desert Mammals",
+    "clues_id": [
+      "Aku memiliki bulu mata panjang lentik dan lubang hidung yang dapat menutup rapat dari badai pasir.",
+      "Aku sanggup berjalan ratusan kilometer di padang pasir terik tanpa minum air selama berminggu-minggu.",
+      "Punggungku memiliki satu atau dua punuk yang menyimpan cadangan lemak energi."
+    ],
+    "clues_en": [
+      "I have long curly eyelashes and nostrils that can close tightly against sandstorms.",
+      "I can walk hundreds of kilometers in the scorching desert without drinking water for weeks.",
+      "My back has a hump or two that stores energy fat reserves."
+    ]
+  },
+  {
+    "name": "Kunang-kunang",
+    "category": "Serangga Unik",
+    "clues": [
+      "Aku termasuk jenis kumbang nokturnal bersayap kecil.",
+      "Perut bagian bawahku mengandung senyawa luciferin yang bereaksi dengan oksigen.",
+      "Tubuhku menghasilkan cahaya kelap-kelip kehijauan yang indah di malam hari (bioluminesensi)."
+    ],
+    "name_id": "Kunang-kunang",
+    "name_en": "Fireflies",
+    "category_id": "Serangga Unik",
+    "category_en": "Unique Insect",
+    "clues_id": [
+      "Aku termasuk jenis kumbang nokturnal bersayap kecil.",
+      "Perut bagian bawahku mengandung senyawa luciferin yang bereaksi dengan oksigen.",
+      "Tubuhku menghasilkan cahaya kelap-kelip kehijauan yang indah di malam hari (bioluminesensi)."
+    ],
+    "clues_en": [
+      "I am a type of small-winged nocturnal beetle.",
+      "My lower stomach contains a luciferin compound that reacts with oxygen.",
+      "My body produces a beautiful greenish twinkling light at night (bioluminescence)."
+    ]
+  },
+  {
+    "name": "Kompas",
+    "category": "Alat Navigasi",
+    "clues": [
+      "Aku adalah penemuan kuno dari peradaban Tiongkok pada masa Dinasti Han.",
+      "Aku tidak membutuhkan baterai listrik dan selalu berorientasi pada medan geomagnetik bumi.",
+      "Jarum magnetisku yang runcing selalu setia menunjuk ke arah utara dan selatan."
+    ],
+    "name_id": "Kompas",
+    "name_en": "Compass",
+    "category_id": "Alat Navigasi",
+    "category_en": "Navigation Tools",
+    "clues_id": [
+      "Aku adalah penemuan kuno dari peradaban Tiongkok pada masa Dinasti Han.",
+      "Aku tidak membutuhkan baterai listrik dan selalu berorientasi pada medan geomagnetik bumi.",
+      "Jarum magnetisku yang runcing selalu setia menunjuk ke arah utara dan selatan."
+    ],
+    "clues_en": [
+      "Aku is an ancient invention of Chinese civilization during the Han Dynasty.",
+      "I do not need an electric battery and it is always oriented to the earth's geomagnetic field.",
+      "My sharp magnetic needle always faithfully points north and south."
+    ]
+  },
+  {
+    "name": "Mikroskop",
+    "category": "Alat Laboratorium",
+    "clues": [
+      "Aku menggunakan susunan lensa okuler dan objektif untuk membengkokkan berkas cahaya.",
+      "Aku ditaruh di meja laboratorium biologi bersama kaca preparat dan cairan pewarna.",
+      "Fungsiku adalah memperbesar penampakan benda-benda mikroskopis seperti bakteri, virus, dan sel tubuh."
+    ],
+    "name_id": "Mikroskop",
+    "name_en": "Microscope",
+    "category_id": "Alat Laboratorium",
+    "category_en": "Laboratory Equipment",
+    "clues_id": [
+      "Aku menggunakan susunan lensa okuler dan objektif untuk membengkokkan berkas cahaya.",
+      "Aku ditaruh di meja laboratorium biologi bersama kaca preparat dan cairan pewarna.",
+      "Fungsiku adalah memperbesar penampakan benda-benda mikroskopis seperti bakteri, virus, dan sel tubuh."
+    ],
+    "clues_en": [
+      "I use an eyepiece and objective lens arrangement to bend the light beam.",
+      "I was placed on a biology laboratory table with slides and coloring fluid.",
+      "My function is to magnify the appearance of microscopic objects such as bacteria, viruses, and body cells."
+    ]
+  },
+  {
+    "name": "Teleskop",
+    "category": "Alat Astronomi",
+    "clues": [
+      "Aku terdiri dari tabung optik panjang dengan lensa cembung atau cermin cekung raksasa.",
+      "Contoh terkenal diriku yang mengorbit di luar angkasa adalah Hubble dan James Webb.",
+      "Fungsiku adalah mengamati bintang, nebula, kawah bulan, dan galaksi jauh di langit malam."
+    ],
+    "name_id": "Teleskop",
+    "name_en": "Telescope",
+    "category_id": "Alat Astronomi",
+    "category_en": "Astronomy Tools",
+    "clues_id": [
+      "Aku terdiri dari tabung optik panjang dengan lensa cembung atau cermin cekung raksasa.",
+      "Contoh terkenal diriku yang mengorbit di luar angkasa adalah Hubble dan James Webb.",
+      "Fungsiku adalah mengamati bintang, nebula, kawah bulan, dan galaksi jauh di langit malam."
+    ],
+    "clues_en": [
+      "Aku consists of a long optical tube with a convex lens or giant concave mirror.",
+      "Famous examples of me orbiting in space are Hubble and James Webb.",
+      "My function is to observe stars, nebulae, lunar craters, and distant galaxies in the night sky."
+    ]
+  },
+  {
+    "name": "Satelit",
+    "category": "Teknologi Antariksa",
+    "clues": [
+      "Bulan adalah contoh alami diriku, sedangkan buatanku diluncurkan roket ke orbit bumi.",
+      "Aku membawa panel surya lebar dan antena parabola untuk mengirim data komunikasi.",
+      "Fungsiku memancarkan sinyal GPS, siaran televisi, dan memantau cuaca dari luar angkasa."
+    ],
+    "name_id": "Satelit",
+    "name_en": "Satellite",
+    "category_id": "Teknologi Antariksa",
+    "category_en": "Space Technology",
+    "clues_id": [
+      "Bulan adalah contoh alami diriku, sedangkan buatanku diluncurkan roket ke orbit bumi.",
+      "Aku membawa panel surya lebar dan antena parabola untuk mengirim data komunikasi.",
+      "Fungsiku memancarkan sinyal GPS, siaran televisi, dan memantau cuaca dari luar angkasa."
+    ],
+    "clues_en": [
+      "The moon is a natural example of me, while my artificial one was launched by a rocket into earth's orbit.",
+      "I brought a wide solar panel and a satellite dish to send communication data.",
+      "My function transmits GPS signals, television broadcasts, and monitors the weather from space."
+    ]
+  },
+  {
+    "name": "Mercusuar",
+    "category": "Bangunan Navigasi",
+    "clues": [
+      "Aku adalah bangunan menara tinggi yang biasanya dibangun kokoh di tebing karang pantai terpencil.",
+      "Salah satu keajaiban dunia kuno di Iskandariyah (Alexandria) adalah bangunan jenisku.",
+      "Puncakkuku memiliki lampu sorot berputar dengan lensa Fresnel untuk memandu kapal laut di malam hari."
+    ],
+    "name_id": "Mercusuar",
+    "name_en": "Lighthouse",
+    "category_id": "Bangunan Navigasi",
+    "category_en": "Navigation Building",
+    "clues_id": [
+      "Aku adalah bangunan menara tinggi yang biasanya dibangun kokoh di tebing karang pantai terpencil.",
+      "Salah satu keajaiban dunia kuno di Iskandariyah (Alexandria) adalah bangunan jenisku.",
+      "Puncakkuku memiliki lampu sorot berputar dengan lensa Fresnel untuk memandu kapal laut di malam hari."
+    ],
+    "clues_en": [
+      "I am a tall tower building which is usually built firmly on the coral cliffs of remote beaches.",
+      "One of the wonders of the ancient world in Alexandria (Alexandria) is a building of my type.",
+      "Puncakkuku has a rotating searchlight with a Fresnel lens to guide ships at night."
+    ]
+  },
+  {
+    "name": "Jam Pasir",
+    "category": "Alat Tradisional",
+    "clues": [
+      "Tubuhku terbuat dari dua bola kaca bening yang saling terhubung oleh leher sempit di tengah.",
+      "Aku tidak membutuhkan roda gigi, per, ataupun daya baterai untuk mengukur interval waktu.",
+      "Aku harus dibalik agar butiran pasir halus di bagian atas dapat mengalir turun perlahan."
+    ],
+    "name_id": "Jam Pasir",
+    "name_en": "Hourglass",
+    "category_id": "Alat Tradisional",
+    "category_en": "Traditional Tools",
+    "clues_id": [
+      "Tubuhku terbuat dari dua bola kaca bening yang saling terhubung oleh leher sempit di tengah.",
+      "Aku tidak membutuhkan roda gigi, per, ataupun daya baterai untuk mengukur interval waktu.",
+      "Aku harus dibalik agar butiran pasir halus di bagian atas dapat mengalir turun perlahan."
+    ],
+    "clues_en": [
+      "My body is made of two clear glass balls connected to each other by a narrow neck in the middle.",
+      "I don't need gears, springs, or battery power to measure time intervals.",
+      "I have to turn it over so that the fine grains of sand at the top can flow down slowly."
+    ]
+  },
+  {
+    "name": "Kapal Selam",
+    "category": "Kendaraan Bahari",
+    "clues": [
+      "Lambung kapal tebalku dirancang khusus untuk menahan tekanan hidrostatik air yang sangat kuat.",
+      "Aku mengisi tangki ballast dengan air untuk menyelam dan mengosongkannya untuk mengapung kembali.",
+      "Aku menjelajah di kedalaman dasar samudera tanpa terlihat dari permukaan air."
+    ],
+    "name_id": "Kapal Selam",
+    "name_en": "Submarine",
+    "category_id": "Kendaraan Bahari",
+    "category_en": "Nautical Vehicles",
+    "clues_id": [
+      "Lambung kapal tebalku dirancang khusus untuk menahan tekanan hidrostatik air yang sangat kuat.",
+      "Aku mengisi tangki ballast dengan air untuk menyelam dan mengosongkannya untuk mengapung kembali.",
+      "Aku menjelajah di kedalaman dasar samudera tanpa terlihat dari permukaan air."
+    ],
+    "clues_en": [
+      "My thick hull is specially designed to withstand the extremely strong hydrostatic pressure of water.",
+      "I filled the ballast tank with water for diving and emptied it to refloat.",
+      "I explored the depths of the ocean floor without being visible from the surface of the water."
+    ]
+  },
+  {
+    "name": "Cermin",
+    "category": "Benda Sehari-hari",
+    "clues": [
+      "Permukaanku terbuat dari kaca datar dengan lapisan tipis perak atau aluminium di bagian belakang.",
+      "Dalam dongeng Putri Salju, ratu jahat selalu mengajakku berbicara setiap pagi.",
+      "Jika kamu berdiri di depanku, aku akan memantulkan bayangan wajahmu secara terbalik kiri dan kanan."
+    ],
+    "name_id": "Cermin",
+    "name_en": "Mirror",
+    "category_id": "Benda Sehari-hari",
+    "category_en": "Everyday Objects",
+    "clues_id": [
+      "Permukaanku terbuat dari kaca datar dengan lapisan tipis perak atau aluminium di bagian belakang.",
+      "Dalam dongeng Putri Salju, ratu jahat selalu mengajakku berbicara setiap pagi.",
+      "Jika kamu berdiri di depanku, aku akan memantulkan bayangan wajahmu secara terbalik kiri dan kanan."
+    ],
+    "clues_en": [
+      "My surface is made of flat glass with a thin layer of silver or aluminum on the back.",
+      "In the fairy tale Snow White, the evil queen always invites me to talk every morning.",
+      "If you stand in front of me, I will reflect the image of your face upside down left and right."
+    ]
+  },
+  {
+    "name": "Payung",
+    "category": "Benda Sehari-hari",
+    "clues": [
+      "Tubuhku terdiri dari rangka jari-jari kawat, kain tahan air, dan pegangan melengkung.",
+      "Ada peribahasa bijak: Sedia aku sebelum turun hujan.",
+      "Aku dibuka saat cuaca hujan agar bajumu tidak basah kuyup, atau saat terik matahari panas."
+    ],
+    "name_id": "Payung",
+    "name_en": "Umbrella",
+    "category_id": "Benda Sehari-hari",
+    "category_en": "Everyday Objects",
+    "clues_id": [
+      "Tubuhku terdiri dari rangka jari-jari kawat, kain tahan air, dan pegangan melengkung.",
+      "Ada peribahasa bijak: Sedia aku sebelum turun hujan.",
+      "Aku dibuka saat cuaca hujan agar bajumu tidak basah kuyup, atau saat terik matahari panas."
+    ],
+    "clues_en": [
+      "My body consists of a wire spoke frame, waterproof fabric, and a curved handle.",
+      "There is a wise proverb: Prepare me before it rains.",
+      "I opened it in rainy weather so that your clothes don't get soaked, or when the sun is hot."
+    ]
+  },
+  {
+    "name": "Termometer",
+    "category": "Alat Ukur",
+    "clues": [
+      "Aku memiliki pipa kapiler tipis dengan skala Celcius atau Fahrenheit di sisinya.",
+      "Versi klasikku memanfaatkan pemuaian cairan air raksa merah atau alkohol.",
+      "Aku diselipkan di ketiak atau mulut dokter untuk mengukur derajat panas atau demam tubuh pasien."
+    ],
+    "name_id": "Termometer",
+    "name_en": "Thermometer",
+    "category_id": "Alat Ukur",
+    "category_en": "Measuring Tool",
+    "clues_id": [
+      "Aku memiliki pipa kapiler tipis dengan skala Celcius atau Fahrenheit di sisinya.",
+      "Versi klasikku memanfaatkan pemuaian cairan air raksa merah atau alkohol.",
+      "Aku diselipkan di ketiak atau mulut dokter untuk mengukur derajat panas atau demam tubuh pasien."
+    ],
+    "clues_en": [
+      "I have a thin capillary tube with a Celsius or Fahrenheit scale on the side.",
+      "My classic version utilizes the expansion of liquid red mercury or alcohol.",
+      "I am inserted into the doctor's armpit or mouth to measure the degree of heat or fever in the patient's body."
+    ]
+  },
+  {
+    "name": "Lampu Lalu Lintas",
+    "category": "Fasilitas Publik",
+    "clues": [
+      "Aku berdiri tegak di tiang besi pada setiap persimpangan jalan raya kota.",
+      "Aku memiliki tiga lensa bundar dengan warna merah, kuning, dan hijau.",
+      "Fungsiku adalah mengatur giliran kendaraan berhenti, bersiap, dan melaju agar tidak terjadi tabrakan."
+    ],
+    "name_id": "Lampu Lalu Lintas",
+    "name_en": "Traffic Light",
+    "category_id": "Fasilitas Publik",
+    "category_en": "Public Facilities",
+    "clues_id": [
+      "Aku berdiri tegak di tiang besi pada setiap persimpangan jalan raya kota.",
+      "Aku memiliki tiga lensa bundar dengan warna merah, kuning, dan hijau.",
+      "Fungsiku adalah mengatur giliran kendaraan berhenti, bersiap, dan melaju agar tidak terjadi tabrakan."
+    ],
+    "clues_en": [
+      "I stood upright on an iron pole at every intersection on the city's highway.",
+      "I have three round lenses in red, yellow, and green.",
+      "My function is to arrange the vehicle's turn to stop, prepare, and go so that a collision does not occur."
+    ]
+  },
+  {
+    "name": "Balon Udara",
+    "category": "Wahana Terbang",
+    "clues": [
+      "Aku adalah teknologi penerbangan berawak tertua yang diciptakan oleh Montgolfier bersaudara.",
+      "Aku membawa keranjang anyaman rotan besar di bawah kantung kain nilon raksasaku.",
+      "Aku mengandalkan semburan api gas propana untuk memanaskan udara di dalam kantung agar terangkat ke langit."
+    ],
+    "name_id": "Balon Udara",
+    "name_en": "Hot Air Balloon",
+    "category_id": "Wahana Terbang",
+    "category_en": "Flying Ride",
+    "clues_id": [
+      "Aku adalah teknologi penerbangan berawak tertua yang diciptakan oleh Montgolfier bersaudara.",
+      "Aku membawa keranjang anyaman rotan besar di bawah kantung kain nilon raksasaku.",
+      "Aku mengandalkan semburan api gas propana untuk memanaskan udara di dalam kantung agar terangkat ke langit."
+    ],
+    "clues_en": [
+      "Aku is the oldest manned aviation technology created by the Montgolfier brothers.",
+      "I carry a large wicker basket under my giant nylon bag.",
+      "I relied on a jet of propane gas flame to heat the air inside the bag so that it rose into the sky."
+    ]
+  },
+  {
+    "name": "Aurora",
+    "category": "Fenomena Alam",
+    "clues": [
+      "Aku terjadi akibat tabrakan partikel angin matahari bermuatan listrik dengan atom gas atmosfer bumi.",
+      "Medan magnet bumi menarik partikel-partikel ini menuju daerah kutub utara dan selatan.",
+      "Aku tampak sebagai tirai cahaya bergelombang warna hijau, ungu, dan merah yang menari di langit malam kutub."
+    ],
+    "name_id": "Aurora",
+    "name_en": "Aurora",
+    "category_id": "Fenomena Alam",
+    "category_en": "Natural Phenomena",
+    "clues_id": [
+      "Aku terjadi akibat tabrakan partikel angin matahari bermuatan listrik dengan atom gas atmosfer bumi.",
+      "Medan magnet bumi menarik partikel-partikel ini menuju daerah kutub utara dan selatan.",
+      "Aku tampak sebagai tirai cahaya bergelombang warna hijau, ungu, dan merah yang menari di langit malam kutub."
+    ],
+    "clues_en": [
+      "I occur due to the collision of electrically charged solar wind particles with gas atoms of the Earth's atmosphere.",
+      "The Earth's magnetic field attracts these particles towards the north and south polar regions.",
+      "I appeared as a curtain of wavy light of green, purple, and red dancing in the arctic night sky."
+    ]
+  },
+  {
+    "name": "Pelangi",
+    "category": "Fenomena Optik",
+    "clues": [
+      "Aku terjadi karena proses pembiasan, pemantulan, dan dispersi cahaya matahari oleh butiran tetes air hujan.",
+      "Urutan spektrum warnaku sering disingkat menjadi Me-Ji-Ku-Hi-Bi-Ni-U.",
+      "Aku muncul sebagai busur lingkaran spektakuler warna-warni di langit setelah hujan reda."
+    ],
+    "name_id": "Pelangi",
+    "name_en": "Rainbow",
+    "category_id": "Fenomena Optik",
+    "category_en": "Optical Phenomena",
+    "clues_id": [
+      "Aku terjadi karena proses pembiasan, pemantulan, dan dispersi cahaya matahari oleh butiran tetes air hujan.",
+      "Urutan spektrum warnaku sering disingkat menjadi Me-Ji-Ku-Hi-Bi-Ni-U.",
+      "Aku muncul sebagai busur lingkaran spektakuler warna-warni di langit setelah hujan reda."
+    ],
+    "clues_en": [
+      "I occur due to the process of refraction, reflection and dispersion of sunlight by raindrops.",
+      "The order of my color spectrum is often shortened to Me-Ji-Ku-Hi-Bi-Ni-U.",
+      "I appeared as a spectacular arc of colorful circles in the sky after the rain stopped."
+    ]
+  },
+  {
+    "name": "Gerhana Matahari",
+    "category": "Fenomena Astronomi",
+    "clues": [
+      "Peristiwaku hanya bisa terjadi pada fase bulan baru di siang hari yang cerah.",
+      "Bulan berada tepat sejajar di antara matahari dan bumi sehingga menutupi berkas cahaya matahari.",
+      "Siang hari mendadak berubah menjadi gelap gulita selama beberapa menit dan mahkota korona matahari terlihat."
+    ],
+    "name_id": "Gerhana Matahari",
+    "name_en": "Solar Eclipse",
+    "category_id": "Fenomena Astronomi",
+    "category_en": "Astronomical Phenomena",
+    "clues_id": [
+      "Peristiwaku hanya bisa terjadi pada fase bulan baru di siang hari yang cerah.",
+      "Bulan berada tepat sejajar di antara matahari dan bumi sehingga menutupi berkas cahaya matahari.",
+      "Siang hari mendadak berubah menjadi gelap gulita selama beberapa menit dan mahkota korona matahari terlihat."
+    ],
+    "clues_en": [
+      "My event can only occur during the new moon phase on a clear day.",
+      "The moon is directly aligned between the sun and the earth so that it covers the sun's light rays.",
+      "Daylight suddenly turned pitch black for a few minutes and the crown of the sun's corona was visible."
+    ]
+  },
+  {
+    "name": "Tsunami",
+    "category": "Bencana Alam",
+    "clues": [
+      "Namaku berasal dari bahasa Jepang yang memiliki arti harfiah: Ombak besar di pelabuhan.",
+      "Penyebab utamaku adalah pergeseran lempeng bumi akibat gempa megathrust bawah laut.",
+      "Aku adalah gelombang laut raksasa dengan kecepatan ratusan km/jam yang menyapu daratan pesisir."
+    ],
+    "name_id": "Tsunami",
+    "name_en": "Tsunami",
+    "category_id": "Bencana Alam",
+    "category_en": "Natural Disasters",
+    "clues_id": [
+      "Namaku berasal dari bahasa Jepang yang memiliki arti harfiah: Ombak besar di pelabuhan.",
+      "Penyebab utamaku adalah pergeseran lempeng bumi akibat gempa megathrust bawah laut.",
+      "Aku adalah gelombang laut raksasa dengan kecepatan ratusan km/jam yang menyapu daratan pesisir."
+    ],
+    "clues_en": [
+      "My name comes from Japanese which literally means: Big waves in the harbor.",
+      "My main cause is the shift of the earth's plates due to an underwater megathrust earthquake.",
+      "I am a giant sea wave with a speed of hundreds of km/hour that sweeps across coastal land."
+    ]
+  },
+  {
+    "name": "Candi Borobudur",
+    "category": "Warisan Budaya",
+    "clues": [
+      "Aku dibangun pada masa kejayaan Dinasti Syailendra sekitar abad ke-8 Masehi di Magelang, Jawa Tengah.",
+      "Struktur batu andesitku tersusun dari tiga tingkatan spiritual: Kamadhatu, Rupadhatu, dan Arupadhatu.",
+      "Aku adalah monumen candi Buddha terbesar di dunia yang dihiasi ratusan stupa dan ribuan panel relief."
+    ],
+    "name_id": "Candi Borobudur",
+    "name_en": "Borobudur Temple",
+    "category_id": "Warisan Budaya",
+    "category_en": "Cultural Heritage",
+    "clues_id": [
+      "Aku dibangun pada masa kejayaan Dinasti Syailendra sekitar abad ke-8 Masehi di Magelang, Jawa Tengah.",
+      "Struktur batu andesitku tersusun dari tiga tingkatan spiritual: Kamadhatu, Rupadhatu, dan Arupadhatu.",
+      "Aku adalah monumen candi Buddha terbesar di dunia yang dihiasi ratusan stupa dan ribuan panel relief."
+    ],
+    "clues_en": [
+      "Aku was built during the heyday of the Syailendra Dynasty around the 8th century AD in Magelang, Central Java.",
+      "My andesite stone structure is composed of three spiritual levels: Kamadhatu, Rupadhatu, and Arupadhatu.",
+      "Aku is the largest Buddhist temple monument in the world decorated with hundreds of stupas and thousands of relief panels."
+    ]
+  },
+  {
+    "name": "Gitar",
+    "category": "Alat Musik",
+    "clues": [
+      "Tubuhku memiliki lubang resonansi suara atau pick-up elektrik magnetik di badanku.",
+      "Aku memiliki leher panjang (fretboard) dengan biasanya 6 buah senar nilon atau kawat baja.",
+      "Cara memainkanku adalah dengan dipetik atau digenjreng menggunakan jari atau plektrum."
+    ],
+    "name_id": "Gitar",
+    "name_en": "Guitar",
+    "category_id": "Alat Musik",
+    "category_en": "Musical Instruments",
+    "clues_id": [
+      "Tubuhku memiliki lubang resonansi suara atau pick-up elektrik magnetik di badanku.",
+      "Aku memiliki leher panjang (fretboard) dengan biasanya 6 buah senar nilon atau kawat baja.",
+      "Cara memainkanku adalah dengan dipetik atau digenjreng menggunakan jari atau plektrum."
+    ],
+    "clues_en": [
+      "My body has sound resonance holes or magnetic electric pick-ups in my body.",
+      "I have a long neck (fretboard) with usually 6 nylon strings or steel wire.",
+      "The way to play me is by plucking or shaking it using your fingers or a plectrum."
+    ]
+  },
+  {
+    "name": "Piano",
+    "category": "Alat Musik Klasik",
+    "clues": [
+      "Aku diciptakan oleh Bartolomeo Cristofori di Italia pada awal abad ke-18.",
+      "Di dalam kotak kayuku terdapat palu-palu kecil yang memukul dawai logam saat tuts ditekan.",
+      "Aku memiliki 88 buah tuts berwarna hitam dan putih yang dimainkan dengan kedua tangan."
+    ],
+    "name_id": "Piano",
+    "name_en": "Piano",
+    "category_id": "Alat Musik Klasik",
+    "category_en": "Classical Musical Instruments",
+    "clues_id": [
+      "Aku diciptakan oleh Bartolomeo Cristofori di Italia pada awal abad ke-18.",
+      "Di dalam kotak kayuku terdapat palu-palu kecil yang memukul dawai logam saat tuts ditekan.",
+      "Aku memiliki 88 buah tuts berwarna hitam dan putih yang dimainkan dengan kedua tangan."
+    ],
+    "clues_en": [
+      "I was created by Bartolomeo Cristofori in Italy in the early 18th century.",
+      "Inside my wooden box are small hammers that strike metal strings when a key is pressed.",
+      "I have 88 black and white keys to play with both hands."
+    ]
+  },
+  {
+    "name": "Sepatu Kaca Cinderella",
+    "category": "Kisah Dongeng",
+    "clues": [
+      "Aku dibuat dari sihir ajaib ibu peri untuk seorang gadis malang yang menghadiri pesta dansa istana.",
+      "Sihirku akan memudar saat jam dinding kerajaan berdentang tepat pada pukul 12 malam.",
+      "Aku tertinggal di tangga istana dan digunakan sang pangeran untuk mencari jodoh sejati pemilik kakiku."
+    ],
+    "name_id": "Sepatu Kaca Cinderella",
+    "name_en": "Cinderella's Glass Slipper",
+    "category_id": "Kisah Dongeng",
+    "category_en": "Fairy Tales",
+    "clues_id": [
+      "Aku dibuat dari sihir ajaib ibu peri untuk seorang gadis malang yang menghadiri pesta dansa istana.",
+      "Sihirku akan memudar saat jam dinding kerajaan berdentang tepat pada pukul 12 malam.",
+      "Aku tertinggal di tangga istana dan digunakan sang pangeran untuk mencari jodoh sejati pemilik kakiku."
+    ],
+    "clues_en": [
+      "I was created by a fairy godmother's magical magic for a poor girl attending a palace ball.",
+      "My magic will fade when the royal clock strikes exactly 12 o'clock at night.",
+      "I was left behind on the palace steps and was used by the prince to find the true soulmate of the owner of my feet."
+    ]
+  },
+  {
+    "name": "Kaca Pembesar",
+    "category": "Alat Optik",
+    "clues": [
+      "Aku terdiri dari selembar lensa cembung tebal yang dibingkai lingkaran dengan pegangan gagang.",
+      "Jika diarahkan ke bawah terik matahari, titik fokus cahayaku mampu membakar daun kering.",
+      "Aku adalah senjata andalan detektif Sherlock Holmes untuk mencari jejak remah bukti di TKP."
+    ],
+    "name_id": "Kaca Pembesar",
+    "name_en": "Magnifying Glass",
+    "category_id": "Alat Optik",
+    "category_en": "Optical Devices",
+    "clues_id": [
+      "Aku terdiri dari selembar lensa cembung tebal yang dibingkai lingkaran dengan pegangan gagang.",
+      "Jika diarahkan ke bawah terik matahari, titik fokus cahayaku mampu membakar daun kering.",
+      "Aku adalah senjata andalan detektif Sherlock Holmes untuk mencari jejak remah bukti di TKP."
+    ],
+    "clues_en": [
+      "I consist of a sheet of thick convex lenses framed by a circle with a handle grip.",
+      "If directed into the hot sun, the focused point of my light is capable of burning dry leaves.",
+      "I am detective Sherlock Holmes' main weapon for searching for traces of evidence at crime scenes."
+    ]
+  },
+  {
+    "name": "Garam Dapur",
+    "category": "Senyawa Kimia",
+    "clues": [
+      "Rumus molekul kimiamu adalah NaCl (Natrium Klorida).",
+      "Aku dipanen dari penguapan air laut di tambak pesisir pantai.",
+      "Aku memberikan rasa gurih dan asin pada semua masakan di dapur ibumu."
+    ],
+    "name_id": "Garam Dapur",
+    "name_en": "Kitchen Salt",
+    "category_id": "Senyawa Kimia",
+    "category_en": "Chemical Compounds",
+    "clues_id": [
+      "Rumus molekul kimiamu adalah NaCl (Natrium Klorida).",
+      "Aku dipanen dari penguapan air laut di tambak pesisir pantai.",
+      "Aku memberikan rasa gurih dan asin pada semua masakan di dapur ibumu."
+    ],
+    "clues_en": [
+      "Your chemical molecular formula is NaCl (Sodium Chloride).",
+      "I am harvested from the evaporation of sea water in coastal ponds.",
+      "I give a savory and salty taste to all the dishes in your mother's kitchen."
+    ]
+  },
+  {
+    "name": "Batu Bara",
+    "category": "Sumber Daya Alam",
+    "clues": [
+      "Aku terbentuk dari fosil tumbuhan purba yang terpendam di perut bumi selama ratusan juta tahun.",
+      "Warnaku hitam legam dan mudah terbakar menghasilkan energi panas tinggi.",
+      "Aku adalah bahan bakar fosil padat yang banyak digunakan untuk pembangkit listrik tenaga uap (PLTU)."
+    ],
+    "name_id": "Batu Bara",
+    "name_en": "Coal",
+    "category_id": "Sumber Daya Alam",
+    "category_en": "Natural Resources",
+    "clues_id": [
+      "Aku terbentuk dari fosil tumbuhan purba yang terpendam di perut bumi selama ratusan juta tahun.",
+      "Warnaku hitam legam dan mudah terbakar menghasilkan energi panas tinggi.",
+      "Aku adalah bahan bakar fosil padat yang banyak digunakan untuk pembangkit listrik tenaga uap (PLTU)."
+    ],
+    "clues_en": [
+      "I was formed from ancient plant fossils buried in the bowels of the earth for hundreds of millions of years.",
+      "My color is jet black and burns easily producing high heat energy.",
+      "I is a solid fossil fuel that is widely used for steam power plants (PLTU)."
+    ]
+  },
+  {
+    "name": "Berlian",
+    "category": "Mineral & Permata",
+    "clues": [
+      "Aku tersusun murni dari atom karbon yang terkompresi di bawah suhu dan tekanan ekstrem mantel bumi.",
+      "Aku menempati skala 10 (skala tertinggi) pada skala kekerasan mineral Mohs.",
+      "Aku adalah batu permata berkilau paling keras di dunia yang biasa dipasang di cincin pertunangan."
+    ],
+    "name_id": "Berlian",
+    "name_en": "Diamond",
+    "category_id": "Mineral & Permata",
+    "category_en": "Minerals & Gems",
+    "clues_id": [
+      "Aku tersusun murni dari atom karbon yang terkompresi di bawah suhu dan tekanan ekstrem mantel bumi.",
+      "Aku menempati skala 10 (skala tertinggi) pada skala kekerasan mineral Mohs.",
+      "Aku adalah batu permata berkilau paling keras di dunia yang biasa dipasang di cincin pertunangan."
+    ],
+    "clues_en": [
+      "I am composed purely of carbon atoms compressed under the extreme temperatures and pressures of the Earth's mantle.",
+      "I rank 10 (the highest) on the Mohs scale of mineral hardness.",
+      "I am the world's hardest sparkling gemstone commonly set in engagement rings."
+    ]
+  },
+  {
+    "name": "Lebah Madu",
+    "category": "Serangga Penghasil",
+    "clues": [
+      "Aku hidup berkelompok dalam hierarki sarang dengan satu ratu dan ribuan pekerja.",
+      "Aku menghisap nektar bunga dan menghasilkan cairan manis kental kaya khasiat obat.",
+      "Sengatanku bisa membuat bengkak, tetapi produk cairanku dinamakan madu murni."
+    ],
+    "name_id": "Lebah Madu",
+    "name_en": "Honey Bee",
+    "category_id": "Serangga Penghasil",
+    "category_en": "Producing Insect",
+    "clues_id": [
+      "Aku hidup berkelompok dalam hierarki sarang dengan satu ratu dan ribuan pekerja.",
+      "Aku menghisap nektar bunga dan menghasilkan cairan manis kental kaya khasiat obat.",
+      "Sengatanku bisa membuat bengkak, tetapi produk cairanku dinamakan madu murni."
+    ],
+    "clues_en": [
+      "I live in groups in hive hierarchies with one queen and thousands of workers.",
+      "I sucked the flower nectar and it produced a thick sweet liquid rich in medicinal properties.",
+      "My sting can cause swelling, but my liquid product is called pure honey."
+    ]
+  },
+  {
+    "name": "Jembatan Suramadu",
+    "category": "Infrastruktur Indonesia",
+    "clues": [
+      "Panjang bentang jembatanku mencapai 5,4 kilometer melintasi perairan selat.",
+      "Konstruksi gantung dan kabel penahanku diresmikan oleh Presiden SBY pada tahun 2009.",
+      "Namaku adalah singkatan dari dua daerah yang kuhubungkan: Surabaya dan Madura."
+    ],
+    "name_id": "Jembatan Suramadu",
+    "name_en": "Suramadu Bridge",
+    "category_id": "Infrastruktur Indonesia",
+    "category_en": "Indonesian Infrastructure",
+    "clues_id": [
+      "Panjang bentang jembatanku mencapai 5,4 kilometer melintasi perairan selat.",
+      "Konstruksi gantung dan kabel penahanku diresmikan oleh Presiden SBY pada tahun 2009.",
+      "Namaku adalah singkatan dari dua daerah yang kuhubungkan: Surabaya dan Madura."
+    ],
+    "clues_en": [
+      "The span of my bridge reaches 5.4 kilometers across the waters of the strait.",
+      "The construction of the suspension and my retaining cable was inaugurated by President SBY in 2009.",
+      "My name is an abbreviation of two areas that I connect with: Surabaya and Madura."
+    ]
+  },
+  {
+    "name": "Badak Jawa",
+    "category": "Satwa Langka Indonesia",
+    "clues": [
+      "Kulit tebalku berlipat-lipat seperti memakai baju zirah perang lapis baja.",
+      "Berbeda dengan saudaraku di Afrika, kepalaku hanya memiliki satu cula kecil.",
+      "Populasi liarku yang tersisa di dunia hanya bertahan hidup di Taman Nasional Ujung Kulon, Banten."
+    ],
+    "name_id": "Badak Jawa",
+    "name_en": "Javan Rhino",
+    "category_id": "Satwa Langka Indonesia",
+    "category_en": "Endangered Animals of Indonesia",
+    "clues_id": [
+      "Kulit tebalku berlipat-lipat seperti memakai baju zirah perang lapis baja.",
+      "Berbeda dengan saudaraku di Afrika, kepalaku hanya memiliki satu cula kecil.",
+      "Populasi liarku yang tersisa di dunia hanya bertahan hidup di Taman Nasional Ujung Kulon, Banten."
+    ],
+    "clues_en": [
+      "My thick skin folded in layers like wearing armored battle armor.",
+      "Unlike my African brothers, my head only has one small horn.",
+      "The only remaining wild population in the world survives in Ujung Kulon National Park, Banten."
+    ]
+  },
+  {
+    "name": "Kaktus",
+    "category": "Flora Gurun",
+    "clues": [
+      "Batang tebal berhijau daunku berfungsi menyimpan cadangan air dan melakukan fotosintesis.",
+      "Daun-daunku bermutasi menjadi duri tajam untuk mengurangi penguapan dan menolak hewan pemangsa.",
+      "Aku adalah tanaman sukulen khas gurun pasir yang sanggup bertahan di lingkungan sangat kering."
+    ],
+    "name_id": "Kaktus",
+    "name_en": "Cactus",
+    "category_id": "Flora Gurun",
+    "category_en": "Desert Flora",
+    "clues_id": [
+      "Batang tebal berhijau daunku berfungsi menyimpan cadangan air dan melakukan fotosintesis.",
+      "Daun-daunku bermutasi menjadi duri tajam untuk mengurangi penguapan dan menolak hewan pemangsa.",
+      "Aku adalah tanaman sukulen khas gurun pasir yang sanggup bertahan di lingkungan sangat kering."
+    ],
+    "clues_en": [
+      "The thick green stem of my leaves functions to store water reserves and carry out photosynthesis.",
+      "My leaves mutated into sharp thorns to reduce evaporation and repel predators.",
+      "Aku is a typical desert succulent plant that can survive in very dry environments."
+    ]
+  },
+  {
+    "name": "Gembok",
+    "category": "Perangkat Keamanan",
+    "clues": [
+      "Aku terbuat dari besi tuang padat dengan tangkai melengkung berbentuk huruf U.",
+      "Aku dipasang di pagar rumah, pintu gudang, atau rantai sepeda agar tidak dicuri orang.",
+      "Aku hanya bisa dibuka dan dikunci menggunakan pasangan anak kunciku yang bergerigi khusus."
+    ],
+    "name_id": "Gembok",
+    "name_en": "Padlock",
+    "category_id": "Perangkat Keamanan",
+    "category_en": "Security Device",
+    "clues_id": [
+      "Aku terbuat dari besi tuang padat dengan tangkai melengkung berbentuk huruf U.",
+      "Aku dipasang di pagar rumah, pintu gudang, atau rantai sepeda agar tidak dicuri orang.",
+      "Aku hanya bisa dibuka dan dikunci menggunakan pasangan anak kunciku yang bergerigi khusus."
+    ],
+    "clues_en": [
+      "Aku is made of solid cast iron with a U-shaped curved stem.",
+      "I installed it on a house fence, warehouse door, or bicycle chain so that people don't steal it.",
+      "I can only be opened and locked using my special serrated key pair."
+    ]
+  },
+  {
+    "name": "Jantung",
+    "category": "Organ Tubuh Manusia",
+    "clues": [
+      "Ukuranku kira-kira sebesar kepalan tangan pemiliknya dan terletak di rongga dada sebelah kiri.",
+      "Otot khususku bekerja memompa darah secara otomatis tanpa pernah berhenti istirahat barang sedetik pun.",
+      "Detak ritmisku berdentang sekitar 60-100 kali per menit saat kamu sedang beristirahat santai."
+    ],
+    "name_id": "Jantung",
+    "name_en": "Heart",
+    "category_id": "Organ Tubuh Manusia",
+    "category_en": "Human Body Organs",
+    "clues_id": [
+      "Ukuranku kira-kira sebesar kepalan tangan pemiliknya dan terletak di rongga dada sebelah kiri.",
+      "Otot khususku bekerja memompa darah secara otomatis tanpa pernah berhenti istirahat barang sedetik pun.",
+      "Detak ritmisku berdentang sekitar 60-100 kali per menit saat kamu sedang beristirahat santai."
+    ],
+    "clues_en": [
+      "I am about the size of the owner's fist and is located in the left chest cavity.",
+      "My special muscles work to pump blood automatically without ever stopping to rest for even a second.",
+      "My rhythmic beats beat about 60-100 times per minute while you are relaxing."
+    ]
+  },
+  {
+    "name": "Otak",
+    "category": "Organ Tubuh Manusia",
+    "clues": [
+      "Aku dilindungi oleh tengkorak kepala yang sangat keras dan cairan serebrospinal.",
+      "Aku tersusun dari sekitar 86 miliar sel saraf (neuron) yang saling berkomunikasi dengan sinyal listrik.",
+      "Aku adalah pusat kendali pikiran, memori, emosi, dan seluruh pergerakan tubuh manusiaku."
+    ],
+    "name_id": "Otak",
+    "name_en": "Brain",
+    "category_id": "Organ Tubuh Manusia",
+    "category_en": "Human Body Organs",
+    "clues_id": [
+      "Aku dilindungi oleh tengkorak kepala yang sangat keras dan cairan serebrospinal.",
+      "Aku tersusun dari sekitar 86 miliar sel saraf (neuron) yang saling berkomunikasi dengan sinyal listrik.",
+      "Aku adalah pusat kendali pikiran, memori, emosi, dan seluruh pergerakan tubuh manusiaku."
+    ],
+    "clues_en": [
+      "I am protected by a very hard skull and cerebrospinal fluid.",
+      "I am composed of around 86 billion nerve cells (neurons) that communicate with each other with electrical signals.",
+      "I am the control center of thoughts, memories, emotions, and all movements of my human body."
+    ]
+  },
+  {
+    "name": "Paru-paru",
+    "category": "Organ Pernapasan",
+    "clues": [
+      "Aku terdiri dari sepasang kantung spons yang berada di dalam rongga dada dilindungi tulang rusuk.",
+      "Di dalamku terdapat jutaan kantung udara mikroskopis bernama alveolus tempat pertukaran gas.",
+      "Fungsiku adalah menyerap oksigen dari udara dan membuang karbon dioksida saat kamu bernapas."
+    ],
+    "name_id": "Paru-paru",
+    "name_en": "Lungs",
+    "category_id": "Organ Pernapasan",
+    "category_en": "Respiratory Organs",
+    "clues_id": [
+      "Aku terdiri dari sepasang kantung spons yang berada di dalam rongga dada dilindungi tulang rusuk.",
+      "Di dalamku terdapat jutaan kantung udara mikroskopis bernama alveolus tempat pertukaran gas.",
+      "Fungsiku adalah menyerap oksigen dari udara dan membuang karbon dioksida saat kamu bernapas."
+    ],
+    "clues_en": [
+      "I consist of a pair of spongy sacs located in the chest cavity protected by the ribs.",
+      "Inside me there are millions of microscopic air sacs called alveoli where gases exchange.",
+      "My function is to absorb oxygen from the air and expel carbon dioxide when you breathe."
+    ]
+  },
+  {
+    "name": "Gitar Listrik",
+    "category": "Instrumen Musik Rock",
+    "clues": [
+      "Tubuh papanku padat (solid body) dan membutuhkan kabel colokan jack audio.",
+      "Aku mengandalkan pick-up elektromagnetik dan efek distorsi untuk menghasilkan nada melengking keras.",
+      "Aku adalah alat musik utama para musisi band rock dan metal di atas panggung konser."
+    ],
+    "name_id": "Gitar Listrik",
+    "name_en": "Electric Guitar",
+    "category_id": "Instrumen Musik Rock",
+    "category_en": "Rock Music Instruments",
+    "clues_id": [
+      "Tubuh papanku padat (solid body) dan membutuhkan kabel colokan jack audio.",
+      "Aku mengandalkan pick-up elektromagnetik dan efek distorsi untuk menghasilkan nada melengking keras.",
+      "Aku adalah alat musik utama para musisi band rock dan metal di atas panggung konser."
+    ],
+    "clues_en": [
+      "The body of my board is solid (solid body) and requires an audio jack plug cable.",
+      "I rely on electromagnetic pick-ups and distortion effects to produce loud screeching tones.",
+      "I am the main instrument for rock and metal band musicians on the concert stage."
+    ]
+  },
+  {
+    "name": "BJ Habibie",
+    "category": "Tokoh Indonesia",
+    "clues": [
+      "Aku adalah insinyur dirgantara jenius asal Parepare, Sulawesi Selatan.",
+      "Aku dijuluki 'Mr. Crack' karena berhasil merumuskan teori perambatan retakan pada sayap pesawat terbang.",
+      "Aku memimpin pembuatan pesawat N-250 Gatotkaca dan menjabat sebagai Presiden ke-3 Republik Indonesia."
+    ],
+    "name_id": "BJ Habibie",
+    "name_en": "BJ Habibie",
+    "category_id": "Tokoh Indonesia",
+    "category_en": "Indonesian figure",
+    "clues_id": [
+      "Aku adalah insinyur dirgantara jenius asal Parepare, Sulawesi Selatan.",
+      "Aku dijuluki 'Mr. Crack' karena berhasil merumuskan teori perambatan retakan pada sayap pesawat terbang.",
+      "Aku memimpin pembuatan pesawat N-250 Gatotkaca dan menjabat sebagai Presiden ke-3 Republik Indonesia."
+    ],
+    "clues_en": [
+      "I am a genius aerospace engineer from Parepare, South Sulawesi.",
+      "I was nicknamed 'Mr. Crack' because he succeeded in formulating a theory of crack propagation in airplane wings.",
+      "I led the construction of the N-250 Gatotkaca aircraft and served as the 3rd President of the Republic of Indonesia."
+    ]
+  },
+  {
+    "name": "Mohammad Hatta",
+    "category": "Pahlawan Nasional",
+    "clues": [
+      "Aku adalah negarawan tenang dan pemikir ekonomi kelahiran Bukittinggi, Sumatera Barat.",
+      "Aku dijuluki sebagai 'Bapak Koperasi Indonesia'.",
+      "Aku adalah Wakil Presiden pertama Republik Indonesia yang mendampingi Bung Karno."
+    ],
+    "name_id": "Mohammad Hatta",
+    "name_en": "Mohammad Hatta",
+    "category_id": "Pahlawan Nasional",
+    "category_en": "National Hero",
+    "clues_id": [
+      "Aku adalah negarawan tenang dan pemikir ekonomi kelahiran Bukittinggi, Sumatera Barat.",
+      "Aku dijuluki sebagai 'Bapak Koperasi Indonesia'.",
+      "Aku adalah Wakil Presiden pertama Republik Indonesia yang mendampingi Bung Karno."
+    ],
+    "clues_en": [
+      "I am a calm statesman and economic thinker born in Bukittinggi, West Sumatra.",
+      "I am nicknamed the 'Father of Indonesian Cooperatives'.",
+      "I was the first Vice President of the Republic of Indonesia who accompanied Bung Karno."
+    ]
+  },
+  {
+    "name": "Raden Ajeng Kartini",
+    "category": "Pahlawan Nasional",
+    "clues": [
+      "Aku adalah pahlawan wanita asal Jepara yang memperjuangkan emansipasi pendidikan perempuan.",
+      "Surat-surat pemikiranku kepada sahabat penaku di Belanda dibukukan menjadi 'Habis Gelap Terbitlah Terang'.",
+      "Hari lahirku diperingati setiap tanggal 21 April di seluruh Indonesia."
+    ],
+    "name_id": "Raden Ajeng Kartini",
+    "name_en": "Raden Ajeng Kartini",
+    "category_id": "Pahlawan Nasional",
+    "category_en": "National Hero",
+    "clues_id": [
+      "Aku adalah pahlawan wanita asal Jepara yang memperjuangkan emansipasi pendidikan perempuan.",
+      "Surat-surat pemikiranku kepada sahabat penaku di Belanda dibukukan menjadi 'Habis Gelap Terbitlah Terang'.",
+      "Hari lahirku diperingati setiap tanggal 21 April di seluruh Indonesia."
+    ],
+    "clues_en": [
+      "I am a female hero from Jepara who fought for the emancipation of women's education.",
+      "My thoughtful letters to my pen friend in the Netherlands were recorded as 'After Darkness Comes Light'.",
+      "My birthday is celebrated every April 21 throughout Indonesia."
+    ]
+  },
+  {
+    "name": "Monkey D. Luffy",
+    "category": "Karakter Anime",
+    "clues": [
+      "Aku bercita-cita menjadi Raja Bajak Laut dan menemukan harta karun legendaris.",
+      "Tubuhku elastis seperti karet setelah memakan Buah Iblis Gomu Gomu no Mi.",
+      "Aku adalah kapten Bajak Laut Topi Jerami dan sangat tergila-gila dengan daging."
+    ],
+    "name_id": "Monkey D. Luffy",
+    "name_en": "Monkey D. Luffy",
+    "category_id": "Karakter Anime",
+    "category_en": "Anime Characters",
+    "clues_id": [
+      "Aku bercita-cita menjadi Raja Bajak Laut dan menemukan harta karun legendaris.",
+      "Tubuhku elastis seperti karet setelah memakan Buah Iblis Gomu Gomu no Mi.",
+      "Aku adalah kapten Bajak Laut Topi Jerami dan sangat tergila-gila dengan daging."
+    ],
+    "clues_en": [
+      "I dream of becoming the Pirate King and finding legendary treasures.",
+      "My body is elastic like rubber after eating the Gomu Gomu no Mi Devil Fruit.",
+      "I am the captain of the Straw Hat Pirates and am crazy about meat."
+    ]
+  },
+  {
+    "name": "Naruto Uzumaki",
+    "category": "Karakter Anime",
+    "clues": [
+      "Di dalam tubuhku disegel monster Rubah Ekor Sembilan (Kyuubi).",
+      "Makanan favoritku adalah ramen Ichiraku dan jurus andalanku adalah Kage Bunshin serta Rasengan.",
+      "Meskipun dulunya dijauhi warga desa, impianku akhirnya terwujud menjadi Hokage Ketujuh Konohagakure."
+    ],
+    "name_id": "Naruto Uzumaki",
+    "name_en": "Naruto Uzumaki",
+    "category_id": "Karakter Anime",
+    "category_en": "Anime Characters",
+    "clues_id": [
+      "Di dalam tubuhku disegel monster Rubah Ekor Sembilan (Kyuubi).",
+      "Makanan favoritku adalah ramen Ichiraku dan jurus andalanku adalah Kage Bunshin serta Rasengan.",
+      "Meskipun dulunya dijauhi warga desa, impianku akhirnya terwujud menjadi Hokage Ketujuh Konohagakure."
+    ],
+    "clues_en": [
+      "Inside my body is sealed the monster Nine-Tailed Fox (Kyuubi).",
+      "My favorite food is Ichiraku ramen and my mainstay moves are Kage Bunshin and Rasengan.",
+      "Even though I was shunned by the villagers, my dream finally came true to become the Seventh Hokage of Konohagakure."
+    ]
+  },
+  {
+    "name": "Goku",
+    "category": "Karakter Anime",
+    "clues": [
+      "Aku adalah seorang bangsa Saiyan yang dikirim ke Bumi saat masih bayi.",
+      "Aku gemar berlatih bela diri, mencari tujuh bola naga, dan jurus pamungkasku adalah Kamehameha.",
+      "Rambutku bisa berubah warna menjadi kuning keemasan saat bertransformasi menjadi Super Saiyan."
+    ],
+    "name_id": "Goku",
+    "name_en": "Goku",
+    "category_id": "Karakter Anime",
+    "category_en": "Anime Characters",
+    "clues_id": [
+      "Aku adalah seorang bangsa Saiyan yang dikirim ke Bumi saat masih bayi.",
+      "Aku gemar berlatih bela diri, mencari tujuh bola naga, dan jurus pamungkasku adalah Kamehameha.",
+      "Rambutku bisa berubah warna menjadi kuning keemasan saat bertransformasi menjadi Super Saiyan."
+    ],
+    "clues_en": [
+      "I am a Saiyan who was sent to Earth as a baby.",
+      "I like practicing martial arts, looking for the seven dragon balls, and my ultimate move is the Kamehameha.",
+      "My hair can turn golden yellow when transforming into Super Saiyan."
+    ]
+  },
+  {
+    "name": "Sherlock Holmes",
+    "category": "Karakter Fiksi",
+    "clues": [
+      "Aku adalah detektif konsultan ciptaan Sir Arthur Conan Doyle yang tinggal di 221B Baker Street, London.",
+      "Aku memiliki kemampuan observasi dan logika deduksi luar biasa serta sering mengisap pipa tembakau.",
+      "Sahabat karib sekaligus pencatat kisah petualanganku adalah Dr. John Watson."
+    ],
+    "name_id": "Sherlock Holmes",
+    "name_en": "Sherlock Holmes",
+    "category_id": "Karakter Fiksi",
+    "category_en": "Fictional Characters",
+    "clues_id": [
+      "Aku adalah detektif konsultan ciptaan Sir Arthur Conan Doyle yang tinggal di 221B Baker Street, London.",
+      "Aku memiliki kemampuan observasi dan logika deduksi luar biasa serta sering mengisap pipa tembakau.",
+      "Sahabat karib sekaligus pencatat kisah petualanganku adalah Dr. John Watson."
+    ],
+    "clues_en": [
+      "I am a consulting detective created by Sir Arthur Conan Doyle who lives at 221B Baker Street, London.",
+      "I have extraordinary powers of observation and logical deduction and often smoke a tobacco pipe.",
+      "My best friend and chronicler of adventure stories is Dr. John Watson."
+    ]
+  },
+  {
+    "name": "Burung Cendrawasih",
+    "category": "Hewan Endemik",
+    "clues": [
+      "Aku dijuluki sebagai 'Bird of Paradise' atau Burung dari Surga karena keindahan buluku.",
+      "Pejantan dari bangsaku melakukan tarian memikat yang luar biasa indah untuk menarik perhatian betina.",
+      "Aku adalah satwa endemik yang menjadi lambang kebanggaan pulau Papua."
+    ],
+    "name_id": "Burung Cendrawasih",
+    "name_en": "Bird of Paradise",
+    "category_id": "Hewan Endemik",
+    "category_en": "Endemic Animals",
+    "clues_id": [
+      "Aku dijuluki sebagai 'Bird of Paradise' atau Burung dari Surga karena keindahan buluku.",
+      "Pejantan dari bangsaku melakukan tarian memikat yang luar biasa indah untuk menarik perhatian betina.",
+      "Aku adalah satwa endemik yang menjadi lambang kebanggaan pulau Papua."
+    ],
+    "clues_en": [
+      "I was nicknamed the 'Bird of Paradise' because of the beauty of my feathers.",
+      "The males of my people perform an extraordinarily beautiful alluring dance to attract the attention of females.",
+      "I am an endemic animal which is a symbol of pride for the island of Papua."
+    ]
+  },
+  {
+    "name": "Kancil",
+    "category": "Hewan & Cerita Rakyat",
+    "clues": [
+      "Aku adalah mamalia bertubuh kecil pemakan tumbuhan yang sangat lincah.",
+      "Dalam dongeng nusantara, aku diceritakan cerdik dan lihai memperdaya buaya untuk menyeberangi sungai.",
+      "Ada lagu anak-anak terkenal yang menyebutku 'anak nakal suka mencuri mentimun'."
+    ],
+    "name_id": "Kancil",
+    "name_en": "Mouse deer",
+    "category_id": "Hewan & Cerita Rakyat",
+    "category_en": "Animals & Folklore",
+    "clues_id": [
+      "Aku adalah mamalia bertubuh kecil pemakan tumbuhan yang sangat lincah.",
+      "Dalam dongeng nusantara, aku diceritakan cerdik dan lihai memperdaya buaya untuk menyeberangi sungai.",
+      "Ada lagu anak-anak terkenal yang menyebutku 'anak nakal suka mencuri mentimun'."
+    ],
+    "clues_en": [
+      "I am a small, very agile plant-eating mammal.",
+      "In Indonesian fairy tales, I was said to be clever and skillful in tricking crocodiles to cross the river.",
+      "There is a famous children's song that calls me 'a naughty child who likes to steal cucumbers'."
+    ]
+  },
+  {
+    "name": "Gunung Bromo",
+    "category": "Geografi & Alam",
+    "clues": [
+      "Aku adalah gunung berapi aktif yang terletak di dalam kaldera raksasa di Jawa Timur.",
+      "Aku dikelilingi oleh hamparan lautan pasir bisik yang sangat luas seluas 10 kilometer persegi.",
+      "Suku Tengger yang mendiami sekitarku rutin menggelar upacara Yadnya Kasada dengan melempar sesaji ke kawahku."
+    ],
+    "name_id": "Gunung Bromo",
+    "name_en": "Mount Bromo",
+    "category_id": "Geografi & Alam",
+    "category_en": "Geography & Nature",
+    "clues_id": [
+      "Aku adalah gunung berapi aktif yang terletak di dalam kaldera raksasa di Jawa Timur.",
+      "Aku dikelilingi oleh hamparan lautan pasir bisik yang sangat luas seluas 10 kilometer persegi.",
+      "Suku Tengger yang mendiami sekitarku rutin menggelar upacara Yadnya Kasada dengan melempar sesaji ke kawahku."
+    ],
+    "clues_en": [
+      "Aku is an active volcano located within a giant caldera in East Java.",
+      "I was surrounded by a vast sea of ​​whispering sand covering an area of ​​10 square kilometers.",
+      "The Tengger tribe who live around me regularly hold the Yadnya Kasada ceremony by throwing offerings into my crater."
+    ]
+  },
+  {
+    "name": "Rafflesia Arnoldii",
+    "category": "Tumbuhan Langka",
+    "clues": [
+      "Aku adalah tumbuhan parasit obligat tanpa akar, daun, maupun batang sejati.",
+      "Saat mekar, kelopakkuku mengeluarkan bau busuk menyengat menyerupai bangkai untuk menarik serangga penyerbuk.",
+      "Aku memegang rekor sebagai bunga tunggal terbesar di dunia dan ditemukan di hutan Bengkulu dan Sumatera."
+    ],
+    "name_id": "Rafflesia Arnoldii",
+    "name_en": "Rafflesia Arnoldii",
+    "category_id": "Tumbuhan Langka",
+    "category_en": "Rare Plants",
+    "clues_id": [
+      "Aku adalah tumbuhan parasit obligat tanpa akar, daun, maupun batang sejati.",
+      "Saat mekar, kelopakkuku mengeluarkan bau busuk menyengat menyerupai bangkai untuk menarik serangga penyerbuk.",
+      "Aku memegang rekor sebagai bunga tunggal terbesar di dunia dan ditemukan di hutan Bengkulu dan Sumatera."
+    ],
+    "clues_en": [
+      "I am an obligate parasitic plant without true roots, leaves or stems.",
+      "When blooming, the petals emit a pungent, carrion-like odor to attract pollinating insects.",
+      "Aku holds the record as the largest single flower in the world and is found in the forests of Bengkulu and Sumatra."
+    ]
+  },
+  {
+    "name": "Angklung",
+    "category": "Alat Musik Tradisional",
+    "clues": [
+      "Aku terbuat dari beberapa bilah tabung bambu yang disusun pada rangka bambu berukuran berbeda.",
+      "Suaraku yang merdu dan khas dihasilkan dengan cara digoyangkan atau digetarkan dengan tangan.",
+      "Aku adalah warisan budaya takbenda UNESCO asal tanah Sunda, Jawa Barat."
+    ],
+    "name_id": "Angklung",
+    "name_en": "Angklung",
+    "category_id": "Alat Musik Tradisional",
+    "category_en": "Traditional Musical Instruments",
+    "clues_id": [
+      "Aku terbuat dari beberapa bilah tabung bambu yang disusun pada rangka bambu berukuran berbeda.",
+      "Suaraku yang merdu dan khas dihasilkan dengan cara digoyangkan atau digetarkan dengan tangan.",
+      "Aku adalah warisan budaya takbenda UNESCO asal tanah Sunda, Jawa Barat."
+    ],
+    "clues_en": [
+      "Aku is made from several bamboo tube slats arranged on different sized bamboo frames.",
+      "My melodious and distinctive voice is produced by shaking or vibrating with my hands.",
+      "I am a UNESCO intangible cultural heritage from the land of Sunda, West Java."
+    ]
+  },
+  {
+    "name": "Jam Dinding",
+    "category": "Benda Sehari-hari",
+    "clues": [
+      "Aku memiliki angka 1 sampai 12 yang melingkari permukaan wajahku.",
+      "Aku memiliki dua atau tiga jarum yang berputar terus-menerus tanpa pernah lelah.",
+      "Tugasku adalah memberi tahu kamu waktu dan pengingat saat kamu menjalani aktivitas sehari-hari."
+    ],
+    "name_id": "Jam Dinding",
+    "name_en": "Wall Clock",
+    "category_id": "Benda Sehari-hari",
+    "category_en": "Everyday Objects",
+    "clues_id": [
+      "Aku memiliki angka 1 sampai 12 yang melingkari permukaan wajahku.",
+      "Aku memiliki dua atau tiga jarum yang berputar terus-menerus tanpa pernah lelah.",
+      "Tugasku adalah memberi tahu kamu waktu dan pengingat saat kamu menjalani aktivitas sehari-hari."
+    ],
+    "clues_en": [
+      "I have the numbers 1 to 12 circled on the surface of my face.",
+      "I have two or three needles that spin continuously without ever getting tired.",
+      "My job is to tell you the time and reminders as you go about your daily activities."
+    ]
+  },
+  {
+    "name": "Kulkas",
+    "category": "Peralatan Rumah Tangga",
+    "clues": [
+      "Tubuhku berbentuk lemari besar berbahan logam yang selalu terhubung dengan listrik.",
+      "Bagian dalamku memiliki suhu sangat rendah berkat zat pendingin refrigerant.",
+      "Tugasku adalah mendinginkan minuman dan mengawetkan bahan makanan agar tidak cepat membusuk."
+    ],
+    "name_id": "Kulkas",
+    "name_en": "Refrigerator",
+    "category_id": "Peralatan Rumah Tangga",
+    "category_en": "Household Appliances",
+    "clues_id": [
+      "Tubuhku berbentuk lemari besar berbahan logam yang selalu terhubung dengan listrik.",
+      "Bagian dalamku memiliki suhu sangat rendah berkat zat pendingin refrigerant.",
+      "Tugasku adalah mendinginkan minuman dan mengawetkan bahan makanan agar tidak cepat membusuk."
+    ],
+    "clues_en": [
+      "My body is a large metal cupboard that is always connected to electricity.",
+      "My insides have a very low temperature thanks to the refrigerant.",
+      "My job is to cool drinks and preserve food so it doesn't rot quickly."
+    ]
+  },
+  {
+    "name": "Sepatu",
+    "category": "Pakaian & Sandang",
+    "clues": [
+      "Aku selalu hadir berpasangan untuk kaki kanan dan kaki kiri.",
+      "Aku memiliki sol karet tebal, bodi kanvas atau kulit, dan sering kali dilengkapi dengan tali.",
+      "Tugasku adalah melindungi telapak kakimu dari jalanan kasar saat berjalan atau berolahraga."
+    ],
+    "name_id": "Sepatu",
+    "name_en": "Shoes",
+    "category_id": "Pakaian & Sandang",
+    "category_en": "Clothing & Clothing",
+    "clues_id": [
+      "Aku selalu hadir berpasangan untuk kaki kanan dan kaki kiri.",
+      "Aku memiliki sol karet tebal, bodi kanvas atau kulit, dan sering kali dilengkapi dengan tali.",
+      "Tugasku adalah melindungi telapak kakimu dari jalanan kasar saat berjalan atau berolahraga."
+    ],
+    "clues_en": [
+      "I always come in pairs for the right foot and left foot.",
+      "I have thick rubber soles, canvas or leather bodies, and often come with laces.",
+      "My job is to protect the soles of your feet from rough roads when walking or exercising."
+    ]
+  },
+  {
+    "name": "Bulan",
+    "category": "Tata Surya",
+    "clues": [
+      "Aku tidak memiliki atmosfer dan permukaanku dipenuhi kawah akibat hantaman meteorit.",
+      "Gravitasi yang kutimbulkan mempengaruhi pasang surut air laut di planet Bumi.",
+      "Aku adalah satu-satunya satelit alami yang setia mengorbit planet Bumi."
+    ],
+    "name_id": "Bulan",
+    "name_en": "Moon",
+    "category_id": "Tata Surya",
+    "category_en": "Solar System",
+    "clues_id": [
+      "Aku tidak memiliki atmosfer dan permukaanku dipenuhi kawah akibat hantaman meteorit.",
+      "Gravitasi yang kutimbulkan mempengaruhi pasang surut air laut di planet Bumi.",
+      "Aku adalah satu-satunya satelit alami yang setia mengorbit planet Bumi."
+    ],
+    "clues_en": [
+      "I have no atmosphere and my surface is littered with craters from meteorite impacts.",
+      "The gravity I cause affects the tides of sea water on planet Earth.",
+      "I am the only natural satellite that faithfully orbits planet Earth."
+    ]
+  },
+  {
+    "name": "Matahari",
+    "category": "Tata Surya",
+    "clues": [
+      "Aku adalah bola gas plasma raksasa yang terdiri dari hidrogen dan helium.",
+      "Di inti tubuhku terjadi reaksi fusi termonuklir yang menghasilkan energi panas dan cahaya dahsyat.",
+      "Aku adalah pusat dari sistem Tata Surya yang dikelilingi oleh delapan planet."
+    ],
+    "name_id": "Matahari",
+    "name_en": "Sun",
+    "category_id": "Tata Surya",
+    "category_en": "Solar System",
+    "clues_id": [
+      "Aku adalah bola gas plasma raksasa yang terdiri dari hidrogen dan helium.",
+      "Di inti tubuhku terjadi reaksi fusi termonuklir yang menghasilkan energi panas dan cahaya dahsyat.",
+      "Aku adalah pusat dari sistem Tata Surya yang dikelilingi oleh delapan planet."
+    ],
+    "clues_en": [
+      "I am a giant ball of plasma gas consisting of hydrogen and helium.",
+      "In the core of my body a thermonuclear fusion reaction occurs which produces powerful heat and light energy.",
+      "I am the center of the Solar System surrounded by eight planets."
+    ]
+  },
+  {
+    "name": "Mars",
+    "category": "Tata Surya",
+    "clues": [
+      "Aku adalah planet keempat dari Matahari dalam sistem Tata Surya.",
+      "Permukaanku kaya akan oksida besi yang membuatku tampak kemerahan di langit malam.",
+      "Aku dijuluki 'Planet Merah' dan menjadi target utama eksplorasi manusia untuk koloni masa depan."
+    ],
+    "name_id": "Mars",
+    "name_en": "Mars",
+    "category_id": "Tata Surya",
+    "category_en": "Solar System",
+    "clues_id": [
+      "Aku adalah planet keempat dari Matahari dalam sistem Tata Surya.",
+      "Permukaanku kaya akan oksida besi yang membuatku tampak kemerahan di langit malam.",
+      "Aku dijuluki 'Planet Merah' dan menjadi target utama eksplorasi manusia untuk koloni masa depan."
+    ],
+    "clues_en": [
+      "I am the fourth planet from the Sun in the Solar System.",
+      "My surface is rich in iron oxide which makes it appear reddish in the night sky.",
+      "I was nicknamed the 'Red Planet' and became the main target of human exploration for future colonies."
+    ]
+  },
+  {
+    "name": "Saturnus",
+    "category": "Tata Surya",
+    "clues": [
+      "Aku adalah raksasa gas terbesar kedua di Tata Surya setelah Jupiter.",
+      "Kerapatan massaku sangat rendah, bahkan jika ada kolam air yang cukup besar, aku akan mengapung.",
+      "Ciri khas utamaku yang paling memukau adalah sistem cincin es dan debu spektakuler yang mengitariku."
+    ],
+    "name_id": "Saturnus",
+    "name_en": "Saturn",
+    "category_id": "Tata Surya",
+    "category_en": "Solar System",
+    "clues_id": [
+      "Aku adalah raksasa gas terbesar kedua di Tata Surya setelah Jupiter.",
+      "Kerapatan massaku sangat rendah, bahkan jika ada kolam air yang cukup besar, aku akan mengapung.",
+      "Ciri khas utamaku yang paling memukau adalah sistem cincin es dan debu spektakuler yang mengitariku."
+    ],
+    "clues_en": [
+      "I am the second largest gas giant in the Solar System after Jupiter.",
+      "My mass density is so low, even if there was a large enough pool of water, I would float.",
+      "My main, most stunning feature is the spectacular ring system of ice and dust that surrounds me."
+    ]
+  },
+  {
+    "name": "Samudra Pasifik",
+    "category": "Geografi Dunia",
+    "clues": [
+      "Aku menutupi lebih dari 30 persen permukaan Bumi, lebih luas dari seluruh daratan di planet ini digabungkan.",
+      "Di kedalamanku terdapat Palung Mariana, titik terdalam di seluruh permukaan planet Bumi.",
+      "Aku adalah samudra terluas dan terdalam di dunia yang memisahkan benua Asia dan Amerika."
+    ],
+    "name_id": "Samudra Pasifik",
+    "name_en": "Pacific Ocean",
+    "category_id": "Geografi Dunia",
+    "category_en": "World Geography",
+    "clues_id": [
+      "Aku menutupi lebih dari 30 persen permukaan Bumi, lebih luas dari seluruh daratan di planet ini digabungkan.",
+      "Di kedalamanku terdapat Palung Mariana, titik terdalam di seluruh permukaan planet Bumi.",
+      "Aku adalah samudra terluas dan terdalam di dunia yang memisahkan benua Asia dan Amerika."
+    ],
+    "clues_en": [
+      "I cover more than 30 percent of the Earth's surface, more than all the land on the planet combined.",
+      "In my depths is the Mariana Trench, the deepest point on the entire surface of planet Earth.",
+      "I am the widest and deepest ocean in the world that separates the continents of Asia and America."
+    ]
+  },
+  {
+    "name": "Sungai Nil",
+    "category": "Geografi Dunia",
+    "clues": [
+      "Aku mengalir dari selatan ke utara melintasi sebelas negara di benua Afrika.",
+      "Lembah subur di tepian aliranku menjadi tempat lahirnya peradaban Mesir Kuno beribu tahun lalu.",
+      "Aku bersaing dengan Sungai Amazon sebagai salah satu sungai terpanjang di planet Bumi."
+    ],
+    "name_id": "Sungai Nil",
+    "name_en": "Nile River",
+    "category_id": "Geografi Dunia",
+    "category_en": "World Geography",
+    "clues_id": [
+      "Aku mengalir dari selatan ke utara melintasi sebelas negara di benua Afrika.",
+      "Lembah subur di tepian aliranku menjadi tempat lahirnya peradaban Mesir Kuno beribu tahun lalu.",
+      "Aku bersaing dengan Sungai Amazon sebagai salah satu sungai terpanjang di planet Bumi."
+    ],
+    "clues_en": [
+      "I flow from south to north across eleven countries on the African continent.",
+      "The fertile valley on the banks of my stream was the birthplace of Ancient Egyptian civilization thousands of years ago.",
+      "I compete with the Amazon River as one of the longest rivers on planet Earth."
+    ]
+  },
+  {
+    "name": "Tembok Besar China",
+    "category": "Landmark Dunia",
+    "clues": [
+      "Pembangunanku dimulai pada era Dinasti Qin untuk membendung serangan suku pengembara dari utara.",
+      "Bentanganku memanjang lebih dari 21.000 kilometer melintasi pegunungan, lembah, dan padang gurun.",
+      "Aku adalah struktur buatan tangan manusia terpanjang yang pernah dibangun dalam sejarah peradaban."
+    ],
+    "name_id": "Tembok Besar China",
+    "name_en": "Great Wall of China",
+    "category_id": "Landmark Dunia",
+    "category_en": "World Landmarks",
+    "clues_id": [
+      "Pembangunanku dimulai pada era Dinasti Qin untuk membendung serangan suku pengembara dari utara.",
+      "Bentanganku memanjang lebih dari 21.000 kilometer melintasi pegunungan, lembah, dan padang gurun.",
+      "Aku adalah struktur buatan tangan manusia terpanjang yang pernah dibangun dalam sejarah peradaban."
+    ],
+    "clues_en": [
+      "My construction began during the Qin Dynasty to stem attacks from nomadic tribes from the north.",
+      "My landscape extends more than 21,000 kilometers across mountains, valleys and deserts.",
+      "I am the longest man-made structure ever built in the history of civilization."
+    ]
+  },
+  {
+    "name": "Statue of Liberty",
+    "category": "Landmark Dunia",
+    "clues": [
+      "Tubuhku terbuat dari lembaran tembaga yang seiring waktu teroksidasi menjadi berwarna hijau toska.",
+      "Aku diberikan sebagai hadiah persahabatan dari rakyat Prancis kepada Amerika Serikat pada abad ke-19.",
+      "Aku memegang obor di tangan kanan dan memegang prasasti di tangan kiri, berdiri megah di Pelabuhan New York."
+    ],
+    "name_id": "Statue of Liberty",
+    "name_en": "Statue of Liberty",
+    "category_id": "Landmark Dunia",
+    "category_en": "World Landmarks",
+    "clues_id": [
+      "Tubuhku terbuat dari lembaran tembaga yang seiring waktu teroksidasi menjadi berwarna hijau toska.",
+      "Aku diberikan sebagai hadiah persahabatan dari rakyat Prancis kepada Amerika Serikat pada abad ke-19.",
+      "Aku memegang obor di tangan kanan dan memegang prasasti di tangan kiri, berdiri megah di Pelabuhan New York."
+    ],
+    "clues_en": [
+      "My body is made of copper sheets which over time oxidize to a turquoise green color.",
+      "I was given as a gift of friendship from the French people to the United States in the 19th century.",
+      "I hold the torch in my right hand and hold the inscription in my left hand, standing majestically in New York Harbor."
+    ]
+  },
+  {
+    "name": "Monalisa",
+    "category": "Karya Seni",
+    "clues": [
+      "Aku dilukis menggunakan cat minyak di atas papan kayu poplar oleh maestro Leonardo da Vinci.",
+      "Senyuman tipisku yang penuh misteri membuat para pengamat seni berdebat selama berabad-abad.",
+      "Kini aku dipajang di balik kaca antipeluru di Museum Louvre, Paris, dan dilihat jutaan orang tiap tahun."
+    ],
+    "name_id": "Monalisa",
+    "name_en": "Monalisa",
+    "category_id": "Karya Seni",
+    "category_en": "Artwork",
+    "clues_id": [
+      "Aku dilukis menggunakan cat minyak di atas papan kayu poplar oleh maestro Leonardo da Vinci.",
+      "Senyuman tipisku yang penuh misteri membuat para pengamat seni berdebat selama berabad-abad.",
+      "Kini aku dipajang di balik kaca antipeluru di Museum Louvre, Paris, dan dilihat jutaan orang tiap tahun."
+    ],
+    "clues_en": [
+      "I was painted using oil paints on poplar wood board by maestro Leonardo da Vinci.",
+      "My faint, mysterious smile has kept art observers arguing for centuries.",
+      "Now I am displayed behind bulletproof glass in the Louvre Museum, Paris, and seen by millions of people every year."
+    ]
+  },
+  {
+    "name": "Kamera",
+    "category": "Teknologi & Elektronik",
+    "clues": [
+      "Prinsip kerjaku berawal dari fenomena optik kamera obskura berabad-abad yang lalu.",
+      "Aku memiliki lensa dan sensor digital (atau film) untuk menangkap berkas cahaya yang masuk.",
+      "Tugasku adalah membekukan momen berharga menjadi sebuah gambar diam atau rekaman video."
+    ],
+    "name_id": "Kamera",
+    "name_en": "Camera",
+    "category_id": "Teknologi & Elektronik",
+    "category_en": "Technology & Electronics",
+    "clues_id": [
+      "Prinsip kerjaku berawal dari fenomena optik kamera obskura berabad-abad yang lalu.",
+      "Aku memiliki lensa dan sensor digital (atau film) untuk menangkap berkas cahaya yang masuk.",
+      "Tugasku adalah membekukan momen berharga menjadi sebuah gambar diam atau rekaman video."
+    ],
+    "clues_en": [
+      "My working principle originates from the optical phenomenon of the camera obscura centuries ago.",
+      "I have a lens and a digital (or film) sensor to capture the incoming light beam.",
+      "My job is to freeze precious moments into a still image or video recording."
+    ]
+  },
+  {
+    "name": "Helikopter",
+    "category": "Kendaraan Transportasi",
+    "clues": [
+      "Aku adalah jenis pesawat udara bersayap putar (rotor) yang digerakkan oleh mesin turbin.",
+      "Aku memiliki kemampuan unik untuk lepas landas dan mendarat secara vertikal serta melayang diam di udara.",
+      "Aku sering digunakan untuk evakuasi darurat medis, penyelamatan SAR, dan misi tempur militer."
+    ],
+    "name_id": "Helikopter",
+    "name_en": "Helicopter",
+    "category_id": "Kendaraan Transportasi",
+    "category_en": "Transport Vehicle",
+    "clues_id": [
+      "Aku adalah jenis pesawat udara bersayap putar (rotor) yang digerakkan oleh mesin turbin.",
+      "Aku memiliki kemampuan unik untuk lepas landas dan mendarat secara vertikal serta melayang diam di udara.",
+      "Aku sering digunakan untuk evakuasi darurat medis, penyelamatan SAR, dan misi tempur militer."
+    ],
+    "clues_en": [
+      "I is a type of rotary-wing (rotor) aircraft driven by a turbine engine.",
+      "I have the unique ability to take off and land vertically as well as hovering still in the air.",
+      "Aku is often used for emergency medical evacuation, SAR rescue, and military combat missions."
+    ]
+  },
+  {
+    "name": "Kereta Cepat",
+    "category": "Kendaraan Transportasi",
+    "clues": [
+      "Aku meluncur di atas rel khusus dengan kecepatan operasional melampaui 300 kilometer per jam.",
+      "Di Jepang aku dikenal sebagai Shinkansen, dan di Indonesia jalur pertamaku menghubungkan Jakarta ke Bandung dengan nama Whoosh.",
+      "Aku adalah salah satu transportasi darat massal paling efisien, aman, dan modern di dunia."
+    ],
+    "name_id": "Kereta Cepat",
+    "name_en": "Fast Train",
+    "category_id": "Kendaraan Transportasi",
+    "category_en": "Transport Vehicle",
+    "clues_id": [
+      "Aku meluncur di atas rel khusus dengan kecepatan operasional melampaui 300 kilometer per jam.",
+      "Di Jepang aku dikenal sebagai Shinkansen, dan di Indonesia jalur pertamaku menghubungkan Jakarta ke Bandung dengan nama Whoosh.",
+      "Aku adalah salah satu transportasi darat massal paling efisien, aman, dan modern di dunia."
+    ],
+    "clues_en": [
+      "I glided on special rails at operational speeds exceeding 300 kilometers per hour.",
+      "In Japan I was known as Shinkansen, and in Indonesia my first line connecting Jakarta to Bandung was called Whoosh.",
+      "I am one of the most efficient, safe and modern mass land transportation in the world."
+    ]
+  },
+  {
+    "name": "Antartika",
+    "category": "Geografi & Alam",
+    "clues": [
+      "Aku adalah benua paling selatan di planet Bumi yang hampir seluruhnya tertutup lapisan es abadi setebal ribuan meter.",
+      "Aku memegang rekor tempat paling dingin, paling kering, dan paling berangin di seluruh permukaan planet ini.",
+      "Aku tidak memiliki penduduk tetap selain para ilmuwan di stasiun penelitian dan koloni pinguin kaisar."
+    ],
+    "name_id": "Antartika",
+    "name_en": "Antarctica",
+    "category_id": "Geografi & Alam",
+    "category_en": "Geography & Nature",
+    "clues_id": [
+      "Aku adalah benua paling selatan di planet Bumi yang hampir seluruhnya tertutup lapisan es abadi setebal ribuan meter.",
+      "Aku memegang rekor tempat paling dingin, paling kering, dan paling berangin di seluruh permukaan planet ini.",
+      "Aku tidak memiliki penduduk tetap selain para ilmuwan di stasiun penelitian dan koloni pinguin kaisar."
+    ],
+    "clues_en": [
+      "I am the southernmost continent on planet Earth that is almost completely covered by a layer of eternal ice thousands of meters thick.",
+      "I hold the record for the coldest, driest, and windiest place on the entire surface of the planet.",
+      "I have no permanent residents other than the scientists at the research station and the emperor penguin colony."
+    ]
+  },
+  {
+    "name": "Kupu-Kupu",
+    "category": "Fauna & Serangga",
+    "clues": [
+      "Daur hidupku melalui proses metamorfosis sempurna: dari telur, ulat pemakan daun, hingga kepompong yang terdiam.",
+      "Sayapku yang lebar dilapisi ribuan sisik mikroskopis berwarna-warni memukau.",
+      "Aku terbang dari bunga ke bunga mengisap nektar sekaligus membantu proses penyerbukan tanaman."
+    ],
+    "name_id": "Kupu-Kupu",
+    "name_en": "Butterfly",
+    "category_id": "Fauna & Serangga",
+    "category_en": "Fauna & Insects",
+    "clues_id": [
+      "Daur hidupku melalui proses metamorfosis sempurna: dari telur, ulat pemakan daun, hingga kepompong yang terdiam.",
+      "Sayapku yang lebar dilapisi ribuan sisik mikroskopis berwarna-warni memukau.",
+      "Aku terbang dari bunga ke bunga mengisap nektar sekaligus membantu proses penyerbukan tanaman."
+    ],
+    "clues_en": [
+      "My life cycle goes through a perfect metamorphosis process: from egg, leaf-eating caterpillar, to silent cocoon.",
+      "My broad wings are covered in thousands of dazzlingly colored microscopic scales.",
+      "I fly from flower to flower sucking nectar while helping the plant pollination process."
+    ]
+  },
+  {
+    "name": "Wright Bersaudara",
+    "category": "Penemu",
+    "clues": [
+      "Kami adalah kakak beradik Orville dan Wilbur.",
+      "Kami terobsesi dengan mekanika mesin dan sayap burung.",
+      "Kami berhasil menciptakan dan menerbangkan pesawat terbang bermesin pertama."
+    ],
+    "name_id": "Wright Bersaudara",
+    "name_en": "Wright Brothers",
+    "category_id": "Penemu",
+    "category_en": "Inventor",
+    "clues_id": [
+      "Kami adalah kakak beradik Orville dan Wilbur.",
+      "Kami terobsesi dengan mekanika mesin dan sayap burung.",
+      "Kami berhasil menciptakan dan menerbangkan pesawat terbang bermesin pertama."
+    ],
+    "clues_en": [
+      "We are brothers Orville and Wilbur.",
+      "We are obsessed with the mechanics of machines and bird wings.",
+      "We succeeded in creating and flying the first motorized airplane."
+    ]
+  },
+  {
+    "name": "Walt Disney",
+    "category": "Tokoh Hiburan",
+    "clues": [
+      "Aku pelopor industri animasi global.",
+      "Aku menciptakan karakter Mickey Mouse dan Donal Bebek.",
+      "Aku mendirikan taman hiburan Disneyland yang mendunia."
+    ],
+    "name_id": "Walt Disney",
+    "name_en": "Walt Disney",
+    "category_id": "Tokoh Hiburan",
+    "category_en": "Entertainment Figures",
+    "clues_id": [
+      "Aku pelopor industri animasi global.",
+      "Aku menciptakan karakter Mickey Mouse dan Donal Bebek.",
+      "Aku mendirikan taman hiburan Disneyland yang mendunia."
+    ],
+    "clues_en": [
+      "I'm a pioneer of the global animation industry.",
+      "I created the characters Mickey Mouse and Donald Duck.",
+      "I founded the world-famous Disneyland amusement park."
+    ]
+  },
+  {
+    "name": "Tim Berners-Lee",
+    "category": "Ilmuwan Komputer",
+    "clues": [
+      "Aku ilmuwan komputer asal Inggris di lab CERN.",
+      "Aku merancang sistem hypertext pertama di dunia.",
+      "Aku adalah penemu World Wide Web (WWW)."
+    ],
+    "name_id": "Tim Berners-Lee",
+    "name_en": "Tim Berners-Lee",
+    "category_id": "Ilmuwan Komputer",
+    "category_en": "Computer Scientist",
+    "clues_id": [
+      "Aku ilmuwan komputer asal Inggris di lab CERN.",
+      "Aku merancang sistem hypertext pertama di dunia.",
+      "Aku adalah penemu World Wide Web (WWW)."
+    ],
+    "clues_en": [
+      "I'm a British computer scientist at the CERN lab.",
+      "I designed the world's first hypertext system.",
+      "I am the inventor of the World Wide Web (WWW)."
+    ]
+  },
+  {
+    "name": "Charles Darwin",
+    "category": "Ilmuwan Biologi",
+    "clues": [
+      "Aku naturalis dan ahli geologi asal Inggris.",
+      "Aku berlayar mengelilingi dunia menaiki kapal HMS Beagle.",
+      "Aku merumuskan teori evolusi melalui seleksi alam dalam buku On the Origin of Species."
+    ],
+    "name_id": "Charles Darwin",
+    "name_en": "Charles Darwin",
+    "category_id": "Ilmuwan Biologi",
+    "category_en": "Biological Scientist",
+    "clues_id": [
+      "Aku naturalis dan ahli geologi asal Inggris.",
+      "Aku berlayar mengelilingi dunia menaiki kapal HMS Beagle.",
+      "Aku merumuskan teori evolusi melalui seleksi alam dalam buku On the Origin of Species."
+    ],
+    "clues_en": [
+      "I am a British naturalist and geologist.",
+      "I sailed around the world on the HMS Beagle.",
+      "I formulated the theory of evolution by natural selection in the book On the Origin of Species."
+    ]
+  },
+  {
+    "name": "Stephen Hawking",
+    "category": "Fisikawan",
+    "clues": [
+      "Aku fisikawan teoretis yang mengidap penyakit ALS sejak muda.",
+      "Aku meneliti sifat gravitasi, ruang-waktu, dan radiasi lubang hitam.",
+      "Bukuku yang terkenal berjudul A Brief History of Time."
+    ],
+    "name_id": "Stephen Hawking",
+    "name_en": "Stephen Hawking",
+    "category_id": "Fisikawan",
+    "category_en": "Physicist",
+    "clues_id": [
+      "Aku fisikawan teoretis yang mengidap penyakit ALS sejak muda.",
+      "Aku meneliti sifat gravitasi, ruang-waktu, dan radiasi lubang hitam.",
+      "Bukuku yang terkenal berjudul A Brief History of Time."
+    ],
+    "clues_en": [
+      "I am a theoretical physicist who has had ALS since I was young.",
+      "I research the properties of gravity, space-time, and black hole radiation.",
+      "My famous book is called A Brief History of Time."
+    ]
+  },
+  {
+    "name": "Pelé",
+    "category": "Legenda Olahraga",
+    "clues": [
+      "Aku legenda sepak bola dunia asal Brasil berjuluk O Rei.",
+      "Aku satu-satunya pemain yang memenangkan 3 trofi Piala Dunia FIFA.",
+      "Aku mencetak lebih dari seribu gol sepanjang karier profesional."
+    ],
+    "name_id": "Pelé",
+    "name_en": "Pelé",
+    "category_id": "Legenda Olahraga",
+    "category_en": "Sports Legend",
+    "clues_id": [
+      "Aku legenda sepak bola dunia asal Brasil berjuluk O Rei.",
+      "Aku satu-satunya pemain yang memenangkan 3 trofi Piala Dunia FIFA.",
+      "Aku mencetak lebih dari seribu gol sepanjang karier profesional."
+    ],
+    "clues_en": [
+      "I am a world football legend from Brazil nicknamed O Rei.",
+      "I'm the only player to win 3 FIFA World Cup trophies.",
+      "I scored more than a thousand goals in my professional career."
+    ]
+  },
+  {
+    "name": "Diego Maradona",
+    "category": "Legenda Olahraga",
+    "clues": [
+      "Aku maestro sepak bola jenius asal Argentina bernomor punggung 10.",
+      "Golku ke gawang Inggris tahun 1986 dijuluki Gol Tangan Tuhan.",
+      "Aku membawa Napoli dan timnas Argentina juara dunia."
+    ],
+    "name_id": "Diego Maradona",
+    "name_en": "Diego Maradona",
+    "category_id": "Legenda Olahraga",
+    "category_en": "Sports Legend",
+    "clues_id": [
+      "Aku maestro sepak bola jenius asal Argentina bernomor punggung 10.",
+      "Golku ke gawang Inggris tahun 1986 dijuluki Gol Tangan Tuhan.",
+      "Aku membawa Napoli dan timnas Argentina juara dunia."
+    ],
+    "clues_en": [
+      "I am a genius football maestro from Argentina with number 10 on my back.",
+      "My goal against England in 1986 was nicknamed the Hand of God Goal.",
+      "I made Napoli and the Argentine national team world champions."
+    ]
+  },
+  {
+    "name": "Usain Bolt",
+    "category": "Legenda Olahraga",
+    "clues": [
+      "Aku manusia tercepat di bumi asal Jamaika.",
+      "Aku memegang rekor dunia lari 100 meter dengan catatan 9,58 detik.",
+      "Gaya selebrasiku menyerupai panah petir menunjuk ke langit."
+    ],
+    "name_id": "Usain Bolt",
+    "name_en": "Usain Bolt",
+    "category_id": "Legenda Olahraga",
+    "category_en": "Sports Legend",
+    "clues_id": [
+      "Aku manusia tercepat di bumi asal Jamaika.",
+      "Aku memegang rekor dunia lari 100 meter dengan catatan 9,58 detik.",
+      "Gaya selebrasiku menyerupai panah petir menunjuk ke langit."
+    ],
+    "clues_en": [
+      "I'm the fastest man on earth from Jamaica.",
+      "I hold the world record for the 100 meter dash with a record of 9.58 seconds.",
+      "My style of celebration resembles a lightning arrow pointing to the sky."
+    ]
+  },
+  {
+    "name": "Kobe Bryant",
+    "category": "Legenda Olahraga",
+    "clues": [
+      "Aku bintang bola basket NBA yang menghabiskan seluruh karier di LA Lakers.",
+      "Julukanku adalah Black Mamba dengan etos kerja tak tertandingi.",
+      "Aku memenangkan 5 cincin juara NBA dan 2 medali emas Olimpiade."
+    ],
+    "name_id": "Kobe Bryant",
+    "name_en": "Kobe Bryant",
+    "category_id": "Legenda Olahraga",
+    "category_en": "Sports Legend",
+    "clues_id": [
+      "Aku bintang bola basket NBA yang menghabiskan seluruh karier di LA Lakers.",
+      "Julukanku adalah Black Mamba dengan etos kerja tak tertandingi.",
+      "Aku memenangkan 5 cincin juara NBA dan 2 medali emas Olimpiade."
+    ],
+    "clues_en": [
+      "I'm an NBA basketball star who spent his entire career with the LA Lakers.",
+      "My nickname is Black Mamba with an unmatched work ethic.",
+      "I won 5 NBA championship rings and 2 Olympic gold medals."
+    ]
+  },
+  {
+    "name": "LeBron James",
+    "category": "Atlet Basket",
+    "clues": [
+      "Aku pebasket berjuluk King James.",
+      "Aku memimpin Cleveland, Miami Heat, dan LA Lakers meraih juara NBA.",
+      "Aku pencetak poin terbanyak sepanjang sejarah liga NBA."
+    ],
+    "name_id": "LeBron James",
+    "name_en": "LeBron James",
+    "category_id": "Atlet Basket",
+    "category_en": "Basketball Athlete",
+    "clues_id": [
+      "Aku pebasket berjuluk King James.",
+      "Aku memimpin Cleveland, Miami Heat, dan LA Lakers meraih juara NBA.",
+      "Aku pencetak poin terbanyak sepanjang sejarah liga NBA."
+    ],
+    "clues_en": [
+      "I'm a basketball player nicknamed King James.",
+      "I led Cleveland, the Miami Heat, and the LA Lakers to NBA championships.",
+      "I'm the leading scorer in the history of the NBA league."
+    ]
+  },
+  {
+    "name": "J.K. Rowling",
+    "category": "Penulis",
+    "clues": [
+      "Aku penulis asal Inggris yang menulis di kafe saat mengalami masa sulit.",
+      "Aku menciptakan dunia sihir Hogwarts dan kementerian sihir.",
+      "Karyaku tentang Harry Potter menjadi salah satu serial buku terlaris di dunia."
+    ],
+    "name_id": "J.K. Rowling",
+    "name_en": "J.K. Rowling",
+    "category_id": "Penulis",
+    "category_en": "Author",
+    "clues_id": [
+      "Aku penulis asal Inggris yang menulis di kafe saat mengalami masa sulit.",
+      "Aku menciptakan dunia sihir Hogwarts dan kementerian sihir.",
+      "Karyaku tentang Harry Potter menjadi salah satu serial buku terlaris di dunia."
+    ],
+    "clues_en": [
+      "I'm a British writer who writes in cafes when going through hard times.",
+      "I created the magical world of Hogwarts and the ministry of magic.",
+      "My work on Harry Potter became one of the best-selling book series in the world."
+    ]
+  },
+  {
+    "name": "George Lucas",
+    "category": "Sutradara/Produser",
+    "clues": [
+      "Aku sineas pembuat saga luar angkasa legendaris.",
+      "Aku menciptakan Darth Vader, Jedi, dan Lightsaber.",
+      "Aku pendiri waralaba Star Wars dan Indiana Jones."
+    ],
+    "name_id": "George Lucas",
+    "name_en": "George Lucas",
+    "category_id": "Sutradara/Produser",
+    "category_en": "Director/Producer",
+    "clues_id": [
+      "Aku sineas pembuat saga luar angkasa legendaris.",
+      "Aku menciptakan Darth Vader, Jedi, dan Lightsaber.",
+      "Aku pendiri waralaba Star Wars dan Indiana Jones."
+    ],
+    "clues_en": [
+      "I'm the filmmaker of the legendary space saga.",
+      "I created Darth Vader, the Jedi, and the Lightsaber.",
+      "I'm the founder of the Star Wars and Indiana Jones franchises."
+    ]
+  },
+  {
+    "name": "Stan Lee",
+    "category": "Kreator Komik",
+    "clues": [
+      "Aku editor dan penulis komik legendaris di Marvel Comics.",
+      "Aku menciptakan Spider-Man, Iron Man, Thor, Hulk, dan X-Men.",
+      "Aku selalu muncul sebagai cameo jenaka di film-film MCU."
+    ],
+    "name_id": "Stan Lee",
+    "name_en": "Stan Lee",
+    "category_id": "Kreator Komik",
+    "category_en": "Comic Creator",
+    "clues_id": [
+      "Aku editor dan penulis komik legendaris di Marvel Comics.",
+      "Aku menciptakan Spider-Man, Iron Man, Thor, Hulk, dan X-Men.",
+      "Aku selalu muncul sebagai cameo jenaka di film-film MCU."
+    ],
+    "clues_en": [
+      "I'm the legendary comics editor and writer at Marvel Comics.",
+      "I created Spider-Man, Iron Man, Thor, Hulk, and the X-Men.",
+      "I always appear in humorous cameo roles in MCU films."
+    ]
+  },
+  {
+    "name": "Hayao Miyazaki",
+    "category": "Sutradara Animasi",
+    "clues": [
+      "Aku sutradara anime legendaris dari Studio Ghibli Jepang.",
+      "Karyaku meliputi Spirited Away, My Neighbor Totoro, dan Princess Mononoke.",
+      "Karyaku memenangkan piala Oscar untuk Film Animasi Terbaik."
+    ],
+    "name_id": "Hayao Miyazaki",
+    "name_en": "Hayao Miyazaki",
+    "category_id": "Sutradara Animasi",
+    "category_en": "Animation Director",
+    "clues_id": [
+      "Aku sutradara anime legendaris dari Studio Ghibli Jepang.",
+      "Karyaku meliputi Spirited Away, My Neighbor Totoro, dan Princess Mononoke.",
+      "Karyaku memenangkan piala Oscar untuk Film Animasi Terbaik."
+    ],
+    "clues_en": [
+      "I'm the legendary anime director from Studio Ghibli Japan.",
+      "My works include Spirited Away, My Neighbor Totoro, and Princess Mononoke.",
+      "My work won the Oscar for Best Animated Film."
+    ]
+  },
+  {
+    "name": "Akira Toriyama",
+    "category": "Mangaka",
+    "clues": [
+      "Aku mangaka legendaris asal Nagoya Jepang.",
+      "Aku menggambar kisah petualangan Son Goku dan Dr. Slump.",
+      "Karyaku Dragon Ball menjadi inspirasi generasi komik shonen dunia."
+    ],
+    "name_id": "Akira Toriyama",
+    "name_en": "Akira Toriyama",
+    "category_id": "Mangaka",
+    "category_en": "Mangaka",
+    "clues_id": [
+      "Aku mangaka legendaris asal Nagoya Jepang.",
+      "Aku menggambar kisah petualangan Son Goku dan Dr. Slump.",
+      "Karyaku Dragon Ball menjadi inspirasi generasi komik shonen dunia."
+    ],
+    "clues_en": [
+      "I'm a legendary mangaka from Nagoya, Japan.",
+      "I drew the adventure story of Son Goku and Dr. Slump.",
+      "My work Dragon Ball has inspired a generation of shonen comics around the world."
+    ]
+  },
+  {
+    "name": "Keanu Reeves",
+    "category": "Aktor",
+    "clues": [
+      "Aku aktor Hollywood berkarisma yang terkenal sangat rendah hati.",
+      "Aku memerankan Neo di The Matrix dan pembunuh bayaran John Wick.",
+      "Banyak kisah viral tentang kedermawananku kepada kru film dan orang asing."
+    ],
+    "name_id": "Keanu Reeves",
+    "name_en": "Keanu Reeves",
+    "category_id": "Aktor",
+    "category_en": "Actor",
+    "clues_id": [
+      "Aku aktor Hollywood berkarisma yang terkenal sangat rendah hati.",
+      "Aku memerankan Neo di The Matrix dan pembunuh bayaran John Wick.",
+      "Banyak kisah viral tentang kedermawananku kepada kru film dan orang asing."
+    ],
+    "clues_en": [
+      "I am a charismatic Hollywood actor who is known to be very humble.",
+      "I played Neo in The Matrix and assassin John Wick.",
+      "Many viral stories about my generosity to film crews and strangers."
+    ]
+  },
+  {
+    "name": "Tom Cruise",
+    "category": "Aktor",
+    "clues": [
+      "Aku aktor laga papan atas Hollywood yang terkenal tanpa pemeran pengganti (stuntman).",
+      "Aku memanjat gedung Burj Khalifa dan bergelantungan di badan pesawat terbang.",
+      "Aku membintangi seri Mission: Impossible dan Top Gun."
+    ],
+    "name_id": "Tom Cruise",
+    "name_en": "Tom Cruise",
+    "category_id": "Aktor",
+    "category_en": "Actor",
+    "clues_id": [
+      "Aku aktor laga papan atas Hollywood yang terkenal tanpa pemeran pengganti (stuntman).",
+      "Aku memanjat gedung Burj Khalifa dan bergelantungan di badan pesawat terbang.",
+      "Aku membintangi seri Mission: Impossible dan Top Gun."
+    ],
+    "clues_en": [
+      "I am a top Hollywood action actor who is famous without a stuntman.",
+      "I climbed the Burj Khalifa building and hung from the fuselage of an airplane.",
+      "I starred in the Mission: Impossible and Top Gun series."
+    ]
+  },
+  {
+    "name": "Leonardo DiCaprio",
+    "category": "Aktor",
+    "clues": [
+      "Aku aktor peraih Oscar yang memulai popularitas dari film Titanic.",
+      "Aku membintangi film Inception, The Wolf of Wall Street, dan The Revenant.",
+      "Aku juga aktif sebagai aktivis penyelamatan lingkungan global."
+    ],
+    "name_id": "Leonardo DiCaprio",
+    "name_en": "Leonardo DiCaprio",
+    "category_id": "Aktor",
+    "category_en": "Actor",
+    "clues_id": [
+      "Aku aktor peraih Oscar yang memulai popularitas dari film Titanic.",
+      "Aku membintangi film Inception, The Wolf of Wall Street, dan The Revenant.",
+      "Aku juga aktif sebagai aktivis penyelamatan lingkungan global."
+    ],
+    "clues_en": [
+      "I'm an Oscar-winning actor who started his popularity from the film Titanic.",
+      "I starred in the films Inception, The Wolf of Wall Street, and The Revenant.",
+      "I am also active as an activist to save the global environment."
+    ]
+  },
+  {
+    "name": "Beyoncé",
+    "category": "Musisi",
+    "clues": [
+      "Aku diva musik R&B dan pop berjuluk Queen Bey.",
+      "Awal karierku melejit lewat grup Destiny's Child.",
+      "Aku musisi penerima piala Grammy terbanyak sepanjang sejarah."
+    ],
+    "name_id": "Beyoncé",
+    "name_en": "Beyoncé",
+    "category_id": "Musisi",
+    "category_en": "Musician",
+    "clues_id": [
+      "Aku diva musik R&B dan pop berjuluk Queen Bey.",
+      "Awal karierku melejit lewat grup Destiny's Child.",
+      "Aku musisi penerima piala Grammy terbanyak sepanjang sejarah."
+    ],
+    "clues_en": [
+      "I'm an R&B and pop music diva nicknamed Queen Bey.",
+      "The beginning of my career skyrocketed through the group Destiny's Child.",
+      "I am the musician who has received the most Grammy awards in history."
+    ]
+  },
+  {
+    "name": "Taylor Swift",
+    "category": "Musisi",
+    "clues": [
+      "Aku penyanyi-penulis lagu peraih 4 kali Album of the Year Grammy.",
+      "Konser tur duniaku The Eras Tour mencetak rekor pendapatan terbesar.",
+      "Fandom setiaku di seluruh dunia dikenal dengan sebutan Swifties."
+    ],
+    "name_id": "Taylor Swift",
+    "name_en": "Taylor Swift",
+    "category_id": "Musisi",
+    "category_en": "Musician",
+    "clues_id": [
+      "Aku penyanyi-penulis lagu peraih 4 kali Album of the Year Grammy.",
+      "Konser tur duniaku The Eras Tour mencetak rekor pendapatan terbesar.",
+      "Fandom setiaku di seluruh dunia dikenal dengan sebutan Swifties."
+    ],
+    "clues_en": [
+      "I'm a 4-time Album of the Year Grammy winning singer-songwriter.",
+      "My world tour concert The Eras Tour set a record for the biggest income.",
+      "My loyal fandom around the world is known as Swifties."
+    ]
+  },
+  {
+    "name": "Eminem",
+    "category": "Rapper",
+    "clues": [
+      "Aku rapper kulit putih berjuluk Slim Shady dari Detroit.",
+      "Aku memecahkan rekor dunia rap tercepat di lagu Rap God.",
+      "Laguku Lose Yourself menjadi lagu rap pertama pemenang Oscar."
+    ],
+    "name_id": "Eminem",
+    "name_en": "Eminem",
+    "category_id": "Rapper",
+    "category_en": "Rappers",
+    "clues_id": [
+      "Aku rapper kulit putih berjuluk Slim Shady dari Detroit.",
+      "Aku memecahkan rekor dunia rap tercepat di lagu Rap God.",
+      "Laguku Lose Yourself menjadi lagu rap pertama pemenang Oscar."
+    ],
+    "clues_en": [
+      "I'm a white rapper nicknamed Slim Shady from Detroit.",
+      "I broke the world record for fastest rap on the song Rap God.",
+      "My song Lose Yourself became the first rap song to win an Oscar."
+    ]
+  },
+  {
+    "name": "Jenderal Sudirman",
+    "category": "Pahlawan Nasional",
+    "clues": [
+      "Aku panglima besar pertama Tentara Nasional Indonesia.",
+      "Aku memimpin pertempuran gerilya melawan Belanda dalam keadaan sakit paru-paru.",
+      "Aku ditandu keluar masuk hutan demi mempertahankan kedaulatan RI."
+    ],
+    "name_id": "Jenderal Sudirman",
+    "name_en": "General Sudirman",
+    "category_id": "Pahlawan Nasional",
+    "category_en": "National Hero",
+    "clues_id": [
+      "Aku panglima besar pertama Tentara Nasional Indonesia.",
+      "Aku memimpin pertempuran gerilya melawan Belanda dalam keadaan sakit paru-paru.",
+      "Aku ditandu keluar masuk hutan demi mempertahankan kedaulatan RI."
+    ],
+    "clues_en": [
+      "I am the first commander in chief of the Indonesian National Army.",
+      "I led a guerilla battle against the Dutch while suffering from lung disease.",
+      "I was carried on a stretcher in and out of the forest to defend the sovereignty of the Republic of Indonesia."
+    ]
+  },
+  {
+    "name": "Bung Tomo",
+    "category": "Pahlawan Nasional",
+    "clues": [
+      "Aku tokoh pemuda dengan orasi menggelegar melalui siaran radio.",
+      "Kalimat takbir dan orasiku membakar semangat arek-arek Surabaya melawan sekutu.",
+      "Peristiwa 10 November 1945 diabadikan sebagai Hari Pahlawan Nasional."
+    ],
+    "name_id": "Bung Tomo",
+    "name_en": "Bung Tomo",
+    "category_id": "Pahlawan Nasional",
+    "category_en": "National Hero",
+    "clues_id": [
+      "Aku tokoh pemuda dengan orasi menggelegar melalui siaran radio.",
+      "Kalimat takbir dan orasiku membakar semangat arek-arek Surabaya melawan sekutu.",
+      "Peristiwa 10 November 1945 diabadikan sebagai Hari Pahlawan Nasional."
+    ],
+    "clues_en": [
+      "I am a youth figure with thunderous orations on radio broadcasts.",
+      "My takbir sentences and speeches fueled the enthusiasm of the Surabaya arek-arek against the allies.",
+      "The events of 10 November 1945 were immortalized as National Heroes' Day."
+    ]
+  },
+  {
+    "name": "Raden Saleh",
+    "category": "Pelukis Legendaris",
+    "clues": [
+      "Aku pelopor seni lukis modern Indonesia bergaya Romantisisme.",
+      "Aku berguru dan melukis untuk keluarga kerajaan di Eropa.",
+      "Lukisanku yang paling terkenal adalah Penangkapan Pangeran Diponegoro."
+    ],
+    "name_id": "Raden Saleh",
+    "name_en": "Raden Saleh",
+    "category_id": "Pelukis Legendaris",
+    "category_en": "Legendary Painter",
+    "clues_id": [
+      "Aku pelopor seni lukis modern Indonesia bergaya Romantisisme.",
+      "Aku berguru dan melukis untuk keluarga kerajaan di Eropa.",
+      "Lukisanku yang paling terkenal adalah Penangkapan Pangeran Diponegoro."
+    ],
+    "clues_en": [
+      "I am a pioneer of modern Indonesian painting in the Romantic style.",
+      "I studied and painted for royal families in Europe.",
+      "My most famous painting is The Arrest of Prince Diponegoro."
+    ]
+  },
+  {
+    "name": "Maudy Ayunda",
+    "category": "Figur Publik/Musisi",
+    "clues": [
+      "Aku artis, penyanyi, dan cendekiawan muda Indonesia.",
+      "Aku lulus S1 dari Universitas Oxford dan meraih gelar ganda magister dari Stanford University.",
+      "Aku membintangi film Perahu Kertas dan Habibie & Ainun 3."
+    ],
+    "name_id": "Maudy Ayunda",
+    "name_en": "Maudy Ayunda",
+    "category_id": "Figur Publik/Musisi",
+    "category_en": "Public Figure/Musician",
+    "clues_id": [
+      "Aku artis, penyanyi, dan cendekiawan muda Indonesia.",
+      "Aku lulus S1 dari Universitas Oxford dan meraih gelar ganda magister dari Stanford University.",
+      "Aku membintangi film Perahu Kertas dan Habibie & Ainun 3."
+    ],
+    "clues_en": [
+      "I am a young Indonesian artist, singer and intellectual.",
+      "I graduated with a bachelor's degree from Oxford University and a double master's degree from Stanford University.",
+      "I starred in the films Perahu Kertas and Habibie & Ainun 3."
+    ]
+  },
+  {
+    "name": "Gita Gutawa",
+    "category": "Penyanyi",
+    "clues": [
+      "Aku penyanyi wanita bersuara sopran tinggi putri musisi Erwin Gutawa.",
+      "Aku memenangkan festival lagu anak internasional di Kairo Mesir.",
+      "Aku meraih gelar magister dari London School of Economics (LSE)."
+    ],
+    "name_id": "Gita Gutawa",
+    "name_en": "Gita Gutawa",
+    "category_id": "Penyanyi",
+    "category_en": "Singer",
+    "clues_id": [
+      "Aku penyanyi wanita bersuara sopran tinggi putri musisi Erwin Gutawa.",
+      "Aku memenangkan festival lagu anak internasional di Kairo Mesir.",
+      "Aku meraih gelar magister dari London School of Economics (LSE)."
+    ],
+    "clues_en": [
+      "I am a female singer with a high soprano voice, the daughter of musician Erwin Gutawa.",
+      "I won the international children's song festival in Cairo Egypt.",
+      "I hold a master's degree from the London School of Economics (LSE)."
+    ]
+  },
+  {
+    "name": "Najwa Shihab",
+    "category": "Jurnalis",
+    "clues": [
+      "Aku jurnalis perempuan kritis dan pembawa acara bincang politik terkemuka.",
+      "Aku terkenal dengan pertanyaan tajam yang kerap membuat pejabat terdiam.",
+      "Aku adalah pendiri perusahaan media narasi.tv."
+    ],
+    "name_id": "Najwa Shihab",
+    "name_en": "Najwa Shihab",
+    "category_id": "Jurnalis",
+    "category_en": "Journalist",
+    "clues_id": [
+      "Aku jurnalis perempuan kritis dan pembawa acara bincang politik terkemuka.",
+      "Aku terkenal dengan pertanyaan tajam yang kerap membuat pejabat terdiam.",
+      "Aku adalah pendiri perusahaan media narasi.tv."
+    ],
+    "clues_en": [
+      "I am a critical female journalist and a leading political talk show host.",
+      "I'm known for my sharp questions that often leave officials speechless.",
+      "I am the founder of the media company narration.tv."
+    ]
+  },
+  {
+    "name": "Deddy Corbuzier",
+    "category": "Kreator Konten",
+    "clues": [
+      "Awalnya aku dikenal sebagai mentalis pesulap serba hitam.",
+      "Aku mempopulerkan metode diet OCD dan memiliki lisensi bela diri.",
+      "Kini aku pemilik program podcast YouTube terbesar di Indonesia: Close The Door."
+    ],
+    "name_id": "Deddy Corbuzier",
+    "name_en": "Deddy Corbuzier",
+    "category_id": "Kreator Konten",
+    "category_en": "Content Creator",
+    "clues_id": [
+      "Awalnya aku dikenal sebagai mentalis pesulap serba hitam.",
+      "Aku mempopulerkan metode diet OCD dan memiliki lisensi bela diri.",
+      "Kini aku pemilik program podcast YouTube terbesar di Indonesia: Close The Door."
+    ],
+    "clues_en": [
+      "Initially I was known as an all-black mentalist magician.",
+      "I popularized the OCD diet method and have a martial arts license.",
+      "Now I am the owner of the biggest YouTube podcast program in Indonesia: Close The Door."
+    ]
+  },
+  {
+    "name": "Raffi Ahmad",
+    "category": "Figur Publik",
+    "clues": [
+      "Aku dijuluki Sultan Andara karena gurita bisnis entertainmentku.",
+      "Aku mendirikan RANS Entertainment bersama istriku Nagita Slavina.",
+      "Aku mengawali karier dari artis sinetron dan presenter musik Dahsyat."
+    ],
+    "name_id": "Raffi Ahmad",
+    "name_en": "Raffi Ahmad",
+    "category_id": "Figur Publik",
+    "category_en": "Public Figure",
+    "clues_id": [
+      "Aku dijuluki Sultan Andara karena gurita bisnis entertainmentku.",
+      "Aku mendirikan RANS Entertainment bersama istriku Nagita Slavina.",
+      "Aku mengawali karier dari artis sinetron dan presenter musik Dahsyat."
+    ],
+    "clues_en": [
+      "I was nicknamed Sultan Andara because of my entertainment business octopus.",
+      "I founded RANS Entertainment with my wife Nagita Slavina.",
+      "I started my career as a soap opera artist and music presenter Dahsyat."
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "plans": [
+    {
+      "id": "premium_combo_lf",
+      "type": "combo",
+      "name": "Premium Lifetime combo",
+      "price_idr": 250000,
+      "discount_percent": 20,
+      "description": "kombo server dan user (admin) premium, dimana mendapatkan full fitur",
+      "is_active": true
+    }
+  ]
+}

@@ -1,0 +1,1086 @@
+[
+  {
+    "id": "Sekolah Dasar (SD)",
+    "en": "Elementary School (SD)"
+  },
+  {
+    "id": "Pasar Tradisional",
+    "en": "Traditional Market"
+  },
+  {
+    "id": "Rumah Sakit",
+    "en": "Hospital"
+  },
+  {
+    "id": "Stasiun Kereta Api",
+    "en": "Train Station"
+  },
+  {
+    "id": "Bioskop",
+    "en": "Cinema"
+  },
+  {
+    "id": "Warung Tegal (Warteg)",
+    "en": "Warung Tegal (Warteg)"
+  },
+  {
+    "id": "Kantor Polisi",
+    "en": "Police Station"
+  },
+  {
+    "id": "Pantai Kuta",
+    "en": "Kuta Beach"
+  },
+  {
+    "id": "Masjid Istiqlal",
+    "en": "Istiqlal Mosque"
+  },
+  {
+    "id": "Kebun Binatang",
+    "en": "Zoo"
+  },
+  {
+    "id": "Mall",
+    "en": "Mall"
+  },
+  {
+    "id": "Terminal Bus",
+    "en": "Bus Terminal"
+  },
+  {
+    "id": "Bank",
+    "en": "Bank"
+  },
+  {
+    "id": "Puskesmas",
+    "en": "Community Health Center"
+  },
+  {
+    "id": "Lapangan Futsal",
+    "en": "Futsal Field"
+  },
+  {
+    "id": "Warnet",
+    "en": "Internet Cafe"
+  },
+  {
+    "id": "Angkringan",
+    "en": "Angkringan"
+  },
+  {
+    "id": "Konser Dangdut",
+    "en": "Dangdut Concert"
+  },
+  {
+    "id": "Alun-Alun Kota",
+    "en": "Town Square"
+  },
+  {
+    "id": "Restoran Padang",
+    "en": "Padang Restaurant"
+  },
+  {
+    "id": "Kampus Universitas",
+    "en": "University Campus"
+  },
+  {
+    "id": "Toko Buku Gramedia",
+    "en": "Gramedia Bookstore"
+  },
+  {
+    "id": "Supermarket",
+    "en": "Supermarkets"
+  },
+  {
+    "id": "Hotel Bintang Lima",
+    "en": "Five Star Hotel"
+  },
+  {
+    "id": "Bengkel Motor",
+    "en": "Motorcycle Repair Shop"
+  },
+  {
+    "id": "Acara Pernikahan (Kondangan)",
+    "en": "Wedding Event (Invitation)"
+  },
+  {
+    "id": "Kantor Kelurahan",
+    "en": "District Office"
+  },
+  {
+    "id": "Tempat Cukur Rambut",
+    "en": "Barber Shop"
+  },
+  {
+    "id": "Studio Foto",
+    "en": "Photo Studio"
+  },
+  {
+    "id": "Perpustakaan Daerah",
+    "en": "Regional Library"
+  },
+  {
+    "id": "Bandara",
+    "en": "Airport"
+  },
+  {
+    "id": "Pelabuhan",
+    "en": "Port"
+  },
+  {
+    "id": "Taman Bermain Anak",
+    "en": "Children's Playground"
+  },
+  {
+    "id": "Kolam Renang Umum",
+    "en": "Public Swimming Pool"
+  },
+  {
+    "id": "Pabrik Tekstil",
+    "en": "Textile Factory"
+  },
+  {
+    "id": "Sawah",
+    "en": "Rice fields"
+  },
+  {
+    "id": "Perkebunan Teh",
+    "en": "Tea Plantation"
+  },
+  {
+    "id": "Hutan Pinus",
+    "en": "Pine Forest"
+  },
+  {
+    "id": "Panti Asuhan",
+    "en": "Orphanage"
+  },
+  {
+    "id": "Gereja Katedral",
+    "en": "Cathedral Church"
+  },
+  {
+    "id": "Vihara",
+    "en": "Vihara"
+  },
+  {
+    "id": "Pura Besakih",
+    "en": "Besakih Temple"
+  },
+  {
+    "id": "Kafe Kopi Kekinian",
+    "en": "Contemporary Coffee Cafe"
+  },
+  {
+    "id": "Taman Kota",
+    "en": "City Park"
+  },
+  {
+    "id": "Stadion Sepak Bola",
+    "en": "Football Stadium"
+  },
+  {
+    "id": "Rental PS",
+    "en": "PS Rental"
+  },
+  {
+    "id": "Galeri Seni",
+    "en": "Art Gallery"
+  },
+  {
+    "id": "Museum Nasional",
+    "en": "National Museum"
+  },
+  {
+    "id": "Gedung DPR/MPR",
+    "en": "DPR/MPR Building"
+  },
+  {
+    "id": "Istana Merdeka",
+    "en": "Merdeka Palace"
+  },
+  {
+    "id": "Pangkalan Ojek",
+    "en": "Motorbike taxi base"
+  },
+  {
+    "id": "Halte Busway",
+    "en": "Busway stop"
+  },
+  {
+    "id": "Rumah Makan Lesehan",
+    "en": "Lesehan Restaurant"
+  },
+  {
+    "id": "Toko Roti",
+    "en": "Bakery"
+  },
+  {
+    "id": "Apotek",
+    "en": "Pharmacy"
+  },
+  {
+    "id": "Laboratorium Sekolah",
+    "en": "School Laboratory"
+  },
+  {
+    "id": "Ruang Kelas",
+    "en": "Classroom"
+  },
+  {
+    "id": "Kantin Sekolah",
+    "en": "School Canteen"
+  },
+  {
+    "id": "Ruang Guru",
+    "en": "Teacher's Room"
+  },
+  {
+    "id": "Tempat Fotokopi",
+    "en": "Photocopy Place"
+  },
+  {
+    "id": "Toko ATK",
+    "en": "ATK Store"
+  },
+  {
+    "id": "Pesta Ulang Tahun Anak",
+    "en": "Children's Birthday Party"
+  },
+  {
+    "id": "Acara Arisan Ibu-Ibu",
+    "en": "Mothers' social gathering event"
+  },
+  {
+    "id": "Rapat RT",
+    "en": "RT Meeting"
+  },
+  {
+    "id": "Pos Ronda Malam",
+    "en": "Night Patrol Post"
+  },
+  {
+    "id": "Pemandian Air Panas",
+    "en": "Hot Springs"
+  },
+  {
+    "id": "Air Terjun",
+    "en": "Waterfall"
+  },
+  {
+    "id": "Gua",
+    "en": "Cave"
+  },
+  {
+    "id": "Puncak Gunung",
+    "en": "Mountain Top"
+  },
+  {
+    "id": "Kapal Feri",
+    "en": "Ferry"
+  },
+  {
+    "id": "Toko Emas",
+    "en": "Gold Shop"
+  },
+  {
+    "id": "Toko Baju di Tanah Abang",
+    "en": "Clothes Shop in Tanah Abang"
+  },
+  {
+    "id": "Toko Elektronik",
+    "en": "Electronics Store"
+  },
+  {
+    "id": "Pusat Kebugaran (Gym)",
+    "en": "Fitness Center (Gym)"
+  },
+  {
+    "id": "Sanggar Tari",
+    "en": "Dance Studio"
+  },
+  {
+    "id": "Padepokan Silat",
+    "en": "Padepokan Silat"
+  },
+  {
+    "id": "Laundry Koin",
+    "en": "Coin Laundry"
+  },
+  {
+    "id": "Tukang Tambal Ban",
+    "en": "Tire Repairman"
+  },
+  {
+    "id": "SPBU (Pom Bensin)",
+    "en": "Gas Station (Petrol Station)"
+  },
+  {
+    "id": "Gerbang Tol",
+    "en": "Toll Gate"
+  },
+  {
+    "id": "Rest Area Tol",
+    "en": "Toll Rest Area"
+  },
+  {
+    "id": "Taman Mini Indonesia Indah",
+    "en": "Taman Mini Indonesia Indah"
+  },
+  {
+    "id": "Dunia Fantasi (Dufan)",
+    "en": "Fantasy World (Dufan)"
+  },
+  {
+    "id": "Ancol",
+    "en": "Ancol"
+  },
+  {
+    "id": "Trans Studio",
+    "en": "Trans Studio"
+  },
+  {
+    "id": "Jatim Park",
+    "en": "East Java Park"
+  },
+  {
+    "id": "Candi Borobudur",
+    "en": "Borobudur Temple"
+  },
+  {
+    "id": "Candi Prambanan",
+    "en": "Prambanan Temple"
+  },
+  {
+    "id": "Keraton Yogyakarta",
+    "en": "Yogyakarta Palace"
+  },
+  {
+    "id": "Jalan Malioboro",
+    "en": "Malioboro Street"
+  },
+  {
+    "id": "Lawang Sewu",
+    "en": "Lawang Sewu"
+  },
+  {
+    "id": "Kota Tua Jakarta",
+    "en": "Jakarta Old Town"
+  },
+  {
+    "id": "Kebun Raya Bogor",
+    "en": "Bogor Botanical Gardens"
+  },
+  {
+    "id": "Taman Safari",
+    "en": "Safari Park"
+  },
+  {
+    "id": "Kawah Putih Ciwidey",
+    "en": "Ciwidey White Crater"
+  },
+  {
+    "id": "Gunung Bromo",
+    "en": "Mount Bromo"
+  },
+  {
+    "id": "Raja Ampat",
+    "en": "Raja Ampat"
+  },
+  {
+    "id": "Danau Toba",
+    "en": "Lake Toba"
+  },
+  {
+    "id": "Ngarai Sianok",
+    "en": "Sianok Canyon"
+  },
+  {
+    "id": "Rumah Adat Minangkabau",
+    "en": "Minangkabau Traditional House"
+  },
+  {
+    "id": "Desa Wae Rebo",
+    "en": "Wae Rebo Village"
+  },
+  {
+    "id": "Pulau Komodo",
+    "en": "Komodo Island"
+  },
+  {
+    "id": "Pantai Sanur",
+    "en": "Sanur Beach"
+  },
+  {
+    "id": "Ubud, Bali",
+    "en": "Ubud, Bali"
+  },
+  {
+    "id": "Gili Trawangan",
+    "en": "Gili Trawangan"
+  },
+  {
+    "id": "Gunung Rinjani",
+    "en": "Mount Rinjani"
+  },
+  {
+    "id": "Taman Laut Bunaken",
+    "en": "Bunaken Marine Park"
+  },
+  {
+    "id": "Lembah Baliem",
+    "en": "Baliem Valley"
+  },
+  {
+    "id": "Pesta Bakar Ikan",
+    "en": "Grilled Fish Party"
+  },
+  {
+    "id": "Acara 17 Agustus-an",
+    "en": "August 17th event"
+  },
+  {
+    "id": "Upacara Bendera",
+    "en": "Flag Ceremony"
+  },
+  {
+    "id": "Kamar Kos",
+    "en": "Boarding Room"
+  },
+  {
+    "id": "Apartemen Studio",
+    "en": "Studio Apartment"
+  },
+  {
+    "id": "Rumah Susun",
+    "en": "Flats"
+  },
+  {
+    "id": "Perumahan Elit",
+    "en": "Elite Housing"
+  },
+  {
+    "id": "Kampung Nelayan",
+    "en": "Fisherman's Village"
+  },
+  {
+    "id": "Desa Wisata",
+    "en": "Tourism Village"
+  },
+  {
+    "id": "Pusat Kerajinan Perak",
+    "en": "Silversmith Center"
+  },
+  {
+    "id": "Pusat Kerajinan Batik",
+    "en": "Batik Craft Center"
+  },
+  {
+    "id": "Pabrik Tahu",
+    "en": "Tofu Factory"
+  },
+  {
+    "id": "Pabrik Tempe",
+    "en": "Tempe Factory"
+  },
+  {
+    "id": "Tempat Pelelangan Ikan",
+    "en": "Fish Auction Place"
+  },
+  {
+    "id": "Pasar Apung",
+    "en": "Floating Market"
+  },
+  {
+    "id": "Pasar Burung",
+    "en": "Bird Market"
+  },
+  {
+    "id": "Pasar Bunga",
+    "en": "Flower Market"
+  },
+  {
+    "id": "Toko Akuarium",
+    "en": "Aquarium Store"
+  },
+  {
+    "id": "Pet Shop",
+    "en": "Pet Shop"
+  },
+  {
+    "id": "Klinik Hewan",
+    "en": "Veterinary Clinic"
+  },
+  {
+    "id": "Salon Hewan",
+    "en": "Animal Salon"
+  },
+  {
+    "id": "Tempat Penitipan Hewan",
+    "en": "Animal Care"
+  },
+  {
+    "id": "Arena Sabung Ayam",
+    "en": "Cockfighting Arena"
+  },
+  {
+    "id": "Pacuan Kuda",
+    "en": "Horse Racing"
+  },
+  {
+    "id": "Sirkuit Balap",
+    "en": "Racing Circuit"
+  },
+  {
+    "id": "Observatorium Bintang",
+    "en": "Star Observatory"
+  },
+  {
+    "id": "Planetarium",
+    "en": "Planetarium"
+  },
+  {
+    "id": "Pusat Sains",
+    "en": "Science Center"
+  },
+  {
+    "id": "Galeri ATM",
+    "en": "ATM Gallery"
+  },
+  {
+    "id": "Pegadaian",
+    "en": "Pawnshop"
+  },
+  {
+    "id": "Bursa Efek Indonesia",
+    "en": "Indonesian Stock Exchange"
+  },
+  {
+    "id": "Kantor Imigrasi",
+    "en": "Immigration Office"
+  },
+  {
+    "id": "Kedutaan Besar",
+    "en": "Embassy"
+  },
+  {
+    "id": "Pengadilan",
+    "en": "Court"
+  },
+  {
+    "id": "Penjara",
+    "en": "Prison"
+  },
+  {
+    "id": "Markas Tentara",
+    "en": "Army Headquarters"
+  },
+  {
+    "id": "Posko Bencana Alam",
+    "en": "Natural Disaster Command Post"
+  },
+  {
+    "id": "Dapur Umum",
+    "en": "Soup Kitchen"
+  },
+  {
+    "id": "Panti Jompo",
+    "en": "Nursing Home"
+  },
+  {
+    "id": "Pusat Rehabilitasi",
+    "en": "Rehabilitation Center"
+  },
+  {
+    "id": "Tempat Ibadah Haji (Asrama Haji)",
+    "en": "Hajj Place of Worship (Haji Dormitory)"
+  },
+  {
+    "id": "Ruang Operasi",
+    "en": "Operating Room"
+  },
+  {
+    "id": "Unit Gawat Darurat (UGD)",
+    "en": "Emergency Unit (ER)"
+  },
+  {
+    "id": "Ruang Tunggu Dokter",
+    "en": "Doctor's Waiting Room"
+  },
+  {
+    "id": "Tempat Terapi Pijat",
+    "en": "Massage Therapy Place"
+  },
+  {
+    "id": "Barbershop Premium",
+    "en": "Barbershop Premium"
+  },
+  {
+    "id": "Salon Kecantikan",
+    "en": "Beauty Salon"
+  },
+  {
+    "id": "Studio Tato",
+    "en": "Tattoo Studio"
+  },
+  {
+    "id": "Toko Musik",
+    "en": "Music Store"
+  },
+  {
+    "id": "Sekolah Musik",
+    "en": "Music School"
+  },
+  {
+    "id": "Tempat Karaoke",
+    "en": "Karaoke Place"
+  },
+  {
+    "id": "Klub Malam",
+    "en": "Night Club"
+  },
+  {
+    "id": "Rooftop Bar",
+    "en": "Rooftop Bar"
+  },
+  {
+    "id": "Warung Kopi Tradisional",
+    "en": "Traditional Coffee Shop"
+  },
+  {
+    "id": "Toko Jamu",
+    "en": "Herb Shop"
+  },
+  {
+    "id": "Toko Herbal",
+    "en": "Herbal Shop"
+  },
+  {
+    "id": "Pusat Oleh-Oleh",
+    "en": "Souvenir Center"
+  },
+  {
+    "id": "Toko Barang Antik",
+    "en": "Antique Shop"
+  },
+  {
+    "id": "Pasar Loak",
+    "en": "Flea Market"
+  },
+  {
+    "id": "Toko Komputer",
+    "en": "Computer Store"
+  },
+  {
+    "id": "Pusat Servis HP",
+    "en": "HP Service Center"
+  },
+  {
+    "id": "Percetakan",
+    "en": "Printing"
+  },
+  {
+    "id": "Kantor Berita",
+    "en": "News Agency"
+  },
+  {
+    "id": "Studio Radio",
+    "en": "Radio Studios"
+  },
+  {
+    "id": "Studio TV",
+    "en": "TV Studios"
+  },
+  {
+    "id": "Lokasi Syuting Sinetron",
+    "en": "Soap Opera Filming Locations"
+  },
+  {
+    "id": "Backstage Konser",
+    "en": "Concert Backstage"
+  },
+  {
+    "id": "Ruang Rapat Kantor",
+    "en": "Office Meeting Room"
+  },
+  {
+    "id": "Lobi Hotel",
+    "en": "Hotel Lobby"
+  },
+  {
+    "id": "Ballroom Hotel",
+    "en": "Hotel Ballroom"
+  },
+  {
+    "id": "Gudang Logistik",
+    "en": "Logistics Warehouse"
+  },
+  {
+    "id": "Food Court Mall",
+    "en": "Food Court Mall"
+  },
+  {
+    "id": "Taman Lalu Lintas",
+    "en": "Traffic Park"
+  },
+  {
+    "id": "Museum Wayang",
+    "en": "Puppet Museum"
+  },
+  {
+    "id": "Museum Tekstil",
+    "en": "Textile Museum"
+  },
+  {
+    "id": "Pabrik Gula Tua",
+    "en": "Old Sugar Factory"
+  },
+  {
+    "id": "Bendungan",
+    "en": "Dam"
+  },
+  {
+    "id": "Pembangkit Listrik Tenaga Air",
+    "en": "Hydroelectric Power Plant"
+  },
+  {
+    "id": "Menara Kontrol Bandara",
+    "en": "Airport Control Tower"
+  },
+  {
+    "id": "Kokpit Pesawat",
+    "en": "Aircraft Cockpit"
+  },
+  {
+    "id": "Gerbong Kereta Eksekutif",
+    "en": "Executive Train Carriage"
+  },
+  {
+    "id": "Dek Kapal Pesiar",
+    "en": "Cruise Ship Deck"
+  },
+  {
+    "id": "Kapal Selam Wisata",
+    "en": "Tourist Submarine"
+  },
+  {
+    "id": "Menara Mercusuar",
+    "en": "Lighthouse Tower"
+  },
+  {
+    "id": "Pos Pengamatan Gunung Berapi",
+    "en": "Volcano Observation Post"
+  },
+  {
+    "id": "Badan Meteorologi (BMKG)",
+    "en": "Meteorological Agency (BMKG)"
+  },
+  {
+    "id": "Kantor SAR",
+    "en": "Search and Rescue Office"
+  },
+  {
+    "id": "Markas Pemadam Kebakaran",
+    "en": "Fire Department Headquarters"
+  },
+  {
+    "id": "Dapur Restoran Padat",
+    "en": "Solid Restaurant Kitchen"
+  },
+  {
+    "id": "Rumah Jagal",
+    "en": "Slaughterhouse"
+  },
+  {
+    "id": "Peternakan Lebah Madu",
+    "en": "Honey Bee Farming"
+  },
+  {
+    "id": "Perkebunan Kopi",
+    "en": "Coffee Plantation"
+  },
+  {
+    "id": "Perkebunan Kelapa Sawit",
+    "en": "Palm Oil Plantation"
+  },
+  {
+    "id": "Hutan Bakau",
+    "en": "Mangrove Forest"
+  },
+  {
+    "id": "Terumbu Karang",
+    "en": "Coral Reef"
+  },
+  {
+    "id": "Danau Kawah",
+    "en": "Crater Lake"
+  },
+  {
+    "id": "Padang Savana",
+    "en": "Savanna"
+  },
+  {
+    "id": "Bukit Teletubbies",
+    "en": "Teletubbies Hill"
+  },
+  {
+    "id": "Gurun Pasir Bromo",
+    "en": "Bromo Desert"
+  },
+  {
+    "id": "Pulau Sempu",
+    "en": "Sempu Island"
+  },
+  {
+    "id": "Green Canyon",
+    "en": "Green Canyon"
+  },
+  {
+    "id": "Lembah Harau",
+    "en": "Harau Valley"
+  },
+  {
+    "id": "Istana Siak",
+    "en": "Siak Palace"
+  },
+  {
+    "id": "Masjid Raya Baiturrahman",
+    "en": "Baiturrahman Grand Mosque"
+  },
+  {
+    "id": "Gereja Blenduk",
+    "en": "Blenduk Church"
+  },
+  {
+    "id": "Kelenteng Sam Poo Kong",
+    "en": "Sam Poo Kong Temple"
+  },
+  {
+    "id": "Pura Tanah Lot",
+    "en": "Tanah Lot Temple"
+  },
+  {
+    "id": "Pesta Rakyat",
+    "en": "People's Party"
+  },
+  {
+    "id": "Karnaval Budaya",
+    "en": "Cultural Carnival"
+  },
+  {
+    "id": "Pameran Otomotif",
+    "en": "Automotive Show"
+  },
+  {
+    "id": "Pameran Properti",
+    "en": "Property Exhibition"
+  },
+  {
+    "id": "Job Fair (Bursa Kerja)",
+    "en": "Job Fair (Job Fair)"
+  },
+  {
+    "id": "Seminar Motivasi",
+    "en": "Motivational Seminar"
+  },
+  {
+    "id": "Workshop Keterampilan",
+    "en": "Skills Workshop"
+  },
+  {
+    "id": "Kelas Memasak",
+    "en": "Cooking Class"
+  },
+  {
+    "id": "Kelas Yoga",
+    "en": "Yoga Class"
+  },
+  {
+    "id": "Dojo Karate",
+    "en": "Dojo Karate"
+  },
+  {
+    "id": "Camp Pramuka",
+    "en": "Scout Camp"
+  },
+  {
+    "id": "Asrama Sekolah",
+    "en": "School Boarding House"
+  },
+  {
+    "id": "Ruang Sidang Skripsi",
+    "en": "Thesis Courtroom"
+  },
+  {
+    "id": "Laboratorium Bahasa",
+    "en": "Language Laboratory"
+  },
+  {
+    "id": "Perpustakaan Nasional",
+    "en": "National Library"
+  },
+  {
+    "id": "Toko Mainan Anak",
+    "en": "Children's Toy Store"
+  },
+  {
+    "id": "Pabrik Boneka",
+    "en": "Doll Factory"
+  },
+  {
+    "id": "Pabrik Makanan Ringan",
+    "en": "Snack Factory"
+  },
+  {
+    "id": "Arena Ice Skating",
+    "en": "Ice Skating Rink"
+  },
+  {
+    "id": "Arena Bowling",
+    "en": "Bowling Alley"
+  },
+  {
+    "id": "Lapangan Golf",
+    "en": "Golf Course"
+  },
+  {
+    "id": "Lapangan Tembak",
+    "en": "Shooting Range"
+  },
+  {
+    "id": "Wall Climbing Center",
+    "en": "Wall Climbing Center"
+  },
+  {
+    "id": "Gedung Kesenian",
+    "en": "Arts Building"
+  },
+  {
+    "id": "Teater Tradisional",
+    "en": "Traditional Theatre"
+  },
+  {
+    "id": "Taman Budaya",
+    "en": "Cultural Park"
+  },
+  {
+    "id": "Kawasan Industri",
+    "en": "Industrial Area"
+  },
+  {
+    "id": "Pasar Grosir",
+    "en": "Wholesale Market"
+  },
+  {
+    "id": "Toko Bahan Kue",
+    "en": "Baking Ingredients Store"
+  },
+  {
+    "id": "Toko Alat Pancing",
+    "en": "Fishing Tackle Shop"
+  },
+  {
+    "id": "Toko Outdoor Gear",
+    "en": "Outdoor Gear Store"
+  },
+  {
+    "id": "Penyewaan Kostum",
+    "en": "Costume Rental"
+  },
+  {
+    "id": "Tempat Kursus Mengemudi",
+    "en": "Driving Course Place"
+  },
+  {
+    "id": "Bimbingan Belajar",
+    "en": "Tutoring"
+  },
+  {
+    "id": "Universitas Terbuka",
+    "en": "Open University"
+  },
+  {
+    "id": "Balai Latihan Kerja",
+    "en": "Job Training Center"
+  },
+  {
+    "id": "KUA (Kantor Urusan Agama)",
+    "en": "KUA (Office of Religious Affairs)"
+  },
+  {
+    "id": "Kantor Catatan Sipil",
+    "en": "Civil Registry Office"
+  },
+  {
+    "id": "Rumah Dukun",
+    "en": "Shaman House"
+  },
+  {
+    "id": "Tempat Ritual Adat",
+    "en": "Traditional Ritual Place"
+  },
+  {
+    "id": "Makam Raja-Raja",
+    "en": "Tombs of the Kings"
+  },
+  {
+    "id": "Situs Purbakala",
+    "en": "Archaeological Site"
+  },
+  {
+    "id": "Goa Peninggalan Jepang",
+    "en": "Japanese Heritage Cave"
+  },
+  {
+    "id": "Benteng Pertahanan",
+    "en": "Fortification"
+  },
+  {
+    "id": "Sekolah Dasar",
+    "en": "Elementary School"
+  },
+  {
+    "id": "Akuarium",
+    "en": "Aquarium"
+  },
+  {
+    "id": "Museum Seni",
+    "en": "Art Museum"
+  },
+  {
+    "id": "Pantai",
+    "en": "Beach"
+  },
+  {
+    "id": "Tempat Berkemah",
+    "en": "Camping Ground"
+  },
+  {
+    "id": "Kastil",
+    "en": "Castle"
+  },
+  {
+    "id": "Kedai Kopi",
+    "en": "Coffee Shop"
+  },
+  {
+    "id": "Pemadam Kebakaran",
+    "en": "Fire Station"
+  },
+  {
+    "id": "Hotel",
+    "en": "Hotel"
+  },
+  {
+    "id": "Perpustakaan",
+    "en": "Library"
+  },
+  {
+    "id": "Restoran",
+    "en": "Restaurant"
+  },
+  {
+    "id": "Stasiun Luar Angkasa",
+    "en": "Space Station"
+  }
+]

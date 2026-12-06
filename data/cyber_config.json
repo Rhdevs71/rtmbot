@@ -1,0 +1,9 @@
+{
+    "whitelist_users": [],
+    "whitelist_channels": [],
+    "blacklist_words": [],
+    "ai_whitelist_words": [],
+    "blocked_image_descriptions": [],
+    "blocked_image_hashes": [],
+    "image_block_channel_id": null
+}
