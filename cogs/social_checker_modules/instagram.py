@@ -127,8 +127,15 @@ def _parse_ig_media_node(raw_obj, clean_user: str, display_name: str, force_reel
 
 _IG_TIMELINE_KEYS = (
     "polaris_ordered_timeline_connection",
+    "polaris_clips_connection",
     "xdt_api__v1__feed__user_timeline_graphql_connection",
     "xdt_api__v1__clips__user__connection_v2",
+)
+
+_IG_REELS_KEYS = (
+    "xdt_api__v1__clips__user__connection_v2",
+    "polaris_clips_connection",
+    "polaris_ordered_timeline_connection",
 )
 
 
@@ -375,12 +382,12 @@ class InstagramMixin:
                 if r.status_code == 200 and "accounts/login" not in str(getattr(r, "url", "")).lower():
                     matches = re.findall(r'<script type="application/json"[^>]*data-sjs[^>]*>(.*?)</script>', r.text, re.DOTALL)
                     for m in matches:
-                        if any(k in m for k in ("xdt_api__v1__clips__user__connection_v2", "polaris_ordered_timeline_connection", "clips_metadata")):
+                        if "clips_metadata" in m or any(k in m for k in _IG_REELS_KEYS):
                             try:
                                 d = json.loads(m)
                                 def _scan_reels(obj):
                                     if isinstance(obj, dict):
-                                        for key in ("xdt_api__v1__clips__user__connection_v2", "polaris_ordered_timeline_connection"):
+                                        for key in _IG_REELS_KEYS:
                                             if key in obj:
                                                 for ed in (obj.get(key) or {}).get("edges") or []:
                                                     _append_reel(ed)
@@ -396,6 +403,8 @@ class InstagramMixin:
                                 pass
                 elif r.status_code != 200:
                     self._log_ig_warning(clean_user, f"reels_tab HTTP {r.status_code}")
+                else:
+                    self._log_ig_warning(clean_user, "reels_tab login redirect")
 
                 if not parsed_reels and user_id:
                     api_headers = {
@@ -828,27 +837,44 @@ class InstagramMixin:
         await ctx.defer(ephemeral=True)
         targets = [t for t in self.config["targets"] if t.get("platform") == "instagram" and t.get("enabled", True)]
         found_any = 0
+        fetched_total = 0
+        skipped_cached = 0
+        skipped_filter = 0
+        send_failed = 0
         for t in targets:
             items = await self._fetch_instagram_content(t["identifier"])
+            fetched_total += len(items)
             for it in items:
                 vid = it["video_id"]
                 if self._is_id_posted(vid):
+                    skipped_cached += 1
                     continue
                 is_story = it.get("is_story", False)
                 is_reel = it.get("is_reel", False)
                 if is_story and not t.get("stories_enabled", True):
                     self._record_posted_id(vid)
+                    skipped_filter += 1
                     continue
                 if is_reel and not t.get("reels_enabled", True):
                     self._record_posted_id(vid)
+                    skipped_filter += 1
                     continue
                 if not is_story and not is_reel and not t.get("feed_enabled", True):
                     self._record_posted_id(vid)
+                    skipped_filter += 1
                     continue
                 if await self._send_content_card(t, it):
                     self._record_posted_id(vid)
                     found_any += 1
-        await ctx.send(f"Pengecekan selesai. Ditemukan dan dikirim: {found_any} konten Instagram baru.", ephemeral=True)
+                else:
+                    send_failed += 1
+        msg = f"Pengecekan selesai. Ditemukan dan dikirim: {found_any} konten Instagram baru."
+        if found_any == 0 and targets:
+            if fetched_total == 0:
+                msg += "\nℹ️ 0 item diambil dari Instagram (kemungkinan diblokir IP server/login wall — cek log `[SocialChecker]` atau atur `IG_SESSION_ID`)."
+            else:
+                msg += f"\nℹ️ Detail: diambil {fetched_total}, sudah di cache {skipped_cached}, terfilter {skipped_filter}, gagal kirim {send_failed}."
+        await ctx.send(msg, ephemeral=True)
 
     @commands.command(name="igadd", aliases=["addig", "instagramadd", "tambahig"])
     @commands.is_owner()
