@@ -54,16 +54,33 @@ class SocialCheckerCoreMixin:
         self._cache_dirty = False
         self._notif_cache_dirty = False
         self._platform_tasks = {}
+        self._platform_last_run = {}
+        self._shared_http_session = None
 
-        interval = self.config.get("check_interval", 30)
+        interval = min(15, max(5, int(self.config.get("check_interval", 15) or 15)))
         self.checker_loop.change_interval(seconds=interval)
         self.checker_loop.start()
+
+    def _get_shared_http_session(self) -> aiohttp.ClientSession:
+        sess = getattr(self, "_shared_http_session", None)
+        if sess is None or sess.closed:
+            connector = aiohttp.TCPConnector(limit=30, ttl_dns_cache=300)
+            sess = aiohttp.ClientSession(connector=connector)
+            self._shared_http_session = sess
+        return sess
 
     def cog_unload(self):
         self.checker_loop.cancel()
         for task in getattr(self, "_platform_tasks", {}).values():
             if task and not task.done():
                 task.cancel()
+        sess = getattr(self, "_shared_http_session", None)
+        if sess and not sess.closed:
+            try:
+                loop = asyncio.get_running_loop()
+                loop.create_task(sess.close())
+            except Exception:
+                pass
         executor = getattr(self, "_blocking_executor", None)
         if executor:
             try:

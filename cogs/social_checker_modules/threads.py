@@ -70,10 +70,17 @@ class ThreadsMixin:
     async def _aiohttp_threads_get(self, url: str, headers: dict):
         try:
             timeout = aiohttp.ClientTimeout(total=9)
-            async with aiohttp.ClientSession(timeout=timeout) as session:
-                async with session.get(url, headers=headers, allow_redirects=True) as resp:
+            getter = getattr(self, "_get_shared_http_session", None)
+            if getter:
+                session = getter()
+                async with session.get(url, headers=headers, timeout=timeout, allow_redirects=True) as resp:
                     if resp.status == 200:
                         return await resp.text(), str(resp.url)
+            else:
+                async with aiohttp.ClientSession(timeout=timeout) as session:
+                    async with session.get(url, headers=headers, allow_redirects=True) as resp:
+                        if resp.status == 200:
+                            return await resp.text(), str(resp.url)
         except Exception:
             pass
         return "", url
@@ -296,7 +303,7 @@ class ThreadsMixin:
                 ("cffi", "chrome", self._threads_headers(False)),
                 ("aiohttp", None, self._threads_headers(True)),
             ]
-            urls_to_try = candidate_urls[:1]
+            urls_to_try = candidate_urls
         best_html = ""
         best_url = candidate_urls[0] if candidate_urls else ""
 
@@ -342,7 +349,7 @@ class ThreadsMixin:
             return posts[0]
 
         if best_html:
-            return await asyncio.to_thread(self._extract_threads_og_post, best_html, best_url, default_user)
+            return await run_in_cog_pool(self, self._extract_threads_og_post, best_html, best_url, default_user)
         return None
 
     async def _fetch_threads_content(self, username: str) -> list:

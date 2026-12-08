@@ -253,6 +253,9 @@ class SocialCheckerPublishingMixin:
         media_list = content_data.get("media_list") or []
 
         if not is_community and platform != "threads":
+            guild_obj = getattr(channel, "guild", None)
+            guild_limit = getattr(guild_obj, "filesize_limit", None) or (10 * 1024 * 1024)
+            max_upload = min(10 * 1024 * 1024, int(guild_limit))
             if video_url:
                 try:
                     import io
@@ -265,10 +268,11 @@ class SocialCheckerPublishingMixin:
                         async with session.get(video_url) as v_resp:
                             if v_resp.status == 200:
                                 c_len = v_resp.content_length
-                                if c_len is None or c_len <= 24 * 1024 * 1024:
-                                    v_bytes = await v_resp.read()
-                                    if len(v_bytes) <= 24 * 1024 * 1024:
+                                if c_len is None or c_len <= max_upload:
+                                    v_bytes = await v_resp.content.read(max_upload + 1) if hasattr(v_resp, "content") else await v_resp.read()
+                                    if v_bytes and len(v_bytes) <= max_upload:
                                         files = [discord.File(io.BytesIO(v_bytes), filename="instagram_video.mp4")]
+                                        attachment_fn = "instagram_video.mp4"
                 except Exception:
                     files = None
 
@@ -292,10 +296,9 @@ class SocialCheckerPublishingMixin:
                                 async with session.get(m_u) as m_resp:
                                     if m_resp.status == 200:
                                         b = await m_resp.read()
-                                        if len(b) <= 24 * 1024 * 1024:
+                                        if b and len(b) <= max_upload:
                                             c_files.append(discord.File(io.BytesIO(b), filename=fn))
-                                            if not is_v:
-                                                c_fns.append(fn)
+                                            c_fns.append(fn)
                             except Exception:
                                 pass
                     if c_files:
@@ -780,7 +783,18 @@ class SocialCheckerPublishingMixin:
                         self._mark_posted_id_mem(vid)
                         continue
 
-                    success = await self._send_content_card(target, item)
+                    notif_cog = self.bot.get_cog("Content Radar & Feed") or self.bot.get_cog("ContentRadar")
+                    notif_key = f"tk_{vid}"
+                    if not is_live and notif_cog and hasattr(notif_cog, "_get_processing_ids"):
+                        p_ids = notif_cog._get_processing_ids()
+                        if vid in p_ids or notif_key in p_ids or notif_cog._is_uid_cached(notif_key):
+                            continue
+                        p_ids.add(notif_key)
+                    try:
+                        success = await self._send_content_card(target, item)
+                    finally:
+                        if not is_live and notif_cog and hasattr(notif_cog, "_get_processing_ids"):
+                            notif_cog._get_processing_ids().discard(notif_key)
                     if success:
                         if not item.get("is_live"):
                             self._mark_posted_id_mem(vid)

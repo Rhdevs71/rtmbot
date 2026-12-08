@@ -462,12 +462,12 @@ class TikTokMixin:
                 pass
             return None
 
-        res_tikwm = await asyncio.to_thread(_fetch_tikwm)
+        res_tikwm = await run_in_cog_pool(self, _fetch_tikwm)
         if res_tikwm:
             enriched.update(res_tikwm)
 
         if not enriched.get("thumbnail") or not enriched.get("title"):
-            res_html = await asyncio.to_thread(_fetch_web_html)
+            res_html = await run_in_cog_pool(self, _fetch_web_html)
             if res_html:
                 for k, v in res_html.items():
                     if k not in enriched or not enriched[k]:
@@ -562,7 +562,7 @@ class TikTokMixin:
 
         if not results:
             try:
-                tt_fallback = await asyncio.to_thread(self._sync_tiktok_tikwm_feed, clean_user, display_name)
+                tt_fallback = await run_in_cog_pool(self, self._sync_tiktok_tikwm_feed, clean_user, display_name)
                 if tt_fallback:
                     results.extend(tt_fallback)
             except Exception:

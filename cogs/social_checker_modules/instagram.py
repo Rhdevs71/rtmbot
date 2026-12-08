@@ -1,7 +1,10 @@
+import logging
 import time
 from .common import *
 from .common import _get_proxy_for_platform, _ig_pk_to_shortcode
 from .views import *
+
+log = logging.getLogger(__name__)
 
 
 def _extract_ig_pk_and_ts(node: dict) -> tuple[str, int]:
@@ -140,6 +143,19 @@ _IG_REELS_KEYS = (
 
 
 class InstagramMixin:
+    def _set_ig_diag(self, username: str, endpoint: str, status: str):
+        diag_map = getattr(self, "_ig_last_diag", None)
+        if diag_map is None:
+            diag_map = {}
+            self._ig_last_diag = diag_map
+        diag_map.setdefault(username, {})[endpoint] = status
+
+    def _format_ig_diag(self, username: str) -> str:
+        diag = (getattr(self, "_ig_last_diag", None) or {}).get(username) or {}
+        if not diag:
+            return "tidak ada respons"
+        return ", ".join(f"{k}={v}" for k, v in diag.items())
+
     def _log_ig_warning(self, username: str, reason: str):
         warn_map = getattr(self, "_ig_warn_last", None)
         if warn_map is None:
@@ -149,7 +165,9 @@ class InstagramMixin:
         key = (username, reason)
         if now_m - warn_map.get(key, 0.0) >= 1800.0:
             warn_map[key] = now_m
-            print(f"[SocialChecker] ⚠️ IG @{username}: {reason}")
+            msg = f"[SocialChecker] ⚠️ IG @{username}: {reason}"
+            log.warning(msg)
+            print(msg, flush=True)
 
     def _build_ig_session(self):
         from curl_cffi import requests as cffi_requests
@@ -178,9 +196,11 @@ class InstagramMixin:
             finally:
                 s.close()
             if r.status_code != 200:
+                self._set_ig_diag(clean_user, "web", f"HTTP {r.status_code}")
                 self._log_ig_warning(clean_user, f"web_profile HTTP {r.status_code}")
                 return None, [], None
             if "accounts/login" in str(getattr(r, "url", "")).lower():
+                self._set_ig_diag(clean_user, "web", "login redirect")
                 self._log_ig_warning(clean_user, "web_profile login redirect")
                 return None, [], None
 
@@ -260,8 +280,10 @@ class InstagramMixin:
                     "is_reel": False,
                 }
 
+            self._set_ig_diag(clean_user, "web", f"200({len(parsed_posts)})")
             return user_info, parsed_posts, story_item
-        except Exception:
+        except Exception as e:
+            self._set_ig_diag(clean_user, "web", f"err:{type(e).__name__}")
             return None, [], None
 
     def _sync_instagram_mirror_profile(self, username: str):
@@ -281,6 +303,7 @@ class InstagramMixin:
             finally:
                 s.close()
             if r.status_code != 200:
+                self._set_ig_diag(clean_user, "mirror", f"HTTP {r.status_code}")
                 self._log_ig_warning(clean_user, f"mirror_profile HTTP {r.status_code}")
                 return []
             matches = re.findall(r'<script type="application/json"[^>]*data-sjs[^>]*>(.*?)</script>', r.text, re.DOTALL)
@@ -311,8 +334,10 @@ class InstagramMixin:
                             break
                     except Exception:
                         pass
+            self._set_ig_diag(clean_user, "mirror", f"200({len(parsed_posts)})")
             return parsed_posts
-        except Exception:
+        except Exception as e:
+            self._set_ig_diag(clean_user, "mirror", f"err:{type(e).__name__}")
             return []
 
     def _sync_instagram_api_profile(self, username: str):
@@ -335,11 +360,13 @@ class InstagramMixin:
             finally:
                 s.close()
             if r.status_code != 200:
+                self._set_ig_diag(clean_user, "api", f"HTTP {r.status_code}")
                 self._log_ig_warning(clean_user, f"web_profile_info HTTP {r.status_code}")
                 return []
             res_json = r.json()
             user_data = res_json.get("data", {}).get("user")
             if not user_data:
+                self._set_ig_diag(clean_user, "api", "200(no_user)")
                 return []
 
             display_name = user_data.get("full_name") or user_data.get("username") or clean_user
@@ -352,8 +379,84 @@ class InstagramMixin:
                 if parsed and parsed["video_id"] not in seen_ids:
                     seen_ids.add(parsed["video_id"])
                     parsed_posts.append(parsed)
+            self._set_ig_diag(clean_user, "api", f"200({len(parsed_posts)})")
             return parsed_posts
-        except Exception:
+        except Exception as e:
+            self._set_ig_diag(clean_user, "api", f"err:{type(e).__name__}")
+            return []
+
+    def _sync_instagram_embed_profile(self, username: str, display_name: str = None):
+        clean_user = normalize_instagram_username(username)
+        if not clean_user:
+            return []
+        resolved_name = display_name or clean_user
+        url = f"https://www.instagram.com/{clean_user}/embed/"
+        try:
+            s = self._build_ig_session()
+            try:
+                headers = {
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                    "Accept-Language": "en-US,en;q=0.9",
+                    "Referer": "https://www.instagram.com/",
+                }
+                r = s.get(url, headers=headers, timeout=10)
+            finally:
+                s.close()
+            if r.status_code != 200:
+                self._set_ig_diag(clean_user, "embed", f"HTTP {r.status_code}")
+                self._log_ig_warning(clean_user, f"embed_profile HTTP {r.status_code}")
+                return []
+            if "accounts/login" in str(getattr(r, "url", "")).lower():
+                self._set_ig_diag(clean_user, "embed", "login redirect")
+                self._log_ig_warning(clean_user, "embed_profile login redirect")
+                return []
+
+            scripts = re.findall(r"<script[^>]*>(.*?)</script>", r.text, re.DOTALL)
+            media_entries = []
+            decoder = json.JSONDecoder()
+
+            def _collect_media(obj):
+                if isinstance(obj, str) and "graphql_media" in obj:
+                    try:
+                        _collect_media(json.loads(obj))
+                    except Exception:
+                        pass
+                elif isinstance(obj, dict):
+                    if "graphql_media" in obj and isinstance(obj["graphql_media"], list):
+                        media_entries.extend(obj["graphql_media"])
+                    for v in obj.values():
+                        _collect_media(v)
+                elif isinstance(obj, list):
+                    for it in obj:
+                        _collect_media(it)
+
+            for scr in scripts:
+                if "graphql_media" not in scr:
+                    continue
+                idx = scr.find("s.handle(")
+                if idx == -1:
+                    continue
+                try:
+                    payload, _ = decoder.raw_decode(scr[idx + 9:])
+                    _collect_media(payload)
+                except Exception:
+                    pass
+
+            parsed_posts = []
+            seen_ids = set()
+            for entry in media_entries:
+                sm = entry.get("shortcode_media") if isinstance(entry, dict) and isinstance(entry.get("shortcode_media"), dict) else entry
+                owner_obj = sm.get("owner") if isinstance(sm, dict) and isinstance(sm.get("owner"), dict) else {}
+                item_author = owner_obj.get("full_name") or owner_obj.get("username") or resolved_name
+                parsed = _parse_ig_media_node(sm, clean_user, item_author)
+                if parsed and parsed["video_id"] not in seen_ids:
+                    seen_ids.add(parsed["video_id"])
+                    parsed_posts.append(parsed)
+
+            self._set_ig_diag(clean_user, "embed", f"200({len(parsed_posts)})")
+            return parsed_posts
+        except Exception as e:
+            self._set_ig_diag(clean_user, "embed", f"err:{type(e).__name__}")
             return []
 
     def _sync_instagram_reels_tab(self, username: str, user_id: str = None, display_name: str = None):
@@ -402,8 +505,10 @@ class InstagramMixin:
                             except Exception:
                                 pass
                 elif r.status_code != 200:
+                    self._set_ig_diag(clean_user, "reels", f"HTTP {r.status_code}")
                     self._log_ig_warning(clean_user, f"reels_tab HTTP {r.status_code}")
                 else:
+                    self._set_ig_diag(clean_user, "reels", "login redirect")
                     self._log_ig_warning(clean_user, "reels_tab login redirect")
 
                 if not parsed_reels and user_id:
@@ -426,15 +531,24 @@ class InstagramMixin:
                             _append_reel(item)
             finally:
                 s.close()
-        except Exception:
-            pass
+        except Exception as e:
+            self._set_ig_diag(clean_user, "reels", f"err:{type(e).__name__}")
+            return parsed_reels
 
+        if "reels" not in (getattr(self, "_ig_last_diag", {}).get(clean_user) or {}):
+            self._set_ig_diag(clean_user, "reels", f"200({len(parsed_reels)})")
         return parsed_reels
 
     async def _fetch_instagram_content(self, username: str):
         clean_user = normalize_instagram_username(username)
         if not clean_user:
             return []
+
+        diag_map = getattr(self, "_ig_last_diag", None)
+        if diag_map is None:
+            diag_map = {}
+            self._ig_last_diag = diag_map
+        diag_map[clean_user] = {}
 
         user_info, parsed_posts, story_item = await run_in_cog_pool(self, self._sync_instagram_web_profile, clean_user)
         story_results = []
@@ -461,14 +575,29 @@ class InstagramMixin:
 
         user_id = str(user_info.get("id") or user_info.get("pk") or "") if isinstance(user_info, dict) else None
         display_name = (user_info.get("full_name") or user_info.get("username")) if isinstance(user_info, dict) else None
+        embed_fetched = False
+        if not post_results:
+            embed_posts = await run_in_cog_pool(self, self._sync_instagram_embed_profile, clean_user, display_name)
+            embed_fetched = True
+            if embed_posts:
+                post_results.extend(embed_posts)
+
         reels_posts = await run_in_cog_pool(self, self._sync_instagram_reels_tab, clean_user, user_id, display_name)
+        if not reels_posts and not embed_fetched:
+            embed_posts = await run_in_cog_pool(self, self._sync_instagram_embed_profile, clean_user, display_name)
+            if embed_posts:
+                reels_posts = [p for p in embed_posts if p.get("is_reel")]
+                if not reels_posts:
+                    reels_posts = embed_posts
+
         if reels_posts:
             by_id = {p["video_id"]: p for p in post_results}
             for rp in reels_posts:
                 existing = by_id.get(rp["video_id"])
                 if existing:
-                    existing["is_reel"] = True
-                    existing["url"] = rp["url"]
+                    if rp.get("is_reel"):
+                        existing["is_reel"] = True
+                        existing["url"] = rp["url"]
                     if not existing.get("timestamp") and rp.get("timestamp"):
                         existing["timestamp"] = rp["timestamp"]
                     if not existing.get("thumbnail") and rp.get("thumbnail"):
@@ -514,16 +643,25 @@ class InstagramMixin:
             except Exception:
                 return None
 
+        fallback_ts = int(content_data.get("timestamp") or 0)
+
         try:
             enriched = await asyncio.wait_for(run_in_cog_pool(self, _fetch_instaloader), timeout=10.0)
-            if enriched and (enriched.get("video_url") or enriched.get("media_list") or enriched.get("timestamp")):
-                return enriched
+            if enriched:
+                if enriched.get("timestamp") and not fallback_ts:
+                    fallback_ts = int(enriched["timestamp"])
+                if enriched.get("video_url") or enriched.get("media_list"):
+                    return enriched
         except Exception:
             pass
 
         def _fetch_curl_cffi():
             try:
                 s = self._build_ig_session()
+                found_ts = fallback_ts
+                found_video_url = None
+                c_items = []
+                decoder = json.JSONDecoder()
                 try:
                     headers = {
                         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
@@ -531,41 +669,92 @@ class InstagramMixin:
                     }
                     target_url = f"https://www.instagram.com/reel/{sc}/" if content_data.get("is_reel") else f"https://www.instagram.com/p/{sc}/"
                     r = s.get(target_url, headers=headers, timeout=8)
-                finally:
-                    s.close()
-                if r.status_code != 200:
-                    return None
-                scripts = re.findall(r'<script type="application/json"[^>]*data-sjs[^>]*>(.*?)</script>', r.text, re.DOTALL)
-                c_items = []
-                found_ts = int(content_data.get("timestamp") or 0)
-                for scr in scripts:
-                    if any(k in scr for k in ["carousel_media", "edge_sidecar_to_children", "display_uri", "display_url", "taken_at"]):
-                        try:
-                            d = json.loads(scr)
-                            def _scan(obj):
-                                nonlocal found_ts
-                                if isinstance(obj, dict):
-                                    if not found_ts and any(k in obj for k in ("taken_at_timestamp", "taken_at", "pk", "id")):
+                    if r.status_code == 200:
+                        scripts = re.findall(r'<script type="application/json"[^>]*data-sjs[^>]*>(.*?)</script>', r.text, re.DOTALL)
+                        for scr in scripts:
+                            if any(k in scr for k in ["carousel_media", "edge_sidecar_to_children", "display_uri", "display_url", "taken_at", "video_versions", "video_url"]):
+                                try:
+                                    d = json.loads(scr)
+                                    def _scan(obj):
+                                        nonlocal found_ts, found_video_url
+                                        if isinstance(obj, dict):
+                                            obj_code = obj.get("code") or obj.get("shortcode")
+                                            same_item = (not obj_code or obj_code == sc)
+                                            if same_item and not found_ts and any(k in obj for k in ("taken_at_timestamp", "taken_at", "pk", "id")):
+                                                _, ts_val = _extract_ig_pk_and_ts(obj)
+                                                if ts_val > 0:
+                                                    found_ts = ts_val
+                                            if same_item and not found_video_url:
+                                                if isinstance(obj.get("video_url"), str) and obj["video_url"].startswith("http"):
+                                                    found_video_url = obj["video_url"]
+                                                elif isinstance(obj.get("video_versions"), list):
+                                                    for vv in obj["video_versions"]:
+                                                        if isinstance(vv, dict) and isinstance(vv.get("url"), str) and vv["url"].startswith("http"):
+                                                            found_video_url = vv["url"]
+                                                            break
+                                            if same_item and "carousel_media" in obj and isinstance(obj["carousel_media"], list):
+                                                for cm in obj["carousel_media"]:
+                                                    c_items.append(cm)
+                                            if same_item and "edge_sidecar_to_children" in obj:
+                                                edges = (obj.get("edge_sidecar_to_children") or {}).get("edges") or []
+                                                for ed in edges:
+                                                    c_items.append(ed.get("node"))
+                                            for v in obj.values():
+                                                _scan(v)
+                                        elif isinstance(obj, list):
+                                            for it in obj:
+                                                _scan(it)
+                                    _scan(d)
+                                except Exception:
+                                    pass
+
+                    if not found_video_url and not c_items:
+                        embed_kind = "reel" if content_data.get("is_reel") else "p"
+                        r_emb = s.get(
+                            f"https://www.instagram.com/{embed_kind}/{sc}/embed/captioned/",
+                            headers={**headers, "Referer": "https://www.instagram.com/"},
+                            timeout=8,
+                        )
+                        if r_emb.status_code == 200:
+                            emb_scripts = re.findall(r"<script[^>]*>(.*?)</script>", r_emb.text, re.DOTALL)
+                            def _scan_emb(obj):
+                                nonlocal found_ts, found_video_url
+                                if isinstance(obj, str) and ("video_url" in obj or "carousel_media" in obj or "edge_sidecar_to_children" in obj):
+                                    try:
+                                        _scan_emb(json.loads(obj))
+                                    except Exception:
+                                        pass
+                                elif isinstance(obj, dict):
+                                    if not found_ts and any(k in obj for k in ("taken_at_timestamp", "taken_at")):
                                         _, ts_val = _extract_ig_pk_and_ts(obj)
                                         if ts_val > 0:
                                             found_ts = ts_val
-                                    if "carousel_media" in obj and isinstance(obj["carousel_media"], list):
-                                        for cm in obj["carousel_media"]:
-                                            c_items.append(cm)
+                                    if not found_video_url and isinstance(obj.get("video_url"), str) and obj["video_url"].startswith("http"):
+                                        found_video_url = obj["video_url"]
                                     if "edge_sidecar_to_children" in obj:
                                         edges = (obj.get("edge_sidecar_to_children") or {}).get("edges") or []
                                         for ed in edges:
                                             c_items.append(ed.get("node"))
                                     for v in obj.values():
-                                        _scan(v)
+                                        _scan_emb(v)
                                 elif isinstance(obj, list):
                                     for it in obj:
-                                        _scan(it)
-                            _scan(d)
-                        except Exception:
-                            pass
+                                        _scan_emb(it)
+                            for scr in emb_scripts:
+                                if "s.handle(" not in scr:
+                                    continue
+                                if not any(k in scr for k in ("video_url", "edge_sidecar_to_children", "shortcode_media")):
+                                    continue
+                                try:
+                                    payload, _ = decoder.raw_decode(scr[scr.find("s.handle(") + 9:])
+                                    _scan_emb(payload)
+                                except Exception:
+                                    pass
+                finally:
+                    s.close()
+
+                m_list = []
                 if c_items:
-                    m_list = []
                     for item in c_items:
                         if not item or not isinstance(item, dict):
                             continue
@@ -575,25 +764,27 @@ class InstagramMixin:
                         u = v_u if (is_v and v_u) else d_u
                         if u and u not in [x.get("url") for x in m_list]:
                             m_list.append({"url": u, "is_video": is_v})
-                    if m_list:
-                        res = {
-                            "video_url": None,
-                            "media_list": m_list,
-                            "is_reel": content_data.get("is_reel", False),
-                            "thumbnail": m_list[0].get("url") or content_data.get("thumbnail")
-                        }
-                        if found_ts > 0:
-                            res["timestamp"] = found_ts
-                        return res
-                if found_ts > 0 and not content_data.get("timestamp"):
-                    return {"timestamp": found_ts}
+
+                if m_list or found_video_url or (found_ts > 0 and not content_data.get("timestamp")):
+                    res = {
+                        "video_url": found_video_url if not m_list else None,
+                        "media_list": m_list,
+                        "is_reel": bool(found_video_url or content_data.get("is_reel", False)),
+                        "thumbnail": (m_list[0].get("url") if m_list else None) or content_data.get("thumbnail"),
+                    }
+                    if found_ts > 0:
+                        res["timestamp"] = found_ts
+                    return res
                 return None
             except Exception:
                 return None
 
         cffi_res = await run_in_cog_pool(self, _fetch_curl_cffi)
-        if cffi_res and (cffi_res.get("media_list") or cffi_res.get("timestamp")):
-            return cffi_res
+        if cffi_res:
+            if cffi_res.get("timestamp") and not fallback_ts:
+                fallback_ts = int(cffi_res["timestamp"])
+            if cffi_res.get("video_url") or cffi_res.get("media_list"):
+                return cffi_res
 
         def _fetch_ytdlp():
             try:
@@ -608,7 +799,7 @@ class InstagramMixin:
                     info = ydl.extract_info(url, download=False)
                     if not info:
                         return None
-                    ts_val = int(info.get("timestamp") or 0)
+                    ts_val = int(info.get("timestamp") or fallback_ts or 0)
                     entries = info.get("entries")
                     if entries:
                         m_list = []
@@ -622,6 +813,17 @@ class InstagramMixin:
                             res["timestamp"] = ts_val
                         return res
                     v_url = info.get("url") if (info.get("ext") == "mp4" or info.get("vcodec") != "none") else None
+                    if not v_url:
+                        formats = info.get("formats") or []
+                        for fmt in reversed(formats):
+                            if fmt.get("ext") == "mp4" and fmt.get("url") and fmt.get("vcodec") not in (None, "none") and fmt.get("acodec") not in (None, "none"):
+                                v_url = fmt["url"]
+                                break
+                        if not v_url:
+                            for fmt in reversed(formats):
+                                if fmt.get("ext") == "mp4" and fmt.get("url") and (str(fmt.get("format_id")) in ("1", "2", "3") or fmt.get("vcodec") not in (None, "none")):
+                                    v_url = fmt["url"]
+                                    break
                     res = {"video_url": v_url, "media_list": []}
                     if ts_val > 0:
                         res["timestamp"] = ts_val
@@ -631,8 +833,11 @@ class InstagramMixin:
 
         if url:
             ytdlp_res = await run_in_cog_pool(self, _fetch_ytdlp)
-            if ytdlp_res:
+            if ytdlp_res and (ytdlp_res.get("video_url") or ytdlp_res.get("media_list") or ytdlp_res.get("timestamp")):
                 return ytdlp_res
+
+        if fallback_ts > 0 and not content_data.get("timestamp"):
+            return {"timestamp": fallback_ts}
 
         return {}
 
@@ -871,7 +1076,11 @@ class InstagramMixin:
         msg = f"Pengecekan selesai. Ditemukan dan dikirim: {found_any} konten Instagram baru."
         if found_any == 0 and targets:
             if fetched_total == 0:
-                msg += "\nℹ️ 0 item diambil dari Instagram (kemungkinan diblokir IP server/login wall — cek log `[SocialChecker]` atau atur `IG_SESSION_ID`)."
+                diag_lines = [
+                    f"@{normalize_instagram_username(t['identifier']) or t['identifier']}: {self._format_ig_diag(normalize_instagram_username(t['identifier']) or t['identifier'])}"
+                    for t in targets[:3]
+                ]
+                msg += f"\nℹ️ 0 item diambil dari Instagram ({'; '.join(diag_lines)})."
             else:
                 msg += f"\nℹ️ Detail: diambil {fetched_total}, sudah di cache {skipped_cached}, terfilter {skipped_filter}, gagal kirim {send_failed}."
         await ctx.send(msg, ephemeral=True)
