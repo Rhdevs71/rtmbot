@@ -48,6 +48,39 @@ def clean_display_text(text: str, fallback: str = "MEMBER") -> str:
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned if cleaned else fallback
 
+
+async def resolve_guild_owner_name(bot: discord.Client, guild: discord.Guild = None) -> str:
+    """Ambil nama owner server dari cache atau REST API Discord sebagai fallback."""
+    if not guild:
+        return "Owner Server"
+
+    owner = getattr(guild, "owner", None)
+    owner_id = getattr(guild, "owner_id", None)
+
+    if owner is None and owner_id:
+        owner = guild.get_member(owner_id)
+        if owner is None:
+            try:
+                owner = await guild.fetch_member(owner_id)
+            except Exception:
+                owner = None
+        if owner is None and bot is not None:
+            owner = bot.get_user(owner_id)
+            if owner is None:
+                try:
+                    owner = await bot.fetch_user(owner_id)
+                except Exception:
+                    owner = None
+
+    if owner is not None:
+        for attr in ("display_name", "global_name", "name"):
+            raw_name = getattr(owner, attr, None)
+            cleaned = clean_display_text(raw_name, fallback="") if raw_name else ""
+            if cleaned:
+                return cleaned
+
+    return "Owner Server"
+
 def get_font_cmap(font_path: str) -> set:
     if not font_path or not os.path.isfile(font_path):
         return set()

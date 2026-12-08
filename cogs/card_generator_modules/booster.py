@@ -33,8 +33,7 @@ async def generate_booster_card(
     safe_tag = clean_display_text(member.name if member else "booster")
     safe_guild_name = clean_display_text(guild.name if guild else "Server")
 
-    server_owner = guild.owner if guild else None
-    server_owner_name = clean_display_text(server_owner.display_name if server_owner else "Owner Server")
+    server_owner_name = await resolve_guild_owner_name(bot, guild)
     server_owner_role = f"Owner & Pendiri {safe_guild_name[:18]}"
 
     bot_name = clean_display_text(bot.user.display_name if bot and bot.user else "Raka Asisten")

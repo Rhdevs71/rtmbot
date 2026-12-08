@@ -50,7 +50,7 @@ class SocialCheckerPublishingMixin:
                 elif not target.get("video_enabled", True):
                     return False
 
-        if platform == "instagram" and not is_story:
+        if platform == "instagram" and not is_story and not content_data.get("_ig_enriched"):
             enriched = await self._enrich_instagram_media(content_data)
             if enriched:
                 content_data.update(enriched)
@@ -803,11 +803,21 @@ class SocialCheckerPublishingMixin:
                         continue
 
                     ts = item.get("timestamp") or 0
-                    if not ts and item.get("pk") and str(item["pk"]).isdigit():
+                    raw_pk = str(item.get("pk") or "").split("_")[0]
+                    if not ts and raw_pk.isdigit():
                         try:
-                            pk_int = int(item["pk"])
-                            ts = int(((pk_int >> 23) + 1314220021721) / 1000)
+                            ts = int(((int(raw_pk) >> 23) + 1314220021721) / 1000)
                             item["timestamp"] = ts
+                        except Exception:
+                            pass
+
+                    if not item.get("is_live", False) and not item.get("is_story", False) and not ts:
+                        try:
+                            enriched = await self._enrich_instagram_media(item)
+                            if enriched:
+                                item.update(enriched)
+                            item["_ig_enriched"] = True
+                            ts = item.get("timestamp") or 0
                         except Exception:
                             pass
 

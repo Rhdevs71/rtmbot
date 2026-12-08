@@ -94,8 +94,7 @@ async def generate_official_member_card(
     user_roles = [r for r in target.roles if r.name != "@everyone"]
     highest_role_name = clean_display_text(user_roles[-1].name.upper() if user_roles else "ANGGOTA RESMI")
 
-    server_owner = guild.owner
-    server_owner_name = clean_display_text(server_owner.display_name if server_owner else "Owner Server")
+    server_owner_name = await resolve_guild_owner_name(bot, guild)
     server_owner_role = f"Owner & Pendiri {safe_guild_name[:18]}"
 
     try:
@@ -300,8 +299,7 @@ async def generate_torn_farewell_card(
     user_roles = [r for r in getattr(target, "roles", []) if r.name != "@everyone"]
     highest_role_name = clean_display_text(user_roles[-1].name.upper() if user_roles else "BEKAS ANGGOTA")
 
-    server_owner = guild.owner if guild else None
-    server_owner_name = clean_display_text(server_owner.display_name if server_owner else "Owner Server")
+    server_owner_name = await resolve_guild_owner_name(bot, guild)
     server_owner_role = f"Owner & Pendiri {safe_guild_name[:18]}"
 
     try:
