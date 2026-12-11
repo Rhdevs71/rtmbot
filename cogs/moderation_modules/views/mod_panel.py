@@ -553,9 +553,9 @@ class RealtimeModPanelView(discord.ui.View):
 
         is_off = getattr(self.cog, "_is_panel_bot_offline", lambda: False)()
         self.status_button = discord.ui.Button(
-            label="Set Online" if is_off else "Set Offline",
-            style=discord.ButtonStyle.success if is_off else discord.ButtonStyle.danger,
-            emoji="🟢" if is_off else "🔌",
+            label="Bot Offline (Set Online)" if is_off else "Bot Online (Set Offline)",
+            style=discord.ButtonStyle.danger if is_off else discord.ButtonStyle.success,
+            emoji="🔴" if is_off else "🟢",
             row=3,
             custom_id="modpanel_toggle_status",
         )

@@ -126,36 +126,14 @@ class ModerationPanelMixin:
         except Exception as e:
             return
 
-        total_members, human_members, bot_members = self._calculate_member_counts(guild, guild_settings)
-        total_channels = len(guild.channels)
-
-        is_offline = self._is_panel_bot_offline()
-        if not is_offline:
-            status_emoji = '🟢'
-            status_text = 'Online & Berjalan'
-        else:
-            status_emoji = '🔴'
-            status_text = 'Offline / Maintenance'
-
-        from cogs.v2_layout import build_v2_card, edit_v2_message
-
-        v2_fields = self._build_modpanel_fields(guild, guild_settings, total_members, human_members, bot_members, total_channels, status_emoji, status_text)
-
-        card = build_v2_card(
-            title=f"🛡️ Moderator Control Panel - {guild.name}",
-            description="Statistik real-time mengenai status server dan anggota.",
-            fields=v2_fields,
-            color=None,
-            media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
-            media_position="top",
-            buttons=self._get_modpanel_buttons_for_state(is_offline),
-            footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
-        )
+        card = self._build_modpanel_card(guild, guild_settings)
 
         try:
             from cogs.v2_layout import edit_v2_message
             resp = await edit_v2_message(self.bot, channel.id, panel_message.id, [card], view=RealtimeModPanelView(self))
-            if resp is None:
+            if isinstance(resp, dict) and "error_msg" in resp:
+                log.warning(f"⚠️ [MOD_PANEL] Gagal edit modpanel di guild {guild.id}: {resp['error_msg']}")
+            elif resp is None:
                 try: await panel_message.delete()
                 except: pass
                 guild_settings['mod_panel_message_id'] = None
@@ -165,6 +143,34 @@ class ModerationPanelMixin:
             pass
         except Exception as e:
             print(f"Error updating mod panel V2: {e}")
+
+    def _build_modpanel_card(self, guild: discord.Guild, guild_settings: dict) -> dict:
+        from cogs.v2_layout import build_v2_card
+        total_members, human_members, bot_members = self._calculate_member_counts(guild, guild_settings)
+        total_channels = len(guild.channels)
+
+        is_offline = self._is_panel_bot_offline()
+        if not is_offline:
+            status_emoji = '🟢'
+            status_text = 'Online & Berjalan'
+            panel_color = 0x2ECC71
+        else:
+            status_emoji = '🔴'
+            status_text = 'Offline / Maintenance'
+            panel_color = 0xED4245
+
+        v2_fields = self._build_modpanel_fields(guild, guild_settings, total_members, human_members, bot_members, total_channels, status_emoji, status_text)
+
+        return build_v2_card(
+            title=f"🛡️ Moderator Control Panel - {guild.name}",
+            description="Statistik real-time mengenai status server dan anggota.",
+            fields=v2_fields,
+            color=panel_color,
+            media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
+            media_position="top",
+            buttons=self._get_modpanel_buttons_for_state(is_offline),
+            footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
+        )
 
     def _build_modpanel_fields(self, guild: discord.Guild, guild_settings: dict, total_members: int, human_members: int, bot_members: int, total_channels: int, status_emoji: str, status_text: str) -> list:
         fields = [
@@ -205,31 +211,8 @@ class ModerationPanelMixin:
         if not panel_id and channel_id:
             channel = guild.get_channel(channel_id)
             if channel and channel.permissions_for(guild.me).send_messages:
-                total_members, human_members, bot_members = self._calculate_member_counts(guild, guild_settings)
-                total_channels = len(guild.channels)
-
-                is_offline = self._is_panel_bot_offline()
-                if not is_offline:
-                    status_emoji = '🟢'
-                    status_text = 'Online & Berjalan'
-                else:
-                    status_emoji = '🔴'
-                    status_text = 'Offline / Maintenance'
-
-                from cogs.v2_layout import build_v2_card, send_v2_message
-
-                v2_fields = self._build_modpanel_fields(guild, guild_settings, total_members, human_members, bot_members, total_channels, status_emoji, status_text)
-
-                card = build_v2_card(
-                    title=f"🛡️ Moderator Control Panel - {guild.name}",
-                    description="Statistik real-time mengenai status server dan anggota.",
-                    fields=v2_fields,
-                    color=None,
-                    media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
-                    media_position="top",
-                    buttons=self._get_modpanel_buttons_for_state(is_offline),
-                    footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
-                )
+                from cogs.v2_layout import send_v2_message
+                card = self._build_modpanel_card(guild, guild_settings)
 
                 response = await send_v2_message(self.bot, channel.id, [card], view=RealtimeModPanelView(self))
                 if not response: return
@@ -261,31 +244,8 @@ class ModerationPanelMixin:
                     await ctx.send(embed=self._create_embed(description="❌ Bot tidak memiliki izin untuk mengakses channel panel lama. Silakan minta admin server untuk mengatasinya.", color=self.color_error), ephemeral=True)
                     return
 
-            total_members, human_members, bot_members = self._calculate_member_counts(ctx.guild, guild_settings)
-            total_channels = len(ctx.guild.channels)
-
-            is_offline = self._is_panel_bot_offline()
-            if not is_offline:
-                status_emoji = '🟢'
-                status_text = 'Online & Berjalan'
-            else:
-                status_emoji = '🔴'
-                status_text = 'Offline / Maintenance'
-
-            from cogs.v2_layout import build_v2_card, send_v2_message
-
-            v2_fields = self._build_modpanel_fields(ctx.guild, guild_settings, total_members, human_members, bot_members, total_channels, status_emoji, status_text)
-
-            card = build_v2_card(
-                title=f"🛡️ Moderator Control Panel - {ctx.guild.name}",
-                description="Statistik real-time mengenai status server dan anggota.",
-                fields=v2_fields,
-                color=self.color_info,
-                media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
-                media_position="top",
-                buttons=self._get_modpanel_buttons_for_state(is_offline),
-                footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
-            )
+            from cogs.v2_layout import send_v2_message
+            card = self._build_modpanel_card(ctx.guild, guild_settings)
 
             response = await send_v2_message(self.bot, ctx.channel.id, [card], view=RealtimeModPanelView(self))
             if response:
@@ -310,9 +270,9 @@ class ModerationPanelMixin:
     def _get_modpanel_buttons_for_state(self, is_offline: bool) -> list:
         buttons = list(self.modpanel_buttons)
         buttons.append({
-            "label": "Set Online" if is_offline else "Set Offline",
-            "style": 3 if is_offline else 4,
-            "emoji": "🟢" if is_offline else "🔌",
+            "label": "Bot Offline (Set Online)" if is_offline else "Bot Online (Set Offline)",
+            "style": 4 if is_offline else 3,
+            "emoji": "🔴" if is_offline else "🟢",
             "custom_id": "modpanel_toggle_status",
         })
         return buttons

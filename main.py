@@ -750,6 +750,33 @@ async def on_ready():
     if bot.is_bot_offline():
         await _apply_bot_presence_for_state(True)
         log.info("[OFFLINE_MODE] Bot aktif dalam mode Offline/Maintenance (status dibaca dari MongoDB).")
+        mod_cog = bot.get_cog("Moderation")
+        if mod_cog is not None and hasattr(mod_cog, "update_panel"):
+            for g in list(getattr(bot, "guilds", []) or []):
+                try:
+                    await mod_cog.update_panel(g)
+                except Exception:
+                    pass
+    else:
+        if client is not None:
+            try:
+                await asyncio.to_thread(
+                    lambda: client["reSwan"]["moderation_status"].update_one(
+                        {"_id": "data/status.json"},
+                        {"$set": {"watchdog_offline": False}},
+                    )
+                )
+            except Exception:
+                pass
+        mod_cog = bot.get_cog("Moderation")
+        if mod_cog is not None and hasattr(mod_cog, "update_panel") and (
+            not hasattr(bot, "leader_manager") or not bot.leader_manager or bot.leader_manager.is_leader
+        ):
+            for g in list(getattr(bot, "guilds", []) or []):
+                try:
+                    await mod_cog.update_panel(g)
+                except Exception:
+                    pass
     try:
         if bot.guilds:
             guild_count, cmd_count = await _sync_guild_only_commands(bot.guilds)
