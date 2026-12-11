@@ -2083,10 +2083,10 @@ def _wrap_cog_tasks_for_offline(cog):
             continue
         if isinstance(attr_val, tasks.Loop) and not getattr(attr_val, "_offline_wrapped", False):
             orig_coro = attr_val.coro
-            async def _guarded_loop_coro(self_cog, *args, __orig=orig_coro, **kwargs):
+            async def _guarded_loop_coro(*args, __orig=orig_coro, **kwargs):
                 if bot.is_bot_offline():
                     return None
-                return await __orig(self_cog, *args, **kwargs)
+                return await __orig(*args, **kwargs)
             attr_val.coro = _guarded_loop_coro
             attr_val._offline_wrapped = True
 
