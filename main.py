@@ -106,6 +106,52 @@ discord.http.HTTPClient.ws_connect = _resilient_ws_connect
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 log = logging.getLogger(__name__)
 
+def _get_moderation_cog():
+    return bot.get_cog("SentinelGuard") or bot.get_cog("Moderation") or bot.get_cog("Sentinel Moderation")
+
+async def _refresh_all_modpanels_now(clear_watchdog_flag: bool = False):
+    if clear_watchdog_flag and not bot.is_bot_offline() and client is not None:
+        try:
+            await asyncio.to_thread(
+                lambda: client["reSwan"]["moderation_status"].update_one(
+                    {"_id": "data/status.json"},
+                    {"$set": {"watchdog_offline": False}},
+                )
+            )
+        except Exception:
+            pass
+    mod_cog = _get_moderation_cog()
+    if mod_cog is not None and hasattr(mod_cog, "update_panel"):
+        for g in list(getattr(bot, "guilds", []) or []):
+            try:
+                await mod_cog.update_panel(g)
+            except Exception as e:
+                log.warning(f"⚠️ [MOD_PANEL] Gagal refresh panel saat startup untuk guild {getattr(g, 'id', '?')}: {e}")
+
+def _schedule_modpanel_sync_on_leader():
+    existing = getattr(bot, "_modpanel_leader_waiter", None)
+    if existing and not existing.done():
+        return
+
+    async def _worker():
+        try:
+            for _ in range(60):
+                if bot.is_closed():
+                    return
+                lm = getattr(bot, "leader_manager", None)
+                if lm is None or getattr(lm, "is_leader", False):
+                    await _refresh_all_modpanels_now(clear_watchdog_flag=True)
+                    return
+                await asyncio.sleep(2)
+        except asyncio.CancelledError:
+            pass
+        except Exception as e:
+            log.warning(f"⚠️ [MOD_PANEL] Leader waiter gagal refresh ModPanel: {e}")
+        finally:
+            bot._modpanel_leader_waiter = None
+
+    bot._modpanel_leader_waiter = asyncio.create_task(_worker())
+
 def _infra_webhook_url(service):
     env_names = {
         "log": "LOG_WEBHOOK_URL",
@@ -114,7 +160,7 @@ def _infra_webhook_url(service):
         "action_log": "ACTION_LOG_WEBHOOK_URL",
     }
     try:
-        mod_cog = bot.get_cog("SentinelGuard") or bot.get_cog("Moderation")
+        mod_cog = _get_moderation_cog()
         if mod_cog and getattr(mod_cog, "infra_webhooks", None):
             services = mod_cog.infra_webhooks.get("services", {})
             entry = services.get(service) or {}
@@ -540,7 +586,7 @@ async def set_bot_offline_mode(offline: bool, actor=None) -> bool:
 
     bot._bot_offline_mode = bool(offline)
 
-    mod_cog = bot.get_cog("Moderation")
+    mod_cog = _get_moderation_cog()
     if mod_cog is not None:
         mod_cog.status = dict(payload)
 
@@ -750,33 +796,14 @@ async def on_ready():
     if bot.is_bot_offline():
         await _apply_bot_presence_for_state(True)
         log.info("[OFFLINE_MODE] Bot aktif dalam mode Offline/Maintenance (status dibaca dari MongoDB).")
-        mod_cog = bot.get_cog("Moderation")
-        if mod_cog is not None and hasattr(mod_cog, "update_panel"):
-            for g in list(getattr(bot, "guilds", []) or []):
-                try:
-                    await mod_cog.update_panel(g)
-                except Exception:
-                    pass
+        await _refresh_all_modpanels_now(clear_watchdog_flag=False)
     else:
-        if client is not None:
-            try:
-                await asyncio.to_thread(
-                    lambda: client["reSwan"]["moderation_status"].update_one(
-                        {"_id": "data/status.json"},
-                        {"$set": {"watchdog_offline": False}},
-                    )
-                )
-            except Exception:
-                pass
-        mod_cog = bot.get_cog("Moderation")
-        if mod_cog is not None and hasattr(mod_cog, "update_panel") and (
-            not hasattr(bot, "leader_manager") or not bot.leader_manager or bot.leader_manager.is_leader
-        ):
-            for g in list(getattr(bot, "guilds", []) or []):
-                try:
-                    await mod_cog.update_panel(g)
-                except Exception:
-                    pass
+        lm = getattr(bot, "leader_manager", None)
+        if lm is None or getattr(lm, "is_leader", False):
+            await _refresh_all_modpanels_now(clear_watchdog_flag=True)
+        else:
+            log.info("[MOD_PANEL] Leader lease belum diperoleh saat on_ready; menjadwalkan refresh ModPanel setelah menjadi leader.")
+            _schedule_modpanel_sync_on_leader()
     try:
         if bot.guilds:
             guild_count, cmd_count = await _sync_guild_only_commands(bot.guilds)
