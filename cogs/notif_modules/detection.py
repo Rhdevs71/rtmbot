@@ -40,34 +40,126 @@ class RadarDetectionMixin:
     async def _extract_url_from_message(self, message):
         return self._extract_url_sync(message)
 
+    def _extract_yt_player_response(self, html: str) -> Optional[dict]:
+        if not html:
+            return None
+        decoder = json.JSONDecoder()
+        for marker in ("var ytInitialPlayerResponse =", 'window["ytInitialPlayerResponse"] =', "ytInitialPlayerResponse ="):
+            idx = html.find(marker)
+            if idx != -1:
+                brace_idx = html.find("{", idx + len(marker))
+                if brace_idx != -1:
+                    try:
+                        obj, _ = decoder.raw_decode(html[brace_idx:])
+                        if isinstance(obj, dict):
+                            return obj
+                    except Exception:
+                        pass
+        return None
+
     def _parse_youtube_watch_status(self, html: str) -> dict:
-        has_live_ended = bool(re.search(r'"endTimestamp"\s*:\s*"[^"]+"', html)) or 'itemprop="endDate"' in html
-        is_live = (
-            bool(re.search(r'"isLiveNow"\s*:\s*true', html)) or
-            bool(re.search(r'"isLive"\s*:\s*true', html)) or
-            (bool(re.search(r'"isLiveContent"\s*:\s*true', html)) and not has_live_ended) or
-            ("liveBroadcastDetails" in html and not has_live_ended)
+        pr = self._extract_yt_player_response(html) or {}
+        playability = pr.get("playabilityStatus") or {}
+        video_details = pr.get("videoDetails") or {}
+        microformat = (pr.get("microformat") or {}).get("playerMicroformatRenderer") or {}
+        live_details = microformat.get("liveBroadcastDetails") or {}
+
+        p_status = str(playability.get("status") or "").upper()
+        p_reason = str(playability.get("reason") or "")
+
+        if pr:
+            has_live_ended = bool(live_details.get("endTimestamp"))
+            if has_live_ended:
+                is_upcoming = False
+                is_live = False
+                is_premiere_video = False
+                is_scheduled_live = False
+            else:
+                offline_slate = bool(((playability.get("liveStreamability") or {}).get("liveStreamabilityRenderer") or {}).get("offlineSlate"))
+                is_upcoming = (
+                    bool(video_details.get("isUpcoming"))
+                    or p_status in ("LIVE_STREAM_OFFLINE", "UPCOMING")
+                    or offline_slate
+                    or "premiere" in p_reason.lower()
+                    or "tayang perdana" in p_reason.lower()
+                )
+                is_premiere_hint = (
+                    "premiere" in p_reason.lower()
+                    or "tayang perdana" in p_reason.lower()
+                    or (is_upcoming and not bool(video_details.get("isLiveContent")))
+                )
+                is_premiere_video = bool(is_upcoming and is_premiere_hint)
+                is_scheduled_live = bool(is_upcoming and not is_premiere_video)
+                is_live = (not is_upcoming) and (
+                    bool(live_details.get("isLiveNow"))
+                    or bool(video_details.get("isLive"))
+                    or (
+                        bool(video_details.get("isLiveContent"))
+                        and live_details.get("isLiveNow") is not False
+                        and p_status not in ("LIVE_STREAM_OFFLINE", "UPCOMING")
+                        and not bool(live_details.get("startTimestamp"))
+                    )
+                )
+        else:
+            has_live_ended = bool(re.search(r'"endTimestamp"\s*:\s*"[^"]+"', html)) or 'itemprop="endDate"' in html
+            is_upcoming = (not has_live_ended) and (
+                bool(re.search(r'"isUpcoming"\s*:\s*true', html))
+                or bool(re.search(r'"status"\s*:\s*"LIVE_STREAM_OFFLINE"', html))
+                or bool(re.search(r'"status"\s*:\s*"UPCOMING"', html))
+                or bool(re.search(r'"playabilityStatus"[^}]+"reason"\s*:\s*"Premiere', html, re.IGNORECASE))
+            )
+            is_live_content_fallback = bool(re.search(r'"isLiveContent"\s*:\s*true', html))
+            is_premiere_hint = bool(re.search(r'"playabilityStatus"[^}]+"reason"\s*:\s*"(?:Premiere|Tayang perdana)', html, re.IGNORECASE)) or (is_upcoming and not is_live_content_fallback)
+            is_premiere_video = bool(is_upcoming and is_premiere_hint)
+            is_scheduled_live = bool(is_upcoming and not is_premiere_video)
+            is_live = (not has_live_ended) and (not is_upcoming) and (
+                bool(re.search(r'"isLiveNow"\s*:\s*true', html))
+                or bool(re.search(r'"isLive"\s*:\s*true', html))
+                or is_live_content_fallback
+            )
+
+        html_lower = html.lower() if html else ""
+        is_members_only = (
+            "BADGE_STYLE_TYPE_MEMBERS_ONLY" in html
+            or "BADGE_MEMBERS_ONLY" in html
+            or "Konten khusus pelanggan" in html
+            or "Khusus pelanggan" in html
+            or "Join this channel to get access" in html
+            or "pelanggan channel ini" in p_reason.lower()
+            or "members-only" in html_lower
         )
-        is_upcoming = (
-            bool(re.search(r'"isUpcoming"\s*:\s*true', html)) or
-            bool(re.search(r'"status"\s*:\s*"LIVE_STREAM_OFFLINE"', html)) or
-            bool(re.search(r'"status"\s*:\s*"UPCOMING"', html)) or
-            "upcomingEventData" in html or
-            bool(re.search(r'"playabilityStatus"[^}]+"reason"\s*:\s*"Premiere', html, re.IGNORECASE))
-        )
+
         pub_ts = 0
-        date_match = re.search(r'"(?:uploadDate|datePublished)"\s*:\s*"([^"]+)"', html)
-        if date_match:
-            try:
-                dt = datetime.datetime.fromisoformat(date_match.group(1).replace("Z", "+00:00"))
-                pub_ts = int(dt.timestamp())
-            except Exception:
-                pass
+        for candidate in (
+            live_details.get("endTimestamp"),
+            live_details.get("startTimestamp"),
+            microformat.get("publishDate"),
+            microformat.get("uploadDate"),
+        ):
+            if candidate and isinstance(candidate, str):
+                try:
+                    dt = datetime.datetime.fromisoformat(candidate.replace("Z", "+00:00"))
+                    pub_ts = int(dt.timestamp())
+                    break
+                except Exception:
+                    pass
+        if not pub_ts:
+            date_match = re.search(r'"(?:uploadDate|datePublished)"\s*:\s*"([^"]+)"', html)
+            if date_match:
+                try:
+                    dt = datetime.datetime.fromisoformat(date_match.group(1).replace("Z", "+00:00"))
+                    pub_ts = int(dt.timestamp())
+                except Exception:
+                    pass
+
         return {
             "fetched": True,
             "is_live_active": bool(is_live and not has_live_ended and not is_upcoming),
             "has_live_ended": has_live_ended,
             "is_upcoming": is_upcoming,
+            "is_premiere_video": is_premiere_video,
+            "is_scheduled_live": is_scheduled_live,
+            "is_members_only": is_members_only,
             "timestamp": pub_ts,
         }
 
@@ -78,12 +170,13 @@ class RadarDetectionMixin:
             self._yt_probe_cache.clear()
         self._yt_probe_cache[vid] = status
 
-    async def _fetch_youtube_publish_status(self, vid: str) -> dict:
+    async def _fetch_youtube_publish_status(self, vid: str, force_refresh: bool = False) -> dict:
         if not vid:
             return {"fetched": False, "timestamp": 0, "is_live_active": False, "has_live_ended": False, "is_upcoming": False}
-        cached = getattr(self, "_yt_probe_cache", {}).get(vid)
-        if cached:
-            return cached
+        if not force_refresh:
+            cached = getattr(self, "_yt_probe_cache", {}).get(vid)
+            if cached:
+                return cached
         headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7'
@@ -128,6 +221,8 @@ class RadarDetectionMixin:
                         html = await resp.text()
                         status = self._parse_youtube_watch_status(html)
                         self._cache_yt_probe_status(vid, status)
+                        if status.get("is_scheduled_live"):
+                            return "scheduled_live"
                         if status["is_upcoming"]:
                             return "premier"
                         if status["is_live_active"]:
@@ -136,6 +231,13 @@ class RadarDetectionMixin:
             pass
 
         return "upload"
+
+    def _has_explicit_live_marker(self, message, url: str) -> bool:
+        clean_url = (url or "").replace("\\", "").lower()
+        if "/live/" in clean_url or "youtube.com/live/" in clean_url:
+            return True
+        full_text = self._collect_detection_text(message).replace("\\", "").lower()
+        return bool(re.search(r'\b(live|livestream|streaming|sedang live|is live|went live)\b', full_text))
 
     async def _detect_youtube_link(self, url, message_content):
         url = url.replace('\\', '')

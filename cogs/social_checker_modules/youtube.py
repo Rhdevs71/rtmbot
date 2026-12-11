@@ -48,12 +48,79 @@ class YouTubeMixin:
         async with aiohttp.ClientSession() as temp_sess:
             yield temp_sess
 
+    def _yt_get_kwargs(self, headers: dict, timeout_sec: int, **extra) -> dict:
+        kw = {"headers": headers, "timeout": aiohttp.ClientTimeout(total=timeout_sec), **extra}
+        proxy = _get_proxy_for_platform("youtube")
+        if proxy:
+            kw["proxy"] = proxy
+        return kw
+
+    def _get_youtube_websub_callback(self) -> Optional[str]:
+        base = (os.getenv("WEBSUB_BASE_URL") or os.getenv("RAILWAY_PUBLIC_DOMAIN") or "").strip()
+        if not base:
+            return None
+        if not base.startswith(("http://", "https://")):
+            base = f"https://{base}"
+        return f"{base.rstrip('/')}/websub/youtube"
+
+    async def _sync_youtube_websub(self):
+        callback_url = self._get_youtube_websub_callback()
+        if not callback_url:
+            return
+        targets = [
+            t for t in self.config.get("targets", [])
+            if t.get("enabled", True) and t.get("platform") == "youtube" and t.get("identifier")
+        ]
+        channel_ids = list(dict.fromkeys(str(t["identifier"]).strip() for t in targets))
+        if not channel_ids:
+            return
+        try:
+            async with self._yt_http_ctx() as session:
+                for cid in channel_ids:
+                    if not cid.startswith("UC"):
+                        continue
+                    data = {
+                        "hub.callback": callback_url,
+                        "hub.topic": f"https://www.youtube.com/xml/feeds/videos.xml?channel_id={cid}",
+                        "hub.verify": "async",
+                        "hub.mode": "subscribe",
+                        "hub.lease_seconds": "432000",
+                    }
+                    try:
+                        kw = self._yt_get_kwargs(self.http_headers, 8)
+                        async with session.post("https://pubsubhubbub.appspot.com/subscribe", data=data, **kw):
+                            pass
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+
+    async def _handle_youtube_websub_push(self, channel_id: str, video_id: str):
+        if not channel_id or not video_id:
+            return
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            return
+        if hasattr(self, "_is_id_posted") and self._is_id_posted(video_id):
+            return
+        if hasattr(self.bot, "leader_manager") and not self.bot.leader_manager.is_leader:
+            return
+        targets = [
+            t for t in self.config.get("targets", [])
+            if t.get("enabled", True)
+            and t.get("platform") == "youtube"
+            and t.get("identifier") == channel_id
+        ]
+        for t in targets:
+            try:
+                await asyncio.wait_for(self._process_single_target(t), timeout=90.0)
+            except Exception:
+                pass
+
     async def _yt_fetch_text(self, url: str, timeout_sec: int = 8) -> Optional[str]:
         headers = self._yt_request_headers()
         try:
-            timeout = aiohttp.ClientTimeout(total=timeout_sec)
             async with self._yt_http_ctx() as session:
-                async with session.get(url, headers=headers, timeout=timeout, allow_redirects=True) as resp:
+                async with session.get(url, **self._yt_get_kwargs(headers, timeout_sec, allow_redirects=True)) as resp:
                     if resp.status == 200:
                         text = await resp.text()
                         if text and len(text) > 500 and "consent.youtube.com" not in str(resp.url):
@@ -164,9 +231,8 @@ class YouTubeMixin:
         rss_items = []
         rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
         try:
-            timeout = aiohttp.ClientTimeout(total=6)
             async with self._yt_http_ctx() as session:
-                async with session.get(rss_url, headers=self.http_headers, timeout=timeout) as resp:
+                async with session.get(rss_url, **self._yt_get_kwargs(self.http_headers, 6)) as resp:
                     if resp.status == 200:
                         content = await resp.read()
                         root = ET.fromstring(content)
@@ -526,18 +592,22 @@ class YouTubeMixin:
             "Pragma": "no-cache"
         }
         try:
-            timeout = aiohttp.ClientTimeout(total=7)
             async with self._yt_http_ctx() as session:
-                async with session.get(url, headers=headers, timeout=timeout, allow_redirects=True) as resp:
+                async with session.get(url, **self._yt_get_kwargs(headers, 7, allow_redirects=True)) as resp:
                     final_url = str(resp.url)
+                    html = await resp.text()
                     if "/watch?v=" not in final_url:
+                        cid_match = re.search(r'\"channelId\":\"(UC[a-zA-Z0-9_-]{22})\"', html) or re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[a-zA-Z0-9_-]{22})"', html)
+                        if cid_match and cid_match.group(1) != channel_id:
+                            return None
+                        streams_items = await run_in_cog_pool(self, self._parse_streams_tab_html, html)
+                        if streams_items:
+                            return streams_items[0]["video_id"]
                         return None
 
                     vid = self._extract_youtube_id(final_url)
                     if not vid:
                         return None
-
-                    html = await resp.text()
 
                     has_live_ended = bool(re.search(r'"endTimestamp"\s*:\s*"[^"]+"', html)) or 'itemprop="endDate"' in html
                     if has_live_ended:
@@ -573,9 +643,8 @@ class YouTubeMixin:
         }
         html = None
         try:
-            timeout = aiohttp.ClientTimeout(total=8)
             async with self._yt_http_ctx() as session:
-                async with session.get(url, headers=headers, timeout=timeout, allow_redirects=True) as resp:
+                async with session.get(url, **self._yt_get_kwargs(headers, 8, allow_redirects=True)) as resp:
                     if resp.status == 200:
                         html = await resp.text()
         except Exception:
@@ -595,10 +664,65 @@ class YouTubeMixin:
 
         live_items = []
         seen = set()
-        queue = [data]
-        while queue:
-            cur = queue.pop()
+        queue = deque([data])
+        while queue and len(live_items) < 5:
+            cur = queue.popleft()
             if isinstance(cur, dict):
+                lvm = cur.get("lockupViewModel")
+                if isinstance(lvm, dict) and lvm.get("contentId"):
+                    vid = str(lvm["contentId"]).strip()
+                    ctype = str(lvm.get("contentType") or "")
+                    if vid and len(vid) == 11 and vid not in seen and ("VIDEO" in ctype or not ctype):
+                        is_live_badge = False
+                        is_members = False
+                        is_upcoming = False
+
+                        overlays = ((lvm.get("contentImage") or {}).get("thumbnailViewModel") or {}).get("overlays") or []
+                        for ov in overlays:
+                            if not isinstance(ov, dict):
+                                continue
+                            bottom_ov = ov.get("thumbnailBottomOverlayViewModel") or {}
+                            for b in (bottom_ov.get("badges") or []):
+                                if not isinstance(b, dict):
+                                    continue
+                                tb = b.get("thumbnailBadgeViewModel") or {}
+                                b_style = str(tb.get("badgeStyle") or "").upper()
+                                b_text = str(tb.get("text") or "").strip().upper()
+                                if b_style == "THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE" or b_text == "LIVE":
+                                    is_live_badge = True
+
+                        meta_vm = ((lvm.get("metadata") or {}).get("lockupMetadataViewModel") or {})
+                        rows = (((meta_vm.get("metadata") or {}).get("contentMetadataViewModel") or {}).get("metadataRows") or [])
+                        for row in rows:
+                            if not isinstance(row, dict):
+                                continue
+                            for b in (row.get("badges") or []):
+                                if not isinstance(b, dict):
+                                    continue
+                                bv = b.get("badgeViewModel") or {}
+                                b_style = str(bv.get("badgeStyle") or "").upper()
+                                b_text = str(bv.get("badgeText") or "").lower()
+                                if "MEMBERS_ONLY" in b_style or "member" in b_text or "pelanggan" in b_text or "khusus" in b_text:
+                                    is_members = True
+                            for part in (row.get("metadataParts") or []):
+                                if not isinstance(part, dict):
+                                    continue
+                                txt_obj = part.get("text") or {}
+                                candidate = (part.get("accessibilityLabel") or txt_obj.get("content") or "").lower()
+                                if "member" in candidate or "pelanggan" in candidate or "khusus" in candidate:
+                                    is_members = True
+                                if "scheduled" in candidate or "upcoming" in candidate or "dijadwalkan" in candidate or "premiere" in candidate or "tayang perdana" in candidate:
+                                    is_upcoming = True
+
+                        if is_live_badge and not is_upcoming:
+                            seen.add(vid)
+                            live_items.append({
+                                "video_id": vid,
+                                "is_live": True,
+                                "is_members_only": is_members,
+                            })
+                    continue
+
                 vr = cur.get("videoRenderer") or cur.get("gridVideoRenderer")
                 if isinstance(vr, dict) and vr.get("videoId"):
                     vid = str(vr["videoId"]).strip()
@@ -732,9 +856,8 @@ class YouTubeMixin:
         cid_markers = (f'"channelId":"{channel_id}"', f'"browseId":"{channel_id}"', f'"externalId":"{channel_id}"')
         html = None
         try:
-            timeout = aiohttp.ClientTimeout(total=6)
             async with self._yt_http_ctx() as session:
-                async with session.get(url, headers=headers, timeout=timeout, allow_redirects=True) as resp:
+                async with session.get(url, **self._yt_get_kwargs(headers, 6, allow_redirects=True)) as resp:
                     if resp.status == 200:
                         text = await resp.text()
                         if "consent.youtube.com" not in str(resp.url) and any(m in text for m in cid_markers):
@@ -759,9 +882,8 @@ class YouTubeMixin:
             "Pragma": "no-cache"
         }
         try:
-            timeout = aiohttp.ClientTimeout(total=7)
             async with self._yt_http_ctx() as session:
-                async with session.get(url, headers=headers, timeout=timeout, allow_redirects=True) as resp:
+                async with session.get(url, **self._yt_get_kwargs(headers, 7, allow_redirects=True)) as resp:
                     if resp.status != 200:
                         return []
                     html = await resp.text()
@@ -823,18 +945,16 @@ class YouTubeMixin:
 
         async def _probe_shorts():
             try:
-                timeout_shorts = aiohttp.ClientTimeout(total=5)
                 async with self._yt_http_ctx() as session:
-                    async with session.get(shorts_url, headers=self.http_headers, timeout=timeout_shorts, allow_redirects=False) as s_resp:
+                    async with session.get(shorts_url, **self._yt_get_kwargs(self.http_headers, 5, allow_redirects=False)) as s_resp:
                         return s_resp.status == 200
             except Exception:
                 return False
 
         async def _probe_oembed():
             try:
-                timeout = aiohttp.ClientTimeout(total=5)
                 async with self._yt_http_ctx() as session:
-                    async with session.get(oembed_url, headers=self.http_headers, timeout=timeout) as resp:
+                    async with session.get(oembed_url, **self._yt_get_kwargs(self.http_headers, 5)) as resp:
                         if resp.status == 200:
                             return await resp.json()
             except Exception:
@@ -843,9 +963,8 @@ class YouTubeMixin:
 
         async def _probe_watch_html():
             try:
-                timeout_html = aiohttp.ClientTimeout(total=8)
                 async with self._yt_http_ctx() as session:
-                    async with session.get(watch_url, headers=self.http_headers, timeout=timeout_html) as resp:
+                    async with session.get(watch_url, **self._yt_get_kwargs(self.http_headers, 8)) as resp:
                         if resp.status == 200:
                             return await resp.text()
             except Exception:

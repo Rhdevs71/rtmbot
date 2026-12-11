@@ -74,6 +74,9 @@ class ModerationCoreMixin:
         self.filters = self.load_data_from_mongo(self.filters_col, self.filters_file)
         self.warnings = self.load_data_from_mongo(self.warnings_col, self.warnings_file)
         self.status = self.load_data_from_mongo(self.status_col, self.status_file)
+        if not isinstance(self.status, dict):
+            self.status = {"status": "online"}
+        bot._bot_offline_mode = str(self.status.get("status", "online")).strip().lower() in ("dnd", "offline")
 
         for guild_id_str, g_settings in self.settings.items():
             if isinstance(g_settings, dict):

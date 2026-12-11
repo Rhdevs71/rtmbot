@@ -129,15 +129,13 @@ class ModerationPanelMixin:
         total_members, human_members, bot_members = self._calculate_member_counts(guild, guild_settings)
         total_channels = len(guild.channels)
 
-        status_data = load_data(self.status_file)
-        current_status = status_data.get("status", "online")
-
-        if current_status == "online":
+        is_offline = self._is_panel_bot_offline()
+        if not is_offline:
             status_emoji = '🟢'
             status_text = 'Online & Berjalan'
         else:
             status_emoji = '🔴'
-            status_text = 'Offline / DnD'
+            status_text = 'Offline / Maintenance'
 
         from cogs.v2_layout import build_v2_card, edit_v2_message
 
@@ -150,7 +148,7 @@ class ModerationPanelMixin:
             color=None,
             media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
             media_position="top",
-            buttons=self.modpanel_buttons,
+            buttons=self._get_modpanel_buttons_for_state(is_offline),
             footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
         )
 
@@ -210,15 +208,13 @@ class ModerationPanelMixin:
                 total_members, human_members, bot_members = self._calculate_member_counts(guild, guild_settings)
                 total_channels = len(guild.channels)
 
-                status_data = load_data(self.status_file)
-                current_status = status_data.get("status", "online")
-
-                if current_status == "online":
+                is_offline = self._is_panel_bot_offline()
+                if not is_offline:
                     status_emoji = '🟢'
                     status_text = 'Online & Berjalan'
                 else:
                     status_emoji = '🔴'
-                    status_text = 'Offline / DnD'
+                    status_text = 'Offline / Maintenance'
 
                 from cogs.v2_layout import build_v2_card, send_v2_message
 
@@ -231,7 +227,7 @@ class ModerationPanelMixin:
                     color=None,
                     media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
                     media_position="top",
-                    buttons=self.modpanel_buttons,
+                    buttons=self._get_modpanel_buttons_for_state(is_offline),
                     footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
                 )
 
@@ -268,15 +264,13 @@ class ModerationPanelMixin:
             total_members, human_members, bot_members = self._calculate_member_counts(ctx.guild, guild_settings)
             total_channels = len(ctx.guild.channels)
 
-            status_data = load_data(self.status_file)
-            current_status = status_data.get("status", "online")
-
-            if current_status == "online":
+            is_offline = self._is_panel_bot_offline()
+            if not is_offline:
                 status_emoji = '🟢'
                 status_text = 'Online & Berjalan'
             else:
                 status_emoji = '🔴'
-                status_text = 'Offline / DnD'
+                status_text = 'Offline / Maintenance'
 
             from cogs.v2_layout import build_v2_card, send_v2_message
 
@@ -289,7 +283,7 @@ class ModerationPanelMixin:
                 color=self.color_info,
                 media_url="https://www.rtmbot.biz.id/costum/images/rtm_x_badut_banner_v2.jpg",
                 media_position="top",
-                buttons=self.modpanel_buttons,
+                buttons=self._get_modpanel_buttons_for_state(is_offline),
                 footer=f"Terakhir diperbarui: {datetime.now(WIB).strftime('%d/%m/%Y %H:%M:%S')} WIB"
             )
 
@@ -306,29 +300,76 @@ class ModerationPanelMixin:
         except Exception as e:
             await ctx.author.send(embed=self._create_embed(description=f"❌ Terjadi kesalahan tak terduga: {e}", color=self.color_error))
 
-    @commands.command(name="toggle_status")
-    @commands.has_permissions(manage_guild=True)
-    async def toggle_status(self, ctx):
-        try:
-            await ctx.message.delete()
-        except (discord.Forbidden, discord.NotFound):
-            pass
+    def _is_panel_bot_offline(self) -> bool:
+        fn = getattr(self.bot, "is_bot_offline", None)
+        if callable(fn):
+            return bool(fn())
+        raw = str((getattr(self, "status", None) or {}).get("status", "online")).strip().lower()
+        return raw in ("dnd", "offline")
 
-        status_data = load_data(self.status_file)
-        current_status = status_data.get("status", "online")
+    def _get_modpanel_buttons_for_state(self, is_offline: bool) -> list:
+        buttons = list(self.modpanel_buttons)
+        buttons.append({
+            "label": "Set Online" if is_offline else "Set Offline",
+            "style": 3 if is_offline else 4,
+            "emoji": "🟢" if is_offline else "🔌",
+            "custom_id": "modpanel_toggle_status",
+        })
+        return buttons
 
-        if current_status == "online":
-            status_data["status"] = "dnd"
-            self.status["status"] = "dnd"
-            self.save_status()
-            await ctx.send(embed=self._create_embed(description="✅ Status panel bot berhasil diubah menjadi **Offline/Do Not Disturb**.", color=self.color_success), ephemeral=True)
-        else:
-            status_data["status"] = "online"
-            self.status["status"] = "online"
-            self.save_status()
-            await ctx.send(embed=self._create_embed(description="✅ Status panel bot berhasil diubah menjadi **Online**.", color=self.color_success), ephemeral=True)
+    def _check_bot_owner(self, user) -> bool:
+        fn = getattr(self.bot, "is_bot_owner", None)
+        if callable(fn):
+            return bool(fn(user))
+        if not user:
+            return False
+        owner_env = os.getenv("BOT_OWNER_ID") or os.getenv("OWNER_ID") or "1000737066822410311"
+        return str(getattr(user, "id", "")) == str(owner_env) or getattr(user, "id", None) == getattr(self.bot, "owner_id", None)
 
-        await self.update_panel(ctx.guild)
+    async def _apply_toggle_status(self, new_offline: bool, actor=None):
+        setter = getattr(self.bot, "set_bot_offline_mode", None)
+        if callable(setter):
+            await setter(new_offline, actor=actor)
+            return
+        status_val = "dnd" if new_offline else "online"
+        self.status = {"status": status_val}
+        self.save_status()
+
+    async def _handle_toggle_status_interaction(self, interaction: discord.Interaction):
+        if not self._check_bot_owner(interaction.user):
+            return await interaction.response.send_message(
+                "❌ Hanya **Owner Bot** yang dapat mengubah status Online/Offline bot.",
+                ephemeral=True,
+            )
+        if not interaction.response.is_done():
+            await interaction.response.defer(ephemeral=True)
+        new_offline = not self._is_panel_bot_offline()
+        await self._apply_toggle_status(new_offline, actor=interaction.user)
+        msg = (
+            "🔴 Mode **Offline / Maintenance** diaktifkan. Seluruh proses, event, dan loop bot dimatikan sampai Owner menyalakannya kembali."
+            if new_offline
+            else "🟢 Bot kembali **Online**. Seluruh proses, event, dan loop background aktif kembali."
+        )
+        await interaction.followup.send(embed=self._create_embed(description=msg, color=self.color_success), ephemeral=True)
+
+    @commands.hybrid_command(name="toggle_status", aliases=["botstatus", "setoffline", "setonline"], description="Ubah mode global bot Online atau Offline/Maintenance (Khusus Owner Bot).")
+    @commands.is_owner()
+    async def toggle_status(self, ctx: commands.Context):
+        if ctx.message and not getattr(ctx, "interaction", None):
+            try:
+                await ctx.message.delete()
+            except (discord.Forbidden, discord.NotFound):
+                pass
+
+        new_offline = not self._is_panel_bot_offline()
+        await self._apply_toggle_status(new_offline, actor=ctx.author)
+
+        msg = (
+            "🔴 Mode **Offline / Maintenance** diaktifkan. Seluruh proses bot dihentikan sampai Owner menyalakannya kembali."
+            if new_offline
+            else "🟢 Status bot dikembalikan ke **Online**. Seluruh proses bot berjalan kembali."
+        )
+        await ctx.send(embed=self._create_embed(description=msg, color=self.color_success), ephemeral=True)
 
     async def fetch_member_from_id_or_name(self, guild, identifier):
         try:

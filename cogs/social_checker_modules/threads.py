@@ -69,16 +69,19 @@ class ThreadsMixin:
 
     async def _aiohttp_threads_get(self, url: str, headers: dict):
         try:
-            timeout = aiohttp.ClientTimeout(total=9)
+            kw = {"headers": headers, "timeout": aiohttp.ClientTimeout(total=9), "allow_redirects": True}
+            proxy = _get_proxy_for_platform("threads") or _get_proxy_for_platform("instagram")
+            if proxy:
+                kw["proxy"] = proxy
             getter = getattr(self, "_get_shared_http_session", None)
             if getter:
                 session = getter()
-                async with session.get(url, headers=headers, timeout=timeout, allow_redirects=True) as resp:
+                async with session.get(url, **kw) as resp:
                     if resp.status == 200:
                         return await resp.text(), str(resp.url)
             else:
-                async with aiohttp.ClientSession(timeout=timeout) as session:
-                    async with session.get(url, headers=headers, allow_redirects=True) as resp:
+                async with aiohttp.ClientSession() as session:
+                    async with session.get(url, **kw) as resp:
                         if resp.status == 200:
                             return await resp.text(), str(resp.url)
         except Exception:

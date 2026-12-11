@@ -486,6 +486,13 @@ class RealtimeModPanelView(discord.ui.View):
             await interaction.response.send_message("❌ Panel ini hanya dapat digunakan di dalam server.", ephemeral=True)
             return False
 
+        custom_id = (getattr(interaction, "data", None) or {}).get("custom_id", "")
+        if custom_id == "modpanel_toggle_status":
+            if not self.cog._check_bot_owner(interaction.user):
+                await interaction.response.send_message("❌ Hanya **Owner Bot** yang dapat mengubah status Online/Offline bot.", ephemeral=True)
+                return False
+            return True
+
         perms = getattr(interaction.user, "guild_permissions", None)
         is_owner = bool(interaction.guild and interaction.user.id == interaction.guild.owner_id)
         is_staff = perms and (
@@ -543,6 +550,20 @@ class RealtimeModPanelView(discord.ui.View):
         self.unlock_button = discord.ui.Button(label="Unlock", style=discord.ButtonStyle.success, emoji="🔓", row=2, custom_id="modpanel_unlock")
         self.unlock_button.callback = self.unlock_channel_callback
         self.add_item(self.unlock_button)
+
+        is_off = getattr(self.cog, "_is_panel_bot_offline", lambda: False)()
+        self.status_button = discord.ui.Button(
+            label="Set Online" if is_off else "Set Offline",
+            style=discord.ButtonStyle.success if is_off else discord.ButtonStyle.danger,
+            emoji="🟢" if is_off else "🔌",
+            row=3,
+            custom_id="modpanel_toggle_status",
+        )
+        self.status_button.callback = self.toggle_status_callback
+        self.add_item(self.status_button)
+
+    async def toggle_status_callback(self, interaction: discord.Interaction):
+        await self.cog._handle_toggle_status_interaction(interaction)
 
     async def on_error(self, interaction: discord.Interaction, error: Exception) -> None:
         await interaction.response.send_message(f"❌ Terjadi kesalahan: {error}", ephemeral=True)

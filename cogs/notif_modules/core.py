@@ -17,7 +17,11 @@ class RadarCoreMixin:
         self.default_messages = self._get_default_messages()
         self.config = self._load_config()
         self._processing_ids = set()
+        self._pending_live_watches = {}
         self.daily_reset_task.start()
+        self.live_watch_task.start()
 
     def cog_unload(self):
         self.daily_reset_task.cancel()
+        if hasattr(self, "live_watch_task"):
+            self.live_watch_task.cancel()

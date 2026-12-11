@@ -1,3 +1,4 @@
+import time
 from .common import *
 from .common import _extract_instagram_info, _extract_instagram_timestamp, _extract_tiktok_info, _extract_tiktok_timestamp, _extract_youtube_info, _get_youtube_video_id, is_same_wib_day
 from .views import *
@@ -111,6 +112,20 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             self._processing_ids = set()
         return self._processing_ids
 
+    def _get_pending_live_watches(self) -> dict:
+        if not hasattr(self, "_pending_live_watches") or self._pending_live_watches is None:
+            self._pending_live_watches = {}
+        return self._pending_live_watches
+
+    async def _reply_skip_reason(self, message, reply_text: str, log_reason: str):
+        ch_id = getattr(getattr(message, "channel", None), "id", None)
+        is_bot = getattr(getattr(message, "author", None), "bot", False)
+        print(f"[Notif] {log_reason} (ch={ch_id}, bot={is_bot})")
+        try:
+            await message.reply(reply_text)
+        except Exception as err:
+            print(f"[Notif] Gagal membalas pesan di ch={ch_id}: {err}")
+
     def _is_uid_cached(self, unique_id: str) -> bool:
         if not unique_id:
             return False
@@ -150,69 +165,100 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
         pre_uid = self._get_unique_video_id(pre_url)
         if pre_uid:
             if pre_uid in processing_ids:
+                print(f"[Notif] Skip duplikat concurrent {pre_uid} (ch={message.channel.id})")
                 return
             if self._is_uid_cached(pre_uid):
-                if not getattr(message.author, "bot", False):
-                    try:
-                        await message.reply("⚠️ Tautan ini sudah pernah dikirim sebelumnya dan ada dalam cache. Tidak akan dikirim ulang untuk menghindari duplikasi.")
-                    except Exception:
-                        pass
+                await self._reply_skip_reason(
+                    message,
+                    "⚠️ Tautan ini sudah pernah dikirim sebelumnya dan ada dalam cache. Tidak akan dikirim ulang untuk menghindari duplikasi.",
+                    f"Skip cached {pre_uid}",
+                )
                 return
             processing_ids.add(pre_uid)
             reserved_ids.append(pre_uid)
 
         try:
-            await self._process_notif_message(message, paths_to_send, pre_uid, processing_ids, reserved_ids)
+            await self._process_notif_message(message, paths_to_send, pre_url, pre_uid, processing_ids, reserved_ids)
         finally:
             for rid in reserved_ids:
                 processing_ids.discard(rid)
 
-    async def _process_notif_message(self, message, paths_to_send, pre_uid, processing_ids, reserved_ids):
+    def _extract_source_embed_meta(self, message) -> tuple:
+        source_embed = message.embeds[0] if getattr(message, "embeds", None) else None
+        youtube_title = None
+        youtube_description = None
+        youtube_thumbnail = None
+        youtube_channel = None
+        if source_embed:
+            if source_embed.title:
+                youtube_title = source_embed.title
+            if source_embed.description:
+                youtube_description = source_embed.description
+            if source_embed.image and source_embed.image.url:
+                youtube_thumbnail = source_embed.image.url
+            elif source_embed.thumbnail and source_embed.thumbnail.url:
+                youtube_thumbnail = source_embed.thumbnail.url
+            if source_embed.author and source_embed.author.name:
+                youtube_channel = source_embed.author.name
+        return youtube_title, youtube_description, youtube_thumbnail, youtube_channel
+
+    async def _process_notif_message(self, message, paths_to_send, pre_url, pre_uid, processing_ids, reserved_ids):
+        explicit_live = self._has_explicit_live_marker(message, pre_url)
         link_type, link_for_send = await self._get_link_from_url(message)
         if not link_type:
+            print(f"[Notif] Abaikan URL non-target (ch={message.channel.id}): {pre_url}")
             return
 
         unique_id = self._get_unique_video_id(link_for_send)
 
         if unique_id and unique_id != pre_uid:
             if unique_id in processing_ids:
+                print(f"[Notif] Skip duplikat concurrent {unique_id} (ch={message.channel.id})")
                 return
             if self._is_uid_cached(unique_id):
-                if not getattr(message.author, "bot", False):
-                    try:
-                        await message.reply("⚠️ Tautan ini sudah pernah dikirim sebelumnya dan ada dalam cache. Tidak akan dikirim ulang untuk menghindari duplikasi.")
-                    except Exception:
-                        pass
+                await self._reply_skip_reason(
+                    message,
+                    "⚠️ Tautan ini sudah pernah dikirim sebelumnya dan ada dalam cache. Tidak akan dikirim ulang untuk menghindari duplikasi.",
+                    f"Skip cached {unique_id}",
+                )
                 return
             processing_ids.add(unique_id)
             reserved_ids.append(unique_id)
 
-        if await self._should_skip_outdated_content(message, link_type, link_for_send, unique_id):
+        pending_watches = self._get_pending_live_watches()
+
+        if link_type == "scheduled_live":
+            if await self._should_skip_outdated_content(message, link_type, link_for_send, unique_id):
+                return
+            vid = _get_youtube_video_id(link_for_send)
+            if unique_id and vid and unique_id not in pending_watches:
+                emb_t, emb_d, emb_th, emb_c = self._extract_source_embed_meta(message)
+                pending_watches[unique_id] = {
+                    "vid": vid,
+                    "unique_id": unique_id,
+                    "link_for_send": link_for_send,
+                    "paths_to_send": list(paths_to_send),
+                    "expires_at": time.monotonic() + 3600.0,
+                    "fallback_title": emb_t,
+                    "fallback_desc": emb_d,
+                    "fallback_thumb": emb_th,
+                    "fallback_channel": emb_c,
+                    "source_text": getattr(message, "content", "") or "",
+                }
+                print(f"[Notif] Memantau jadwal live {vid} maksimal 1 jam (tidak masuk cache dulu).")
             return
 
-        source_embed = message.embeds[0] if message.embeds else None
+        if not (link_type == "live" and explicit_live):
+            if await self._should_skip_outdated_content(message, link_type, link_for_send, unique_id):
+                return
 
-        youtube_title = None
-        youtube_description = None
-        youtube_thumbnail = None
-        video_url = link_for_send
-        youtube_channel = None
+        if unique_id and unique_id in pending_watches:
+            pending_watches.pop(unique_id, None)
 
-        if source_embed:
-            if source_embed.title:
-                youtube_title = source_embed.title
-            if source_embed.description:
-                youtube_description = source_embed.description
-            if source_embed.thumbnail and source_embed.thumbnail.url:
-                youtube_thumbnail = source_embed.thumbnail.url
-            elif source_embed.image and source_embed.image.url:
-                youtube_thumbnail = source_embed.image.url
-            if source_embed.author and source_embed.author.name:
-                youtube_channel = source_embed.author.name
+        youtube_title, youtube_description, youtube_thumbnail, youtube_channel = self._extract_source_embed_meta(message)
 
         if link_type in ["live", "upload", "premier", "shorts"]:
             if not youtube_title or not youtube_thumbnail:
-                import asyncio
                 yt_t, yt_d, yt_th, yt_u, yt_c = await asyncio.to_thread(_extract_youtube_info, link_for_send)
                 if not youtube_title and yt_t:
                     youtube_title = yt_t
@@ -224,7 +270,6 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                     youtube_channel = yt_c
         elif link_type in ["tiktok", "tiktok_live"]:
             if not youtube_title or not youtube_thumbnail:
-                import asyncio
                 tt_t, tt_d, tt_th, tt_u, tt_c = await asyncio.to_thread(_extract_tiktok_info, link_for_send)
                 if not youtube_title and tt_t:
                     youtube_title = tt_t
@@ -236,7 +281,6 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                     youtube_channel = tt_c
         elif link_type in ["instagram", "instagram_live"]:
             if not youtube_title or not youtube_thumbnail:
-                import asyncio
                 ig_t, ig_d, ig_th, ig_u, ig_c = await asyncio.to_thread(_extract_instagram_info, link_for_send)
                 if not youtube_title and ig_t:
                     youtube_title = ig_t
@@ -247,6 +291,40 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                 if not youtube_channel and ig_c:
                     youtube_channel = ig_c
 
+        yt_vid = _get_youtube_video_id(link_for_send) if link_type in ["live", "upload", "premier", "shorts"] else None
+        yt_probe = getattr(self, "_yt_probe_cache", {}).get(yt_vid) if yt_vid else None
+        is_members_hint = bool(yt_probe.get("is_members_only")) if isinstance(yt_probe, dict) else False
+
+        sent_any = await self._dispatch_notif_to_paths(
+            paths_to_send=paths_to_send,
+            link_type=link_type,
+            link_for_send=link_for_send,
+            unique_id=unique_id,
+            youtube_title=youtube_title,
+            youtube_description=youtube_description,
+            youtube_thumbnail=youtube_thumbnail,
+            youtube_channel=youtube_channel,
+            source_text=getattr(message, "content", "") or "",
+            is_members_only_hint=is_members_hint,
+        )
+
+        if unique_id and sent_any:
+            await self._commit_uid_to_caches(unique_id)
+
+    async def _dispatch_notif_to_paths(
+        self,
+        paths_to_send: list,
+        link_type: str,
+        link_for_send: str,
+        unique_id: Optional[str],
+        youtube_title: Optional[str],
+        youtube_description: Optional[str],
+        youtube_thumbnail: Optional[str],
+        youtube_channel: Optional[str],
+        source_text: str = "",
+        is_members_only_hint: bool = False,
+    ) -> bool:
+        video_url = link_for_send
         clean_title = youtube_title if youtube_title else None
         if youtube_title:
             date_patterns = [
@@ -257,8 +335,8 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             for pattern in date_patterns:
                 clean_title = re.sub(pattern, '', clean_title).strip()
 
-        desc_lower = f"{youtube_description or ''} {message.content or ''}".lower()
-        is_members_only = (
+        desc_lower = f"{youtube_description or ''} {source_text}".lower()
+        is_members_only = is_members_only_hint or (
             "membership" in desc_lower
             or "members-only" in desc_lower
             or "members only" in desc_lower
@@ -277,16 +355,21 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
         for path_data in paths_to_send:
             target_channel_id = path_data["target_id"]
             config_msg = path_data.get("custom_messages", {}).get(link_type) or self.default_messages.get(link_type) or self.default_messages.get("upload")
-            if not config_msg: continue
+            if not config_msg:
+                print(f"[Notif] Skip path target={target_channel_id}: config_msg kosong untuk {link_type}")
+                continue
 
             try:
                 target_channel = self.bot.get_channel(target_channel_id)
                 if not target_channel:
                     try:
                         target_channel = await self.bot.fetch_channel(target_channel_id)
-                    except Exception:
+                    except Exception as fetch_err:
+                        print(f"[Notif] Gagal fetch target_channel={target_channel_id}: {fetch_err}")
                         target_channel = None
-                if not target_channel: continue
+                if not target_channel:
+                    print(f"[Notif] Skip path: target_channel={target_channel_id} tidak ditemukan/akses ditolak")
+                    continue
 
                 final_content = config_msg.get('content')
                 final_embed_title = config_msg.get('title')
@@ -479,7 +562,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                             v2_sent = True
                             if link_type in ["live", "tiktok_live", "instagram_live"]:
                                 await self._try_auto_publish(target_channel, resp)
-                            await self._log_notification_dispatch(target_channel, link_type, clean_title or youtube_title or video_title, link_for_send, unique_id)
+                            await self._log_notification_dispatch(target_channel, link_type, clean_title or youtube_title or link_for_send, link_for_send, unique_id)
                     except Exception as err:
                         with open("notif_v2_error.txt", "a") as f:
                             f.write(f"V2 Error: {err}\n")
@@ -494,7 +577,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                         fallback_msg = await target_channel.send(content=send_text, view=fallback_view)
                         if link_type in ["live", "tiktok_live", "instagram_live"]:
                             await self._try_auto_publish(target_channel, fallback_msg)
-                        await self._log_notification_dispatch(target_channel, link_type, clean_title or youtube_title or video_title, link_for_send, unique_id)
+                        await self._log_notification_dispatch(target_channel, link_type, clean_title or youtube_title or link_for_send, link_for_send, unique_id)
                     sent_any = True
                 else:
                     embed = None
@@ -526,7 +609,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                     embed_msg = await target_channel.send(content=message_content, embed=embed, view=view)
                     if link_type in ["live", "tiktok_live", "instagram_live"]:
                         await self._try_auto_publish(target_channel, embed_msg)
-                    await self._log_notification_dispatch(target_channel, link_type, clean_title or youtube_title or video_title, link_for_send, unique_id)
+                    await self._log_notification_dispatch(target_channel, link_type, clean_title or youtube_title or link_for_send, link_for_send, unique_id)
                     sent_any = True
 
             except Exception as e:
@@ -534,8 +617,72 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                 print(f"[NOTIF ERROR] {e}")
                 traceback.print_exc()
 
-        if unique_id and sent_any:
-            await self._commit_uid_to_caches(unique_id)
+        return sent_any
+
+    @tasks.loop(seconds=30)
+    async def live_watch_task(self):
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            return
+        if hasattr(self.bot, "leader_manager") and self.bot.leader_manager and not self.bot.leader_manager.is_leader:
+            return
+        pending = self._get_pending_live_watches()
+        if not pending:
+            return
+
+        now_m = time.monotonic()
+        processing_ids = self._get_processing_ids()
+
+        for uid, entry in list(pending.items()):
+            vid = entry.get("vid")
+            if self._is_uid_cached(uid):
+                pending.pop(uid, None)
+                print(f"[Notif] Hentikan pantauan jadwal live {vid}: sudah diproses/masuk cache.")
+                continue
+            if now_m >= entry.get("expires_at", 0):
+                pending.pop(uid, None)
+                print(f"[Notif] Timeout 1 jam jadwal live {vid}: belum mulai live, batal diproses & tidak masuk cache.")
+                continue
+            if uid in processing_ids:
+                continue
+
+            yt_status = await self._fetch_youtube_publish_status(vid, force_refresh=True)
+            if not yt_status.get("fetched"):
+                continue
+            if yt_status.get("has_live_ended"):
+                pending.pop(uid, None)
+                print(f"[Notif] Jadwal live {vid} berakhir sebelum live terdeteksi, dibatalkan tanpa cache.")
+                continue
+            if not yt_status.get("is_live_active"):
+                continue
+
+            processing_ids.add(uid)
+            try:
+                if self._is_uid_cached(uid):
+                    pending.pop(uid, None)
+                    continue
+                pending.pop(uid, None)
+                yt_t, yt_d, yt_th, yt_u, yt_c = await asyncio.to_thread(_extract_youtube_info, entry["link_for_send"])
+                sent_any = await self._dispatch_notif_to_paths(
+                    paths_to_send=entry.get("paths_to_send") or [],
+                    link_type="live",
+                    link_for_send=entry["link_for_send"],
+                    unique_id=uid,
+                    youtube_title=yt_t or entry.get("fallback_title"),
+                    youtube_description=yt_d or entry.get("fallback_desc"),
+                    youtube_thumbnail=yt_th or entry.get("fallback_thumb"),
+                    youtube_channel=yt_c or entry.get("fallback_channel"),
+                    source_text=entry.get("source_text", ""),
+                    is_members_only_hint=bool(yt_status.get("is_members_only")),
+                )
+                if sent_any:
+                    await self._commit_uid_to_caches(uid)
+                    print(f"[Notif] Jadwal live {vid} mulai LIVE dalam <1 jam, notif dikirim & dikunci ke cache.")
+            finally:
+                processing_ids.discard(uid)
+
+    @live_watch_task.before_loop
+    async def before_live_watch_task(self):
+        await self.bot.wait_until_ready()
 
     async def _commit_uid_to_caches(self, unique_id: str):
         if "recent_video_ids" not in self.config:
@@ -568,13 +715,11 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
     async def _should_skip_outdated_content(self, message, link_type: str, link_for_send: str, unique_id: Optional[str]) -> bool:
         pub_ts = 0
         skip_reason = "Konten ini"
-        if link_type in ["live", "upload", "premier", "shorts"]:
+        if link_type in ["live", "upload", "premier", "shorts", "scheduled_live"]:
             vid = _get_youtube_video_id(link_for_send)
             if vid:
                 yt_status = await self._fetch_youtube_publish_status(vid)
                 if yt_status.get("is_live_active"):
-                    return False
-                if link_type == "premier" and yt_status.get("is_upcoming"):
                     return False
                 pub_ts = yt_status.get("timestamp", 0)
         elif link_type == "tiktok":
@@ -587,11 +732,11 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
         if pub_ts > 0 and not is_same_wib_day(pub_ts):
             if unique_id:
                 await self._commit_uid_to_caches(unique_id)
-            if not getattr(message.author, "bot", False):
-                try:
-                    await message.reply(f"⏭️ {skip_reason} dirilis bukan pada tanggal hari ini (WIB), dilewati agar tidak terjadi repost setelah reset cache.")
-                except Exception:
-                    pass
+            await self._reply_skip_reason(
+                message,
+                f"⏭️ {skip_reason} dirilis bukan pada tanggal hari ini (WIB), dilewati agar tidak terjadi repost setelah reset cache.",
+                f"Skip outdated {unique_id} (pub_ts={pub_ts})",
+            )
             return True
         return False
 

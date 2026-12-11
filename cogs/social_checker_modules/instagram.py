@@ -1,4 +1,5 @@
 import logging
+import random
 import time
 from .common import *
 from .common import _get_proxy_for_platform, _ig_pk_to_shortcode
@@ -142,7 +143,24 @@ _IG_REELS_KEYS = (
 )
 
 
+_IG_BACKOFF_STEPS = (300.0, 900.0, 1800.0)
+
+
 class InstagramMixin:
+    def _record_ig_429(self, username: str):
+        step = getattr(self, "_ig_backoff_step", 0)
+        base_delay = _IG_BACKOFF_STEPS[min(step, len(_IG_BACKOFF_STEPS) - 1)]
+        jittered = base_delay * random.uniform(0.85, 1.15)
+        now_m = time.monotonic()
+        self._ig_last_429_at = now_m
+        self._ig_backoff_until = max(getattr(self, "_ig_backoff_until", 0.0), now_m + jittered)
+        self._ig_backoff_step = min(step + 1, len(_IG_BACKOFF_STEPS) - 1)
+        self._log_ig_warning(username, f"rate-limit HTTP 429; jeda otomatis {int(jittered)}s")
+
+    def _reset_ig_backoff(self):
+        self._ig_backoff_until = 0.0
+        self._ig_backoff_step = 0
+
     def _set_ig_diag(self, username: str, endpoint: str, status: str):
         diag_map = getattr(self, "_ig_last_diag", None)
         if diag_map is None:
@@ -165,9 +183,7 @@ class InstagramMixin:
         key = (username, reason)
         if now_m - warn_map.get(key, 0.0) >= 1800.0:
             warn_map[key] = now_m
-            msg = f"[SocialChecker] ⚠️ IG @{username}: {reason}"
-            log.warning(msg)
-            print(msg, flush=True)
+            log.warning(f"[SocialChecker] ⚠️ IG @{username}: {reason}")
 
     def _build_ig_session(self):
         from curl_cffi import requests as cffi_requests
@@ -197,7 +213,10 @@ class InstagramMixin:
                 s.close()
             if r.status_code != 200:
                 self._set_ig_diag(clean_user, "web", f"HTTP {r.status_code}")
-                self._log_ig_warning(clean_user, f"web_profile HTTP {r.status_code}")
+                if r.status_code == 429:
+                    self._record_ig_429(clean_user)
+                else:
+                    self._log_ig_warning(clean_user, f"web_profile HTTP {r.status_code}")
                 return None, [], None
             if "accounts/login" in str(getattr(r, "url", "")).lower():
                 self._set_ig_diag(clean_user, "web", "login redirect")
@@ -304,7 +323,10 @@ class InstagramMixin:
                 s.close()
             if r.status_code != 200:
                 self._set_ig_diag(clean_user, "mirror", f"HTTP {r.status_code}")
-                self._log_ig_warning(clean_user, f"mirror_profile HTTP {r.status_code}")
+                if r.status_code == 429:
+                    self._record_ig_429(clean_user)
+                else:
+                    self._log_ig_warning(clean_user, f"mirror_profile HTTP {r.status_code}")
                 return []
             matches = re.findall(r'<script type="application/json"[^>]*data-sjs[^>]*>(.*?)</script>', r.text, re.DOTALL)
             parsed_posts = []
@@ -404,7 +426,10 @@ class InstagramMixin:
                 s.close()
             if r.status_code != 200:
                 self._set_ig_diag(clean_user, "embed", f"HTTP {r.status_code}")
-                self._log_ig_warning(clean_user, f"embed_profile HTTP {r.status_code}")
+                if r.status_code == 429:
+                    self._record_ig_429(clean_user)
+                else:
+                    self._log_ig_warning(clean_user, f"embed_profile HTTP {r.status_code}")
                 return []
             if "accounts/login" in str(getattr(r, "url", "")).lower():
                 self._set_ig_diag(clean_user, "embed", "login redirect")
@@ -506,7 +531,10 @@ class InstagramMixin:
                                 pass
                 elif r.status_code != 200:
                     self._set_ig_diag(clean_user, "reels", f"HTTP {r.status_code}")
-                    self._log_ig_warning(clean_user, f"reels_tab HTTP {r.status_code}")
+                    if r.status_code == 429:
+                        self._record_ig_429(clean_user)
+                    else:
+                        self._log_ig_warning(clean_user, f"reels_tab HTTP {r.status_code}")
                 else:
                     self._set_ig_diag(clean_user, "reels", "login redirect")
                     self._log_ig_warning(clean_user, "reels_tab login redirect")
@@ -550,6 +578,11 @@ class InstagramMixin:
             self._ig_last_diag = diag_map
         diag_map[clean_user] = {}
 
+        call_start_m = time.monotonic()
+
+        def _hit_429() -> bool:
+            return getattr(self, "_ig_last_429_at", 0.0) >= call_start_m
+
         user_info, parsed_posts, story_item = await run_in_cog_pool(self, self._sync_instagram_web_profile, clean_user)
         story_results = []
 
@@ -563,48 +596,55 @@ class InstagramMixin:
             self.ig_story_states[clean_user] = 0
 
         post_results = list(parsed_posts or [])
-        if not post_results:
-            api_posts = await run_in_cog_pool(self, self._sync_instagram_api_profile, clean_user)
-            if api_posts:
-                post_results.extend(api_posts)
-
-        if not post_results:
-            mirror_posts = await run_in_cog_pool(self, self._sync_instagram_mirror_profile, clean_user)
-            if mirror_posts:
-                post_results.extend(mirror_posts)
+        if _hit_429():
+            return story_results + post_results
 
         user_id = str(user_info.get("id") or user_info.get("pk") or "") if isinstance(user_info, dict) else None
         display_name = (user_info.get("full_name") or user_info.get("username")) if isinstance(user_info, dict) else None
+
         embed_fetched = False
         if not post_results:
             embed_posts = await run_in_cog_pool(self, self._sync_instagram_embed_profile, clean_user, display_name)
             embed_fetched = True
             if embed_posts:
                 post_results.extend(embed_posts)
+            if _hit_429():
+                return story_results + post_results
 
-        reels_posts = await run_in_cog_pool(self, self._sync_instagram_reels_tab, clean_user, user_id, display_name)
-        if not reels_posts and not embed_fetched:
-            embed_posts = await run_in_cog_pool(self, self._sync_instagram_embed_profile, clean_user, display_name)
-            if embed_posts:
-                reels_posts = [p for p in embed_posts if p.get("is_reel")]
-                if not reels_posts:
-                    reels_posts = embed_posts
+        if not post_results:
+            mirror_posts = await run_in_cog_pool(self, self._sync_instagram_mirror_profile, clean_user)
+            if mirror_posts:
+                post_results.extend(mirror_posts)
+            if _hit_429():
+                return story_results + post_results
 
-        if reels_posts:
-            by_id = {p["video_id"]: p for p in post_results}
-            for rp in reels_posts:
-                existing = by_id.get(rp["video_id"])
-                if existing:
-                    if rp.get("is_reel"):
-                        existing["is_reel"] = True
-                        existing["url"] = rp["url"]
-                    if not existing.get("timestamp") and rp.get("timestamp"):
-                        existing["timestamp"] = rp["timestamp"]
-                    if not existing.get("thumbnail") and rp.get("thumbnail"):
-                        existing["thumbnail"] = rp["thumbnail"]
-                else:
-                    by_id[rp["video_id"]] = rp
-                    post_results.append(rp)
+        if not _hit_429():
+            reels_posts = await run_in_cog_pool(self, self._sync_instagram_reels_tab, clean_user, user_id, display_name)
+            if _hit_429():
+                return story_results + post_results
+            if not reels_posts and not embed_fetched:
+                embed_posts = await run_in_cog_pool(self, self._sync_instagram_embed_profile, clean_user, display_name)
+                if embed_posts:
+                    reels_posts = [p for p in embed_posts if p.get("is_reel")] or embed_posts
+
+            if reels_posts:
+                by_id = {p["video_id"]: p for p in post_results}
+                for rp in reels_posts:
+                    existing = by_id.get(rp["video_id"])
+                    if existing:
+                        if rp.get("is_reel"):
+                            existing["is_reel"] = True
+                            existing["url"] = rp["url"]
+                        if not existing.get("timestamp") and rp.get("timestamp"):
+                            existing["timestamp"] = rp["timestamp"]
+                        if not existing.get("thumbnail") and rp.get("thumbnail"):
+                            existing["thumbnail"] = rp["thumbnail"]
+                    else:
+                        by_id[rp["video_id"]] = rp
+                        post_results.append(rp)
+
+        if (post_results or story_results) and not _hit_429():
+            self._reset_ig_backoff()
 
         return story_results + post_results
 

@@ -145,6 +145,9 @@ class PresenceHub(commands.Cog, name="Rich Presence & Status"):
 
     @commands.Cog.listener()
     async def on_ready(self):
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            await self.bot.change_presence(status=discord.Status.invisible, activity=None)
+            return
         data = load_activity()
         act_type = data.get("type", "watching")
         act_name = data.get("name", "Kestabilan Server")
