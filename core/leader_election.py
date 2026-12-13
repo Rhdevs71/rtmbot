@@ -102,6 +102,15 @@ class LeaderElectionManager:
                         if col is not None:
                             doc = col.find_one({"_id": "cluster_state"})
                             if doc:
+                                claim = doc.get("failover_claim") if isinstance(doc.get("failover_claim"), dict) else {}
+                                claim_active_for_me = (
+                                    claim.get("account_index") == self.account_index
+                                    and isinstance(claim.get("expires_at"), (int, float))
+                                    and float(claim.get("expires_at")) > time.time()
+                                )
+                                if claim_active_for_me:
+                                    self._stop_event.wait(min(5, self.heartbeat_interval))
+                                    continue
                                 lock = doc.get("leader_lock") if isinstance(doc.get("leader_lock"), dict) else {}
                                 holder = lock.get("holder_instance_id")
                                 hb = lock.get("last_heartbeat")
@@ -146,7 +155,13 @@ class LeaderElectionManager:
                 res = col.find_one_and_update(
                     {
                         "_id": "cluster_state",
-                        "leader_lock.holder_instance_id": self.instance_id
+                        "leader_lock.holder_instance_id": self.instance_id,
+                        "$or": [
+                            {"failover_claim": {"$exists": False}},
+                            {"failover_claim": None},
+                            {"failover_claim.account_index": self.account_index},
+                            {"failover_claim.expires_at": {"$lt": now}},
+                        ],
                     },
                     {
                         "$set": {
@@ -156,7 +171,8 @@ class LeaderElectionManager:
                             "leader_lock.ttl_seconds": self.lease_ttl,
                             "active_account_index": self.account_index,
                             "updated_at": now
-                        }
+                        },
+                        "$unset": {"failover_claim": ""},
                     }
                 )
                 if res is None:
@@ -179,13 +195,27 @@ class LeaderElectionManager:
                 res = col.find_one_and_update(
                     {
                         "_id": "cluster_state",
-                        "$or": [
-                            {"leader_lock.holder_instance_id": self.instance_id},
-                            {"leader_lock.last_heartbeat": {"$lt": threshold}},
-                            {"leader_lock.last_heartbeat": None},
-                            {"leader_lock": {"$exists": False}},
-                            same_account_clause,
-                        ]
+                        "$and": [
+                            {
+                                "$or": [
+                                    {"failover_claim": {"$exists": False}},
+                                    {"failover_claim": None},
+                                    {"failover_claim.account_index": self.account_index},
+                                    {"failover_claim.expires_at": {"$lt": now}},
+                                ]
+                            },
+                            {
+                                "$or": [
+                                    {"leader_lock.holder_instance_id": self.instance_id},
+                                    {"leader_lock.last_heartbeat": {"$lte": 0}},
+                                    {"leader_lock.last_heartbeat": {"$lt": threshold}},
+                                    {"leader_lock.last_heartbeat": None},
+                                    {"leader_lock": {"$exists": False}},
+                                    {"failover_claim.account_index": self.account_index},
+                                    same_account_clause,
+                                ]
+                            },
+                        ],
                     },
                     {
                         "$set": {
@@ -196,7 +226,8 @@ class LeaderElectionManager:
                             "leader_lock.ttl_seconds": self.lease_ttl,
                             "active_account_index": self.account_index,
                             "updated_at": now
-                        }
+                        },
+                        "$unset": {"failover_claim": ""},
                     },
                     upsert=False
                 )
