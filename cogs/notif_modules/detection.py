@@ -90,6 +90,16 @@ class RadarDetectionMixin:
                 )
                 is_premiere_video = bool(is_upcoming and is_premiere_hint)
                 is_scheduled_live = bool(is_upcoming and not is_premiere_video)
+                start_raw = live_details.get("startTimestamp")
+                start_ts = 0
+                if start_raw and isinstance(start_raw, str):
+                    try:
+                        start_ts = int(datetime.datetime.fromisoformat(start_raw.replace("Z", "+00:00")).timestamp())
+                    except Exception:
+                        start_ts = 0
+                now_ts = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
+                started_already = bool(start_ts and start_ts <= (now_ts + 120))
+
                 is_live = (not is_upcoming) and (
                     bool(live_details.get("isLiveNow"))
                     or bool(video_details.get("isLive"))
@@ -97,7 +107,7 @@ class RadarDetectionMixin:
                         bool(video_details.get("isLiveContent"))
                         and live_details.get("isLiveNow") is not False
                         and p_status not in ("LIVE_STREAM_OFFLINE", "UPCOMING")
-                        and not bool(live_details.get("startTimestamp"))
+                        and (not start_ts or started_already)
                     )
                 )
         else:
@@ -120,7 +130,8 @@ class RadarDetectionMixin:
 
         html_lower = html.lower() if html else ""
         is_members_only = (
-            "BADGE_STYLE_TYPE_MEMBERS_ONLY" in html
+            "MEMBERS_ONLY" in p_status
+            or "BADGE_STYLE_TYPE_MEMBERS_ONLY" in html
             or "BADGE_MEMBERS_ONLY" in html
             or "Konten khusus pelanggan" in html
             or "Khusus pelanggan" in html
@@ -200,18 +211,7 @@ class RadarDetectionMixin:
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7'
         }
-        # 1. Probe shorts endpoint
-        shorts_url = f"https://www.youtube.com/shorts/{vid}"
-        try:
-            timeout_shorts = aiohttp.ClientTimeout(total=4)
-            async with aiohttp.ClientSession(timeout=timeout_shorts) as session:
-                async with session.get(shorts_url, headers=headers, allow_redirects=False) as s_resp:
-                    if s_resp.status == 200:
-                        return "shorts"
-        except Exception:
-            pass
-
-        # 2. Probe watch HTML
+        # 1. Probe watch HTML FIRST so live/members-only/upcoming never get misclassified as shorts
         watch_url = f"https://www.youtube.com/watch?v={vid}"
         try:
             timeout_html = aiohttp.ClientTimeout(total=6)
@@ -227,6 +227,19 @@ class RadarDetectionMixin:
                             return "premier"
                         if status["is_live_active"]:
                             return "live"
+        except Exception:
+            pass
+
+        # 2. Only if not live/premiere, probe shorts endpoint & verify canonical HTML
+        shorts_url = f"https://www.youtube.com/shorts/{vid}"
+        try:
+            timeout_shorts = aiohttp.ClientTimeout(total=4)
+            async with aiohttp.ClientSession(timeout=timeout_shorts) as session:
+                async with session.get(shorts_url, headers=headers, allow_redirects=False) as s_resp:
+                    if s_resp.status == 200:
+                        s_html = await s_resp.text()
+                        if f"/shorts/{vid}" in s_html:
+                            return "shorts"
         except Exception:
             pass
 

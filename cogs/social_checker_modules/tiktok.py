@@ -272,6 +272,11 @@ class TikTokMixin:
                                 c_title = clean_hyperlink_title(raw_t) or f"TikTok Video by @{clean_user}"
                                 cover = v_item.get("cover") or v_item.get("origin_cover") or v_item.get("dynamic_cover")
                                 nick = v_item.get("author", {}).get("nickname") or creator_name
+                                ct_raw = v_item.get("create_time") or 0
+                                try:
+                                    ct_ts = int(ct_raw) if ct_raw else 0
+                                except (TypeError, ValueError):
+                                    ct_ts = 0
                                 u_res.append({
                                     "video_id": vid,
                                     "title": c_title,
@@ -279,6 +284,7 @@ class TikTokMixin:
                                     "url": f"https://www.tiktok.com/@{clean_user}/video/{vid}",
                                     "thumbnail": cover,
                                     "description": raw_t or c_title,
+                                    "timestamp": ct_ts,
                                     "is_live": False,
                                 })
                             if u_res:
@@ -316,6 +322,11 @@ class TikTokMixin:
                         c_title = clean_hyperlink_title(itm.get("desc") or "") or f"TikTok Video by @{clean_user}"
                         cover = itm.get("video", {}).get("cover") or itm.get("video", {}).get("originCover")
                         nick = itm.get("author", {}).get("nickname") or creator_name
+                        ct_raw = itm.get("createTime") or 0
+                        try:
+                            ct_ts = int(ct_raw) if ct_raw else 0
+                        except (TypeError, ValueError):
+                            ct_ts = 0
                         rehydrated_res.append({
                             "video_id": vid,
                             "title": c_title,
@@ -323,6 +334,7 @@ class TikTokMixin:
                             "url": f"https://www.tiktok.com/@{clean_user}/video/{vid}",
                             "thumbnail": cover,
                             "description": itm.get("desc") or c_title,
+                            "timestamp": ct_ts,
                             "is_live": False,
                         })
                     if rehydrated_res:

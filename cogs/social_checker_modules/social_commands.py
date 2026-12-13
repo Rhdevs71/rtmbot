@@ -1,3 +1,4 @@
+import time
 from .common import *
 from .views import *
 
@@ -160,6 +161,7 @@ class SocialCheckerCommandsMixin:
         self.cache["active_premieres"] = {}
         self.cache["premiere_announced_ids"] = []
         self.cache["tiktok_live_history"] = {}
+        self.cache["cache_reset_at"] = time.time()
         self.live_states.clear()
         if hasattr(self, "_live_offline_misses"):
             self._live_offline_misses.clear()

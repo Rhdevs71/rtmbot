@@ -1,11 +1,59 @@
 from .common import *
 from .views import *
+import time
 
 
 class RadarActionsMixin:
     @commands.command(name="resetcache")
     @commands.has_permissions(administrator=True)
-    async def reset_cache(self, ctx):
+    async def reset_cache(self, ctx, *, target: Optional[str] = None):
+        if target and target.strip():
+            raw_target = target.strip()
+            uid = self._get_unique_video_id(raw_target) if hasattr(self, "_get_unique_video_id") else None
+            if not uid:
+                uid = raw_target
+            variants = {uid}
+            clean = uid
+            for pfx in ("yt_", "tk_", "ig_", "story_", "ig_live_"):
+                if uid.startswith(pfx):
+                    clean = uid[len(pfx):]
+                    break
+            variants.add(clean)
+            for pfx in ("yt_", "tk_", "ig_", "story_", "ig_live_"):
+                variants.add(f"{pfx}{clean}")
+
+            recent_ids = self.config.get("recent_video_ids", [])
+            new_recent = [x for x in recent_ids if x not in variants]
+            removed_notif = len(recent_ids) - len(new_recent)
+            self.config["recent_video_ids"] = new_recent
+            self.save_config()
+
+            removed_sc = 0
+            social_cog = self.bot.get_cog("SocialChecker")
+            if social_cog and hasattr(social_cog, "cache"):
+                posted = social_cog.cache.get("posted_ids", [])
+                new_posted = [x for x in posted if x not in variants]
+                removed_sc += len(posted) - len(new_posted)
+                social_cog.cache["posted_ids"] = new_posted
+                for map_key in ("active_premieres",):
+                    m = social_cog.cache.get(map_key)
+                    if isinstance(m, dict):
+                        for vk in variants:
+                            if vk in m:
+                                m.pop(vk, None)
+                                removed_sc += 1
+                prem_ann = social_cog.cache.get("premiere_announced_ids", [])
+                new_prem = [x for x in prem_ann if x not in variants]
+                removed_sc += len(prem_ann) - len(new_prem)
+                social_cog.cache["premiere_announced_ids"] = new_prem
+                if hasattr(social_cog, "_save_cache"):
+                    social_cog._save_cache()
+
+            return await ctx.send(
+                f"✅ Cache untuk ID `{clean}` berhasil dihapus (Notif: {removed_notif}, SocialChecker: {removed_sc}) tanpa mengganggu cache konten lain."
+            )
+
+        reset_ts = time.time()
         self.config["recent_video_ids"] = []
         self.save_config()
 
@@ -14,10 +62,14 @@ class RadarActionsMixin:
             social_cog.cache["posted_ids"] = []
             if hasattr(social_cog, "live_states"):
                 social_cog.live_states.clear()
+            if hasattr(social_cog, "_live_offline_misses"):
+                social_cog._live_offline_misses.clear()
             if hasattr(social_cog, "ig_story_states"):
                 social_cog.ig_story_states.clear()
             social_cog.cache["active_premieres"] = {}
             social_cog.cache["premiere_announced_ids"] = []
+            social_cog.cache["tiktok_live_history"] = {}
+            social_cog.cache["cache_reset_at"] = reset_ts
             if hasattr(social_cog, "_save_cache"):
                 social_cog._save_cache()
         else:
@@ -29,12 +81,14 @@ class RadarActionsMixin:
                     sc_data["posted_ids"] = []
                     sc_data["active_premieres"] = {}
                     sc_data["premiere_announced_ids"] = []
+                    sc_data["tiktok_live_history"] = {}
+                    sc_data["cache_reset_at"] = reset_ts
                     with open(sc_file, "w", encoding="utf-8") as f:
                         json.dump(sc_data, f, indent=4)
                 except Exception:
                     pass
 
-        await ctx.send("✅ Cache ID video (Notif & SocialChecker) berhasil dibersihkan total.")
+        await ctx.send("✅ Cache ID video (Notif & SocialChecker) berhasil dibersihkan total. Konten non-live lebih lama dari **30 menit terakhir** tidak akan dikirim ulang.")
 
     @commands.command(name="addpath")
     @commands.has_permissions(administrator=True)

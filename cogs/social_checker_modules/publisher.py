@@ -623,7 +623,7 @@ class SocialCheckerPublishingMixin:
                     is_live = it.get("is_live", False)
                     if not is_live:
                         ts = it.get("timestamp") or 0
-                        if ts and not is_same_wib_day(ts, now_wib):
+                        if ts and (not is_same_wib_day(ts, now_wib) or self._is_before_reset_cutoff(ts)):
                             if it_idx < 3:
                                 quick_meta = await self._fetch_youtube_metadata(vid, False)
                                 if quick_meta.get("is_upcoming"):
@@ -675,7 +675,7 @@ class SocialCheckerPublishingMixin:
 
                     if not is_live and not (is_premiere and is_upcoming):
                         item_ts = meta.get("timestamp") or item.get("timestamp") or 0
-                        if not is_same_wib_day(item_ts, now_wib):
+                        if not is_same_wib_day(item_ts, now_wib) or self._is_before_reset_cutoff(item_ts):
                             if item_ts > 0:
                                 self._mark_posted_id_mem(vid)
                             continue
@@ -734,7 +734,7 @@ class SocialCheckerPublishingMixin:
                             if self._is_id_posted(c_vid):
                                 continue
                             c_ts = it.get("timestamp") or parse_relative_wib_timestamp(it.get("published_time", ""), now_wib)
-                            if not is_same_wib_day(c_ts, now_wib):
+                            if not is_same_wib_day(c_ts, now_wib) or self._is_before_reset_cutoff(c_ts):
                                 if c_ts > 0 or it.get("published_time"):
                                     self._mark_posted_id_mem(c_vid)
                                 continue
@@ -780,7 +780,7 @@ class SocialCheckerPublishingMixin:
                                 item["timestamp"] = ts
                             except Exception:
                                 pass
-                        if not is_same_wib_day(ts, now_wib):
+                        if not is_same_wib_day(ts, now_wib) or self._is_before_reset_cutoff(ts):
                             if ts > 0:
                                 self._mark_posted_id_mem(vid)
                             continue
@@ -886,7 +886,7 @@ class SocialCheckerPublishingMixin:
                         except Exception:
                             pass
 
-                    if not item.get("is_live", False) and not is_same_wib_day(ts, now_wib):
+                    if not item.get("is_live", False) and (not is_same_wib_day(ts, now_wib) or self._is_before_reset_cutoff(ts)):
                         if ts > 0:
                             self._mark_posted_id_mem(vid)
                         continue
@@ -940,7 +940,7 @@ class SocialCheckerPublishingMixin:
                     if self._is_id_posted(vid):
                         continue
                     ts = item.get("timestamp") or 0
-                    if not is_same_wib_day(ts, now_wib):
+                    if not is_same_wib_day(ts, now_wib) or self._is_before_reset_cutoff(ts):
                         if ts > 0:
                             self._mark_posted_id_mem(vid)
                         continue

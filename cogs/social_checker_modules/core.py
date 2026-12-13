@@ -210,6 +210,7 @@ class SocialCheckerCoreMixin:
             "active_premieres": {},
             "premiere_announced_ids": [],
             "tiktok_live_history": {},
+            "cache_reset_at": 0,
         }
         self._ensure_mongo()
         if self.cache_col is not None:
@@ -225,11 +226,13 @@ class SocialCheckerCoreMixin:
                     tt_live_hist = cdata.get("tiktok_live_history", {})
                     if not isinstance(tt_live_hist, dict):
                         tt_live_hist = {}
+                    reset_at = cdata.get("cache_reset_at") or 0
                     return {
                         "posted_ids": merged,
                         "active_premieres": active_prem,
                         "premiere_announced_ids": prem_announced,
                         "tiktok_live_history": tt_live_hist,
+                        "cache_reset_at": float(reset_at) if isinstance(reset_at, (int, float)) else 0,
                     }
             except Exception:
                 pass
@@ -328,6 +331,19 @@ class SocialCheckerCoreMixin:
         except Exception:
             pass
 
+    def _is_before_reset_cutoff(self, ts, max_lookback_sec: int = 1800) -> bool:
+        """Skip VODs older than (cache_reset_at - 30 min) after a global cache reset."""
+        reset_at = self.cache.get("cache_reset_at") or 0
+        if not isinstance(reset_at, (int, float)) or reset_at <= 0:
+            return False
+        if not ts:
+            return False
+        try:
+            val = float(ts)
+        except (TypeError, ValueError):
+            return False
+        return val > 0 and val < (float(reset_at) - max_lookback_sec)
+
     def _is_tiktok_live_blocked(self, target_id: str, clean_user: str, room_id: str, cooldown_sec: int = 2700) -> bool:
         """Check persistent TikTok live history to prevent duplicate notifications while a stream is live or flickering."""
         hist = self.cache.get("tiktok_live_history", {})
@@ -400,6 +416,7 @@ class SocialCheckerCoreMixin:
                         "data.active_premieres": data_to_save.get("active_premieres", {}),
                         "data.premiere_announced_ids": data_to_save.get("premiere_announced_ids", []),
                         "data.tiktok_live_history": data_to_save.get("tiktok_live_history", {}),
+                        "data.cache_reset_at": data_to_save.get("cache_reset_at", 0),
                     }},
                     upsert=True,
                 )
