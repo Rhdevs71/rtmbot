@@ -268,14 +268,7 @@ class ModerationPanelMixin:
         return raw in ("dnd", "offline")
 
     def _get_modpanel_buttons_for_state(self, is_offline: bool) -> list:
-        buttons = list(self.modpanel_buttons)
-        buttons.append({
-            "label": "Bot Offline (Set Online)" if is_offline else "Bot Online (Set Offline)",
-            "style": 4 if is_offline else 3,
-            "emoji": "🔴" if is_offline else "🟢",
-            "custom_id": "modpanel_toggle_status",
-        })
-        return buttons
+        return list(self.modpanel_buttons)
 
     def _check_bot_owner(self, user) -> bool:
         fn = getattr(self.bot, "is_bot_owner", None)

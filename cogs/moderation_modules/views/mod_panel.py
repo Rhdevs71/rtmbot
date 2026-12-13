@@ -551,17 +551,6 @@ class RealtimeModPanelView(discord.ui.View):
         self.unlock_button.callback = self.unlock_channel_callback
         self.add_item(self.unlock_button)
 
-        is_off = getattr(self.cog, "_is_panel_bot_offline", lambda: False)()
-        self.status_button = discord.ui.Button(
-            label="Bot Offline (Set Online)" if is_off else "Bot Online (Set Offline)",
-            style=discord.ButtonStyle.danger if is_off else discord.ButtonStyle.success,
-            emoji="🔴" if is_off else "🟢",
-            row=3,
-            custom_id="modpanel_toggle_status",
-        )
-        self.status_button.callback = self.toggle_status_callback
-        self.add_item(self.status_button)
-
     async def toggle_status_callback(self, interaction: discord.Interaction):
         await self.cog._handle_toggle_status_interaction(interaction)
 

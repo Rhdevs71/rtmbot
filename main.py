@@ -658,9 +658,7 @@ def _offline_guarded_dispatch(event_name: str, *args, **kwargs):
             inter = args[0]
             data = getattr(inter, "data", None) or {}
             target_id = str(data.get("custom_id") or data.get("name") or "").strip().lower()
-            if _is_bot_owner_user(getattr(inter, "user", None)) and (
-                target_id == "modpanel_toggle_status" or target_id in _BOT_TOGGLE_COMMANDS
-            ):
+            if _is_bot_owner_user(getattr(inter, "user", None)) and target_id in _BOT_TOGGLE_COMMANDS:
                 return _orig_bot_dispatch(event_name, *args, **kwargs)
             try:
                 loop = asyncio.get_running_loop()
