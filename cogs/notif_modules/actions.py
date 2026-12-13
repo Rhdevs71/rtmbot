@@ -49,12 +49,18 @@ class RadarActionsMixin:
                 if hasattr(social_cog, "_save_cache"):
                     social_cog._save_cache()
 
+            if hasattr(self, "_manual_reset_bypass_ids") and isinstance(self._manual_reset_bypass_ids, set):
+                self._manual_reset_bypass_ids.update(variants)
+            else:
+                self._manual_reset_bypass_ids = set(variants)
+
             return await ctx.send(
                 f"✅ Cache untuk ID `{clean}` berhasil dihapus (Notif: {removed_notif}, SocialChecker: {removed_sc}) tanpa mengganggu cache konten lain."
             )
 
         reset_ts = time.time()
         self.config["recent_video_ids"] = []
+        self.config["cache_reset_at"] = reset_ts
         self.save_config()
 
         social_cog = self.bot.get_cog("SocialChecker")

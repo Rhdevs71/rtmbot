@@ -729,13 +729,38 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             pub_ts = await asyncio.to_thread(_extract_instagram_timestamp, link_for_send)
             skip_reason = "Postingan Instagram ini"
 
-        if pub_ts > 0 and not is_same_wib_day(pub_ts):
+        reset_at = self.config.get("cache_reset_at") or 0
+        try:
+            reset_at = float(reset_at)
+        except (TypeError, ValueError):
+            reset_at = 0.0
+        social_cog = self.bot.get_cog("SocialChecker")
+        if social_cog and hasattr(social_cog, "cache"):
+            sc_reset = social_cog.cache.get("cache_reset_at") or 0
+            if isinstance(sc_reset, (int, float)) and float(sc_reset) > reset_at:
+                reset_at = float(sc_reset)
+
+        bypass_ids = getattr(self, "_manual_reset_bypass_ids", set())
+        is_manual_bypass = bool(unique_id and unique_id in bypass_ids)
+        before_reset_cutoff = bool(
+            not is_manual_bypass
+            and reset_at > 0
+            and pub_ts > 0
+            and float(pub_ts) < (reset_at - 1800)
+        )
+
+        if pub_ts > 0 and (not is_same_wib_day(pub_ts) or before_reset_cutoff):
             if unique_id:
                 await self._commit_uid_to_caches(unique_id)
+            reason_msg = (
+                f"⏭️ {skip_reason} dirilis lebih dari 30 menit sebelum reset cache, dilewati agar tidak terjadi spam konten lama."
+                if before_reset_cutoff
+                else f"⏭️ {skip_reason} dirilis bukan pada tanggal hari ini (WIB), dilewati agar tidak terjadi repost setelah reset cache."
+            )
             await self._reply_skip_reason(
                 message,
-                f"⏭️ {skip_reason} dirilis bukan pada tanggal hari ini (WIB), dilewati agar tidak terjadi repost setelah reset cache.",
-                f"Skip outdated {unique_id} (pub_ts={pub_ts})",
+                reason_msg,
+                f"Skip outdated {unique_id} (pub_ts={pub_ts}, before_reset_cutoff={before_reset_cutoff})",
             )
             return True
         return False

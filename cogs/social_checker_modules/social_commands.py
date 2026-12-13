@@ -157,11 +157,12 @@ class SocialCheckerCommandsMixin:
     @checker_group.command(name="resetcache", description="Reset cache ID yang sudah diposting")
     @commands.is_owner()
     async def checker_resetcache(self, ctx: commands.Context):
+        reset_ts = time.time()
         self.cache["posted_ids"] = []
         self.cache["active_premieres"] = {}
         self.cache["premiere_announced_ids"] = []
         self.cache["tiktok_live_history"] = {}
-        self.cache["cache_reset_at"] = time.time()
+        self.cache["cache_reset_at"] = reset_ts
         self.live_states.clear()
         if hasattr(self, "_live_offline_misses"):
             self._live_offline_misses.clear()
@@ -171,6 +172,7 @@ class SocialCheckerCommandsMixin:
         notif_cog = self.bot.get_cog("Content Radar & Feed") or self.bot.get_cog("ContentRadar")
         if notif_cog and hasattr(notif_cog, "config"):
             notif_cog.config["recent_video_ids"] = []
+            notif_cog.config["cache_reset_at"] = reset_ts
             if hasattr(notif_cog, "save_config"):
                 notif_cog.save_config()
 
