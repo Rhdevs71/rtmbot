@@ -69,6 +69,9 @@ def health():
             diag = _diagnostic_provider()
             if isinstance(diag, dict):
                 payload.update(diag)
+                if diag.get("is_leader") is False:
+                    payload["status"] = "standby"
+                    payload["bot"] = "standby"
         except Exception:
             pass
     return jsonify(payload), 200

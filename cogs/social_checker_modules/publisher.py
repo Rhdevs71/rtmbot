@@ -158,6 +158,16 @@ class SocialCheckerPublishingMixin:
             if "@everyone" in raw_content and role_mention_str and role_mention_str != "@everyone":
                 raw_content = raw_content.replace("@everyone", role_mention_str)
 
+        allow_everyone = ("@everyone" in raw_content or "@here" in raw_content)
+        allow_roles = ("<@&" in raw_content)
+        allowed_parse = []
+        if allow_everyone:
+            allowed_parse.append("everyone")
+        if allow_roles:
+            allowed_parse.append("roles")
+        v2_allowed_mentions = {"parse": allowed_parse}
+        dpy_allowed_mentions = discord.AllowedMentions(everyone=allow_everyone, roles=allow_roles, users=False)
+
         intro_text = raw_content
         if "{ai_hype}" in intro_text or "{aihype}" in intro_text:
             ai_text = await self._generate_ai_hype(
@@ -373,7 +383,7 @@ class SocialCheckerPublishingMixin:
                 attachment_filenames=attachment_fns,
                 media_url=card_media_url if not (attachment_fn or attachment_fns) else None,
             )
-            res = await send_v2_message(self.bot, channel.id, [card], files=files, content=intro_text)
+            res = await send_v2_message(self.bot, channel.id, [card], files=files, content=intro_text, allowed_mentions=v2_allowed_mentions)
             if not (isinstance(res, dict) and "error_msg" in res):
                 if is_live:
                     await self._try_auto_publish(channel, res)
@@ -395,14 +405,14 @@ class SocialCheckerPublishingMixin:
         if url not in send_content:
             send_content = f"{send_content}\n{url}"
         try:
-            sent_fallback = await channel.send(content=send_content, files=files, view=fallback_view)
+            sent_fallback = await channel.send(content=send_content, files=files, view=fallback_view, allowed_mentions=dpy_allowed_mentions)
             if is_live:
                 await self._try_auto_publish(channel, sent_fallback)
             await self._log_notification_dispatch(channel, platform, title or url, url, content_data.get("video_id"))
             return True
         except Exception:
             try:
-                sent_fallback = await channel.send(content=send_content, view=fallback_view)
+                sent_fallback = await channel.send(content=send_content, view=fallback_view, allowed_mentions=dpy_allowed_mentions)
                 if is_live:
                     await self._try_auto_publish(channel, sent_fallback)
                 await self._log_notification_dispatch(channel, platform, title or url, url, content_data.get("video_id"))
@@ -527,8 +537,22 @@ class SocialCheckerPublishingMixin:
                         description=desc
                     )
 
-                    # 3. Format mention role
-                    role_cfg = target.get("mention_role") or "@everyone"
+                    # 3. Format mention role (hormati template jika user menghapus @everyone)
+                    raw_tmpl = target.get("content") or target.get("custom_template")
+                    has_tmpl_mention = bool(
+                        raw_tmpl and (
+                            "@everyone" in raw_tmpl
+                            or "@here" in raw_tmpl
+                            or "{mention_role}" in raw_tmpl
+                            or "{role}" in raw_tmpl
+                            or "<@&" in raw_tmpl
+                        )
+                    )
+                    role_cfg = target.get("mention_role")
+                    if raw_tmpl is not None and not has_tmpl_mention and (not role_cfg or str(role_cfg).strip().lower() in ("@everyone", "@here")):
+                        role_cfg = "none"
+                    elif not role_cfg:
+                        role_cfg = "@everyone"
                     role_mention = ""
                     if role_cfg and str(role_cfg).lower() != "none":
                         r_str = str(role_cfg).strip()
@@ -541,6 +565,9 @@ class SocialCheckerPublishingMixin:
 
                     # 4. Susun pesan teks biasa (tanpa URL mentah di kalimatnya)
                     final_msg_text = f"{role_mention} {ai_alert}".strip() if role_mention else ai_alert.strip()
+                    live_allow_everyone = role_mention in ("@everyone", "@here")
+                    live_allow_roles = role_mention.startswith("<@&")
+                    live_allowed = discord.AllowedMentions(everyone=live_allow_everyone, roles=live_allow_roles, users=False)
 
                     # 5. Link View Button agar pengguna langsung merapat dengan klik tombol
                     view = discord.ui.View()
@@ -548,7 +575,7 @@ class SocialCheckerPublishingMixin:
                     view.add_item(btn)
 
                     # 6. Kirim pesan ke Discord
-                    sent_msg = await channel.send(content=final_msg_text, view=view)
+                    sent_msg = await channel.send(content=final_msg_text, view=view, allowed_mentions=live_allowed)
                     await self._try_auto_publish(channel, sent_msg)
                     await self._log_notification_dispatch(channel, "youtube", f"[Live Alert] {title}", video_url, vid)
 

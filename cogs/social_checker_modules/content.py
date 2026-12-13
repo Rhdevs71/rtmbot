@@ -54,7 +54,8 @@ Panduan gaya & aturan mutlak:
    - Kalau premiere YouTube, ajak warga server untuk standby dan pantau jadwal tayangnya sebelum mulai.
 4. Singkat, padat (cukup 1-2 kalimat). Jangan pakai hashtag dan jangan tulis URL link di dalam teks karena link sudah disediakan di tombol.
 5. PENTING: DILARANG KERAS menyertakan kalimat pembuka/basa-basi apapun seperti "Siap!", "Berikut adalah...", "Ini dia pengumumannya:", "Tentu!", atau tanda kutip pembuka/penutup.
-6. LANGSUNG tulis isi kalimat notifikasinya dari kata pertama tanpa kata pengantar atau judul sama sekali.
+6. DILARANG KERAS menulis `@everyone`, `@here`, mention role, atau tag `@` apapun di dalam teks (mention diatur oleh template pengguna, bukan olehmu).
+7. LANGSUNG tulis isi kalimat notifikasinya dari kata pertama tanpa kata pengantar atau judul sama sekali.
 
 Tulis LANGSUNG teks pengumumannya sekarang:"""
 
@@ -140,8 +141,9 @@ Panduan gaya & aturan mutlak:
 2. Gunakan bahasa obrolan Discord/tongkrongan Indonesia yang asik, santai, dan energik.
 3. Suruh warga server untuk langsung merapat atau join nonton sekarang juga mumpung premiere baru saja dimulai.
 4. DILARANG KERAS menyertakan link URL apapun di dalam teks.
-5. DILARANG KERAS menyertakan kata pembuka/basa-basi apapun seperti "Siap!", "Berikut adalah...", atau tanda kutip pembuka/penutup.
-6. LANGSUNG tulis isi kalimat seruannya dari kata pertama (cukup 1-2 kalimat).
+5. DILARANG KERAS menulis `@everyone`, `@here`, mention role, atau tag `@` apapun di dalam teks.
+6. DILARANG KERAS menyertakan kata pembuka/basa-basi apapun seperti "Siap!", "Berikut adalah...", atau tanda kutip pembuka/penutup.
+7. LANGSUNG tulis isi kalimat seruannya dari kata pertama (cukup 1-2 kalimat).
 
 Tulis LANGSUNG kalimatnya sekarang:"""
 

@@ -51,8 +51,22 @@ class SocialFormatEditorModal(discord.ui.Modal, title="Edit Pesan Notifikasi"):
         self.add_item(self.btn_input)
 
     async def on_submit(self, interaction: discord.Interaction):
-        self.target["content"] = self.content_input.value.strip()
-        self.target["custom_template"] = self.target["content"]
+        new_content = self.content_input.value.strip()
+        self.target["content"] = new_content
+        self.target["custom_template"] = new_content
+
+        # Keep mention_role in sync when user removes @everyone/@here/role from template
+        if "@everyone" in new_content:
+            self.target["mention_role"] = "@everyone"
+        elif "@here" in new_content:
+            self.target["mention_role"] = "@here"
+        else:
+            role_match = re.search(r'<@&(\d+)>', new_content)
+            if role_match:
+                self.target["mention_role"] = role_match.group(1)
+            elif "{mention_role}" not in new_content and "{role}" not in new_content:
+                self.target["mention_role"] = "none"
+
         self.target["card_title"] = self.title_input.value.strip()
         self.target["card_desc"] = self.desc_input.value.strip()
         val_btn = self.btn_input.value.strip()

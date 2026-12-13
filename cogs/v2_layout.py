@@ -128,7 +128,7 @@ def build_v2_card(title: str = None, description: str = None, fields: list = Non
     return main_card
 
 
-async def send_v2_message(bot, channel_id: int, components: list, files: list = None, content: str = None, view: discord.ui.View = None):
+async def send_v2_message(bot, channel_id: int, components: list, files: list = None, content: str = None, view: discord.ui.View = None, allowed_mentions: dict = None):
     route = discord.http.Route('POST', '/channels/{channel_id}/messages', channel_id=channel_id)
 
     comp_list = list(components)
@@ -149,7 +149,7 @@ async def send_v2_message(bot, channel_id: int, components: list, files: list = 
     payload = {
         "components": comp_list,
         "flags": 32768,
-        "allowed_mentions": {
+        "allowed_mentions": allowed_mentions if allowed_mentions is not None else {
             "parse": ["users", "roles", "everyone"]
         }
     }

@@ -635,7 +635,14 @@ async def _send_offline_interaction_notice(interaction: discord.Interaction):
     except Exception:
         pass
 
+def _is_cluster_leader() -> bool:
+    lm = getattr(bot, "leader_manager", None)
+    return lm is None or bool(getattr(lm, "is_leader", False))
+
 def _offline_guarded_dispatch(event_name: str, *args, **kwargs):
+    if not _is_cluster_leader() and event_name not in _BOT_OFFLINE_LIFECYCLE_EVENTS:
+        return None
+
     if bot.is_bot_offline() and event_name not in _BOT_OFFLINE_LIFECYCLE_EVENTS:
         if event_name == "message" and args:
             msg = args[0]
@@ -805,7 +812,9 @@ async def on_ready():
             log.info("[MOD_PANEL] Leader lease belum diperoleh saat on_ready; menjadwalkan refresh ModPanel setelah menjadi leader.")
             _schedule_modpanel_sync_on_leader()
     try:
-        if bot.guilds:
+        if not _is_cluster_leader():
+            log.info("[AUTO-SYNC] Melewati sinkronisasi command tree karena instance berada pada mode standby.")
+        elif bot.guilds:
             guild_count, cmd_count = await _sync_guild_only_commands(bot.guilds)
             global_cleared = False
             if guild_count > 0:
@@ -1487,6 +1496,8 @@ _web_queue_consecutive_errors = 0
 @tasks.loop(seconds=10.0)
 async def process_web_command_queue():
     global _web_queue_last_error_state, _web_queue_consecutive_errors
+    if not _is_cluster_leader():
+        return
     if bot.is_bot_offline():
         return
     if not client:
@@ -2138,7 +2149,7 @@ def _wrap_cog_tasks_for_offline(cog):
         if isinstance(attr_val, tasks.Loop) and not getattr(attr_val, "_offline_wrapped", False):
             orig_coro = attr_val.coro
             async def _guarded_loop_coro(*args, __orig=orig_coro, **kwargs):
-                if bot.is_bot_offline():
+                if not _is_cluster_leader() or bot.is_bot_offline():
                     return None
                 return await __orig(*args, **kwargs)
             attr_val.coro = _guarded_loop_coro

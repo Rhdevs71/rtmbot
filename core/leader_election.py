@@ -31,6 +31,7 @@ class LeaderElectionManager:
             self.account_index = 1
 
         self.instance_id = f"inst_acc{self.account_index}_{uuid.uuid4().hex[:8]}"
+        self.service_identity = self._resolve_service_identity()
         self.lease_ttl = lease_ttl
         self.heartbeat_interval = heartbeat_interval
         self.mongo_client = mongo_client
@@ -40,6 +41,15 @@ class LeaderElectionManager:
         self._standby_start_time: Optional[float] = None
         self._start_time = time.time()
         self._collection = None
+
+    @staticmethod
+    def _resolve_service_identity() -> str:
+        project_id = (os.getenv("RAILWAY_PROJECT_ID") or "").strip()
+        service_id = (os.getenv("RAILWAY_SERVICE_ID") or "").strip()
+        if project_id or service_id:
+            return f"{project_id}:{service_id}"
+        public_domain = (os.getenv("RAILWAY_PUBLIC_DOMAIN") or os.getenv("RAILWAY_STATIC_URL") or "").strip().lower()
+        return public_domain
 
     def _get_collection(self):
         if self._collection is not None:
@@ -87,19 +97,34 @@ class LeaderElectionManager:
                     if self._standby_start_time is None:
                         self._standby_start_time = time.time()
                     elapsed = time.time() - self._standby_start_time
-                    if elapsed > 180:
+                    if elapsed > 65:
                         col = self._get_collection()
                         if col is not None:
                             doc = col.find_one({"_id": "cluster_state"})
-                            if doc and doc.get("active_account_index") != self.account_index:
-                                log.warning(f"Standby timeout reached ({int(elapsed)}s) on inactive account {self.account_index}. Terminating container to preserve Railway credit.")
-                                os._exit(0)
+                            if doc:
+                                lock = doc.get("leader_lock") if isinstance(doc.get("leader_lock"), dict) else {}
+                                holder = lock.get("holder_instance_id")
+                                hb = lock.get("last_heartbeat")
+                                active_other = (
+                                    holder
+                                    and holder != self.instance_id
+                                    and isinstance(hb, (int, float))
+                                    and hb > (self._start_time + 20)
+                                    and (time.time() - float(hb)) < self.lease_ttl
+                                )
+                                if active_other or (elapsed > 180 and doc.get("active_account_index") != self.account_index):
+                                    log.warning(
+                                        f"Standby termination triggered ({int(elapsed)}s) on account {self.account_index}: "
+                                        f"active leader {holder} still heartbeating. Exiting to preserve Railway credit."
+                                    )
+                                    os._exit(0)
                 else:
                     self._standby_start_time = None
             except Exception as e:
                 log.error(f"Error in leader election worker: {e}")
 
-            self._stop_event.wait(self.heartbeat_interval)
+            wait_sec = self.heartbeat_interval if self.is_leader else min(10, self.heartbeat_interval)
+            self._stop_event.wait(wait_sec)
 
     def acquire_or_renew(self) -> bool:
         col = self._get_collection()
@@ -127,6 +152,7 @@ class LeaderElectionManager:
                         "$set": {
                             "leader_lock.last_heartbeat": now,
                             "leader_lock.account_index": self.account_index,
+                            "leader_lock.service_identity": self.service_identity,
                             "leader_lock.ttl_seconds": self.lease_ttl,
                             "active_account_index": self.account_index,
                             "updated_at": now
@@ -140,6 +166,16 @@ class LeaderElectionManager:
                     self.is_leader = True
             else:
                 threshold = now - self.lease_ttl
+                same_account_clause: Dict[str, Any] = {"leader_lock.account_index": self.account_index}
+                if self.service_identity:
+                    same_account_clause = {
+                        "leader_lock.account_index": self.account_index,
+                        "$or": [
+                            {"leader_lock.service_identity": self.service_identity},
+                            {"leader_lock.service_identity": {"$exists": False}},
+                            {"leader_lock.service_identity": ""},
+                        ],
+                    }
                 res = col.find_one_and_update(
                     {
                         "_id": "cluster_state",
@@ -148,13 +184,14 @@ class LeaderElectionManager:
                             {"leader_lock.last_heartbeat": {"$lt": threshold}},
                             {"leader_lock.last_heartbeat": None},
                             {"leader_lock": {"$exists": False}},
-                            {"leader_lock.account_index": self.account_index}
+                            same_account_clause,
                         ]
                     },
                     {
                         "$set": {
                             "leader_lock.holder_instance_id": self.instance_id,
                             "leader_lock.account_index": self.account_index,
+                            "leader_lock.service_identity": self.service_identity,
                             "leader_lock.last_heartbeat": now,
                             "leader_lock.ttl_seconds": self.lease_ttl,
                             "active_account_index": self.account_index,
