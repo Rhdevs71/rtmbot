@@ -39,6 +39,8 @@ class SocialCheckerCoreMixin:
         self.config = self._load_config()
         self.cache = self._load_cache()
         self.live_states = {}
+        self._live_offline_misses = {}
+        self._live_dispatch_inflight = set()
         self.ig_story_states = {}
 
         self.http_headers = {
@@ -206,7 +208,8 @@ class SocialCheckerCoreMixin:
         default_cache = {
             "posted_ids": [],
             "active_premieres": {},
-            "premiere_announced_ids": []
+            "premiere_announced_ids": [],
+            "tiktok_live_history": {},
         }
         self._ensure_mongo()
         if self.cache_col is not None:
@@ -219,10 +222,14 @@ class SocialCheckerCoreMixin:
                     if not isinstance(active_prem, dict):
                         active_prem = {}
                     prem_announced = list(set(cdata.get("premiere_announced_ids", [])))
+                    tt_live_hist = cdata.get("tiktok_live_history", {})
+                    if not isinstance(tt_live_hist, dict):
+                        tt_live_hist = {}
                     return {
                         "posted_ids": merged,
                         "active_premieres": active_prem,
                         "premiere_announced_ids": prem_announced,
+                        "tiktok_live_history": tt_live_hist,
                     }
             except Exception:
                 pass
@@ -321,6 +328,43 @@ class SocialCheckerCoreMixin:
         except Exception:
             pass
 
+    def _is_tiktok_live_blocked(self, target_id: str, clean_user: str, room_id: str, cooldown_sec: int = 2700) -> bool:
+        """Check persistent TikTok live history to prevent duplicate notifications while a stream is live or flickering."""
+        hist = self.cache.get("tiktok_live_history", {})
+        if not isinstance(hist, dict):
+            return False
+        key = f"{target_id}:{clean_user}" if target_id else clean_user
+        entry = hist.get(key)
+        if not isinstance(entry, dict):
+            return False
+        rid = str(room_id or "").strip()
+        recent_rids = entry.get("recent_room_ids") or []
+        if rid and rid != "active" and (rid == str(entry.get("room_id") or "") or rid in recent_rids):
+            return True
+        sent_at = entry.get("sent_at") or 0
+        if isinstance(sent_at, (int, float)) and (time.time() - float(sent_at)) < cooldown_sec:
+            return True
+        return False
+
+    def _mark_tiktok_live_sent(self, target_id: str, clean_user: str, room_id: str):
+        hist = self.cache.setdefault("tiktok_live_history", {})
+        key = f"{target_id}:{clean_user}" if target_id else clean_user
+        entry = hist.get(key)
+        if not isinstance(entry, dict):
+            entry = {}
+        rid = str(room_id or "").strip()
+        recent_rids = list(entry.get("recent_room_ids") or [])
+        if rid and rid != "active" and rid not in recent_rids:
+            recent_rids.append(rid)
+        if len(recent_rids) > 20:
+            recent_rids = recent_rids[-20:]
+        hist[key] = {
+            "room_id": rid or entry.get("room_id", ""),
+            "sent_at": time.time(),
+            "recent_room_ids": recent_rids,
+        }
+        self._cache_dirty = True
+
     def _save_cache(self, snapshot: Optional[dict] = None):
         if snapshot is None:
             if len(self.cache.get("posted_ids", [])) > 1000:
@@ -355,6 +399,7 @@ class SocialCheckerCoreMixin:
                         "data.posted_ids": data_to_save.get("posted_ids", []),
                         "data.active_premieres": data_to_save.get("active_premieres", {}),
                         "data.premiere_announced_ids": data_to_save.get("premiere_announced_ids", []),
+                        "data.tiktok_live_history": data_to_save.get("tiktok_live_history", {}),
                     }},
                     upsert=True,
                 )
@@ -421,6 +466,13 @@ class SocialCheckerCoreMixin:
                 clean_user = normalize_tiktok_username(identifier)
                 if clean_user in self.live_states:
                     self.live_states.pop(clean_user, None)
+                if hasattr(self, "_live_offline_misses"):
+                    self._live_offline_misses.pop(clean_user, None)
+                tt_hist = self.cache.get("tiktok_live_history")
+                if isinstance(tt_hist, dict):
+                    for hk in [k for k in list(tt_hist.keys()) if k == clean_user or k.endswith(f":{clean_user}")]:
+                        tt_hist.pop(hk, None)
+                        self._cache_dirty = True
                 for vid in list(self.cache.get("posted_ids", [])):
                     if vid.startswith(f"tt_{clean_user}_"):
                         removals.add(vid)
@@ -443,12 +495,24 @@ class SocialCheckerCoreMixin:
                     if vid.startswith("tt_") or (vid.isdigit() and len(vid) >= 15):
                         removals.add(vid)
                 self.live_states.clear()
+                if hasattr(self, "_live_offline_misses"):
+                    self._live_offline_misses.clear()
+                if isinstance(self.cache.get("tiktok_live_history"), dict):
+                    self.cache["tiktok_live_history"] = {}
+                    self._cache_dirty = True
 
         elif platform == "youtube":
             if identifier:
                 clean_user = identifier.strip()
                 if clean_user in self.live_states:
                     self.live_states.pop(clean_user, None)
+                if hasattr(self, "_live_offline_misses"):
+                    self._live_offline_misses.pop(clean_user, None)
+                tt_hist = self.cache.get("tiktok_live_history")
+                if isinstance(tt_hist, dict):
+                    for hk in [k for k in list(tt_hist.keys()) if k == clean_user or k.endswith(f":{clean_user}")]:
+                        tt_hist.pop(hk, None)
+                        self._cache_dirty = True
                 try:
                     items = await self._fetch_youtube_content(clean_user)
                     for item in items:
@@ -468,6 +532,11 @@ class SocialCheckerCoreMixin:
                     if not vid.startswith("ig_") and not vid.startswith("tt_") and not (vid.isdigit() and len(vid) >= 15):
                         removals.add(vid)
                 self.live_states.clear()
+                if hasattr(self, "_live_offline_misses"):
+                    self._live_offline_misses.clear()
+                if isinstance(self.cache.get("tiktok_live_history"), dict):
+                    self.cache["tiktok_live_history"] = {}
+                    self._cache_dirty = True
 
         elif platform == "threads":
             if identifier:

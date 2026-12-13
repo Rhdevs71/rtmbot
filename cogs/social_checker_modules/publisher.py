@@ -810,27 +810,51 @@ class SocialCheckerPublishingMixin:
                         self._mark_posted_id_mem(vid)
                         continue
 
+                    target_id = str(target.get("id") or target.get("target_channel_id") or "")
+                    clean_tt_user = normalize_tiktok_username(identifier)
+                    room_id = str(item.get("room_id") or "").strip()
+                    if not room_id and vid.startswith(f"live_{clean_tt_user}_"):
+                        room_id = vid[len(f"live_{clean_tt_user}_"):]
+
+                    if is_live and self._is_tiktok_live_blocked(target_id, clean_tt_user, room_id):
+                        continue
+
+                    inflight = getattr(self, "_live_dispatch_inflight", None)
+                    if inflight is None:
+                        inflight = set()
+                        self._live_dispatch_inflight = inflight
+                    inflight_key = f"{target_id}:{clean_tt_user}:{vid}"
+                    if is_live and inflight_key in inflight:
+                        continue
+
                     notif_cog = self.bot.get_cog("Content Radar & Feed") or self.bot.get_cog("ContentRadar")
-                    notif_key = f"tk_{vid}"
-                    if not is_live and notif_cog and hasattr(notif_cog, "_get_processing_ids"):
+                    notif_key = f"tk_{vid}_{target_id}" if is_live else f"tk_{vid}"
+                    if notif_cog and hasattr(notif_cog, "_get_processing_ids"):
                         p_ids = notif_cog._get_processing_ids()
-                        if vid in p_ids or notif_key in p_ids or notif_cog._is_uid_cached(notif_key):
+                        if (not is_live and vid in p_ids) or notif_key in p_ids or (not is_live and notif_cog._is_uid_cached(notif_key)):
                             continue
                         p_ids.add(notif_key)
+                    if is_live:
+                        inflight.add(inflight_key)
                     try:
                         success = await self._send_content_card(target, item)
                     finally:
-                        if not is_live and notif_cog and hasattr(notif_cog, "_get_processing_ids"):
+                        if is_live:
+                            inflight.discard(inflight_key)
+                        if notif_cog and hasattr(notif_cog, "_get_processing_ids"):
                             notif_cog._get_processing_ids().discard(notif_key)
                     if success:
-                        if not item.get("is_live"):
+                        if is_live:
+                            self._mark_tiktok_live_sent(target_id, clean_tt_user, room_id)
+                            await self._flush_cache_async(force=True)
+                        else:
                             self._mark_posted_id_mem(vid)
                             await self._flush_cache_async()
                         new_count += 1
                         print(f"[SocialChecker] [tiktok] User: @{identifier} | Sent NEW {'live' if is_live else 'video'}: {vid}")
                         await asyncio.sleep(2)
                     else:
-                        if not item.get("is_live"):
+                        if not is_live:
                             self._mark_posted_id_mem(vid)
 
 

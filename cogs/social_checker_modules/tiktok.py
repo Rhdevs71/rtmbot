@@ -46,6 +46,7 @@ class TikTokMixin:
                             signature = user.get("signature") or f"Sedang live streaming di TikTok: @{clean_user}"
                             live_item = {
                                 "video_id": f"live_{clean_user}_{room_id}",
+                                "room_id": room_id,
                                 "title": f"Live Streaming TikTok - @{clean_user}",
                                 "creator": display_name,
                                 "url": f"https://www.tiktok.com/@{clean_user}/live",
@@ -89,6 +90,7 @@ class TikTokMixin:
                     title = clean_hyperlink_title(info.get("title")) or f"Live Streaming TikTok - @{clean_user}"
                     return {
                         "video_id": f"live_{clean_user}_{room_id}",
+                        "room_id": room_id,
                         "title": title,
                         "creator": display_name,
                         "url": live_url,
@@ -484,6 +486,7 @@ class TikTokMixin:
         known_sec_uid = sec_uid
         display_name = clean_user
         live_item = None
+        profile_fetch_ok = False
 
         if known_sec_uid:
             sec_res, prof_res = await asyncio.gather(
@@ -495,6 +498,8 @@ class TikTokMixin:
                 results.extend(sec_res)
             if isinstance(prof_res, tuple) and len(prof_res) == 4:
                 live_item, fetched_sec_uid, nick, _ = prof_res
+                if fetched_sec_uid or nick or live_item is not None:
+                    profile_fetch_ok = True
                 if fetched_sec_uid and not known_sec_uid:
                     known_sec_uid = fetched_sec_uid
                 if nick:
@@ -502,6 +507,8 @@ class TikTokMixin:
         else:
             try:
                 live_item, fetched_sec_uid, nick, _ = await run_in_cog_pool(self, self._sync_tiktok_web_profile, clean_user)
+                if fetched_sec_uid or nick or live_item is not None:
+                    profile_fetch_ok = True
                 if fetched_sec_uid:
                     known_sec_uid = fetched_sec_uid
                 if nick:
@@ -573,14 +580,22 @@ class TikTokMixin:
                 if not item.get("sec_uid"):
                     item["sec_uid"] = known_sec_uid
 
-        was_live = self.live_states.get(clean_user, False)
+        misses = getattr(self, "_live_offline_misses", None)
+        if misses is None:
+            misses = {}
+            self._live_offline_misses = misses
+
+        was_live = bool(self.live_states.get(clean_user, False))
         if live_item:
-            if not was_live:
-                self.live_states[clean_user] = True
-                results.insert(0, live_item)
-        else:
-            if was_live:
+            misses[clean_user] = 0
+            self.live_states[clean_user] = True
+            results.insert(0, live_item)
+        elif profile_fetch_ok and was_live:
+            miss_count = misses.get(clean_user, 0) + 1
+            misses[clean_user] = miss_count
+            if miss_count >= 3:
                 self.live_states[clean_user] = False
+                misses[clean_user] = 0
 
         return results
 

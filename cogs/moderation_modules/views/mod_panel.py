@@ -554,8 +554,17 @@ class RealtimeModPanelView(discord.ui.View):
     async def toggle_status_callback(self, interaction: discord.Interaction):
         await self.cog._handle_toggle_status_interaction(interaction)
 
-    async def on_error(self, interaction: discord.Interaction, error: Exception) -> None:
-        await interaction.response.send_message(f"❌ Terjadi kesalahan: {error}", ephemeral=True)
+    async def on_error(self, interaction: discord.Interaction, error: Exception, item: discord.ui.Item = None) -> None:
+        if isinstance(error, discord.NotFound) and getattr(error, "code", None) in (10062, 40060):
+            return
+        msg = f"❌ Terjadi kesalahan: {error}"
+        try:
+            if interaction.response.is_done():
+                await interaction.followup.send(msg, ephemeral=True)
+            else:
+                await interaction.response.send_message(msg, ephemeral=True)
+        except discord.HTTPException:
+            pass
 
     async def warn_user_callback(self, interaction: discord.Interaction):
         if not interaction.user.guild_permissions.kick_members:

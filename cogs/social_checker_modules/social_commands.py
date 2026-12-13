@@ -159,7 +159,10 @@ class SocialCheckerCommandsMixin:
         self.cache["posted_ids"] = []
         self.cache["active_premieres"] = {}
         self.cache["premiere_announced_ids"] = []
+        self.cache["tiktok_live_history"] = {}
         self.live_states.clear()
+        if hasattr(self, "_live_offline_misses"):
+            self._live_offline_misses.clear()
         self.ig_story_states.clear()
         self._save_cache()
 
