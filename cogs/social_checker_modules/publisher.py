@@ -3,6 +3,52 @@ from .views import *
 
 
 class SocialCheckerPublishingMixin:
+    async def _download_media_bytes(
+        self,
+        media_url: str,
+        referer: Optional[str] = None,
+        max_bytes: int = 10 * 1024 * 1024,
+        timeout_sec: float = 10.0,
+        curl_fallback: bool = False,
+    ) -> Optional[bytes]:
+        """Unduh bytes media dari CDN via aiohttp, dengan fallback curl_cffi bila perlu."""
+        if not media_url:
+            return None
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        }
+        if referer:
+            headers["Referer"] = referer
+        try:
+            timeout = aiohttp.ClientTimeout(total=timeout_sec)
+            async with aiohttp.ClientSession(timeout=timeout, headers=headers) as session:
+                async with session.get(media_url) as resp:
+                    if resp.status == 200:
+                        c_len = resp.content_length
+                        if c_len is None or c_len <= max_bytes:
+                            raw = await resp.content.read(max_bytes + 1) if hasattr(resp, "content") else await resp.read()
+                            if raw and len(raw) <= max_bytes:
+                                return raw
+                            return None
+                        return None
+        except Exception:
+            pass
+        if not curl_fallback:
+            return None
+
+        def _curl_dl():
+            try:
+                from curl_cffi import requests as cffi_requests
+                with cffi_requests.Session(impersonate="chrome") as sess:
+                    r = sess.get(media_url, headers=headers, timeout=int(timeout_sec))
+                    if r.status_code == 200 and r.content and len(r.content) <= max_bytes:
+                        return bytes(r.content)
+            except Exception:
+                pass
+            return None
+
+        return await self._run_blocking(_curl_dl)
+
     async def _send_content_card(self, target: dict, content_data: dict):
         channel = self.bot.get_channel(target["target_channel_id"])
         if not channel:
@@ -11,8 +57,12 @@ class SocialCheckerPublishingMixin:
             except Exception:
                 return False
 
-        creator = content_data.get("creator") or target.get("display_name", "Creator")
-        title = content_data.get("title", "")
+        creator = html_lib.unescape(str(content_data.get("creator") or "")).strip()
+        if creator in ("Instagram Creator", "Creator"):
+            creator = ""
+        if not creator and str(target.get("platform") or "") not in ("instagram", "threads"):
+            creator = str(target.get("display_name") or "Creator")
+        title = html_lib.unescape(str(content_data.get("title", "") or ""))
         url = content_data.get("url", "")
         platform = target.get("platform", "youtube")
         is_live = content_data.get("is_live", False)
@@ -56,6 +106,12 @@ class SocialCheckerPublishingMixin:
                 content_data.update(enriched)
                 thumbnail = content_data.get("thumbnail") or thumbnail
                 is_reel = content_data.get("is_reel", is_reel)
+                if not creator and enriched.get("creator"):
+                    creator = html_lib.unescape(str(enriched["creator"])).strip()
+                    if creator in ("Instagram Creator", "Creator"):
+                        creator = ""
+                if (not title or title in ("Reels Baru", "Postingan Baru")) and enriched.get("description"):
+                    title = html_lib.unescape(str(enriched["description"])).strip()
 
         if platform == "tiktok" and not is_live:
             if not thumbnail or not title or title.startswith("TikTok Video by @"):
@@ -68,7 +124,7 @@ class SocialCheckerPublishingMixin:
                 else:
                     return False
 
-        if platform == "instagram" and is_story:
+        if platform == "instagram" and is_story and not content_data.get("video_url") and not thumbnail:
             story_media_url, is_v = await self._try_fetch_story_media(creator or target.get("identifier"))
             if story_media_url:
                 if is_v:
@@ -77,18 +133,18 @@ class SocialCheckerPublishingMixin:
                     content_data["thumbnail"] = story_media_url
                     thumbnail = story_media_url
 
-        desc = content_data.get("description") or title or url
+        desc = html_lib.unescape(str(content_data.get("description") or title or url))
         desc = clean_hyperlink_title(desc) if desc else ""
 
         if platform == "threads":
-            clean_card_title = f"Postingan Threads @{creator}"
+            clean_card_title = f"Postingan Threads @{creator}" if creator else "Postingan Threads Baru"
         elif platform == "instagram":
             if is_story:
-                clean_card_title = f"Story Baru @{creator}"
+                clean_card_title = f"Story Baru @{creator}" if creator else "Story Baru"
             elif is_reel:
-                clean_card_title = f"Reels Baru @{creator}"
+                clean_card_title = f"Reels Baru @{creator}" if creator else "Reels Baru"
             else:
-                clean_card_title = f"Postingan Baru @{creator}"
+                clean_card_title = f"Postingan Baru @{creator}" if creator else "Postingan Baru"
         elif platform == "tiktok":
             clean_card_title = f"Live Streaming @{creator}" if is_live else (clean_hyperlink_title(title) if title and not title.startswith("TikTok Video by @") else f"Video TikTok @{creator}")
         else:
@@ -114,24 +170,23 @@ class SocialCheckerPublishingMixin:
             target_img_url = first_m.get("url") if isinstance(first_m, dict) else str(first_m)
 
         if target_img_url:
-            try:
-                import io
-                dl_headers = {
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-                if "tiktok" in str(target_img_url):
-                    dl_headers["Referer"] = "https://www.tiktok.com/"
-                elif "instagram" in str(target_img_url) or "cdninstagram" in str(target_img_url):
-                    dl_headers["Referer"] = "https://www.instagram.com/"
-                timeout = aiohttp.ClientTimeout(total=8)
-                async with aiohttp.ClientSession(timeout=timeout, headers=dl_headers) as session:
-                    async with session.get(target_img_url) as img_resp:
-                        if img_resp.status == 200:
-                            b = await img_resp.read()
-                            if b and len(b) <= 8 * 1024 * 1024:
-                                preview_img_bytes = b
-            except Exception:
-                preview_img_bytes = None
+            img_ref = None
+            if "tiktok" in str(target_img_url):
+                img_ref = "https://www.tiktok.com/"
+            elif "instagram" in str(target_img_url) or "cdninstagram" in str(target_img_url):
+                img_ref = "https://www.instagram.com/"
+            b = await self._download_media_bytes(
+                target_img_url,
+                referer=img_ref,
+                max_bytes=8 * 1024 * 1024,
+                timeout_sec=8.0,
+                curl_fallback=(platform in ("instagram", "threads")),
+            )
+            if b and (
+                b[:3] == b"\xff\xd8\xff" or b[:8] == b"\x89PNG\r\n\x1a\n"
+                or b[:4] in (b"GIF8", b"RIFF")
+            ):
+                preview_img_bytes = b
 
         raw_content = target.get("content") or target.get("custom_template")
         mention_role_cfg = target.get("mention_role")
@@ -257,7 +312,7 @@ class SocialCheckerPublishingMixin:
         files = None
         attachment_fn = None
         attachment_fns = None
-        card_media_url = thumbnail
+        card_media_url = None if platform in ("instagram", "threads") else thumbnail  # IG/Threads gagal unduh = embed tanpa media, bukan placeholder URL
 
         video_url = content_data.get("video_url")
         media_list = content_data.get("media_list") or []
@@ -267,24 +322,17 @@ class SocialCheckerPublishingMixin:
             guild_limit = getattr(guild_obj, "filesize_limit", None) or (10 * 1024 * 1024)
             max_upload = min(10 * 1024 * 1024, int(guild_limit))
             if video_url:
-                try:
-                    import io
-                    timeout = aiohttp.ClientTimeout(total=25)
-                    dl_headers = {
-                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-                        "Referer": "https://www.instagram.com/"
-                    }
-                    async with aiohttp.ClientSession(timeout=timeout, headers=dl_headers) as session:
-                        async with session.get(video_url) as v_resp:
-                            if v_resp.status == 200:
-                                c_len = v_resp.content_length
-                                if c_len is None or c_len <= max_upload:
-                                    v_bytes = await v_resp.content.read(max_upload + 1) if hasattr(v_resp, "content") else await v_resp.read()
-                                    if v_bytes and len(v_bytes) <= max_upload:
-                                        files = [discord.File(io.BytesIO(v_bytes), filename="instagram_video.mp4")]
-                                        attachment_fn = "instagram_video.mp4"
-                except Exception:
-                    files = None
+                import io
+                v_bytes = await self._download_media_bytes(
+                    video_url,
+                    referer="https://www.instagram.com/",
+                    max_bytes=max_upload,
+                    timeout_sec=25.0,
+                    curl_fallback=(platform in ("instagram", "threads")),
+                )
+                if v_bytes:
+                    files = [discord.File(io.BytesIO(v_bytes), filename="instagram_video.mp4")]
+                    attachment_fn = "instagram_video.mp4"
 
             if not files and media_list and len(media_list) > 1:
                 try:
@@ -305,7 +353,7 @@ class SocialCheckerPublishingMixin:
                             try:
                                 async with session.get(m_u) as m_resp:
                                     if m_resp.status == 200:
-                                        b = await m_resp.read()
+                                        b = await m_resp.content.read(max_upload + 1)
                                         if b and len(b) <= max_upload:
                                             c_files.append(discord.File(io.BytesIO(b), filename=fn))
                                             c_fns.append(fn)
@@ -366,12 +414,20 @@ class SocialCheckerPublishingMixin:
 
         if preview_img_bytes and not attachment_fn and not attachment_fns:
             import io
-            thumb_file = discord.File(io.BytesIO(preview_img_bytes), filename="thumbnail.jpg")
+            thumb_ext = "jpg"
+            if preview_img_bytes[:8] == b"\x89PNG\r\n\x1a\n":
+                thumb_ext = "png"
+            elif preview_img_bytes[:4] == b"GIF8":
+                thumb_ext = "gif"
+            elif preview_img_bytes[:4] == b"RIFF":
+                thumb_ext = "webp"
+            thumb_fn = f"thumbnail.{thumb_ext}"
+            thumb_file = discord.File(io.BytesIO(preview_img_bytes), filename=thumb_fn)
             if files is None:
                 files = [thumb_file]
             else:
                 files.append(thumb_file)
-            attachment_fn = "thumbnail.jpg"
+            attachment_fn = thumb_fn
 
         if use_card:
             card = build_v2_card(
@@ -858,113 +914,9 @@ class SocialCheckerPublishingMixin:
                             self._mark_posted_id_mem(vid)
 
 
-            elif platform == "instagram":
-                items = await self._fetch_instagram_content(identifier)
-                now_wib = datetime.now(WIB_TZ)
-                unposted_items = []
-                for item in items:
-                    vid = item["video_id"]
-                    if self._is_id_posted(vid):
-                        continue
-
-                    ts = item.get("timestamp") or 0
-                    raw_pk = str(item.get("pk") or "").split("_")[0]
-                    if not ts and raw_pk.isdigit():
-                        try:
-                            ts = int(((int(raw_pk) >> 23) + 1314220021721) / 1000)
-                            item["timestamp"] = ts
-                        except Exception:
-                            pass
-
-                    if not item.get("is_live", False) and not item.get("is_story", False) and not ts:
-                        try:
-                            enriched = await self._enrich_instagram_media(item)
-                            if enriched:
-                                item.update(enriched)
-                            item["_ig_enriched"] = True
-                            ts = item.get("timestamp") or 0
-                        except Exception:
-                            pass
-
-                    if not item.get("is_live", False) and (not is_same_wib_day(ts, now_wib) or self._is_before_reset_cutoff(ts)):
-                        if ts > 0:
-                            self._mark_posted_id_mem(vid)
-                        continue
-
-                    unposted_items.append(item)
-
-                if len(unposted_items) > 1:
-                    story_items = [x for x in unposted_items if x.get("is_story")]
-                    post_items = [x for x in unposted_items if not x.get("is_story")]
-                    items_to_process = []
-                    if story_items:
-                        items_to_process.append(story_items[0])
-                        for older_story in story_items[1:]:
-                            self._mark_posted_id_mem(older_story["video_id"])
-                    if post_items:
-                        post_items.sort(key=lambda x: x.get("timestamp") or 0, reverse=True)
-                        items_to_process.append(post_items[0])
-                        for older_post in post_items[1:]:
-                            self._mark_posted_id_mem(older_post["video_id"])
-                else:
-                    items_to_process = unposted_items
-
-                for item in items_to_process:
-                    vid = item["video_id"]
-                    is_story = item.get("is_story", False)
-                    is_reel = item.get("is_reel", False)
-                    if is_story and not target.get("stories_enabled", True):
-                        self._mark_posted_id_mem(vid)
-                        continue
-                    if is_reel and not target.get("reels_enabled", True):
-                        self._mark_posted_id_mem(vid)
-                        continue
-                    if not is_story and not is_reel and not target.get("feed_enabled", True):
-                        self._mark_posted_id_mem(vid)
-                        continue
-
-                    success = await self._send_content_card(target, item)
-                    if success:
-                        self._mark_posted_id_mem(vid)
-                        await self._flush_cache_async()
-                        new_count += 1
-                        print(f"[SocialChecker] [instagram] User: @{identifier} | Sent NEW post/reel/story: {vid}")
-                        await asyncio.sleep(2)
-
-            elif platform == "threads":
-                items = await self._fetch_threads_content(identifier)
-                now_wib = datetime.now(WIB_TZ)
-                unposted_items = []
-                for item in items:
-                    vid = item["video_id"]
-                    if self._is_id_posted(vid):
-                        continue
-                    ts = item.get("timestamp") or 0
-                    if not is_same_wib_day(ts, now_wib) or self._is_before_reset_cutoff(ts):
-                        if ts > 0:
-                            self._mark_posted_id_mem(vid)
-                        continue
-                    unposted_items.append(item)
-
-                unposted_items.sort(key=lambda x: x.get("timestamp") or 0, reverse=True)
-                if len(unposted_items) > 2:
-                    for older_item in unposted_items[2:]:
-                        self._mark_posted_id_mem(older_item["video_id"])
-                    threads_to_send = unposted_items[:2]
-                else:
-                    threads_to_send = unposted_items
-
-                for item in threads_to_send:
-                    vid = item["video_id"]
-                    success = await self._send_content_card(target, item)
-                    if success:
-                        self._mark_posted_id_mem(vid)
-                        await self._flush_cache_async()
-                        new_count += 1
-                        print(f"[SocialChecker] [threads] User: @{identifier} | Sent NEW thread: {vid}")
-                        await asyncio.sleep(2)
-
-
+            elif platform in ("instagram", "threads"):
+                # Deteksi IG/Threads oleh fetcher GitHub; bot hanya membaca antrean Mongo.
+                return await self._process_social_queue(platform)
         except Exception as e:
             print(f"[SocialChecker] [{platform}] Target: {identifier} | Error: {e}")
         finally:

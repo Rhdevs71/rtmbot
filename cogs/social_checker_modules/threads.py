@@ -1,3 +1,4 @@
+import time
 import html as html_lib
 from .common import *
 from .common import _get_proxy_for_platform
@@ -59,7 +60,11 @@ class ThreadsMixin:
                 if proxy:
                     s.proxies = {"http": proxy, "https": proxy}
                 r = s.get(url, headers=headers, timeout=9, allow_redirects=True)
+                if r.status_code == 429:
+                    self._record_lane_429("threads", immediate=True)
+                    return "", url
                 if r.status_code == 200:
+                    self._record_lane_success("threads")
                     return r.text, str(r.url)
             finally:
                 s.close()
@@ -77,11 +82,17 @@ class ThreadsMixin:
             if getter:
                 session = getter()
                 async with session.get(url, **kw) as resp:
+                    if resp.status == 429:
+                        await self._run_blocking(self._record_lane_429, "threads", True)
+                        return "", url
                     if resp.status == 200:
                         return await resp.text(), str(resp.url)
             else:
                 async with aiohttp.ClientSession() as session:
                     async with session.get(url, **kw) as resp:
+                        if resp.status == 429:
+                            await self._run_blocking(self._record_lane_429, "threads", True)
+                            return "", url
                         if resp.status == 200:
                             return await resp.text(), str(resp.url)
         except Exception:
@@ -111,6 +122,10 @@ class ThreadsMixin:
     async def _resolve_threads_user(self, username_or_url: str):
         clean_input = (username_or_url or "").strip()
         username = self._normalize_threads_username(clean_input)
+        if username and not any(seg in clean_input for seg in ("/post/", "/share/", "/t/")):
+            return username, f"@{username}"
+        if await self._run_blocking(self._breaker_is_open, "threads"):
+            return (username, f"@{username}") if username else (None, None)
 
         candidate_urls = []
         if not username and ("threads." in clean_input or "://" in clean_input):
@@ -312,6 +327,8 @@ class ThreadsMixin:
 
         for mode, imp, headers in strategies:
             for target_url in urls_to_try:
+                if self._breaker_is_open("threads"):
+                    return [], best_html, best_url
                 if mode == "cffi":
                     html_text, final_url = await run_in_cog_pool(
                         self, self._sync_threads_cffi_get, target_url, headers, imp
@@ -334,45 +351,47 @@ class ThreadsMixin:
         if not clean:
             return None
         base_url = clean if "://" in clean else f"https://{clean}"
-        candidate_urls = [base_url]
-        if "threads.com" in base_url:
-            candidate_urls.append(base_url.replace("threads.com", "threads.net"))
-        elif "threads.net" in base_url:
-            candidate_urls.append(base_url.replace("threads.net", "threads.com"))
-
+        code_m = re.search(r"/(?:post|share|t)/([A-Za-z0-9_-]+)", base_url)
+        code = code_m.group(1) if code_m else ""
+        cache_key = f"threads:{code}" if code else ""
+        if cache_key:
+            cached = await self._run_blocking(self._meta_cache_get, cache_key)
+            if cached:
+                return cached
+            if await self._run_blocking(self._meta_negative_until, cache_key):
+                return None
+        if await self._run_blocking(self._breaker_is_open, "threads"):
+            return None
         default_user = self._normalize_threads_username(base_url)
-        posts, best_html, best_url = await self._fetch_threads_with_strategy(candidate_urls, default_user="")
-        if posts:
-            code_m = re.search(r"/(?:post|share|t)/([A-Za-z0-9_-]+)", best_url) or re.search(r"/(?:post|share|t)/([A-Za-z0-9_-]+)", base_url)
-            if code_m:
-                target_code = code_m.group(1)
-                for p in posts:
-                    if p.get("code") == target_code:
-                        return p
-            return posts[0]
-
-        if best_html:
-            return await run_in_cog_pool(self, self._extract_threads_og_post, best_html, best_url, default_user)
-        return None
+        html_text, final_url = await self._aiohttp_threads_get(base_url, self._threads_headers(True))
+        post = None
+        if html_text:
+            posts = await run_in_cog_pool(self, self._parse_threads_html_posts, html_text, default_user)
+            if posts:
+                post = next((p for p in posts if p.get("code") == code), posts[0])
+            else:
+                post = await run_in_cog_pool(self, self._extract_threads_og_post, html_text, final_url, default_user)
+        if post and cache_key:
+            await self._run_blocking(self._meta_cache_put, cache_key, post)
+        elif cache_key:
+            await self._run_blocking(self._meta_negative_put, cache_key, 45)
+        return post
 
     async def _fetch_threads_content(self, username: str) -> list:
         clean_user = self._normalize_threads_username(username)
-        if not clean_user:
+        if not clean_user or await self._run_blocking(self._breaker_is_open, "threads"):
             return []
-
-        candidate_urls = [
-            f"https://www.threads.net/@{clean_user}",
-            f"https://www.threads.com/@{clean_user}",
-        ]
-        posts, best_html, best_url = await self._fetch_threads_with_strategy(candidate_urls, clean_user, full_fallback=False)
+        # Satu request ringan per siklus; deteksi rutin oleh fetcher GitHub.
+        url = f"https://www.threads.net/@{clean_user}"
+        html_text, final_url = await run_in_cog_pool(
+            self, self._sync_threads_cffi_get, url, self._threads_headers(True), "chrome")
+        if not html_text:
+            return []
+        posts = await run_in_cog_pool(self, self._parse_threads_html_posts, html_text, clean_user)
         if posts:
             return posts
-
-        if best_html:
-            og_post = await run_in_cog_pool(self, self._extract_threads_og_post, best_html, best_url, clean_user)
-            if og_post:
-                return [og_post]
-        return []
+        og_post = await run_in_cog_pool(self, self._extract_threads_og_post, html_text, final_url, clean_user)
+        return [og_post] if og_post else []
 
     @commands.hybrid_group(name="threads", aliases=["th"], description="Manajemen pemantauan Threads")
     @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))
@@ -520,6 +539,10 @@ class ThreadsMixin:
             display_name = direct_post.get("creator") or username
         if not username:
             return await _respond(msg="❌ URL atau akun Threads tidak valid atau gagal ditemukan.")
+        if not direct_post and any(seg in url for seg in ("/post/", "/share/", "/t/")) and await self._run_blocking(self._breaker_is_open, "threads"):
+            rem = await self._run_blocking(self._breaker_remaining, "threads")
+            until = time.time() + rem
+            return await _respond(msg=f"⏸️ Threads sedang jeda rate-limit sampai {self._jeda_until_text(until)}. Coba lagi setelah itu.")
 
         if direct_post:
             test_item = dict(direct_post)
@@ -580,20 +603,12 @@ class ThreadsMixin:
         embed.add_field(name="⚡ Status Pengiriman", value="✅ Berhasil dikirim" if sent else "⚠️ Gagal mengirim", inline=False)
         await _respond(embed=embed)
 
-    @threads_group.command(name="check", description="Paksa cek pembaruan Threads sekarang")
+    @threads_group.command(name="check", description="Proses antrean Threads dari fetcher sekarang")
     @commands.is_owner()
     async def threads_check(self, ctx: commands.Context):
         await ctx.defer(ephemeral=True)
-        threads_targets = [t for t in self.config.get("targets", []) if t.get("platform") == "threads" and t.get("enabled", True)]
-        found_any = 0
-        for t in threads_targets:
-            try:
-                res = await self._process_single_target(t)
-                if isinstance(res, int):
-                    found_any += res
-            except Exception as e:
-                print(f"[SocialChecker] Error checking Threads {t.get('identifier')}: {e}")
-        await ctx.send(f"Pemeriksaan Threads selesai. Ditemukan dan dikirim: {found_any} konten baru.", ephemeral=True)
+        found_any = await self._process_social_queue("threads")
+        await ctx.send(f"Antrean Threads diproses. Diterbitkan: {found_any} konten baru. Deteksi berjalan lewat fetcher GitHub tiap 5 menit, bukan polling Railway.", ephemeral=True)
 
     @commands.command(name="threadsadd", aliases=["addthreads", "thadd"])
     @commands.is_owner()

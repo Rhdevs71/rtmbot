@@ -1,6 +1,7 @@
 import concurrent.futures
 import copy
 import functools
+import random
 import threading
 import time
 from .common import *
@@ -34,6 +35,13 @@ class SocialCheckerCoreMixin:
         self.mongo_client = getattr(bot, "mongo_client", None)
         self.config_col = None
         self.cache_col = None
+        self.queue_col = None
+        self.meta_col = None
+        self.breaker_col = None
+        self.fetcher_state_col = None
+        self._breaker_mem = {}
+        self._meta_mem = {}
+        self._mem_lock = threading.Lock()
         self._ensure_mongo()
 
         self.config = self._load_config()
@@ -113,6 +121,194 @@ class SocialCheckerCoreMixin:
                 db = self.mongo_client["reSwan"]
                 self.config_col = db["social_checker_config"]
                 self.cache_col = db["social_checker_cache"]
+                self.queue_col = db["social_post_queue"]
+                self.meta_col = db["social_meta_cache"]
+                self.breaker_col = db["social_circuit_breakers"]
+                self.fetcher_state_col = db["social_fetcher_state"]
+            except Exception:
+                pass
+
+
+    # --- Social fix: jendela terbit, cache metadata, circuit breaker, antrean ---
+    PUBLISH_WINDOW_SEC = 1800  # jendela batas pasca reset / default pendek
+    QUEUE_WINDOW_SEC = 7200  # jendela antrean IG/Threads (toleransi jeda breaker hingga 60 menit)
+
+    def _is_too_old_to_publish(self, ts, now=None) -> bool:
+        try:
+            val = float(ts or 0)
+        except (TypeError, ValueError):
+            return False
+        if val <= 0:
+            return False
+        return ((now if now is not None else time.time()) - val) > self.PUBLISH_WINDOW_SEC
+
+    def _is_too_old_for_queue(self, ts, now=None) -> bool:
+        try:
+            val = float(ts or 0)
+        except (TypeError, ValueError):
+            return False
+        if val <= 0:
+            return False
+        return ((now if now is not None else time.time()) - val) > self.QUEUE_WINDOW_SEC
+
+    def _is_within_publish_window(self, ts, now=None) -> bool:
+        try:
+            val = float(ts or 0)
+        except (TypeError, ValueError):
+            return False
+        if val <= 0:
+            return False
+        return ((now if now is not None else time.time()) - val) <= self.PUBLISH_WINDOW_SEC
+
+    def _jeda_until_text(self, until_epoch) -> str:
+        try:
+            return datetime.fromtimestamp(float(until_epoch), tz=WIB_TZ).strftime("%H:%M WIB")
+        except Exception:
+            return "nanti"
+
+    def _breaker_doc(self, lane: str) -> dict:
+        self._ensure_mongo()
+        if getattr(self, "breaker_col", None) is not None:
+            try:
+                doc = self.breaker_col.find_one({"_id": lane})
+                if isinstance(doc, dict):
+                    return doc
+            except Exception:
+                pass
+        lock = getattr(self, "_mem_lock", None)
+        if lock:
+            with lock:
+                return dict((getattr(self, "_breaker_mem", None) or {}).get(lane) or {})
+        return dict((getattr(self, "_breaker_mem", None) or {}).get(lane) or {})
+
+    def _breaker_save(self, lane: str, doc: dict):
+        doc = {"_id": lane, **{k: v for k, v in doc.items() if k != "_id"}}
+        lock = getattr(self, "_mem_lock", None)
+        if lock:
+            with lock:
+                if not hasattr(self, "_breaker_mem") or self._breaker_mem is None:
+                    self._breaker_mem = {}
+                self._breaker_mem[lane] = doc
+        else:
+            if not hasattr(self, "_breaker_mem") or self._breaker_mem is None:
+                self._breaker_mem = {}
+            self._breaker_mem[lane] = doc
+        self._ensure_mongo()
+        if getattr(self, "breaker_col", None) is not None:
+            try:
+                self.breaker_col.replace_one({"_id": lane}, doc, upsert=True)
+            except Exception:
+                pass
+
+    def _breaker_remaining(self, lane: str) -> float:
+        doc = self._breaker_doc(lane)
+        return max(0.0, float(doc.get("open_until") or 0) - time.time())
+
+    def _breaker_is_open(self, lane: str) -> bool:
+        return self._breaker_remaining(lane) > 0
+
+    def _record_lane_429(self, lane: str, immediate: bool = False) -> float:
+        """3x 429 beruntun (atau immediate) -> tutup jalur 15, lalu 30, lalu 60 menit."""
+        doc = self._breaker_doc(lane)
+        failures = int(doc.get("failures") or 0) + 1
+        step = int(doc.get("step") or 0)
+        open_until = float(doc.get("open_until") or 0)
+        if immediate or failures >= 3:
+            delay = (900.0, 1800.0, 3600.0)[min(step, 2)] * random.uniform(0.8, 1.2)
+            open_until = max(open_until, time.time() + delay)
+            step = min(step + 1, 2)
+            failures = 0
+            print(f"[SocialChecker] Circuit breaker '{lane}' terbuka, jeda sampai {self._jeda_until_text(open_until)}")
+        self._breaker_save(lane, {"failures": failures, "step": step, "open_until": open_until, "last_429_at": time.time()})
+        return open_until
+
+    def _record_lane_success(self, lane: str):
+        doc = self._breaker_doc(lane)
+        if doc.get("failures") or doc.get("step") or float(doc.get("open_until") or 0) > time.time():
+            self._breaker_save(lane, {"failures": 0, "step": 0, "open_until": 0, "last_ok_at": time.time()})
+
+    def _meta_cache_get(self, key: str):
+        self._ensure_mongo()
+        doc = None
+        if getattr(self, "meta_col", None) is not None:
+            try:
+                doc = self.meta_col.find_one({"_id": key})
+            except Exception:
+                doc = None
+        if not isinstance(doc, dict):
+            lock = getattr(self, "_mem_lock", None)
+            if lock:
+                with lock:
+                    doc = (getattr(self, "_meta_mem", None) or {}).get(key)
+            else:
+                doc = (getattr(self, "_meta_mem", None) or {}).get(key)
+        if not isinstance(doc, dict):
+            return None
+        if float(doc.get("expires_at") or 0) <= time.time():
+            return None
+        meta = doc.get("meta")
+        return dict(meta) if isinstance(meta, dict) and meta else None
+
+    def _meta_negative_until(self, key: str) -> float:
+        self._ensure_mongo()
+        doc = None
+        if getattr(self, "meta_col", None) is not None:
+            try:
+                doc = self.meta_col.find_one({"_id": key})
+            except Exception:
+                doc = None
+        if not isinstance(doc, dict):
+            lock = getattr(self, "_mem_lock", None)
+            if lock:
+                with lock:
+                    doc = (getattr(self, "_meta_mem", None) or {}).get(key)
+            else:
+                doc = (getattr(self, "_meta_mem", None) or {}).get(key)
+        if not isinstance(doc, dict):
+            return 0.0
+        until = float(doc.get("negative_until") or 0)
+        return until if until > time.time() else 0.0
+
+    def _meta_cache_put(self, key: str, meta: dict, ttl_sec: int = 7 * 24 * 3600):
+        if not key or not isinstance(meta, dict) or not meta:
+            return
+        clean = {k: v for k, v in meta.items() if not str(k).startswith("_")}
+        doc = {"_id": key, "meta": clean, "expires_at": time.time() + ttl_sec, "negative_until": 0}
+        lock = getattr(self, "_mem_lock", None)
+        if lock:
+            with lock:
+                if not hasattr(self, "_meta_mem") or self._meta_mem is None:
+                    self._meta_mem = {}
+                self._meta_mem[key] = doc
+        else:
+            if not hasattr(self, "_meta_mem") or self._meta_mem is None:
+                self._meta_mem = {}
+            self._meta_mem[key] = doc
+        self._ensure_mongo()
+        if getattr(self, "meta_col", None) is not None:
+            try:
+                self.meta_col.replace_one({"_id": key}, doc, upsert=True)
+            except Exception:
+                pass
+
+    def _meta_negative_put(self, key: str, minutes: int = 45):
+        if not key:
+            return
+        doc = {"_id": key, "meta": None, "expires_at": 0, "negative_until": time.time() + minutes * 60}
+        lock = getattr(self, "_mem_lock", None)
+        if lock:
+            with lock:
+                if not hasattr(self, "_meta_mem") or self._meta_mem is None:
+                    self._meta_mem = {}
+                self._meta_mem[key] = doc
+        else:
+            if not hasattr(self, "_meta_mem") or self._meta_mem is None:
+                self._meta_mem = {}
+            self._meta_mem[key] = doc
+        self._ensure_mongo()
+        if getattr(self, "meta_col", None) is not None:
+            try:
+                self.meta_col.replace_one({"_id": key}, doc, upsert=True)
             except Exception:
                 pass
 
@@ -459,7 +655,8 @@ class SocialCheckerCoreMixin:
                     if vid.startswith(f"ig_story_{clean_user}_"):
                         removals.add(vid)
                 try:
-                    items = await self._fetch_instagram_content(clean_user)
+                    breaker_open = await self._run_blocking(self._breaker_is_open, "instagram")
+                    items = [] if breaker_open else await self._fetch_instagram_content(clean_user)
                     for item in items:
                         vid = item.get("video_id")
                         if vid and vid in self.cache.get("posted_ids", []):

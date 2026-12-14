@@ -2,6 +2,41 @@ from .common import *
 from .views import *
 
 
+def extract_ig_username_from_og(og_title: str, og_desc: str) -> str:
+    """Username asli dari og:title/og:description; kosong bila tidak ketemu (tanpa nama palsu)."""
+    clean_title = html_lib.unescape(og_title or "")
+    clean_desc = html_lib.unescape(og_desc or "")
+    for text in (clean_title, clean_desc):
+        m = re.search(r"\(@([A-Za-z0-9_.-]+)\)", text)
+        if m:
+            return m.group(1).lower()
+    for text in (clean_desc, clean_title):
+        m = re.search(r"-\s*([A-Za-z0-9_.-]+)\s+on\s+(?:Instagram|January|February|March|April|May|June|July|August|September|October|November|December)", text)
+        if m:
+            return m.group(1).lower()
+        m = re.search(r"^([A-Za-z0-9_.-]+)\s+on Instagram", text)
+        if m:
+            return m.group(1).lower()
+        m = re.search(r"@([A-Za-z0-9_.-]+)", text)
+        if m and m.group(1).lower() not in ("instagram",):
+            return m.group(1).lower()
+    return ""
+
+
+def clean_ig_caption(og_title: str, og_desc: str, username: str) -> str:
+    desc = html_lib.unescape(og_desc or "").strip()
+    # Format umum: "1,234 likes, 56 comments - user on January 1, 2026: \"caption\"."
+    m = re.search(r':\s*"(.*)"\s*\.?\s*$', desc, re.DOTALL)
+    if m and m.group(1).strip():
+        return m.group(1).strip()
+    if desc and "likes" not in desc[:40] and "comments" not in desc[:60]:
+        return desc
+    title = html_lib.unescape(og_title or "").strip()
+    title = re.sub(r"\s*\(@[A-Za-z0-9_.-]+\)\s*[•·|-].*$", "", title).strip()
+    if username and title.lower() in (username.lower(), f"@{username.lower()}"):
+        return ""
+    return title
+
 class SocialCheckerContentMixin:
     async def _generate_ai_hype(self, creator: str, title: str, platform: str, is_live: bool = False, is_story: bool = False, is_reel: bool = False, is_short: bool = False, is_community: bool = False, is_premiere: bool = False, image_bytes: Optional[bytes] = None, description: Optional[str] = None, is_members_only: bool = False) -> str:
         if not API_KEYS:
@@ -264,58 +299,146 @@ Tulis LANGSUNG kalimatnya sekarang:"""
         if not m_code:
             return None
         shortcode = m_code.group(1)
+        cache_key = f"ig:{shortcode}"
+        cached = await self._run_blocking(self._meta_cache_get, cache_key)
+        if isinstance(cached, dict):
+            has_media = bool(cached.get("video_url") or cached.get("media_list") or cached.get("thumbnail"))
+            raw_creator = html_lib.unescape(str(cached.get("creator") or "")).strip()
+            raw_desc = html_lib.unescape(str(cached.get("description") or "")).strip()
+            raw_title = html_lib.unescape(str(cached.get("title") or "")).strip()
+            if has_media:
+                if raw_creator in ("Instagram Creator", "Creator"):
+                    raw_creator = extract_ig_username_from_og("", raw_desc)
+                cleaned_desc = clean_ig_caption(raw_title, raw_desc, raw_creator) if ("likes" in raw_desc[:40] or "&quot;" in raw_desc or "&#" in raw_desc) else raw_desc
+                cached["creator"] = raw_creator
+                cached["description"] = cleaned_desc
+                cached["title"] = clean_hyperlink_title(cleaned_desc or raw_title) or cached.get("title", "")
+                return cached
+        if await self._run_blocking(self._meta_negative_until, cache_key):
+            return None
         meta = None
-        try:
-            import instaloader
-            def _get_instaloader_post(sc: str):
-                L = instaloader.Instaloader(quiet=True)
-                p = instaloader.Post.from_shortcode(L.context, sc)
-                return {
-                    "video_id": f"ig_{sc}",
-                    "shortcode": sc,
-                    "title": clean_hyperlink_title(p.caption) or f"Instagram Post by @{p.owner_username}",
-                    "creator": p.owner_username,
-                    "url": f"https://www.instagram.com/reel/{sc}/" if p.is_video else f"https://www.instagram.com/p/{sc}/",
-                    "thumbnail": p.url,
-                    "description": p.caption or "",
-                    "is_live": False,
-                    "is_story": False,
-                    "is_reel": p.is_video,
-                }
-            meta = await asyncio.to_thread(_get_instaloader_post, shortcode)
-        except Exception:
-            pass
+        saw_429 = False
+        instaloader_open = await self._run_blocking(self._breaker_is_open, "instaloader")
+        if not instaloader_open:
+            try:
+                import instaloader
+                def _get_instaloader_post(sc: str):
+                    L = instaloader.Instaloader(quiet=True)
+                    p = instaloader.Post.from_shortcode(L.context, sc)
+                    return {
+                        "video_id": f"ig_{sc}",
+                        "shortcode": sc,
+                        "title": clean_hyperlink_title(p.caption) or (f"Reels Baru @{p.owner_username}" if p.is_video else f"Postingan Baru @{p.owner_username}"),
+                        "creator": p.owner_username,
+                        "url": f"https://www.instagram.com/reel/{sc}/" if p.is_video else f"https://www.instagram.com/p/{sc}/",
+                        "thumbnail": p.url,
+                        "video_url": p.video_url if p.is_video else None,
+                        "description": p.caption or "",
+                        "timestamp": int(p.date_utc.timestamp()) if getattr(p, "date_utc", None) else 0,
+                        "is_live": False,
+                        "is_story": False,
+                        "is_reel": p.is_video,
+                    }
+                meta = await asyncio.wait_for(self._run_blocking(_get_instaloader_post, shortcode), timeout=15.0)
+                if meta:
+                    await self._run_blocking(self._record_lane_success, "instaloader")
+            except Exception as e:
+                if "429" in str(e) or "TooMany" in type(e).__name__ or "too many" in str(e).lower():
+                    saw_429 = True
+                    await self._run_blocking(self._record_lane_429, "instaloader")
+                    if hasattr(self, "_record_ig_429"):
+                        self._record_ig_429(shortcode)
+                meta = None
 
-        if not meta or not meta.get("thumbnail"):
+        og_open = await self._run_blocking(self._breaker_is_open, "og")
+        if (not meta or not meta.get("thumbnail")) and not og_open:
             try:
                 from curl_cffi import requests as cffi_requests
                 def _get_html_meta(target_url: str):
-                    s = cffi_requests.Session(impersonate="chrome")
+                    sess = cffi_requests.Session(impersonate="chrome")
                     try:
-                        r = s.get(target_url, timeout=10)
+                        r = sess.get(target_url, timeout=10)
                     finally:
-                        s.close()
-                    if r.status_code == 200:
-                        m_img = re.search(r'property="og:image"\s+content="([^"]+)"', r.text)
-                        m_title = re.search(r'property="og:title"\s+content="([^"]+)"', r.text)
-                        m_desc = re.search(r'property="og:description"\s+content="([^"]+)"', r.text)
-                        img_url = m_img.group(1).replace("&amp;", "&") if m_img else None
-                        title_text = m_title.group(1) if m_title else "Instagram Post"
-                        desc_text = m_desc.group(1) if m_desc else ""
-                        return {
-                            "video_id": f"ig_{shortcode}",
-                            "shortcode": shortcode,
-                            "title": clean_hyperlink_title(title_text) or "Instagram Post",
-                            "creator": "Instagram Creator",
-                            "url": target_url,
-                            "thumbnail": img_url,
-                            "description": desc_text,
-                            "is_live": False,
-                            "is_story": False,
-                            "is_reel": "reel" in target_url,
-                        }
-                    return None
-                meta = await asyncio.to_thread(_get_html_meta, canonical_url)
+                        sess.close()
+                    if r.status_code == 429:
+                        return {"_status": 429}
+                    if r.status_code != 200:
+                        return None
+                    og_title = extract_meta_content(r.text, "og:title")
+                    og_desc = extract_meta_content(r.text, "og:description", "description")
+                    og_image = extract_meta_content(r.text, "og:image")
+                    og_video = extract_meta_content(r.text, "og:video:secure_url", "og:video")
+                    username = extract_ig_username_from_og(og_title, og_desc)
+                    caption = clean_ig_caption(og_title, og_desc, username)
+                    has_real_caption = bool(caption and caption.strip().lower() not in ("instagram", "login • instagram"))
+                    if not (og_image or og_video or username or has_real_caption):
+                        return None
+                    is_reel = "/reel" in target_url or bool(og_video)
+                    fallback_title = f"Reels Baru @{username}" if (is_reel and username) else ("Reels Baru" if is_reel else (f"Postingan Baru @{username}" if username else "Postingan Baru"))
+                    return {
+                        "video_id": f"ig_{shortcode}",
+                        "shortcode": shortcode,
+                        "title": clean_hyperlink_title(caption if has_real_caption else "") or fallback_title,
+                        "creator": username,
+                        "url": target_url,
+                        "thumbnail": og_image or None,
+                        "video_url": og_video or None,
+                        "description": caption if has_real_caption else "",
+                        "timestamp": 0,
+                        "is_live": False,
+                        "is_story": False,
+                        "is_reel": is_reel,
+                    }
+                og_meta = await self._run_blocking(_get_html_meta, canonical_url)
+                if isinstance(og_meta, dict) and og_meta.get("_status") == 429:
+                    saw_429 = True
+                    await self._run_blocking(self._record_lane_429, "og")
+                    if hasattr(self, "_record_ig_429"):
+                        self._record_ig_429(shortcode)
+                elif og_meta:
+                    await self._run_blocking(self._record_lane_success, "og")
+                    meta = {**(meta or {}), **{k: v for k, v in og_meta.items() if v not in (None, "", 0)}}
             except Exception:
                 pass
-        return meta
+
+        # Fallback lapis berikutnya (embed_page / yt-dlp) bila instaloader & og gagal total
+        if (not meta or not meta.get("video_id")) and hasattr(self, "_enrich_instagram_media"):
+            try:
+                is_reel_guess = "/reel" in canonical_url
+                probe_seed = {
+                    "video_id": f"ig_{shortcode}",
+                    "shortcode": shortcode,
+                    "url": canonical_url,
+                    "is_reel": is_reel_guess,
+                    "_from_queue": True,  # lewati ulang instaloader/og yg baru saja gagal
+                }
+                enriched = await self._enrich_instagram_media(probe_seed)
+                if isinstance(enriched, dict) and (enriched.get("video_url") or enriched.get("media_list") or enriched.get("thumbnail")):
+                    e_creator = html_lib.unescape(str(enriched.get("creator") or "")).strip()
+                    e_desc = html_lib.unescape(str(enriched.get("description") or "")).strip()
+                    e_is_reel = bool(enriched.get("is_reel") or is_reel_guess)
+                    e_fallback_title = f"Reels Baru @{e_creator}" if (e_is_reel and e_creator) else ("Reels Baru" if e_is_reel else (f"Postingan Baru @{e_creator}" if e_creator else "Postingan Baru"))
+                    meta = {
+                        "video_id": f"ig_{shortcode}",
+                        "shortcode": shortcode,
+                        "title": clean_hyperlink_title(e_desc) or e_fallback_title,
+                        "creator": e_creator,
+                        "url": canonical_url,
+                        "thumbnail": enriched.get("thumbnail"),
+                        "video_url": enriched.get("video_url"),
+                        "media_list": enriched.get("media_list") or [],
+                        "description": e_desc,
+                        "timestamp": int(enriched.get("timestamp") or 0),
+                        "is_live": False,
+                        "is_story": False,
+                        "is_reel": e_is_reel,
+                    }
+            except Exception:
+                pass
+
+        if meta and meta.get("video_id"):
+            await self._run_blocking(self._meta_cache_put, cache_key, meta)
+            return meta
+        neg_minutes = 45 if (saw_429 or instaloader_open or og_open) else 5
+        await self._run_blocking(self._meta_negative_put, cache_key, neg_minutes)
+        return None
