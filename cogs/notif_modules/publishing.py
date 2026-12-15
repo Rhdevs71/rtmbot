@@ -126,6 +126,19 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
         except Exception as err:
             print(f"[Notif] Gagal membalas pesan di ch={ch_id}: {err}")
 
+    def _is_live_uid_announced(self, unique_id: str) -> bool:
+        if not unique_id or not str(unique_id).startswith("yt_"):
+            return False
+        announced = self.config.get("live_announced_yt_ids", [])
+        return _match_cache_id(unique_id, announced)
+
+    def _can_escalate_to_live(self, message, url: str, unique_id: str) -> bool:
+        if not unique_id or not str(unique_id).startswith("yt_"):
+            return False
+        if self._is_live_uid_announced(unique_id):
+            return False
+        return self._has_explicit_live_marker(message, url)
+
     def _is_uid_cached(self, unique_id: str) -> bool:
         if not unique_id:
             return False
@@ -167,7 +180,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             if pre_uid in processing_ids:
                 print(f"[Notif] Skip duplikat concurrent {pre_uid} (ch={message.channel.id})")
                 return
-            if self._is_uid_cached(pre_uid):
+            if self._is_uid_cached(pre_uid) and not self._can_escalate_to_live(message, pre_url, pre_uid):
                 await self._reply_skip_reason(
                     message,
                     "⚠️ Tautan ini sudah pernah dikirim sebelumnya dan ada dalam cache. Tidak akan dikirim ulang untuk menghindari duplikasi.",
@@ -215,7 +228,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             if unique_id in processing_ids:
                 print(f"[Notif] Skip duplikat concurrent {unique_id} (ch={message.channel.id})")
                 return
-            if self._is_uid_cached(unique_id):
+            if self._is_uid_cached(unique_id) and not self._can_escalate_to_live(message, link_for_send, unique_id):
                 await self._reply_skip_reason(
                     message,
                     "⚠️ Tautan ini sudah pernah dikirim sebelumnya dan ada dalam cache. Tidak akan dikirim ulang untuk menghindari duplikasi.",
@@ -224,6 +237,25 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                 return
             processing_ids.add(unique_id)
             reserved_ids.append(unique_id)
+
+        if unique_id and self._is_uid_cached(unique_id):
+            if link_type != "live" or not self._can_escalate_to_live(message, link_for_send, unique_id):
+                await self._reply_skip_reason(
+                    message,
+                    "⚠️ Tautan ini sudah pernah dikirim sebelumnya dan ada dalam cache. Tidak akan dikirim ulang untuk menghindari duplikasi.",
+                    f"Skip cached non-live {unique_id}",
+                )
+                return
+            vid_esc = _get_youtube_video_id(link_for_send)
+            if vid_esc:
+                yt_esc_status = await self._fetch_youtube_publish_status(vid_esc, force_refresh=True)
+                if yt_esc_status.get("has_live_ended"):
+                    await self._reply_skip_reason(
+                        message,
+                        "⚠️ Siaran live untuk tautan ini sudah berakhir dan ada dalam cache.",
+                        f"Skip ended live escalation {unique_id}",
+                    )
+                    return
 
         pending_watches = self._get_pending_live_watches()
 
@@ -309,7 +341,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
         )
 
         if unique_id and sent_any:
-            await self._commit_uid_to_caches(unique_id)
+            await self._commit_uid_to_caches(unique_id, link_type=link_type)
 
     async def _dispatch_notif_to_paths(
         self,
@@ -657,7 +689,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
 
             processing_ids.add(uid)
             try:
-                if self._is_uid_cached(uid):
+                if self._is_uid_cached(uid) and self._is_live_uid_announced(uid):
                     pending.pop(uid, None)
                     continue
                 pending.pop(uid, None)
@@ -675,7 +707,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                     is_members_only_hint=bool(yt_status.get("is_members_only")),
                 )
                 if sent_any:
-                    await self._commit_uid_to_caches(uid)
+                    await self._commit_uid_to_caches(uid, link_type="live")
                     print(f"[Notif] Jadwal live {vid} mulai LIVE dalam <1 jam, notif dikirim & dikunci ke cache.")
             finally:
                 processing_ids.discard(uid)
@@ -684,13 +716,23 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
     async def before_live_watch_task(self):
         await self.bot.wait_until_ready()
 
-    async def _commit_uid_to_caches(self, unique_id: str):
+    async def _commit_uid_to_caches(self, unique_id: str, link_type: Optional[str] = None):
         if "recent_video_ids" not in self.config:
             self.config["recent_video_ids"] = []
+        config_dirty = False
         if not _match_cache_id(unique_id, self.config["recent_video_ids"]):
             self.config["recent_video_ids"].append(unique_id)
             if len(self.config["recent_video_ids"]) > 999:
                 self.config["recent_video_ids"].pop(0)
+            config_dirty = True
+        if link_type == "live" and str(unique_id).startswith("yt_"):
+            announced = self.config.setdefault("live_announced_yt_ids", [])
+            if not _match_cache_id(unique_id, announced):
+                announced.append(unique_id)
+                if len(announced) > 500:
+                    announced.pop(0)
+                config_dirty = True
+        if config_dirty:
             if hasattr(self, "save_config_async"):
                 await self.save_config_async()
             else:

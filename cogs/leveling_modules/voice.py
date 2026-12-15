@@ -102,26 +102,144 @@ class VoiceMixin:
         )
         await ctx.send(embed=embed)
 
+    def _is_valid_session_start(self, ts, now: float = None) -> bool:
+        if not isinstance(ts, (int, float)):
+            return False
+        ref = time.time() if now is None else now
+        return 1_700_000_000 <= float(ts) <= ref + 5
+
+    def _collect_top_voice_uids(self, guild: discord.Guild, limit: int = 20) -> list:
+        all_level_data = load_json(LEVEL_FILE)
+        data = all_level_data.get(str(guild.id), {})
+        top_acc = sorted(
+            [(uid, ud.get("voice_time", 0)) for uid, ud in data.items() if isinstance(ud, dict) and ud.get("voice_time", 0) > 0 and str(uid).isdigit() and len(str(uid)) >= 17],
+            key=lambda x: x[1],
+            reverse=True,
+        )[:limit]
+        top_ses = sorted(
+            [(uid, ud.get("longest_single_session", 0)) for uid, ud in data.items() if isinstance(ud, dict) and ud.get("longest_single_session", 0) > 0 and str(uid).isdigit() and len(str(uid)) >= 17],
+            key=lambda x: x[1],
+            reverse=True,
+        )[:limit]
+        seen = set()
+        uids = []
+        for uid, _ in top_acc + top_ses:
+            if uid not in seen:
+                seen.add(uid)
+                uids.append(uid)
+        return uids
+
+    async def _resolve_panel_member_names(self, guild: discord.Guild, candidate_uids: list):
+        """Resolve member display names missing from lightweight member cache (chunk_guilds_at_startup=False)."""
+        if not guild or not candidate_uids:
+            return
+        name_cache = getattr(self, "_voice_name_cache", None)
+        if name_cache is None:
+            name_cache = {}
+            self._voice_name_cache = name_cache
+        miss_until = getattr(self, "_voice_name_miss_until", None)
+        if miss_until is None:
+            miss_until = {}
+            self._voice_name_miss_until = miss_until
+
+        all_level_data = load_json(LEVEL_FILE)
+        data = all_level_data.get(str(guild.id), {})
+        now = time.time()
+        dirty = False
+
+        for uid in candidate_uids:
+            uid_str = str(uid)
+            if not uid_str.isdigit() or len(uid_str) < 17:
+                continue
+            u_int = int(uid_str)
+            udata = data.get(uid_str) if isinstance(data, dict) else None
+            member = guild.get_member(u_int)
+            if member:
+                name_cache[u_int] = member.display_name
+                if isinstance(udata, dict) and udata.get("display_name") != member.display_name:
+                    udata["display_name"] = member.display_name
+                    dirty = True
+                continue
+
+            stored = str(udata.get("display_name") or "").strip() if isinstance(udata, dict) else ""
+            if stored and not stored.startswith("Member "):
+                name_cache[u_int] = stored
+                continue
+
+            if u_int in name_cache or now < miss_until.get(u_int, 0.0):
+                continue
+
+            resolved = None
+            user_cached = self.bot.get_user(u_int)
+            if user_cached:
+                resolved = getattr(user_cached, "display_name", None) or getattr(user_cached, "global_name", None) or user_cached.name
+            else:
+                try:
+                    fetched_member = await guild.fetch_member(u_int)
+                    if fetched_member:
+                        resolved = fetched_member.display_name
+                except discord.NotFound:
+                    try:
+                        fetched_user = await self.bot.fetch_user(u_int)
+                        if fetched_user:
+                            resolved = getattr(fetched_user, "display_name", None) or getattr(fetched_user, "global_name", None) or fetched_user.name
+                    except Exception:
+                        miss_until[u_int] = now + 3600
+                except Exception:
+                    miss_until[u_int] = now + 300
+
+            if resolved:
+                name_cache[u_int] = resolved
+                if isinstance(udata, dict) and udata.get("display_name") != resolved:
+                    udata["display_name"] = resolved
+                    dirty = True
+            elif u_int not in miss_until:
+                miss_until[u_int] = now + 1800
+
+        if dirty:
+            save_json(LEVEL_FILE, all_level_data)
+            self._dirty_level = True
+
+    def _format_panel_member_name(self, guild: discord.Guild, uid: str, udata: dict) -> str:
+        u_int = int(uid)
+        member = guild.get_member(u_int)
+        if member:
+            return member.display_name
+        resolved = (getattr(self, "_voice_name_cache", None) or {}).get(u_int)
+        if resolved:
+            return resolved
+        user = self.bot.get_user(u_int)
+        if user:
+            return getattr(user, "display_name", None) or getattr(user, "global_name", None) or user.name
+        stored = str((udata or {}).get("display_name") or "").strip()
+        if stored and not stored.startswith("Member "):
+            return stored
+        return f"Member `{uid[:6]}`"
+
     def build_voice_panel_card(self, guild: discord.Guild):
         guild_id = str(guild.id)
         all_level_data = load_json(LEVEL_FILE)
         data = all_level_data.get(guild_id, {})
 
+        def _is_displayable_entry(uid: str, udata: dict) -> bool:
+            uid_s = str(uid)
+            if not uid_s.isdigit() or len(uid_s) < 17 or not isinstance(udata, dict):
+                return False
+            m = guild.get_member(int(uid_s))
+            if m and m.bot:
+                return False
+            return True
+
         users_with_voice = [
             (uid, udata) for uid, udata in data.items()
-            if udata.get("voice_time", 0) > 0
+            if _is_displayable_entry(uid, udata) and udata.get("voice_time", 0) > 0
         ]
         sorted_voice_all = sorted(users_with_voice, key=lambda x: x[1].get("voice_time", 0), reverse=True)[:10]
 
         medals = ["🥇", "🥈", "🥉"] + [f"`#{i}`" for i in range(4, 11)]
         top_all_lines = []
         for idx, (uid, udata) in enumerate(sorted_voice_all, start=1):
-            try:
-                u_int = int(uid)
-            except Exception:
-                continue
-            member = guild.get_member(u_int) or self.bot.get_user(u_int)
-            name = member.display_name if member else (udata.get("display_name") or f"Member `{uid[:6]}`")
+            name = self._format_panel_member_name(guild, str(uid), udata)
             m_icon = medals[idx - 1]
             dur = format_voice_duration(udata.get("voice_time", 0))
             top_all_lines.append(f"{m_icon} **{name}** : `{dur}`")
@@ -131,20 +249,16 @@ class VoiceMixin:
 
         users_with_session = [
             (uid, udata) for uid, udata in data.items()
-            if udata.get("longest_single_session", 0) > 0
+            if _is_displayable_entry(uid, udata) and udata.get("longest_single_session", 0) > 0
         ]
         sorted_voice_session = sorted(users_with_session, key=lambda x: x[1].get("longest_single_session", 0), reverse=True)[:10]
         top_session_lines = []
         for idx, (uid, udata) in enumerate(sorted_voice_session, start=1):
-            try:
-                u_int = int(uid)
-            except Exception:
-                continue
-            member = guild.get_member(u_int) or self.bot.get_user(u_int)
-            name = member.display_name if member else (udata.get("display_name") or f"Member `{uid[:6]}`")
+            u_int = int(uid)
+            name = self._format_panel_member_name(guild, str(uid), udata)
             m_icon = medals[idx - 1]
             dur_peak = format_digital_clock(udata.get("longest_single_session", 0))
-            if u_int in self._voice_active_sessions:
+            if u_int in self._voice_active_sessions and self._is_valid_session_start(self._voice_active_sessions[u_int]):
                 cur_act = format_digital_clock(int(time.time() - self._voice_active_sessions[u_int]))
                 extra_str = f" *(🔥 Aktif: `{cur_act}`)*"
             elif udata.get("last_single_session", 0) > 0:
@@ -223,6 +337,8 @@ class VoiceMixin:
 
     async def reposition_voice_panel_bottom(self, guild: discord.Guild, channel: discord.abc.Messageable):
         """Hapus panel lama dan kirim ulang di paling bawah jika ada chat baru yang masuk ke channel panel."""
+        if not self._is_active_leader():
+            return
         guild_id = str(guild.id)
         lock = self._voice_panel_locks.setdefault(guild_id, asyncio.Lock())
         if lock.locked():
@@ -243,11 +359,12 @@ class VoiceMixin:
                 except Exception:
                     pass
 
+            await self._resolve_panel_member_names(guild, self._collect_top_voice_uids(guild))
             card = self.build_voice_panel_card(guild)
             try:
                 from cogs.v2_layout import send_v2_message
                 resp = await send_v2_message(self.bot, channel.id, [card])
-                if resp and isinstance(resp, dict) and "id" in resp:
+                if resp and isinstance(resp, dict) and "id" in resp and "error_msg" not in resp:
                     guild_config["voice_panel_message_id"] = int(resp["id"])
                     self.save_config_data(all_configs)
             except Exception:
@@ -255,6 +372,8 @@ class VoiceMixin:
 
     async def update_voice_panel(self, guild: discord.Guild):
         """Update data panel voice secara berkala dengan sistem Self-Healing (otomatis buat ulang jika terhapus)."""
+        if not self._is_active_leader():
+            return
         guild_id = str(guild.id)
         all_configs = load_json(CONFIG_FILE)
         guild_config = all_configs.get(guild_id, {})
@@ -281,6 +400,7 @@ class VoiceMixin:
                 except Exception:
                     return
 
+            await self._resolve_panel_member_names(guild, self._collect_top_voice_uids(guild))
             card = self.build_voice_panel_card(guild)
             from cogs.v2_layout import send_v2_message, edit_v2_message
 
@@ -291,18 +411,20 @@ class VoiceMixin:
                     except Exception:
                         pass
                 resp = await send_v2_message(self.bot, channel.id, [card])
-                if resp and isinstance(resp, dict) and "id" in resp:
+                if resp and isinstance(resp, dict) and "id" in resp and "error_msg" not in resp:
                     guild_config["voice_panel_message_id"] = int(resp["id"])
                     self.save_config_data(all_configs)
                 return
 
             try:
                 resp = await edit_v2_message(self.bot, channel.id, panel_message.id, [card])
-                if resp is None:
-                    try: await panel_message.delete()
-                    except Exception: pass
+                if not resp or (isinstance(resp, dict) and "error_msg" in resp):
+                    try:
+                        await panel_message.delete()
+                    except Exception:
+                        pass
                     new_resp = await send_v2_message(self.bot, channel.id, [card])
-                    if new_resp and isinstance(new_resp, dict) and "id" in new_resp:
+                    if new_resp and isinstance(new_resp, dict) and "id" in new_resp and "error_msg" not in new_resp:
                         guild_config["voice_panel_message_id"] = int(new_resp["id"])
                         self.save_config_data(all_configs)
             except Exception:
@@ -328,10 +450,11 @@ class VoiceMixin:
                 except Exception:
                     pass
 
+        await self._resolve_panel_member_names(guild, self._collect_top_voice_uids(guild))
         card = self.build_voice_panel_card(guild)
         from cogs.v2_layout import send_v2_message
         resp = await send_v2_message(self.bot, ctx.channel.id, [card])
-        if resp and isinstance(resp, dict) and "id" in resp:
+        if resp and isinstance(resp, dict) and "id" in resp and "error_msg" not in resp:
             guild_config["voice_panel_message_id"] = int(resp["id"])
             guild_config["voice_panel_channel_id"] = ctx.channel.id
             self.save_config_data(all_configs)
@@ -424,6 +547,7 @@ class VoiceMixin:
         all_level_data = load_json(LEVEL_FILE)
         data = all_level_data.setdefault(guild_id, {})
         user_data = data.setdefault(str(target.id), {"exp": 0, "weekly_exp": 0, "level": 0, "badges": []})
+        user_data["display_name"] = target.display_name
 
         user_data.setdefault("voice_time", 0)
         user_data["voice_time"] += total_sec
@@ -476,6 +600,7 @@ class VoiceMixin:
         all_level_data = load_json(LEVEL_FILE)
         data = all_level_data.setdefault(guild_id, {})
         user_data = data.setdefault(str(target.id), {"exp": 0, "weekly_exp": 0, "level": 0, "badges": []})
+        user_data["display_name"] = target.display_name
 
         user_data["voice_time"] = total_sec
         if weekly:
@@ -623,8 +748,8 @@ class VoiceMixin:
                     current_voice_uids.add(uid_str)
                     if member.id in self._voice_active_sessions:
                         continue
-                    if uid_str in active_docs:
-                        self._voice_active_sessions[member.id] = active_docs[uid_str]
+                    if uid_str in active_docs and self._is_valid_session_start(active_docs[uid_str], now):
+                        self._voice_active_sessions[member.id] = float(active_docs[uid_str])
                     else:
                         self._voice_active_sessions[member.id] = now
                         if mongo_client:
@@ -685,20 +810,22 @@ class VoiceMixin:
                         pass
                 threading.Thread(target=_remove_active, daemon=True).start()
 
-            if join_time:
-                elapsed = int(now - join_time)
-                all_level_data = load_json(LEVEL_FILE)
-                data = all_level_data.setdefault(str(guild.id), {})
-                user_data = data.setdefault(str(member.id), {"exp": 0, "weekly_exp": 0, "level": 0, "badges": []})
-                user_data["last_single_session"] = elapsed
-                user_data.setdefault("longest_single_session", 0)
-                if elapsed > user_data["longest_single_session"]:
-                    user_data["longest_single_session"] = elapsed
+            if self._is_valid_session_start(join_time, now):
+                elapsed = int(now - float(join_time))
+                if 0 < elapsed <= 30 * 86400:
+                    all_level_data = load_json(LEVEL_FILE)
+                    data = all_level_data.setdefault(str(guild.id), {})
+                    user_data = data.setdefault(str(member.id), {"exp": 0, "weekly_exp": 0, "level": 0, "badges": []})
+                    user_data["display_name"] = member.display_name
+                    user_data["last_single_session"] = elapsed
+                    user_data.setdefault("longest_single_session", 0)
+                    if elapsed > user_data["longest_single_session"]:
+                        user_data["longest_single_session"] = elapsed
 
-                rem_seconds = elapsed % 60
-                if rem_seconds > 0:
-                    user_data.setdefault("voice_time", 0)
-                    user_data["voice_time"] += rem_seconds
-                    user_data.setdefault("weekly_voice_time", 0)
-                    user_data["weekly_voice_time"] += rem_seconds
-                self.save_level_data(all_level_data)
+                    rem_seconds = elapsed % 60
+                    if rem_seconds > 0:
+                        user_data.setdefault("voice_time", 0)
+                        user_data["voice_time"] += rem_seconds
+                        user_data.setdefault("weekly_voice_time", 0)
+                        user_data["weekly_voice_time"] += rem_seconds
+                    self.save_level_data(all_level_data)

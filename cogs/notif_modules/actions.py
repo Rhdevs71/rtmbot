@@ -26,6 +26,10 @@ class RadarActionsMixin:
             new_recent = [x for x in recent_ids if x not in variants]
             removed_notif = len(recent_ids) - len(new_recent)
             self.config["recent_video_ids"] = new_recent
+            live_ann = self.config.get("live_announced_yt_ids", [])
+            self.config["live_announced_yt_ids"] = [x for x in live_ann if x not in variants]
+            if hasattr(self, "_yt_probe_cache") and isinstance(self._yt_probe_cache, dict):
+                self._yt_probe_cache.pop(clean, None)
             self.save_config()
 
             removed_sc = 0
@@ -60,7 +64,10 @@ class RadarActionsMixin:
 
         reset_ts = time.time()
         self.config["recent_video_ids"] = []
+        self.config["live_announced_yt_ids"] = []
         self.config["cache_reset_at"] = reset_ts
+        if hasattr(self, "_yt_probe_cache") and isinstance(self._yt_probe_cache, dict):
+            self._yt_probe_cache.clear()
         self.save_config()
 
         social_cog = self.bot.get_cog("SocialChecker")

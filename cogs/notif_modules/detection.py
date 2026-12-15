@@ -57,8 +57,8 @@ class RadarDetectionMixin:
                         pass
         return None
 
-    def _parse_youtube_watch_status(self, html: str) -> dict:
-        pr = self._extract_yt_player_response(html) or {}
+    def _parse_youtube_player_dict(self, pr: dict, html: str = "") -> dict:
+        pr = pr if isinstance(pr, dict) else {}
         playability = pr.get("playabilityStatus") or {}
         video_details = pr.get("videoDetails") or {}
         microformat = (pr.get("microformat") or {}).get("playerMicroformatRenderer") or {}
@@ -66,6 +66,11 @@ class RadarDetectionMixin:
 
         p_status = str(playability.get("status") or "").upper()
         p_reason = str(playability.get("reason") or "")
+        bot_blocked = (not pr and not html) or (
+            p_status in ("LOGIN_REQUIRED", "AGE_VERIFICATION_REQUIRED", "ERROR")
+            and not video_details
+            and not live_details
+        ) or ("Sign in to confirm you" in (p_reason or html))
 
         if pr:
             has_live_ended = bool(live_details.get("endTimestamp"))
@@ -110,6 +115,10 @@ class RadarDetectionMixin:
                         and (not start_ts or started_already)
                     )
                 )
+                # Stream bertipe live yang belum selesai dan belum aktif penuh jangan pernah jatuh ke "upload" (video biasa)
+                if not is_live and not is_upcoming and bool(video_details.get("isLiveContent")):
+                    is_upcoming = True
+                    is_scheduled_live = True
         else:
             has_live_ended = bool(re.search(r'"endTimestamp"\s*:\s*"[^"]+"', html)) or 'itemprop="endDate"' in html
             is_upcoming = (not has_live_ended) and (
@@ -127,8 +136,12 @@ class RadarDetectionMixin:
                 or bool(re.search(r'"isLive"\s*:\s*true', html))
                 or is_live_content_fallback
             )
+            if not is_live and not is_upcoming and not has_live_ended and is_live_content_fallback:
+                is_upcoming = True
+                is_scheduled_live = True
 
         html_lower = html.lower() if html else ""
+        p_reason_lower = p_reason.lower()
         is_members_only = (
             "MEMBERS_ONLY" in p_status
             or "BADGE_STYLE_TYPE_MEMBERS_ONLY" in html
@@ -136,7 +149,9 @@ class RadarDetectionMixin:
             or "Konten khusus pelanggan" in html
             or "Khusus pelanggan" in html
             or "Join this channel to get access" in html
-            or "pelanggan channel ini" in p_reason.lower()
+            or "pelanggan" in p_reason_lower
+            or "bergabunglah dengan channel" in p_reason_lower
+            or "join this channel" in p_reason_lower
             or "members-only" in html_lower
         )
 
@@ -154,7 +169,7 @@ class RadarDetectionMixin:
                     break
                 except Exception:
                     pass
-        if not pub_ts:
+        if not pub_ts and html:
             date_match = re.search(r'"(?:uploadDate|datePublished)"\s*:\s*"([^"]+)"', html)
             if date_match:
                 try:
@@ -164,7 +179,9 @@ class RadarDetectionMixin:
                     pass
 
         return {
-            "fetched": True,
+            "fetched": bool((pr or html) and not bot_blocked),
+            "bot_blocked": bool(bot_blocked),
+            "playability_status": p_status,
             "is_live_active": bool(is_live and not has_live_ended and not is_upcoming),
             "has_live_ended": has_live_ended,
             "is_upcoming": is_upcoming,
@@ -174,6 +191,10 @@ class RadarDetectionMixin:
             "timestamp": pub_ts,
         }
 
+    def _parse_youtube_watch_status(self, html: str) -> dict:
+        pr = self._extract_yt_player_response(html) or {}
+        return self._parse_youtube_player_dict(pr, html or "")
+
     def _cache_yt_probe_status(self, vid: str, status: dict):
         if not hasattr(self, "_yt_probe_cache") or self._yt_probe_cache is None:
             self._yt_probe_cache = {}
@@ -181,54 +202,130 @@ class RadarDetectionMixin:
             self._yt_probe_cache.clear()
         self._yt_probe_cache[vid] = status
 
+    def _yt_probe_headers(self) -> dict:
+        return {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+            'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7'
+        }
+
+    def _yt_probe_proxy(self) -> Optional[str]:
+        return os.getenv("YT_PROXY") or os.getenv("SOCIAL_PROXY") or os.getenv("HTTPS_PROXY")
+
+    async def _fetch_yt_html_status(self, url: str) -> Optional[dict]:
+        headers = self._yt_probe_headers()
+        proxy = self._yt_probe_proxy()
+        try:
+            timeout_html = aiohttp.ClientTimeout(total=6)
+            async with aiohttp.ClientSession(timeout=timeout_html) as session:
+                req_kwargs = {"headers": headers}
+                if proxy:
+                    req_kwargs["proxy"] = proxy
+                async with session.get(url, **req_kwargs) as resp:
+                    if resp.status == 200:
+                        html = await resp.text()
+                        status = self._parse_youtube_watch_status(html)
+                        if status.get("fetched") and not status.get("bot_blocked"):
+                            return status
+        except Exception:
+            pass
+
+        def _cffi_get():
+            try:
+                from curl_cffi import requests as cffi_requests
+                with cffi_requests.Session(impersonate="chrome") as sess:
+                    if proxy:
+                        sess.proxies = {"http": proxy, "https": proxy}
+                    r = sess.get(url, headers=headers, timeout=8)
+                    if r.status_code == 200 and r.text:
+                        return self._parse_youtube_watch_status(r.text)
+            except Exception:
+                pass
+            return None
+
+        cffi_status = await asyncio.to_thread(_cffi_get)
+        if isinstance(cffi_status, dict) and cffi_status.get("fetched") and not cffi_status.get("bot_blocked"):
+            return cffi_status
+        return None
+
+    async def _fetch_yt_innertube_status(self, vid: str) -> Optional[dict]:
+        headers = {
+            **self._yt_probe_headers(),
+            "Content-Type": "application/json",
+            "Origin": "https://www.youtube.com",
+            "Referer": "https://www.youtube.com/",
+        }
+        proxy = self._yt_probe_proxy()
+        player_url = "https://www.youtube.com/youtubei/v1/player?prettyPrint=false"
+        clients = [
+            {"clientName": "ANDROID", "clientVersion": "19.29.37", "androidSdkVersion": 30},
+            {"clientName": "IOS", "clientVersion": "19.29.1"},
+        ]
+        for client_ctx in clients:
+            payload = {"videoId": vid, "context": {"client": client_ctx}}
+            data = None
+            try:
+                timeout = aiohttp.ClientTimeout(total=6)
+                async with aiohttp.ClientSession(timeout=timeout) as session:
+                    req_kwargs = {"json": payload, "headers": headers}
+                    if proxy:
+                        req_kwargs["proxy"] = proxy
+                    async with session.post(player_url, **req_kwargs) as resp:
+                        if resp.status == 200:
+                            data = await resp.json()
+            except Exception:
+                data = None
+            if not isinstance(data, dict):
+                def _cffi_post(p=payload):
+                    try:
+                        from curl_cffi import requests as cffi_requests
+                        with cffi_requests.Session(impersonate="chrome") as sess:
+                            if proxy:
+                                sess.proxies = {"http": proxy, "https": proxy}
+                            r = sess.post(player_url, json=p, headers=headers, timeout=8)
+                            if r.status_code == 200:
+                                return r.json()
+                    except Exception:
+                        pass
+                    return None
+                data = await asyncio.to_thread(_cffi_post)
+            if isinstance(data, dict):
+                status = self._parse_youtube_player_dict(data, "")
+                if status.get("fetched") and not status.get("bot_blocked"):
+                    return status
+        return None
+
     async def _fetch_youtube_publish_status(self, vid: str, force_refresh: bool = False) -> dict:
         if not vid:
             return {"fetched": False, "timestamp": 0, "is_live_active": False, "has_live_ended": False, "is_upcoming": False}
         if not force_refresh:
             cached = getattr(self, "_yt_probe_cache", {}).get(vid)
-            if cached:
+            if cached and cached.get("fetched") and not cached.get("bot_blocked"):
                 return cached
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7'
-        }
-        watch_url = f"https://www.youtube.com/watch?v={vid}"
-        try:
-            timeout_html = aiohttp.ClientTimeout(total=6)
-            async with aiohttp.ClientSession(timeout=timeout_html) as session:
-                async with session.get(watch_url, headers=headers) as resp:
-                    if resp.status == 200:
-                        html = await resp.text()
-                        status = self._parse_youtube_watch_status(html)
-                        self._cache_yt_probe_status(vid, status)
-                        return status
-        except Exception:
-            pass
-        return {"fetched": False, "timestamp": 0, "is_live_active": False, "has_live_ended": False, "is_upcoming": False}
+
+        for candidate_url in (f"https://www.youtube.com/watch?v={vid}", f"https://www.youtube.com/live/{vid}"):
+            status = await self._fetch_yt_html_status(candidate_url)
+            if status:
+                self._cache_yt_probe_status(vid, status)
+                return status
+
+        innertube_status = await self._fetch_yt_innertube_status(vid)
+        if innertube_status:
+            self._cache_yt_probe_status(vid, innertube_status)
+            return innertube_status
+
+        return {"fetched": False, "bot_blocked": True, "timestamp": 0, "is_live_active": False, "has_live_ended": False, "is_upcoming": False}
 
     async def _probe_youtube_type(self, vid: str, original_url: str) -> str:
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7'
-        }
-        # 1. Probe watch HTML FIRST so live/members-only/upcoming never get misclassified as shorts
-        watch_url = f"https://www.youtube.com/watch?v={vid}"
-        try:
-            timeout_html = aiohttp.ClientTimeout(total=6)
-            async with aiohttp.ClientSession(timeout=timeout_html) as session:
-                async with session.get(watch_url, headers=headers) as resp:
-                    if resp.status == 200:
-                        html = await resp.text()
-                        status = self._parse_youtube_watch_status(html)
-                        self._cache_yt_probe_status(vid, status)
-                        if status.get("is_scheduled_live"):
-                            return "scheduled_live"
-                        if status["is_upcoming"]:
-                            return "premier"
-                        if status["is_live_active"]:
-                            return "live"
-        except Exception:
-            pass
+        headers = self._yt_probe_headers()
+        # 1. Probe watch HTML / /live/ / Innertube FIRST so live/members-only/upcoming never get misclassified as shorts or upload
+        status = await self._fetch_youtube_publish_status(vid, force_refresh=True)
+        if status.get("fetched"):
+            if status.get("is_scheduled_live"):
+                return "scheduled_live"
+            if status.get("is_upcoming"):
+                return "premier"
+            if status.get("is_live_active"):
+                return "live"
 
         # 2. Only if not live/premiere, probe shorts endpoint & verify canonical HTML
         shorts_url = f"https://www.youtube.com/shorts/{vid}"

@@ -4,6 +4,14 @@ from .views import *
 
 
 class ProgressionCoreMixin:
+    def _is_active_leader(self) -> bool:
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            return False
+        lm = getattr(self.bot, "leader_manager", None)
+        if lm is not None and not getattr(lm, "is_leader", True):
+            return False
+        return True
+
     def __init__(self, bot):
         self.bot = bot
         self.giveaways = {}
@@ -181,6 +189,8 @@ class ProgressionCoreMixin:
 
     @tasks.loop(seconds=30)
     async def flush_buffer_task(self):
+        if not self._is_active_leader():
+            return
         mongo_client = getattr(self.bot, 'mongo_client', None)
         if getattr(self, '_dirty_level', False):
             level_data = _memory_cache.get(LEVEL_FILE)
@@ -284,6 +294,8 @@ class ProgressionCoreMixin:
         @tasks.loop(minutes=1)
         async def voice_task():
             try:
+                if not self._is_active_leader():
+                    return
                 now = datetime.utcnow()
                 anomaly_multiplier = self.get_anomaly_multiplier()
 
@@ -342,7 +354,7 @@ class ProgressionCoreMixin:
                                 data[user_id] = {"exp": 0, "weekly_exp": 0, "level": 0, "badges": []}
                             data[user_id]["display_name"] = member.display_name
 
-                            if member.id not in self._voice_active_sessions:
+                            if member.id not in self._voice_active_sessions or not self._is_valid_session_start(self._voice_active_sessions[member.id]):
                                 self._voice_active_sessions[member.id] = time.time()
 
                             cur_session_sec = int(time.time() - self._voice_active_sessions[member.id])
@@ -579,6 +591,8 @@ class ProgressionCoreMixin:
         """Sinkronisasi data dari MongoDB dan verifikasi panel voice di semua server saat bot ready."""
         self.load_data_from_mongo()
         self.restore_voice_sessions()
+        if not self._is_active_leader():
+            return
         for guild in self.bot.guilds:
             try:
                 await self.update_voice_panel(guild)
@@ -617,28 +631,30 @@ class ProgressionCoreMixin:
             data = all_level_data.get(str(guild.id), {})
             users_with_voice = [
                 (uid, udata) for uid, udata in data.items()
-                if udata.get("voice_time", 0) > 0 and guild.get_member(int(uid))
+                if str(uid).isdigit() and len(str(uid)) >= 17 and isinstance(udata, dict) and udata.get("voice_time", 0) > 0
+                and not (guild.get_member(int(uid)) and guild.get_member(int(uid)).bot)
             ]
             sorted_voice_all = sorted(users_with_voice, key=lambda x: x[1].get("voice_time", 0), reverse=True)[:20]
             if not sorted_voice_all:
                 await interaction.response.send_message("Belum ada catatan durasi voice di server ini.", ephemeral=True)
                 return
 
+            await interaction.response.defer(ephemeral=True)
+            await self._resolve_panel_member_names(guild, [str(uid) for uid, _ in sorted_voice_all])
             medals = ["🥇", "🥈", "🥉"] + [f"`#{i}`" for i in range(4, 21)]
             lines = []
             for idx, (uid, udata) in enumerate(sorted_voice_all, start=1):
-                member = guild.get_member(int(uid))
-                if member:
-                    m_icon = medals[idx - 1]
-                    dur = format_voice_duration(udata.get("voice_time", 0))
-                    lines.append(f"{m_icon} **{member.display_name}** : `{dur}`")
+                m_icon = medals[idx - 1]
+                name = self._format_panel_member_name(guild, str(uid), udata)
+                dur = format_voice_duration(udata.get("voice_time", 0))
+                lines.append(f"{m_icon} **{name}** : `{dur}`")
 
             resp_text = (
                 f"👑 **Top 20 Voice Akumulasi | {guild.name}**\n\n"
                 + "\n".join(lines)
                 + "\n\n*Peringkat 1 hingga 10 juga ditampilkan pada panel publik server.*"
             )
-            await interaction.response.send_message(resp_text, ephemeral=True)
+            await interaction.followup.send(resp_text, ephemeral=True)
         elif custom_id == "voicepanel_top20_session":
             guild = interaction.guild
             if not guild:
@@ -647,36 +663,39 @@ class ProgressionCoreMixin:
             data = all_level_data.get(str(guild.id), {})
             users_with_session = [
                 (uid, udata) for uid, udata in data.items()
-                if udata.get("longest_single_session", 0) > 0 and guild.get_member(int(uid))
+                if str(uid).isdigit() and len(str(uid)) >= 17 and isinstance(udata, dict) and udata.get("longest_single_session", 0) > 0
+                and not (guild.get_member(int(uid)) and guild.get_member(int(uid)).bot)
             ]
             sorted_voice_session = sorted(users_with_session, key=lambda x: x[1].get("longest_single_session", 0), reverse=True)[:20]
             if not sorted_voice_session:
                 await interaction.response.send_message("Belum ada catatan rekor sesi voice di server ini.", ephemeral=True)
                 return
 
+            await interaction.response.defer(ephemeral=True)
+            await self._resolve_panel_member_names(guild, [str(uid) for uid, _ in sorted_voice_session])
             medals = ["🥇", "🥈", "🥉"] + [f"`#{i}`" for i in range(4, 21)]
             lines = []
             for idx, (uid, udata) in enumerate(sorted_voice_session, start=1):
-                member = guild.get_member(int(uid))
-                if member:
-                    m_icon = medals[idx - 1]
-                    dur_peak = format_digital_clock(udata.get("longest_single_session", 0))
-                    if member.id in self._voice_active_sessions:
-                        cur_act = format_digital_clock(int(time.time() - self._voice_active_sessions[member.id]))
-                        extra_str = f" *(🔥 Aktif: `{cur_act}`)*"
-                    elif udata.get("last_single_session", 0) > 0:
-                        last_dur = format_digital_clock(udata.get("last_single_session", 0))
-                        extra_str = f" *(Terakhir: `{last_dur}`)*"
-                    else:
-                        extra_str = ""
-                    lines.append(f"{m_icon} **{member.display_name}** : `{dur_peak}`{extra_str}")
+                u_int = int(uid)
+                m_icon = medals[idx - 1]
+                name = self._format_panel_member_name(guild, str(uid), udata)
+                dur_peak = format_digital_clock(udata.get("longest_single_session", 0))
+                if u_int in self._voice_active_sessions and self._is_valid_session_start(self._voice_active_sessions[u_int]):
+                    cur_act = format_digital_clock(int(time.time() - self._voice_active_sessions[u_int]))
+                    extra_str = f" *(🔥 Aktif: `{cur_act}`)*"
+                elif udata.get("last_single_session", 0) > 0:
+                    last_dur = format_digital_clock(udata.get("last_single_session", 0))
+                    extra_str = f" *(Terakhir: `{last_dur}`)*"
+                else:
+                    extra_str = ""
+                lines.append(f"{m_icon} **{name}** : `{dur_peak}`{extra_str}")
 
             resp_text = (
                 f"⚡ **Top 20 Rekor Sesi Voice Terlama | {guild.name}**\n\n"
                 + "\n".join(lines)
                 + "\n\n*Rekor nonstop (HH:MM:SS) & durasi sesi terakhir sebelum disconnect.*"
             )
-            await interaction.response.send_message(resp_text, ephemeral=True)
+            await interaction.followup.send(resp_text, ephemeral=True)
         elif custom_id == "voicepanel_refresh":
             guild = interaction.guild
             if not guild:

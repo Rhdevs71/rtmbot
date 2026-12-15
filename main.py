@@ -2007,8 +2007,14 @@ async def process_web_command_queue():
                     elif action == "voicepanel":
                         leveling_cog = bot.get_cog("ProgressionSystem")
                         if leveling_cog and hasattr(leveling_cog, "build_voice_panel_card"):
+                            from cogs.v2_layout import send_v2_message
+                            if hasattr(leveling_cog, "_resolve_panel_member_names") and hasattr(leveling_cog, "_collect_top_voice_uids"):
+                                await leveling_cog._resolve_panel_member_names(
+                                    target_channel.guild,
+                                    leveling_cog._collect_top_voice_uids(target_channel.guild),
+                                )
                             card = leveling_cog.build_voice_panel_card(target_channel.guild)
-                            await target_channel.send(**card)
+                            await send_v2_message(bot, target_channel.id, [card])
                             output_lines.append(f"Panel Voice Leaderboard berhasil dikirim ke #{target_channel.name}.")
                         else:
                             status = "failed"
