@@ -162,9 +162,9 @@ class ModerationPanelMixin:
             status_text = 'Online & Berjalan'
             panel_color = 0x2ECC71
         else:
-            status_emoji = '🟡'
-            status_text = 'Maintenance — Tampil Online, Fitur Nonaktif'
-            panel_color = 0xF1C40F
+            status_emoji = '🔴'
+            status_text = 'Offline / Maintenance'
+            panel_color = 0xED4245
 
         v2_fields = self._build_modpanel_fields(guild, guild_settings, total_members, human_members, bot_members, total_channels, status_emoji, status_text)
 
