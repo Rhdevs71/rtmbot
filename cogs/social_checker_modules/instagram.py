@@ -1130,7 +1130,9 @@ class InstagramMixin:
             meta = await self._fetch_single_instagram_metadata(url)
             if not meta or not meta.get("video_id"):
                 jeda = await self._run_blocking(lambda: max(self._breaker_remaining("og"), self._breaker_remaining("instaloader"), self._breaker_remaining("ytdlp")))
-                neg = await self._run_blocking(self._meta_negative_until, f"ig:{(re.search(r'instagram\.com/(?:p|reel|reels|tv)/([A-Za-z0-9_-]+)', url) or [None, ''])[1]}")
+                sc_match = re.search(r"instagram\.com/(?:p|reel|reels|tv)/([A-Za-z0-9_-]+)", url)
+                neg_key = f"ig:{sc_match.group(1) if sc_match else ''}"
+                neg = await self._run_blocking(self._meta_negative_until, neg_key)
                 if jeda > 0:
                     until = time.time() + jeda
                     return await ctx.send(f"⏸️ Instagram sedang jeda rate-limit sampai {self._jeda_until_text(until)}. Coba lagi setelah itu, tidak ditembak ulang sekarang.", ephemeral=True)

@@ -2,6 +2,13 @@ from .common import *
 from .views import *
 
 
+def _is_bot_owner_ctx(ctx) -> bool:
+    fn = getattr(ctx.bot, "is_bot_owner", None)
+    if callable(fn):
+        return bool(fn(ctx.author))
+    return getattr(ctx.author, "id", None) == getattr(ctx.bot, "owner_id", None)
+
+
 class ModerationPanelMixin:
     def _ensure_modpanel_debounce_state(self):
         if not hasattr(self, "_panel_debounce_tasks"):
@@ -155,9 +162,9 @@ class ModerationPanelMixin:
             status_text = 'Online & Berjalan'
             panel_color = 0x2ECC71
         else:
-            status_emoji = '🔴'
-            status_text = 'Offline / Maintenance'
-            panel_color = 0xED4245
+            status_emoji = '🟡'
+            status_text = 'Maintenance — Tampil Online, Fitur Nonaktif'
+            panel_color = 0xF1C40F
 
         v2_fields = self._build_modpanel_fields(guild, guild_settings, total_members, human_members, bot_members, total_channels, status_emoji, status_text)
 
@@ -279,34 +286,56 @@ class ModerationPanelMixin:
         owner_env = os.getenv("BOT_OWNER_ID") or os.getenv("OWNER_ID") or "1000737066822410311"
         return str(getattr(user, "id", "")) == str(owner_env) or getattr(user, "id", None) == getattr(self.bot, "owner_id", None)
 
-    async def _apply_toggle_status(self, new_offline: bool, actor=None):
+    async def _apply_toggle_status(self, new_offline: bool, actor=None) -> dict:
         setter = getattr(self.bot, "set_bot_offline_mode", None)
         if callable(setter):
-            await setter(new_offline, actor=actor)
-            return
+            result = await setter(new_offline, actor=actor)
+            if isinstance(result, dict):
+                return result
+            return {"ok": True, "offline": bool(new_offline), "presence_ok": True, "error": None}
         status_val = "dnd" if new_offline else "online"
-        self.status = {"status": status_val}
-        self.save_status()
+        old_status = getattr(self, "status", None)
+        try:
+            self.status = {"status": status_val}
+            self.save_status()
+        except Exception as e:
+            self.status = old_status
+            return {"ok": False, "offline": self._is_panel_bot_offline(), "presence_ok": False, "error": str(e)}
+        return {"ok": True, "offline": bool(new_offline), "presence_ok": True, "error": None}
+
+    def _toggle_result_message(self, result: dict, new_offline: bool) -> str:
+        if not result.get("ok"):
+            return "❌ Status bot gagal disimpan, mode bot **tidak diubah**. Silakan coba lagi."
+        if not result.get("presence_ok", True):
+            if new_offline:
+                return "🟡 Mode **Maintenance** tersimpan dan semua fitur nonaktif, tapi tampilan status bot belum berhasil diubah. Tampilan akan sinkron setelah bot reconnect/restart."
+            return "🟢 Bot kembali **Online** dan semua fitur aktif, tapi tampilan status bot belum berhasil diubah. Tampilan akan sinkron setelah bot reconnect/restart."
+        if new_offline:
+            return "🟡 Mode **Maintenance** diaktifkan. Bot tetap tampil online dengan activity-nya, tapi seluruh proses, event, dan loop bot dimatikan sampai Owner menyalakannya kembali."
+        return "🟢 Bot kembali **Online**. Seluruh proses, event, dan loop background aktif kembali."
+
+    def _toggle_result_color(self, result: dict) -> int:
+        if not result.get("ok"):
+            return self.color_error
+        if not result.get("presence_ok", True):
+            return getattr(self, "color_warning", self.color_info)
+        return self.color_success
 
     async def _handle_toggle_status_interaction(self, interaction: discord.Interaction):
         if not self._check_bot_owner(interaction.user):
             return await interaction.response.send_message(
-                "❌ Hanya **Owner Bot** yang dapat mengubah status Online/Offline bot.",
+                "❌ Hanya **Owner Bot** yang dapat mengubah status Maintenance bot.",
                 ephemeral=True,
             )
         if not interaction.response.is_done():
             await interaction.response.defer(ephemeral=True)
         new_offline = not self._is_panel_bot_offline()
-        await self._apply_toggle_status(new_offline, actor=interaction.user)
-        msg = (
-            "🔴 Mode **Offline / Maintenance** diaktifkan. Seluruh proses, event, dan loop bot dimatikan sampai Owner menyalakannya kembali."
-            if new_offline
-            else "🟢 Bot kembali **Online**. Seluruh proses, event, dan loop background aktif kembali."
-        )
-        await interaction.followup.send(embed=self._create_embed(description=msg, color=self.color_success), ephemeral=True)
+        result = await self._apply_toggle_status(new_offline, actor=interaction.user)
+        msg = self._toggle_result_message(result, new_offline)
+        await interaction.followup.send(embed=self._create_embed(description=msg, color=self._toggle_result_color(result)), ephemeral=True)
 
-    @commands.hybrid_command(name="toggle_status", aliases=["botstatus", "setoffline", "setonline"], description="Ubah mode global bot Online atau Offline/Maintenance (Khusus Owner Bot).")
-    @commands.is_owner()
+    @commands.hybrid_command(name="toggle_status", aliases=["botstatus", "setoffline", "setonline"], description="Ubah mode global bot Online atau Maintenance (Khusus Owner Bot).")
+    @commands.check(_is_bot_owner_ctx)
     async def toggle_status(self, ctx: commands.Context):
         if ctx.message and not getattr(ctx, "interaction", None):
             try:
@@ -314,15 +343,38 @@ class ModerationPanelMixin:
             except (discord.Forbidden, discord.NotFound):
                 pass
 
-        new_offline = not self._is_panel_bot_offline()
-        await self._apply_toggle_status(new_offline, actor=ctx.author)
+        invoked = (getattr(ctx, "invoked_with", "") or "").lower()
+        current_offline = self._is_panel_bot_offline()
 
-        msg = (
-            "🔴 Mode **Offline / Maintenance** diaktifkan. Seluruh proses bot dihentikan sampai Owner menyalakannya kembali."
-            if new_offline
-            else "🟢 Status bot dikembalikan ke **Online**. Seluruh proses bot berjalan kembali."
-        )
-        await ctx.send(embed=self._create_embed(description=msg, color=self.color_success), ephemeral=True)
+        if invoked == "botstatus":
+            msg = (
+                "🟡 Status bot saat ini: **Maintenance** — tampil online dengan activity, semua fitur nonaktif."
+                if current_offline
+                else "🟢 Status bot saat ini: **Online** normal, semua fitur aktif."
+            )
+            status_color = getattr(self, "color_warning", self.color_info) if current_offline else self.color_success
+            await ctx.send(embed=self._create_embed(description=msg, color=status_color), ephemeral=True)
+            return
+
+        if invoked == "setoffline":
+            new_offline = True
+        elif invoked == "setonline":
+            new_offline = False
+        else:
+            new_offline = not current_offline
+
+        if new_offline == current_offline:
+            msg = (
+                "🟡 Bot sudah dalam mode **Maintenance** — tampil online, fitur nonaktif. Tidak ada yang diubah."
+                if current_offline
+                else "🟢 Bot sudah **Online** normal. Tidak ada yang diubah."
+            )
+            await ctx.send(embed=self._create_embed(description=msg, color=self.color_info), ephemeral=True)
+            return
+
+        result = await self._apply_toggle_status(new_offline, actor=ctx.author)
+        msg = self._toggle_result_message(result, new_offline)
+        await ctx.send(embed=self._create_embed(description=msg, color=self._toggle_result_color(result)), ephemeral=True)
 
     async def fetch_member_from_id_or_name(self, guild, identifier):
         try:

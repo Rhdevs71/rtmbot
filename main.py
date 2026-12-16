@@ -472,6 +472,8 @@ bot.mongo_client = client
 bot.leader_manager = leader_manager
 bot._bot_offline_mode = False
 _BOT_TOGGLE_COMMANDS = {"toggle_status", "botstatus", "setoffline", "setonline"}
+_BOT_MAINTENANCE_COMMANDS = _BOT_TOGGLE_COMMANDS | {"act", "setact", "statusbot"}
+_BOT_MAINTENANCE_CUSTOM_IDS = {"act_select", "act_custom_modal"}
 _BOT_OFFLINE_LIFECYCLE_EVENTS = {
     "connect", "ready", "resumed", "disconnect",
     "shard_connect", "shard_ready", "shard_resumed",
@@ -530,17 +532,10 @@ def load_bot_offline_state_from_db() -> bool:
                 json.dump({"status": "dnd" if is_off else "online"}, f, indent=4)
         except Exception:
             pass
-    log.info(f"[OFFLINE_MODE] Initial status ({'MongoDB' if mongo_ok else 'local fallback'}): {'OFFLINE' if is_off else 'ONLINE'}")
+    log.info(f"[OFFLINE_MODE] Initial status ({'MongoDB' if mongo_ok else 'local fallback'}): {'MAINTENANCE' if is_off else 'ONLINE'}")
     return is_off
 
-async def _apply_bot_presence_for_state(offline: bool):
-    if offline:
-        try:
-            await bot.change_presence(status=discord.Status.invisible, activity=None)
-        except Exception as e:
-            log.warning(f"[OFFLINE_MODE] Gagal set presence invisible: {e}")
-        return
-
+async def _apply_bot_presence_for_state(offline: bool) -> bool:
     act_obj = None
     try:
         from cogs.activity import load_activity
@@ -558,12 +553,19 @@ async def _apply_bot_presence_for_state(offline: bool):
 
     try:
         await bot.change_presence(status=discord.Status.online, activity=act_obj)
+        return True
     except Exception as e:
-        log.warning(f"[OFFLINE_MODE] Gagal memulihkan presence online: {e}")
+        log.warning(f"[OFFLINE_MODE] Gagal set presence online: {e}")
+        return False
 
-async def set_bot_offline_mode(offline: bool, actor=None) -> bool:
+async def set_bot_offline_mode(offline: bool, actor=None) -> dict:
     status_val = "dnd" if offline else "online"
     payload = {"status": status_val}
+
+    def _write_local_status():
+        os.makedirs("data", exist_ok=True)
+        with open("data/status.json", "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=4)
 
     if client is not None:
         try:
@@ -575,14 +577,18 @@ async def set_bot_offline_mode(offline: bool, actor=None) -> bool:
                 )
             )
         except Exception as e:
-            log.warning(f"[OFFLINE_MODE] Gagal menyimpan status ke MongoDB: {e}")
-
-    try:
-        os.makedirs("data", exist_ok=True)
-        with open("data/status.json", "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=4)
-    except Exception:
-        pass
+            log.warning(f"[OFFLINE_MODE] Gagal menyimpan status ke MongoDB, perubahan dibatalkan: {e}")
+            return {"ok": False, "offline": is_bot_offline(), "presence_ok": False, "error": str(e)}
+        try:
+            _write_local_status()
+        except Exception as e:
+            log.warning(f"[OFFLINE_MODE] Gagal menulis cermin status lokal: {e}")
+    else:
+        try:
+            _write_local_status()
+        except Exception as e:
+            log.warning(f"[OFFLINE_MODE] Gagal menyimpan status lokal, perubahan dibatalkan: {e}")
+            return {"ok": False, "offline": is_bot_offline(), "presence_ok": False, "error": str(e)}
 
     bot._bot_offline_mode = bool(offline)
 
@@ -597,7 +603,7 @@ async def set_bot_offline_mode(offline: bool, actor=None) -> bool:
             except Exception:
                 pass
 
-    await _apply_bot_presence_for_state(bool(offline))
+    presence_ok = await _apply_bot_presence_for_state(bool(offline))
 
     if mod_cog is not None and hasattr(mod_cog, "update_panel"):
         for g in list(getattr(bot, "guilds", []) or []):
@@ -607,8 +613,8 @@ async def set_bot_offline_mode(offline: bool, actor=None) -> bool:
                 pass
 
     who = getattr(actor, "id", actor) or "System"
-    log.info(f"[OFFLINE_MODE] Status bot diubah menjadi {'OFFLINE (Maintenance)' if offline else 'ONLINE'} oleh {who}.")
-    return bool(offline)
+    log.info(f"[OFFLINE_MODE] Status bot diubah menjadi {'MAINTENANCE (tampil online, fitur nonaktif)' if offline else 'ONLINE'} oleh {who}.")
+    return {"ok": True, "offline": bool(offline), "presence_ok": bool(presence_ok), "error": None}
 
 bot.is_bot_owner = _is_bot_owner_user
 bot.is_bot_offline = is_bot_offline
@@ -629,7 +635,7 @@ async def _send_offline_interaction_notice(interaction: discord.Interaction):
     try:
         if hasattr(interaction, "response") and not interaction.response.is_done():
             await interaction.response.send_message(
-                "🔴 Bot sedang dalam mode **Offline / Maintenance** oleh Owner. Semua fitur dinonaktifkan sementara.",
+                "🟡 Bot sedang dalam mode **Maintenance** oleh Owner. Bot tampil online, tapi semua fitur dinonaktifkan sementara.",
                 ephemeral=True,
             )
     except Exception:
@@ -649,7 +655,7 @@ def _offline_guarded_dispatch(event_name: str, *args, **kwargs):
             if (
                 not getattr(getattr(msg, "author", None), "bot", True)
                 and _is_bot_owner_user(getattr(msg, "author", None))
-                and _extract_message_command_name(getattr(msg, "content", "")) in _BOT_TOGGLE_COMMANDS
+                and _extract_message_command_name(getattr(msg, "content", "")) in _BOT_MAINTENANCE_COMMANDS
             ):
                 return _orig_bot_dispatch(event_name, *args, **kwargs)
             return None
@@ -658,7 +664,7 @@ def _offline_guarded_dispatch(event_name: str, *args, **kwargs):
             inter = args[0]
             data = getattr(inter, "data", None) or {}
             target_id = str(data.get("custom_id") or data.get("name") or "").strip().lower()
-            if _is_bot_owner_user(getattr(inter, "user", None)) and target_id in _BOT_TOGGLE_COMMANDS:
+            if _is_bot_owner_user(getattr(inter, "user", None)) and target_id in (_BOT_MAINTENANCE_COMMANDS | _BOT_MAINTENANCE_CUSTOM_IDS):
                 return _orig_bot_dispatch(event_name, *args, **kwargs)
             try:
                 loop = asyncio.get_running_loop()
@@ -747,7 +753,7 @@ async def on_message(message):
 async def bot_global_command_check(ctx):
     if bot.is_bot_offline():
         cmd_name = ctx.command.name.lower() if ctx.command else ""
-        if _is_bot_owner_user(ctx.author) and cmd_name in _BOT_TOGGLE_COMMANDS:
+        if _is_bot_owner_user(ctx.author) and cmd_name in _BOT_MAINTENANCE_COMMANDS:
             return True
         return False
     try:
@@ -798,9 +804,9 @@ async def _clear_global_commands_registry() -> bool:
 async def on_ready():
     log.info(f"Bot {bot.user} is now online and ready!")
     log.info(f"Total server: {len(bot.guilds)}")
+    await _apply_bot_presence_for_state(bot.is_bot_offline())
     if bot.is_bot_offline():
-        await _apply_bot_presence_for_state(True)
-        log.info("[OFFLINE_MODE] Bot aktif dalam mode Offline/Maintenance (status dibaca dari MongoDB).")
+        log.info("[OFFLINE_MODE] Bot aktif dalam mode Maintenance: tampil online dengan activity, fitur nonaktif (status dibaca dari MongoDB).")
         await _refresh_all_modpanels_now(clear_watchdog_flag=False)
     else:
         lm = getattr(bot, "leader_manager", None)
@@ -1476,7 +1482,7 @@ async def bot_global_interaction_check(interaction: discord.Interaction) -> bool
         return False
     if bot.is_bot_offline():
         cmd_name = interaction.command.name.lower() if interaction.command else ""
-        if _is_bot_owner_user(interaction.user) and cmd_name in _BOT_TOGGLE_COMMANDS:
+        if _is_bot_owner_user(interaction.user) and cmd_name in _BOT_MAINTENANCE_COMMANDS:
             return True
         await _send_offline_interaction_notice(interaction)
         return False
