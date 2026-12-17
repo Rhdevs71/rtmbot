@@ -1,5 +1,29 @@
 from .common import *
+from .common import _get_proxy_for_platform
 from .views import *
+
+
+def _validate_or_convert_preview_image(raw: Optional[bytes]) -> Optional[bytes]:
+    """Pastikan bytes gambar valid untuk Discord (konversi AVIF/lainnya ke JPEG bila perlu)."""
+    if not raw:
+        return None
+    if (
+        raw[:3] == b"\xff\xd8\xff"
+        or raw[:8] == b"\x89PNG\r\n\x1a\n"
+        or raw[:4] in (b"GIF8", b"RIFF")
+    ):
+        return raw
+    try:
+        import io
+        from PIL import Image
+        with Image.open(io.BytesIO(raw)) as img:
+            out = io.BytesIO()
+            rgb = img.convert("RGB") if img.mode not in ("RGB", "L") else img
+            rgb.save(out, format="JPEG", quality=90)
+            converted = out.getvalue()
+            return converted if converted else None
+    except Exception:
+        return None
 
 
 class SocialCheckerPublishingMixin:
@@ -10,6 +34,9 @@ class SocialCheckerPublishingMixin:
         max_bytes: int = 10 * 1024 * 1024,
         timeout_sec: float = 10.0,
         curl_fallback: bool = False,
+        accept: Optional[str] = None,
+        require_image: bool = False,
+        proxy: Optional[str] = None,
     ) -> Optional[bytes]:
         """Unduh bytes media dari CDN via aiohttp, dengan fallback curl_cffi bila perlu."""
         if not media_url:
@@ -19,18 +46,27 @@ class SocialCheckerPublishingMixin:
         }
         if referer:
             headers["Referer"] = referer
+        if accept:
+            headers["Accept"] = accept
         try:
             timeout = aiohttp.ClientTimeout(total=timeout_sec)
             async with aiohttp.ClientSession(timeout=timeout, headers=headers) as session:
-                async with session.get(media_url) as resp:
+                async with session.get(media_url, proxy=proxy) as resp:
                     if resp.status == 200:
                         c_len = resp.content_length
                         if c_len is None or c_len <= max_bytes:
                             raw = await resp.content.read(max_bytes + 1) if hasattr(resp, "content") else await resp.read()
                             if raw and len(raw) <= max_bytes:
-                                return raw
+                                if require_image:
+                                    img_b = _validate_or_convert_preview_image(raw)
+                                    if img_b:
+                                        return img_b
+                                else:
+                                    return raw
+                            elif not require_image:
+                                return None
+                        elif not require_image:
                             return None
-                        return None
         except Exception:
             pass
         if not curl_fallback:
@@ -40,9 +76,12 @@ class SocialCheckerPublishingMixin:
             try:
                 from curl_cffi import requests as cffi_requests
                 with cffi_requests.Session(impersonate="chrome") as sess:
+                    if proxy:
+                        sess.proxies = {"http": proxy, "https": proxy}
                     r = sess.get(media_url, headers=headers, timeout=int(timeout_sec))
                     if r.status_code == 200 and r.content and len(r.content) <= max_bytes:
-                        return bytes(r.content)
+                        raw_c = bytes(r.content)
+                        return _validate_or_convert_preview_image(raw_c) if require_image else raw_c
             except Exception:
                 pass
             return None
@@ -113,9 +152,11 @@ class SocialCheckerPublishingMixin:
                 if (not title or title in ("Reels Baru", "Postingan Baru")) and enriched.get("description"):
                     title = html_lib.unescape(str(enriched["description"])).strip()
 
+        tt_enriched_done = False
         if platform == "tiktok" and not is_live:
             if not thumbnail or not title or title.startswith("TikTok Video by @"):
                 enriched = await self._enrich_tiktok_media(content_data)
+                tt_enriched_done = True
                 if enriched and (enriched.get("thumbnail") or enriched.get("title")):
                     content_data.update(enriched)
                     thumbnail = content_data.get("thumbnail") or thumbnail
@@ -163,30 +204,71 @@ class SocialCheckerPublishingMixin:
         clean_card_title = clean_hyperlink_title(clean_card_title)
 
         preview_img_bytes = None
-        target_img_url = thumbnail
         media_list = content_data.get("media_list") or []
-        if not target_img_url and media_list:
-            first_m = media_list[0]
-            target_img_url = first_m.get("url") if isinstance(first_m, dict) else str(first_m)
+        candidate_img_urls = []
+        seen_img_urls = set()
 
-        if target_img_url:
-            img_ref = None
-            if "tiktok" in str(target_img_url):
-                img_ref = "https://www.tiktok.com/"
-            elif "instagram" in str(target_img_url) or "cdninstagram" in str(target_img_url):
-                img_ref = "https://www.instagram.com/"
-            b = await self._download_media_bytes(
-                target_img_url,
-                referer=img_ref,
-                max_bytes=8 * 1024 * 1024,
-                timeout_sec=8.0,
-                curl_fallback=(platform in ("instagram", "threads")),
+        def _push_img_candidate(u):
+            if isinstance(u, str):
+                su = u.strip()
+                if su.startswith(("http://", "https://")) and su not in seen_img_urls:
+                    seen_img_urls.add(su)
+                    candidate_img_urls.append(su)
+
+        _push_img_candidate(thumbnail)
+        for cu in (content_data.get("thumbnail_candidates") or []):
+            _push_img_candidate(cu)
+        if not candidate_img_urls and media_list:
+            first_m = media_list[0]
+            _push_img_candidate(first_m.get("url") if isinstance(first_m, dict) else str(first_m))
+
+        img_proxy = _get_proxy_for_platform(platform) if platform in ("tiktok", "instagram", "threads") else None
+        img_accept = "image/jpeg,image/png,image/webp,image/gif,*/*;q=0.8"
+
+        async def _try_download_candidates(urls_to_try):
+            for cand_url in urls_to_try:
+                img_ref = None
+                low_u = cand_url.lower()
+                if "tiktok" in low_u or "tikwm" in low_u:
+                    img_ref = "https://www.tiktok.com/"
+                elif "instagram" in low_u or "cdninstagram" in low_u:
+                    img_ref = "https://www.instagram.com/"
+                b = await self._download_media_bytes(
+                    cand_url,
+                    referer=img_ref,
+                    max_bytes=8 * 1024 * 1024,
+                    timeout_sec=8.0,
+                    curl_fallback=(platform in ("instagram", "threads", "tiktok")),
+                    accept=img_accept,
+                    require_image=True,
+                    proxy=img_proxy,
+                )
+                if b:
+                    return b, cand_url
+            return None, None
+
+        if candidate_img_urls:
+            preview_img_bytes, ok_url = await _try_download_candidates(candidate_img_urls)
+            if ok_url:
+                thumbnail = ok_url
+
+        if preview_img_bytes is None and platform == "tiktok" and not is_live:
+            enriched_retry = await self._enrich_tiktok_media(
+                content_data,
+                force_refresh=bool(tt_enriched_done or candidate_img_urls),
             )
-            if b and (
-                b[:3] == b"\xff\xd8\xff" or b[:8] == b"\x89PNG\r\n\x1a\n"
-                or b[:4] in (b"GIF8", b"RIFF")
-            ):
-                preview_img_bytes = b
+            if enriched_retry:
+                retry_urls = []
+                for ru in [enriched_retry.get("thumbnail")] + list(enriched_retry.get("thumbnail_candidates") or []):
+                    if isinstance(ru, str):
+                        sru = ru.strip()
+                        if sru.startswith(("http://", "https://")) and sru not in seen_img_urls:
+                            seen_img_urls.add(sru)
+                            retry_urls.append(sru)
+                if retry_urls:
+                    preview_img_bytes, ok_url = await _try_download_candidates(retry_urls)
+                    if ok_url:
+                        thumbnail = ok_url
 
         raw_content = target.get("content") or target.get("custom_template")
         mention_role_cfg = target.get("mention_role")
@@ -312,7 +394,7 @@ class SocialCheckerPublishingMixin:
         files = None
         attachment_fn = None
         attachment_fns = None
-        card_media_url = None if platform in ("instagram", "threads") else thumbnail  # IG/Threads gagal unduh = embed tanpa media, bukan placeholder URL
+        card_media_url = None if platform in ("instagram", "threads", "tiktok") else thumbnail  # CDN ketat gagal unduh = tanpa media, bukan placeholder URL
 
         video_url = content_data.get("video_url")
         media_list = content_data.get("media_list") or []
@@ -321,7 +403,7 @@ class SocialCheckerPublishingMixin:
             guild_obj = getattr(channel, "guild", None)
             guild_limit = getattr(guild_obj, "filesize_limit", None) or (10 * 1024 * 1024)
             max_upload = min(10 * 1024 * 1024, int(guild_limit))
-            if video_url:
+            if video_url and platform == "instagram":
                 import io
                 v_bytes = await self._download_media_bytes(
                     video_url,

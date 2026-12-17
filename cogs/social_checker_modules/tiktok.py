@@ -3,6 +3,43 @@ from .common import _SilentYDLLogger, _get_proxy_for_platform
 from .views import *
 
 
+def _collect_tiktok_covers(*raw_sources) -> list[str]:
+    """Kumpulkan URL thumbnail/cover TikTok unik dan valid secara berurutan."""
+    candidates: list[str] = []
+    seen: set[str] = set()
+
+    def _add(val):
+        if isinstance(val, dict):
+            url_list = val.get("urlList") or val.get("url_list")
+            if isinstance(url_list, list):
+                for item in url_list:
+                    _add(item)
+            for k in ("url", "cover", "origin_cover", "originCover", "coverUrl", "originCoverUrl"):
+                if k in val:
+                    _add(val.get(k))
+            return
+        if isinstance(val, (list, tuple)):
+            for item in val:
+                _add(item)
+            return
+        if not isinstance(val, str):
+            return
+        u = html_lib.unescape(val.strip())
+        if not u:
+            return
+        if u.startswith("//"):
+            u = "https:" + u
+        elif u.startswith("/"):
+            u = "https://www.tikwm.com" + u
+        if u.startswith(("http://", "https://")) and u not in seen:
+            seen.add(u)
+            candidates.append(u)
+
+    for src in raw_sources:
+        _add(src)
+    return candidates
+
+
 class TikTokMixin:
     def _sync_tiktok_web_profile(self, username: str):
         clean_user = normalize_tiktok_username(username)
@@ -201,13 +238,19 @@ class TikTokMixin:
                         if not vid:
                             continue
                         desc = item.get("desc") or ""
-                        cover = item.get("coverUrl") or item.get("originCoverUrl") or item.get("dynamicCoverUrl")
+                        covers = _collect_tiktok_covers(
+                            item.get("coverUrl"),
+                            item.get("originCoverUrl"),
+                            item.get("dynamicCoverUrl"),
+                        )
+                        cover = covers[0] if covers else None
                         results.append({
                             "video_id": vid,
                             "title": clean_hyperlink_title(desc) or f"TikTok Video by @{clean_user}",
                             "creator": display_name,
                             "url": f"https://www.tiktok.com/@{clean_user}/video/{vid}",
                             "thumbnail": cover,
+                            "thumbnail_candidates": covers,
                             "description": desc or f"TikTok Video by @{clean_user}",
                             "is_live": False,
                         })
@@ -270,7 +313,13 @@ class TikTokMixin:
                                     continue
                                 raw_t = v_item.get("title") or ""
                                 c_title = clean_hyperlink_title(raw_t) or f"TikTok Video by @{clean_user}"
-                                cover = v_item.get("cover") or v_item.get("origin_cover") or v_item.get("dynamic_cover")
+                                covers = _collect_tiktok_covers(
+                                    v_item.get("cover"),
+                                    v_item.get("origin_cover"),
+                                    v_item.get("ai_dynamic_cover"),
+                                    v_item.get("dynamic_cover"),
+                                )
+                                cover = covers[0] if covers else None
                                 nick = v_item.get("author", {}).get("nickname") or creator_name
                                 ct_raw = v_item.get("create_time") or 0
                                 try:
@@ -283,6 +332,7 @@ class TikTokMixin:
                                     "creator": nick,
                                     "url": f"https://www.tiktok.com/@{clean_user}/video/{vid}",
                                     "thumbnail": cover,
+                                    "thumbnail_candidates": covers,
                                     "description": raw_t or c_title,
                                     "timestamp": ct_ts,
                                     "is_live": False,
@@ -320,7 +370,15 @@ class TikTokMixin:
                         if not vid:
                             continue
                         c_title = clean_hyperlink_title(itm.get("desc") or "") or f"TikTok Video by @{clean_user}"
-                        cover = itm.get("video", {}).get("cover") or itm.get("video", {}).get("originCover")
+                        vid_obj = itm.get("video") or {}
+                        img_post_cover = ((itm.get("imagePost") or {}).get("cover") or {}).get("imageURL")
+                        covers = _collect_tiktok_covers(
+                            vid_obj.get("cover"),
+                            vid_obj.get("originCover"),
+                            vid_obj.get("dynamicCover"),
+                            img_post_cover,
+                        )
+                        cover = covers[0] if covers else None
                         nick = itm.get("author", {}).get("nickname") or creator_name
                         ct_raw = itm.get("createTime") or 0
                         try:
@@ -333,6 +391,7 @@ class TikTokMixin:
                             "creator": nick,
                             "url": f"https://www.tiktok.com/@{clean_user}/video/{vid}",
                             "thumbnail": cover,
+                            "thumbnail_candidates": covers,
                             "description": itm.get("desc") or c_title,
                             "timestamp": ct_ts,
                             "is_live": False,
@@ -360,7 +419,7 @@ class TikTokMixin:
         except Exception:
             return []
 
-    async def _enrich_tiktok_media(self, content_data: dict) -> dict:
+    async def _enrich_tiktok_media(self, content_data: dict, force_refresh: bool = False) -> dict:
         url = content_data.get("url") or ""
         vid = content_data.get("video_id") or ""
         clean_user = normalize_tiktok_username(content_data.get("creator") or "")
@@ -393,13 +452,20 @@ class TikTokMixin:
                     data = r.json()
                     if data.get("code") == 0 and data.get("data"):
                         d = data["data"]
-                        cover = d.get("cover") or d.get("origin_cover") or d.get("dynamic_cover")
+                        covers = _collect_tiktok_covers(
+                            d.get("cover"),
+                            d.get("origin_cover"),
+                            d.get("ai_dynamic_cover"),
+                            d.get("dynamic_cover"),
+                        )
+                        cover = covers[0] if covers else None
                         raw_desc = d.get("title") or ""
                         nickname = d.get("author", {}).get("nickname") or d.get("author", {}).get("unique_id")
                         play_url = d.get("play") or d.get("wmplay")
                         ret = {}
                         if cover:
                             ret["thumbnail"] = cover
+                            ret["thumbnail_candidates"] = covers
                         if raw_desc:
                             clean_t = clean_hyperlink_title(raw_desc)
                             if clean_t:
@@ -435,9 +501,10 @@ class TikTokMixin:
                     return None
                 text = r.text
                 ret = {}
+                cover_sources = []
                 og_img = extract_meta_content(text, "og:image")
                 if og_img:
-                    ret["thumbnail"] = og_img
+                    cover_sources.append(og_img)
                 raw_desc = extract_meta_content(text, "og:description")
                 if raw_desc:
                     clean_t = clean_hyperlink_title(raw_desc)
@@ -450,16 +517,21 @@ class TikTokMixin:
                     if cand_nick:
                         ret["creator"] = cand_nick
 
-                if not ret.get("thumbnail") or not ret.get("title"):
+                if force_refresh or not cover_sources or not ret.get("title"):
                     m_json = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', text, re.DOTALL)
                     if m_json:
                         try:
                             jd = json.loads(m_json.group(1))
                             item_struct = jd.get("__DEFAULT_SCOPE__", {}).get("webapp.video-detail", {}).get("itemInfo", {}).get("itemStruct", {})
                             if item_struct:
-                                cover = item_struct.get("video", {}).get("cover") or item_struct.get("video", {}).get("originCover")
-                                if cover:
-                                    ret["thumbnail"] = cover
+                                vid_obj = item_struct.get("video") or {}
+                                img_post_cover = ((item_struct.get("imagePost") or {}).get("cover") or {}).get("imageURL")
+                                cover_sources.extend([
+                                    vid_obj.get("cover"),
+                                    vid_obj.get("originCover"),
+                                    vid_obj.get("dynamicCover"),
+                                    img_post_cover,
+                                ])
                                 desc = item_struct.get("desc")
                                 if desc:
                                     clean_t = clean_hyperlink_title(desc)
@@ -471,6 +543,10 @@ class TikTokMixin:
                                     ret["creator"] = author_nick
                         except Exception:
                             pass
+                covers = _collect_tiktok_covers(*cover_sources)
+                if covers:
+                    ret["thumbnail"] = covers[0]
+                    ret["thumbnail_candidates"] = covers
                 return ret if ret else None
             except Exception:
                 pass
@@ -480,12 +556,24 @@ class TikTokMixin:
         if res_tikwm:
             enriched.update(res_tikwm)
 
-        if not enriched.get("thumbnail") or not enriched.get("title"):
+        if force_refresh or not enriched.get("thumbnail") or not enriched.get("title"):
             res_html = await run_in_cog_pool(self, _fetch_web_html)
             if res_html:
+                merged_covers = _collect_tiktok_covers(
+                    enriched.get("thumbnail_candidates"),
+                    enriched.get("thumbnail"),
+                    res_html.get("thumbnail_candidates"),
+                    res_html.get("thumbnail"),
+                )
                 for k, v in res_html.items():
+                    if k == "thumbnail_candidates":
+                        continue
                     if k not in enriched or not enriched[k]:
                         enriched[k] = v
+                if merged_covers:
+                    enriched["thumbnail_candidates"] = merged_covers
+                    if not enriched.get("thumbnail"):
+                        enriched["thumbnail"] = merged_covers[0]
 
         return enriched
 
