@@ -595,6 +595,14 @@ async def set_bot_offline_mode(offline: bool, actor=None) -> dict:
     mod_cog = _get_moderation_cog()
     if mod_cog is not None:
         mod_cog.status = dict(payload)
+        for pending_task in list((getattr(mod_cog, "_panel_debounce_tasks", None) or {}).values()):
+            try:
+                if not pending_task.done():
+                    pending_task.cancel()
+            except Exception:
+                pass
+        if hasattr(mod_cog, "_panel_dirty_guilds") and isinstance(mod_cog._panel_dirty_guilds, set):
+            mod_cog._panel_dirty_guilds.clear()
 
     if offline:
         for vc in list(getattr(bot, "voice_clients", []) or []):
@@ -608,7 +616,12 @@ async def set_bot_offline_mode(offline: bool, actor=None) -> dict:
     if mod_cog is not None and hasattr(mod_cog, "update_panel"):
         for g in list(getattr(bot, "guilds", []) or []):
             try:
-                await mod_cog.update_panel(g)
+                await mod_cog.update_panel(g, force=True)
+            except TypeError:
+                try:
+                    await mod_cog.update_panel(g)
+                except Exception:
+                    pass
             except Exception:
                 pass
 
@@ -806,8 +819,7 @@ async def on_ready():
     log.info(f"Total server: {len(bot.guilds)}")
     await _apply_bot_presence_for_state(bot.is_bot_offline())
     if bot.is_bot_offline():
-        log.info("[OFFLINE_MODE] Bot aktif dalam mode Maintenance: tampil online dengan activity, fitur nonaktif (status dibaca dari MongoDB).")
-        await _refresh_all_modpanels_now(clear_watchdog_flag=False)
+        log.info("[OFFLINE_MODE] Bot aktif dalam mode Maintenance: tampil online dengan activity, semua panel & fitur dibekukan (status dibaca dari MongoDB).")
     else:
         lm = getattr(bot, "leader_manager", None)
         if lm is None or getattr(lm, "is_leader", False):
@@ -2175,11 +2187,11 @@ async def load_cogs():
     for extension in initial_extensions:
         try:
             await bot.load_extension(extension)
+            for cog_obj in bot.cogs.values():
+                _wrap_cog_tasks_for_offline(cog_obj)
             log.info(f"✅ Cog berhasil dimuat: {extension}")
         except Exception as e:
             log.error(f"❌ Cog gagal dimuat: {extension}: {e}", exc_info=True)
-    for cog_obj in bot.cogs.values():
-        _wrap_cog_tasks_for_offline(cog_obj)
 
 @bot.event
 async def setup_hook():

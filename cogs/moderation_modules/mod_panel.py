@@ -33,7 +33,17 @@ class ModerationPanelMixin:
         human_members = max(0, total_members - bot_members)
         return total_members, human_members, bot_members
 
+    def _can_auto_update_panel(self) -> bool:
+        if self._is_panel_bot_offline():
+            return False
+        lm = getattr(self.bot, "leader_manager", None)
+        if lm is not None and not getattr(lm, "is_leader", True):
+            return False
+        return True
+
     def request_panel_update(self, guild_id: int):
+        if not self._can_auto_update_panel():
+            return
         self._ensure_modpanel_debounce_state()
         self._panel_dirty_guilds.add(guild_id)
         existing = self._panel_debounce_tasks.get(guild_id)
@@ -43,6 +53,9 @@ class ModerationPanelMixin:
         async def _debounced_worker():
             try:
                 await asyncio.sleep(15)
+                if not self._can_auto_update_panel():
+                    self._panel_dirty_guilds.discard(guild_id)
+                    return
                 if guild_id in self._panel_dirty_guilds:
                     self._panel_dirty_guilds.discard(guild_id)
                     guild = self.bot.get_guild(guild_id)
@@ -104,10 +117,16 @@ class ModerationPanelMixin:
 
     @tasks.loop(minutes=15)
     async def update_panel_task(self):
+        if not self._can_auto_update_panel():
+            return
         for guild in self.bot.guilds:
+            if not self._can_auto_update_panel():
+                return
             await self.update_panel(guild)
 
-    async def update_panel(self, guild: discord.Guild):
+    async def update_panel(self, guild: discord.Guild, force: bool = False):
+        if not force and not self._can_auto_update_panel():
+            return
         guild_settings = self.get_guild_settings(guild.id)
         panel_id = guild_settings.get('mod_panel_message_id')
         channel_id = guild_settings.get('mod_panel_channel_id')

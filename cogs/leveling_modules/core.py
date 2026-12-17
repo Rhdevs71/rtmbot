@@ -424,6 +424,8 @@ class ProgressionCoreMixin:
     async def on_message(self, message):
         if message.author.bot or not message.guild:
             return
+        if not self._is_active_leader():
+            return
         if message.content.startswith(self.bot.command_prefix):
             return
 
@@ -516,6 +518,8 @@ class ProgressionCoreMixin:
     @tasks.loop(hours=24)
     async def daily_quest_task(self):
         await self.bot.wait_until_ready()
+        if not self._is_active_leader():
+            return
         for guild in self.bot.guilds:
             guild_id = str(guild.id)
             all_configs = load_json(CONFIG_FILE)
@@ -590,9 +594,9 @@ class ProgressionCoreMixin:
     async def on_ready(self):
         """Sinkronisasi data dari MongoDB dan verifikasi panel voice di semua server saat bot ready."""
         self.load_data_from_mongo()
-        self.restore_voice_sessions()
         if not self._is_active_leader():
             return
+        self.restore_voice_sessions()
         for guild in self.bot.guilds:
             try:
                 await self.update_voice_panel(guild)
@@ -601,6 +605,8 @@ class ProgressionCoreMixin:
 
     @commands.Cog.listener()
     async def on_interaction(self, interaction: discord.Interaction):
+        if not self._is_active_leader():
+            return
         if interaction.type != discord.InteractionType.component:
             return
         custom_id = interaction.data.get("custom_id", "")

@@ -777,7 +777,7 @@ class VoiceMixin:
     @commands.Cog.listener()
     async def on_voice_state_update(self, member: discord.Member, before: discord.VoiceState, after: discord.VoiceState):
         """Mencatat durasi voice saat user join/leave dengan presisi dan menyimpan data seketika."""
-        if member.bot:
+        if member.bot or not self._is_active_leader():
             return
 
         guild = member.guild

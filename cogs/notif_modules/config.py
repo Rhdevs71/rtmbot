@@ -99,13 +99,25 @@ class RadarConfigMixin:
 
         await self.save_config_async()
 
+    def _is_notif_maintenance_or_standby(self) -> bool:
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            return True
+        lm = getattr(self.bot, "leader_manager", None)
+        if lm is not None and not getattr(lm, "is_leader", True):
+            return True
+        return False
+
     @tasks.loop(hours=24)
     async def daily_reset_task(self):
+        if self._is_notif_maintenance_or_standby():
+            return
         await self._perform_daily_reset()
 
     @daily_reset_task.before_loop
     async def before_daily_reset_task(self):
         await self.bot.wait_until_ready()
+        if self._is_notif_maintenance_or_standby():
+            return
 
         next_reset_ts = self.config.get("next_daily_reset_timestamp")
 
@@ -118,10 +130,13 @@ class RadarConfigMixin:
 
                 if delay > 0:
                     await asyncio.sleep(delay)
+                    if self._is_notif_maintenance_or_standby():
+                        return
                 else:
                     await self._perform_daily_reset()
 
             except Exception:
-                await self._perform_daily_reset()
+                if not self._is_notif_maintenance_or_standby():
+                    await self._perform_daily_reset()
         else:
             await self._perform_daily_reset()

@@ -73,10 +73,23 @@ class ModerationCoreMixin:
         self.settings = self.load_data_from_mongo(self.settings_col, self.settings_file)
         self.filters = self.load_data_from_mongo(self.filters_col, self.filters_file)
         self.warnings = self.load_data_from_mongo(self.warnings_col, self.warnings_file)
-        self.status = self.load_data_from_mongo(self.status_col, self.status_file)
+        self.status = None
+        mongo_status_loaded = False
+        if self.status_col is not None:
+            try:
+                s_doc = self.status_col.find_one({"_id": self.status_file})
+                if s_doc and "data" in s_doc:
+                    self.status = secret_store.open_settings(s_doc["data"])
+                    mongo_status_loaded = True
+            except Exception:
+                pass
+        if self.status is None:
+            self.status = load_data(self.status_file)
         if not isinstance(self.status, dict):
             self.status = {"status": "online"}
-        bot._bot_offline_mode = str(self.status.get("status", "online")).strip().lower() in ("dnd", "offline")
+        parsed_offline = str(self.status.get("status", "online")).strip().lower() in ("dnd", "offline")
+        if mongo_status_loaded or not getattr(bot, "_bot_offline_mode", False):
+            bot._bot_offline_mode = parsed_offline
 
         for guild_id_str, g_settings in self.settings.items():
             if isinstance(g_settings, dict):
