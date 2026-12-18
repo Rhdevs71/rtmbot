@@ -3,20 +3,45 @@ from .common import _get_proxy_for_platform
 from .views import *
 
 
-def _validate_or_convert_preview_image(raw: Optional[bytes]) -> Optional[bytes]:
-    """Pastikan bytes gambar valid untuk Discord (konversi AVIF/lainnya ke JPEG bila perlu)."""
+async def _read_aiohttp_limited(resp, max_bytes: int) -> Optional[bytes]:
+    """Baca seluruh body aiohttp sampai EOF tanpa melampaui batas byte."""
+    c_len = getattr(resp, "content_length", None)
+    if c_len is not None and c_len > max_bytes:
+        return None
+    if hasattr(resp, "content") and hasattr(resp.content, "iter_chunked"):
+        chunks = []
+        total = 0
+        async for chunk in resp.content.iter_chunked(65536):
+            total += len(chunk)
+            if total > max_bytes:
+                return None
+            chunks.append(chunk)
+        raw = b"".join(chunks)
+    else:
+        raw = await resp.read()
+        if raw and len(raw) > max_bytes:
+            return None
     if not raw:
         return None
-    if (
-        raw[:3] == b"\xff\xd8\xff"
-        or raw[:8] == b"\x89PNG\r\n\x1a\n"
-        or raw[:4] in (b"GIF8", b"RIFF")
-    ):
-        return raw
+    if c_len is not None and len(raw) < int(c_len):
+        return None
+    return raw
+
+
+def _validate_or_convert_preview_image(raw: Optional[bytes]) -> Optional[bytes]:
+    """Pastikan bytes gambar utuh (tidak terpotong) dan valid untuk Discord."""
+    if not raw:
+        return None
     try:
         import io
         from PIL import Image
         with Image.open(io.BytesIO(raw)) as img:
+            img.load()
+            fmt = (img.format or "").upper()
+            if fmt in ("JPEG", "PNG", "GIF", "WEBP"):
+                if fmt == "JPEG" and raw.rfind(b"\xff\xd9") == -1:
+                    return None
+                return raw
             out = io.BytesIO()
             rgb = img.convert("RGB") if img.mode not in ("RGB", "L") else img
             rgb.save(out, format="JPEG", quality=90)
@@ -53,18 +78,14 @@ class SocialCheckerPublishingMixin:
             async with aiohttp.ClientSession(timeout=timeout, headers=headers) as session:
                 async with session.get(media_url, proxy=proxy) as resp:
                     if resp.status == 200:
-                        c_len = resp.content_length
-                        if c_len is None or c_len <= max_bytes:
-                            raw = await resp.content.read(max_bytes + 1) if hasattr(resp, "content") else await resp.read()
-                            if raw and len(raw) <= max_bytes:
-                                if require_image:
-                                    img_b = _validate_or_convert_preview_image(raw)
-                                    if img_b:
-                                        return img_b
-                                else:
-                                    return raw
-                            elif not require_image:
-                                return None
+                        raw = await _read_aiohttp_limited(resp, max_bytes)
+                        if raw:
+                            if require_image:
+                                img_b = _validate_or_convert_preview_image(raw)
+                                if img_b:
+                                    return img_b
+                            else:
+                                return raw
                         elif not require_image:
                             return None
         except Exception:
@@ -81,6 +102,9 @@ class SocialCheckerPublishingMixin:
                     r = sess.get(media_url, headers=headers, timeout=int(timeout_sec))
                     if r.status_code == 200 and r.content and len(r.content) <= max_bytes:
                         raw_c = bytes(r.content)
+                        cl_hdr = r.headers.get("Content-Length")
+                        if cl_hdr and str(cl_hdr).isdigit() and len(raw_c) < int(cl_hdr):
+                            return None
                         return _validate_or_convert_preview_image(raw_c) if require_image else raw_c
             except Exception:
                 pass
@@ -435,8 +459,8 @@ class SocialCheckerPublishingMixin:
                             try:
                                 async with session.get(m_u) as m_resp:
                                     if m_resp.status == 200:
-                                        b = await m_resp.content.read(max_upload + 1)
-                                        if b and len(b) <= max_upload:
+                                        b = await _read_aiohttp_limited(m_resp, max_upload)
+                                        if b:
                                             c_files.append(discord.File(io.BytesIO(b), filename=fn))
                                             c_fns.append(fn)
                             except Exception:
