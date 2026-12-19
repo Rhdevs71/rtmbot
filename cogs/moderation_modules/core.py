@@ -731,6 +731,11 @@ class ModerationCoreMixin:
 
     @commands.Cog.listener()
     async def on_ready(self):
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            return
+        lm = getattr(self.bot, "leader_manager", None)
+        if lm is not None and not getattr(lm, "is_leader", True):
+            return
         if self._infra_ready:
             return
         try:

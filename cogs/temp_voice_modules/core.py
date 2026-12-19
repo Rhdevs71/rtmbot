@@ -62,6 +62,11 @@ class DynamicVoiceCoreMixin:
     @cleanup_task.before_loop
     async def before_cleanup_task(self):
         await self.bot.wait_until_ready()
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            return
+        lm = getattr(self.bot, "leader_manager", None)
+        if lm is not None and not getattr(lm, "is_leader", True):
+            return
         await self.deep_clean_ghost_channels()
 
     @commands.Cog.listener()

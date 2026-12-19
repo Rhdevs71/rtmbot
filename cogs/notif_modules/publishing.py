@@ -162,6 +162,11 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
 
     @commands.Cog.listener()
     async def on_message(self, message):
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            return
+        lm = getattr(self.bot, "leader_manager", None)
+        if lm is not None and not getattr(lm, "is_leader", True):
+            return
         if message.author.id == self.bot.user.id or not message.guild:
             return
 

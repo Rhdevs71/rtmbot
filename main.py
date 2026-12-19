@@ -136,11 +136,12 @@ def _schedule_modpanel_sync_on_leader():
     async def _worker():
         try:
             for _ in range(60):
-                if bot.is_closed():
+                if bot.is_closed() or bot.is_bot_offline():
                     return
                 lm = getattr(bot, "leader_manager", None)
                 if lm is None or getattr(lm, "is_leader", False):
-                    await _refresh_all_modpanels_now(clear_watchdog_flag=True)
+                    if not bot.is_bot_offline():
+                        await _refresh_all_modpanels_now(clear_watchdog_flag=True)
                     return
                 await asyncio.sleep(2)
         except asyncio.CancelledError:
@@ -460,7 +461,15 @@ intents.voice_states = True
 
 member_cache_flags = discord.MemberCacheFlags(voice=True)
 
-bot = commands.Bot(
+class RTMBot(commands.Bot):
+    def dispatch(self, event_name: str, /, *args, **kwargs):
+        handler = getattr(self, "_offline_dispatch_handler", None)
+        if callable(handler):
+            return handler(event_name, *args, **kwargs)
+        return super().dispatch(event_name, *args, **kwargs)
+
+
+bot = RTMBot(
     command_prefix=("!", "?"),
     intents=intents,
     member_cache_flags=member_cache_flags,
@@ -634,7 +643,8 @@ bot.is_bot_offline = is_bot_offline
 bot.load_bot_offline_state_from_db = load_bot_offline_state_from_db
 bot.set_bot_offline_mode = set_bot_offline_mode
 
-_orig_bot_dispatch = bot.dispatch
+def _orig_bot_dispatch(event_name: str, *args, **kwargs):
+    return commands.Bot.dispatch(bot, event_name, *args, **kwargs)
 
 def _extract_message_command_name(content: str) -> str:
     txt = (content or "").strip()
@@ -670,7 +680,12 @@ def _offline_guarded_dispatch(event_name: str, *args, **kwargs):
                 and _is_bot_owner_user(getattr(msg, "author", None))
                 and _extract_message_command_name(getattr(msg, "content", "")) in _BOT_MAINTENANCE_COMMANDS
             ):
-                return _orig_bot_dispatch(event_name, *args, **kwargs)
+                try:
+                    loop = asyncio.get_running_loop()
+                    loop.create_task(bot.process_commands(msg))
+                    return None
+                except RuntimeError:
+                    return _orig_bot_dispatch(event_name, *args, **kwargs)
             return None
 
         if event_name == "interaction" and args:
@@ -690,7 +705,9 @@ def _offline_guarded_dispatch(event_name: str, *args, **kwargs):
 
     return _orig_bot_dispatch(event_name, *args, **kwargs)
 
-bot.dispatch = _offline_guarded_dispatch
+bot._offline_dispatch_handler = _offline_guarded_dispatch
+if getattr(bot, "_connection", None) is not None:
+    bot._connection.dispatch = bot.dispatch
 
 async def _global_interaction_gate(interaction: discord.Interaction) -> bool:
     if hasattr(bot, "leader_manager") and bot.leader_manager and not bot.leader_manager.is_leader:
