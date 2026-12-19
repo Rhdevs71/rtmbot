@@ -36,6 +36,7 @@ class LeaderElectionManager:
         self.heartbeat_interval = heartbeat_interval
         self.mongo_client = mongo_client
         self.is_leader = False
+        self.maintenance_mode: Optional[bool] = None
         self._stop_event = threading.Event()
         self._thread: Optional[threading.Thread] = None
         self._standby_start_time: Optional[float] = None
@@ -135,11 +136,24 @@ class LeaderElectionManager:
             wait_sec = self.heartbeat_interval if self.is_leader else min(10, self.heartbeat_interval)
             self._stop_event.wait(wait_sec)
 
+    def _sync_maintenance_from_db(self) -> Optional[bool]:
+        if self.mongo_client is None:
+            return self.maintenance_mode
+        try:
+            doc = self.mongo_client["reSwan"]["moderation_status"].find_one({"_id": "data/status.json"})
+            if doc and isinstance(doc.get("data"), dict):
+                raw = str(doc["data"].get("status", "online")).strip().lower()
+                self.maintenance_mode = raw in ("dnd", "offline")
+        except Exception:
+            pass
+        return self.maintenance_mode
+
     def acquire_or_renew(self) -> bool:
         col = self._get_collection()
         if col is None:
             return self.is_leader
 
+        self._sync_maintenance_from_db()
         now = time.time()
         try:
             try:

@@ -27,6 +27,14 @@ def _match_cache_id(target_id: str, id_list: list) -> bool:
 
 
 class SocialCheckerCoreMixin:
+    def _is_social_blocked(self) -> bool:
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            return True
+        lm = getattr(self.bot, "leader_manager", None)
+        if lm is not None and not getattr(lm, "is_leader", True):
+            return True
+        return False
+
     def __init__(self, bot):
         self.bot = bot
         self.config_file = "data/social_checker_config.json"

@@ -14,6 +14,8 @@ _STARTUP_GRACE_SECONDS = 20.0
 
 class SocialCheckerLoopMixin:
     async def _run_platform_cycle(self, platform: str):
+        if self._is_social_blocked():
+            return
         targets = [
             t for t in self.config.get("targets", [])
             if t.get("enabled", True) and t.get("platform") == platform
@@ -28,7 +30,11 @@ class SocialCheckerLoopMixin:
         started_at = time.monotonic()
 
         async def _guarded_target(idx: int, target_item):
+            if self._is_social_blocked():
+                return 0
             async with sem:
+                if self._is_social_blocked():
+                    return 0
                 if platform == "instagram":
                     if time.monotonic() < getattr(self, "_ig_backoff_until", 0.0):
                         return 0
@@ -36,6 +42,8 @@ class SocialCheckerLoopMixin:
                         await asyncio.sleep(random.uniform(2.5, 4.5))
                     if time.monotonic() < getattr(self, "_ig_backoff_until", 0.0):
                         return 0
+                if self._is_social_blocked():
+                    return 0
                 return await asyncio.wait_for(self._process_single_target(target_item), timeout=90.0)
 
         results = await asyncio.gather(
@@ -53,6 +61,8 @@ class SocialCheckerLoopMixin:
 
     async def _process_social_queue(self, platform: str = None) -> int:
         """Baca antrean Mongo dari fetcher (IG/Threads). Railway tidak menembak IG/Threads untuk deteksi."""
+        if self._is_social_blocked():
+            return 0
         self._ensure_mongo()
         if getattr(self, "queue_col", None) is None:
             return 0
@@ -68,6 +78,8 @@ class SocialCheckerLoopMixin:
             pass
         sent = 0
         for _ in range(10):
+            if self._is_social_blocked():
+                break
             query = {
                 "$or": [
                     {"status": "pending", "next_retry_at": {"$lte": now}},

@@ -468,6 +468,12 @@ class RTMBot(commands.Bot):
             return handler(event_name, *args, **kwargs)
         return super().dispatch(event_name, *args, **kwargs)
 
+    async def add_cog(self, cog, /, *args, **kwargs):
+        await super().add_cog(cog, *args, **kwargs)
+        wrapper = globals().get("_wrap_cog_tasks_for_offline")
+        if callable(wrapper):
+            wrapper(cog)
+
 
 bot = RTMBot(
     command_prefix=("!", "?"),
@@ -505,7 +511,35 @@ def _is_bot_owner_user(user) -> bool:
     return False
 
 def is_bot_offline() -> bool:
+    lm = getattr(bot, "leader_manager", None)
+    lm_mode = getattr(lm, "maintenance_mode", None)
+    if lm_mode is not None:
+        return bool(lm_mode)
     return bool(getattr(bot, "_bot_offline_mode", False))
+
+def _cancel_background_cog_tasks():
+    mod_cog = _get_moderation_cog()
+    if mod_cog is not None:
+        for pending_task in list((getattr(mod_cog, "_panel_debounce_tasks", None) or {}).values()):
+            try:
+                if pending_task and not pending_task.done():
+                    pending_task.cancel()
+            except Exception:
+                pass
+        if hasattr(mod_cog, "_panel_dirty_guilds") and isinstance(mod_cog._panel_dirty_guilds, set):
+            mod_cog._panel_dirty_guilds.clear()
+
+    social_cog = bot.get_cog("SocialChecker")
+    if social_cog is not None:
+        p_tasks = getattr(social_cog, "_platform_tasks", None)
+        if isinstance(p_tasks, dict):
+            for key, task in list(p_tasks.items()):
+                try:
+                    if task and not task.done():
+                        task.cancel()
+                except Exception:
+                    pass
+                p_tasks.pop(key, None)
 
 def load_bot_offline_state_from_db() -> bool:
     raw_status = None
@@ -534,6 +568,9 @@ def load_bot_offline_state_from_db() -> bool:
 
     is_off = raw_status in ("dnd", "offline")
     bot._bot_offline_mode = is_off
+    lm = getattr(bot, "leader_manager", None)
+    if lm is not None:
+        lm.maintenance_mode = is_off
     if mongo_ok:
         try:
             os.makedirs("data", exist_ok=True)
@@ -600,18 +637,15 @@ async def set_bot_offline_mode(offline: bool, actor=None) -> dict:
             return {"ok": False, "offline": is_bot_offline(), "presence_ok": False, "error": str(e)}
 
     bot._bot_offline_mode = bool(offline)
+    lm = getattr(bot, "leader_manager", None)
+    if lm is not None:
+        lm.maintenance_mode = bool(offline)
 
     mod_cog = _get_moderation_cog()
     if mod_cog is not None:
         mod_cog.status = dict(payload)
-        for pending_task in list((getattr(mod_cog, "_panel_debounce_tasks", None) or {}).values()):
-            try:
-                if not pending_task.done():
-                    pending_task.cancel()
-            except Exception:
-                pass
-        if hasattr(mod_cog, "_panel_dirty_guilds") and isinstance(mod_cog._panel_dirty_guilds, set):
-            mod_cog._panel_dirty_guilds.clear()
+    if offline:
+        _cancel_background_cog_tasks()
 
     if offline:
         for vc in list(getattr(bot, "voice_clients", []) or []):
@@ -708,6 +742,30 @@ def _offline_guarded_dispatch(event_name: str, *args, **kwargs):
 bot._offline_dispatch_handler = _offline_guarded_dispatch
 if getattr(bot, "_connection", None) is not None:
     bot._connection.dispatch = bot.dispatch
+    _orig_parse_interaction_create = bot._connection.parse_interaction_create
+
+    def _offline_guarded_parse_interaction_create(data):
+        if not _is_cluster_leader():
+            return None
+        if bot.is_bot_offline() and isinstance(data, dict):
+            inner_data = data.get("data") or {}
+            target_id = str(inner_data.get("custom_id") or inner_data.get("name") or "").strip().lower()
+            user_obj = (data.get("member") or {}).get("user") or data.get("user") or {}
+            uid = user_obj.get("id")
+            if _is_bot_owner_user(uid) and target_id in (_BOT_MAINTENANCE_COMMANDS | _BOT_MAINTENANCE_CUSTOM_IDS):
+                return _orig_parse_interaction_create(data)
+            try:
+                inter = discord.Interaction(data=data, state=bot._connection)
+                loop = asyncio.get_running_loop()
+                loop.create_task(_send_offline_interaction_notice(inter))
+            except Exception:
+                pass
+            return None
+        return _orig_parse_interaction_create(data)
+
+    bot._connection.parse_interaction_create = _offline_guarded_parse_interaction_create
+    if isinstance(getattr(bot._connection, "parsers", None), dict):
+        bot._connection.parsers["INTERACTION_CREATE"] = _offline_guarded_parse_interaction_create
 
 async def _global_interaction_gate(interaction: discord.Interaction) -> bool:
     if hasattr(bot, "leader_manager") and bot.leader_manager and not bot.leader_manager.is_leader:
@@ -2210,12 +2268,55 @@ async def load_cogs():
         except Exception as e:
             log.error(f"❌ Cog gagal dimuat: {extension}: {e}", exc_info=True)
 
+@tasks.loop(seconds=10.0)
+async def sync_maintenance_state_loop():
+    """Sinkronkan status Maintenance dari MongoDB antar-instance dan hentikan task in-flight."""
+    if client is None:
+        return
+    try:
+        doc = await asyncio.to_thread(
+            lambda: client["reSwan"]["moderation_status"].find_one({"_id": "data/status.json"})
+        )
+    except Exception:
+        return
+    if not (doc and isinstance(doc.get("data"), dict)):
+        return
+    raw_status = str(doc["data"].get("status", "online")).strip().lower()
+    db_offline = raw_status in ("dnd", "offline")
+    prev_offline = bool(getattr(bot, "_bot_offline_mode", False))
+    lm = getattr(bot, "leader_manager", None)
+    if lm is not None:
+        lm.maintenance_mode = db_offline
+    if db_offline == prev_offline:
+        return
+
+    bot._bot_offline_mode = db_offline
+    mod_cog = _get_moderation_cog()
+    if mod_cog is not None:
+        mod_cog.status = {"status": "dnd" if db_offline else "online"}
+    if db_offline:
+        _cancel_background_cog_tasks()
+        for vc in list(getattr(bot, "voice_clients", []) or []):
+            try:
+                await vc.disconnect(force=True)
+            except Exception:
+                pass
+    await _apply_bot_presence_for_state(db_offline)
+    log.info(f"[OFFLINE_MODE] Sinkronisasi MongoDB lintas-instance: {'MAINTENANCE' if db_offline else 'ONLINE'}.")
+
+@sync_maintenance_state_loop.before_loop
+async def before_sync_maintenance_state_loop():
+    await bot.wait_until_ready()
+
 @bot.event
 async def setup_hook():
     log.info("🚀 Memulai setup_hook dan memuat cogs...")
     await asyncio.to_thread(load_bot_offline_state_from_db)
     bot.session = aiohttp.ClientSession()
     await load_cogs()
+    if not sync_maintenance_state_loop.is_running():
+        sync_maintenance_state_loop.start()
+        log.info("✅ Maintenance state DB sync aktif (interval 10 detik).")
     if not process_web_command_queue.is_running():
         process_web_command_queue.start()
         log.info("✅ Web command queue processor aktif.")

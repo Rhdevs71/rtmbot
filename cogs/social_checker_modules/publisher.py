@@ -113,6 +113,8 @@ class SocialCheckerPublishingMixin:
         return await self._run_blocking(_curl_dl)
 
     async def _send_content_card(self, target: dict, content_data: dict):
+        if self._is_social_blocked() and not content_data.get("force_test", False):
+            return False
         channel = self.bot.get_channel(target["target_channel_id"])
         if not channel:
             try:
@@ -535,6 +537,9 @@ class SocialCheckerPublishingMixin:
                 files.append(thumb_file)
             attachment_fn = thumb_fn
 
+        if self._is_social_blocked() and not content_data.get("force_test", False):
+            return False
+
         if use_card:
             card = build_v2_card(
                 title=final_card_title,
@@ -635,6 +640,8 @@ class SocialCheckerPublishingMixin:
         tanpa menyertakan tautan URL di dalam isi teks pesan (URL dipasang di link view button).
         Setelah terkirim, rekam ke posted_ids dan bersihkan dari antrean active_premieres.
         """
+        if self._is_social_blocked():
+            return
         active_dict = self.cache.get("active_premieres", {})
         if not active_dict or not isinstance(active_dict, dict):
             return
@@ -655,6 +662,8 @@ class SocialCheckerPublishingMixin:
                 vids_to_check.append((vid, p_info))
 
         for vid, p_info in vids_to_check:
+            if self._is_social_blocked():
+                return
             try:
                 meta = await self._fetch_youtube_metadata(vid, is_live_hint=False)
                 is_live = meta.get("is_live", False)
@@ -737,6 +746,8 @@ class SocialCheckerPublishingMixin:
                     view.add_item(btn)
 
                     # 6. Kirim pesan ke Discord
+                    if self._is_social_blocked():
+                        return
                     sent_msg = await channel.send(content=final_msg_text, view=view, allowed_mentions=live_allowed)
                     await self._try_auto_publish(channel, sent_msg)
                     await self._log_notification_dispatch(channel, "youtube", f"[Live Alert] {title}", video_url, vid)
@@ -766,6 +777,8 @@ class SocialCheckerPublishingMixin:
                 print(f"[SocialChecker] [youtube-premiere] Error checking premiere {vid}: {e}")
 
     async def _process_single_target(self, target: dict):
+        if self._is_social_blocked():
+            return 0
         platform = target.get("platform")
         identifier = target.get("identifier")
         new_count = 0
@@ -811,6 +824,8 @@ class SocialCheckerPublishingMixin:
                     items_to_process = unposted_items
 
                 for item in items_to_process:
+                    if self._is_social_blocked():
+                        break
                     vid = item["video_id"]
                     meta = item.get("_cached_meta") or await self._fetch_youtube_metadata(
                         vid,
@@ -964,6 +979,8 @@ class SocialCheckerPublishingMixin:
                     items_to_process = unposted_items
 
                 for item in items_to_process:
+                    if self._is_social_blocked():
+                        break
                     vid = item["video_id"]
                     is_live = item.get("is_live", False)
                     if is_live and not target.get("live_enabled", True):

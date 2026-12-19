@@ -64,6 +64,8 @@ class YouTubeMixin:
         return f"{base.rstrip('/')}/websub/youtube"
 
     async def _sync_youtube_websub(self):
+        if self._is_social_blocked():
+            return
         callback_url = self._get_youtube_websub_callback()
         if not callback_url:
             return
@@ -111,6 +113,8 @@ class YouTubeMixin:
             and t.get("identifier") == channel_id
         ]
         for t in targets:
+            if self._is_social_blocked():
+                return
             try:
                 await asyncio.wait_for(self._process_single_target(t), timeout=90.0)
             except Exception:
