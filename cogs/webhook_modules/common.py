@@ -24,7 +24,11 @@ import google.generativeai as genai
 
 logging.basicConfig(level=logging.INFO, format='[%(asctime)s] %(levelname)s: %(message)s', datefmt='%Y-%m-%d %H:%M:%S')
 
-genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
+from core.gemini_keys import load_gemini_api_keys
+
+_wh_keys = load_gemini_api_keys()
+if _wh_keys:
+    genai.configure(api_key=_wh_keys[0])
 
 log = logging.getLogger(__name__)
 

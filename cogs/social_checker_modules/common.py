@@ -38,34 +38,27 @@ from cogs.v2_layout import build_v2_card, send_v2_message
 
 load_dotenv()
 
-API_KEYS = []
+from core.gemini_keys import (
+    GeminiKeyRing,
+    is_invalid_api_key_error,
+    is_rate_limit_error,
+    load_gemini_api_keys,
+)
 
-default_key = os.getenv("GOOGLE_API_KEY")
-
-if default_key:
-    API_KEYS.append(default_key)
-
-for i in range(1, 10):
-    extra_key = os.getenv(f"GOOGLE_API_KEY_{i}")
-    if extra_key and extra_key not in API_KEYS:
-        API_KEYS.append(extra_key)
-
-current_key_idx = 0
+API_KEYS = load_gemini_api_keys()
+_KEY_RING = GeminiKeyRing(API_KEYS, configure_cb=lambda k: genai.configure(api_key=k))
+current_key_idx = _KEY_RING.current_idx
 
 def configure_genai():
     global current_key_idx
-    if API_KEYS:
-        genai.configure(api_key=API_KEYS[current_key_idx])
+    _KEY_RING.configure_current()
+    current_key_idx = _KEY_RING.current_idx
 
-def rotate_api_key():
+def rotate_api_key(mark_invalid: bool = False):
     global current_key_idx
-    if len(API_KEYS) > 1:
-        current_key_idx = (current_key_idx + 1) % len(API_KEYS)
-        configure_genai()
-        return True
-    return False
-
-configure_genai()
+    rotated = _KEY_RING.rotate(mark_invalid=mark_invalid)
+    current_key_idx = _KEY_RING.current_idx
+    return rotated
 
 def clean_ai_hype_text(text: str) -> str:
     if not text:

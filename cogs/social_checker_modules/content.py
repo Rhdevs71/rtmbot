@@ -113,13 +113,16 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                             return cleaned
                 except asyncio.TimeoutError:
                     return self._fallback_hype(creator, platform, is_live, is_story, is_reel, is_short, is_community)
-                except google_exceptions.ResourceExhausted:
-                    if rotate_api_key():
-                        await asyncio.sleep(1)
-                        continue
-                    else:
+                except Exception as exc:
+                    if is_invalid_api_key_error(exc):
+                        if rotate_api_key(mark_invalid=True):
+                            continue
                         break
-                except Exception:
+                    if isinstance(exc, google_exceptions.ResourceExhausted) or is_rate_limit_error(exc):
+                        if rotate_api_key():
+                            await asyncio.sleep(1)
+                            continue
+                        break
                     break
 
         return self._fallback_hype(creator, platform, is_live, is_story, is_reel, is_short, is_community, is_premiere, is_members_only)
@@ -201,13 +204,16 @@ Tulis LANGSUNG kalimatnya sekarang:"""
                             return cleaned
                 except asyncio.TimeoutError:
                     return fallback_text
-                except google_exceptions.ResourceExhausted:
-                    if rotate_api_key():
-                        await asyncio.sleep(1)
-                        continue
-                    else:
+                except Exception as exc:
+                    if is_invalid_api_key_error(exc):
+                        if rotate_api_key(mark_invalid=True):
+                            continue
                         break
-                except Exception:
+                    if isinstance(exc, google_exceptions.ResourceExhausted) or is_rate_limit_error(exc):
+                        if rotate_api_key():
+                            await asyncio.sleep(1)
+                            continue
+                        break
                     break
 
         return fallback_text

@@ -124,45 +124,33 @@ mongo_db = None
 
 mongo_col = None
 
-API_KEYS = []
+from core.gemini_keys import (
+    GeminiKeyRing,
+    is_invalid_api_key_error,
+    is_rate_limit_error,
+    load_gemini_api_keys,
+)
 
-default_key = os.getenv("GOOGLE_API_KEY")
-
-if default_key:
-    API_KEYS.append(default_key)
-
-gemini_env_key = os.getenv("GEMINI_API_KEY")
-
-if gemini_env_key and gemini_env_key not in API_KEYS:
-    API_KEYS.append(gemini_env_key)
-
-for i in range(1, 25):
-    extra_key = os.getenv(f"GOOGLE_API_KEY_{i}")
-    if extra_key and extra_key not in API_KEYS:
-        API_KEYS.append(extra_key)
-
-current_key_idx = 0
+API_KEYS = load_gemini_api_keys()
+_KEY_RING = GeminiKeyRing(API_KEYS, configure_cb=lambda k: genai.configure(api_key=k))
+current_key_idx = _KEY_RING.current_idx
 
 def configure_genai():
     global current_key_idx
-    if API_KEYS:
-        key_to_use = API_KEYS[current_key_idx]
-        genai.configure(api_key=key_to_use)
+    _KEY_RING.configure_current()
+    current_key_idx = _KEY_RING.current_idx
 
-def rotate_api_key():
+def rotate_api_key(mark_invalid: bool = False):
     global current_key_idx
-    if len(API_KEYS) > 1:
-        current_key_idx = (current_key_idx + 1) % len(API_KEYS)
-        configure_genai()
-        return True
-    return False
-
-configure_genai()
+    rotated = _KEY_RING.rotate(mark_invalid=mark_invalid)
+    current_key_idx = _KEY_RING.current_idx
+    return rotated
 
 def get_genai_client():
     global current_key_idx
-    if API_KEYS:
-        key_to_use = API_KEYS[current_key_idx]
+    key_to_use = _KEY_RING.current_key()
+    current_key_idx = _KEY_RING.current_idx
+    if key_to_use:
         return new_genai.Client(api_key=key_to_use)
     return new_genai.Client()
 
@@ -532,18 +520,35 @@ async def generate_smart_response(content_payload, enable_search=True):
                     safety_errors += 1
                     break
 
-                if "429" in err_str or "quota" in err_str or "exhausted" in err_str or "too many requests" in err_str or "overloaded" in err_str or isinstance(e, google_exceptions.ResourceExhausted):
+                if is_invalid_api_key_error(e):
+                    last_err = e
+                    if rotate_api_key(mark_invalid=True):
+                        continue
+                    break
+
+                if is_rate_limit_error(e) or isinstance(e, google_exceptions.ResourceExhausted):
+                    last_err = e
                     if rotate_api_key():
                         await asyncio.sleep(1)
                         continue
+                    break
 
                 try:
+                    configure_genai()
                     model = genai.GenerativeModel(model_name)
                     legacy_res = await model.generate_content_async(content_payload, safety_settings=safety_settings)
                     if legacy_res.candidates and legacy_res.text:
                         return legacy_res
-                except Exception:
-                    pass
+                except Exception as leg_err:
+                    if is_invalid_api_key_error(leg_err):
+                        last_err = leg_err
+                        if rotate_api_key(mark_invalid=True):
+                            continue
+                    elif is_rate_limit_error(leg_err) or isinstance(leg_err, google_exceptions.ResourceExhausted):
+                        last_err = leg_err
+                        if rotate_api_key():
+                            await asyncio.sleep(1)
+                            continue
 
                 last_err = e
                 break
@@ -581,7 +586,7 @@ async def generate_fast_response(prompt, models=None, temperature=0.85):
                 raise RuntimeError("respons kosong")
             except Exception as error:
                 last_error = error
-                rotate_api_key()
+                rotate_api_key(mark_invalid=is_invalid_api_key_error(error))
                 continue
     raise RuntimeError(f"Semua model gagal: {last_error}")
 
