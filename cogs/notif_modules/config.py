@@ -56,6 +56,13 @@ class RadarConfigMixin:
                             m_cfg["use_embed"] = True
                         elif message_type in ["tiktok", "tiktok_live", "instagram", "instagram_live"] and not m_cfg.get("_format_explicitly_set", False):
                             m_cfg["use_embed"] = True
+                        if message_type == "instagram" and not m_cfg.get("_format_explicitly_set", False):
+                            if m_cfg.get("title") in ("[Instagram Post]({url})", "Instagram Post"):
+                                m_cfg["title"] = "[{judul}]({url})"
+                            if m_cfg.get("description") in ("Ada postingan atau Reels baru di Instagram!\n\n{url}", "Ada postingan atau Reels baru di Instagram!"):
+                                m_cfg["description"] = "{deskripsi}"
+                            if m_cfg.get("button_label") == "Buka Instagram":
+                                m_cfg["button_label"] = "Lihat di Instagram"
 
         try:
             os.makedirs(os.path.dirname(self.config_file), exist_ok=True)

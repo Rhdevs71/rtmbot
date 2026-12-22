@@ -584,10 +584,10 @@ class RadarDetectionMixin:
                 "embed_thumbnail": True
             },
             "instagram": {
-                "title": "[Instagram Post]({url})",
-                "description": "Ada postingan atau Reels baru di Instagram!\n\n{url}",
+                "title": "[{judul}]({url})",
+                "description": "{deskripsi}",
                 "content": "@everyone {ai_hype}",
-                "button_label": "Buka Instagram",
+                "button_label": "Lihat di Instagram",
                 "button_style": discord.ButtonStyle.primary.value,
                 "button_color": "#E1306C",
                 "embed_color": "#E1306C",

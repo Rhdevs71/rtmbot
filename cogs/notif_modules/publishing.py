@@ -1,7 +1,105 @@
+import html as html_lib
 import time
 from .common import *
 from .common import _extract_instagram_info, _extract_instagram_timestamp, _extract_tiktok_info, _extract_tiktok_timestamp, _extract_youtube_info, _get_youtube_video_id, is_same_wib_day
 from .views import *
+
+_LEGACY_IG_TITLES = {"[Instagram Post]({url})", "Instagram Post", ""}
+_LEGACY_IG_DESCS = {"Ada postingan atau Reels baru di Instagram!\n\n{url}", "Ada postingan atau Reels baru di Instagram!", ""}
+
+
+def _strip_outer_markdown_bold(text: str) -> str:
+    s = html_lib.unescape(str(text or "")).strip()
+    while len(s) >= 4 and s.startswith("**") and s.endswith("**") and "**" not in s[2:-2]:
+        s = s[2:-2].strip()
+    if len(s) >= 4 and s.startswith("**") and s.endswith("**") and s.count("**") == 2:
+        s = s[2:-2].strip()
+    return s
+
+
+def _is_instagram_reel_context(link_for_send: str, source_text: str = "", raw_title: str = "", raw_desc: str = "") -> bool:
+    low_url = (link_for_send or "").lower()
+    if any(tok in low_url for tok in ("/reel/", "/reels/", "/tv/")):
+        return True
+    combined = f"{source_text or ''} {raw_title or ''} {raw_desc or ''}".lower()
+    if re.search(r"\b(new reel|posted a reel|shared a reel|reel baru)\b", combined):
+        return True
+    return False
+
+
+def _normalize_instagram_notif_meta(
+    link_type: str,
+    link_for_send: str,
+    raw_title: Optional[str],
+    raw_desc: Optional[str],
+    raw_channel: Optional[str],
+    source_text: str = "",
+) -> tuple[str, str, str, bool]:
+    """Rapikan judul kartu, caption, dan status Reel/Post untuk notifikasi Instagram."""
+    is_reel = (link_type == "instagram") and _is_instagram_reel_context(link_for_send, source_text, raw_title or "", raw_desc or "")
+    creator = html_lib.unescape(str(raw_channel or "")).strip()
+    if creator in ("Instagram Creator", "Creator", "Instagram"):
+        creator = ""
+
+    clean_t = _strip_outer_markdown_bold(raw_title or "")
+    clean_d = _strip_outer_markdown_bold(raw_desc or "")
+
+    caption = clean_d
+    if not caption or caption in _LEGACY_IG_DESCS:
+        if clean_t and clean_t.lower() not in ("instagram post", "instagram reel", "instagram live"):
+            caption = clean_t
+        else:
+            caption = ""
+
+    if creator:
+        is_handle = creator.startswith("@") or "." in creator or "_" in creator or creator == creator.lower()
+        creator_disp = creator if (creator.startswith("@") or " " in creator or not is_handle) else f"@{creator}"
+    else:
+        creator_disp = ""
+
+    if link_type == "instagram_live":
+        card_headline = f"Live Streaming {creator_disp}".strip() if creator_disp else "Instagram Live"
+    elif is_reel:
+        card_headline = f"Reels Baru {creator_disp}".strip() if creator_disp else "Reels Instagram"
+    else:
+        card_headline = f"Postingan Baru {creator_disp}".strip() if creator_disp else "Postingan Instagram"
+
+    return card_headline, caption, creator, is_reel
+
+
+def _collect_ig_creator_candidates(message, link_for_send: str, ig_creator: str = "") -> list[str]:
+    """Kumpulkan kandidat username/nama kreator IG dari pesan NotifyMe tanpa request eksternal."""
+    candidates: list[str] = []
+    seen: set[str] = set()
+    reserved = {"p", "reel", "reels", "tv", "stories", "explore", "accounts", "about", "direct", "s"}
+
+    def _add(val: Optional[str]):
+        s = html_lib.unescape(str(val or "")).strip().lstrip("@")
+        if s and s.lower() not in seen and s.lower() not in reserved:
+            seen.add(s.lower())
+            candidates.append(s)
+
+    _add(ig_creator)
+    texts = [link_for_send or "", getattr(message, "content", "") or ""]
+    for emb in getattr(message, "embeds", None) or []:
+        author = getattr(emb, "author", None)
+        if author:
+            _add(getattr(author, "name", None))
+            a_url = getattr(author, "url", None)
+            if a_url:
+                texts.append(a_url)
+        for attr in ("url", "title", "description"):
+            val = getattr(emb, attr, None)
+            if val:
+                texts.append(val)
+        footer = getattr(emb, "footer", None)
+        if footer and getattr(footer, "text", None):
+            texts.append(footer.text)
+
+    for txt in texts:
+        for m in re.finditer(r"instagram\.com/([A-Za-z0-9_.]{2,30})(?:/|\b)", str(txt), re.IGNORECASE):
+            _add(m.group(1))
+    return candidates
 
 
 def _match_cache_id(target_id: str, id_list: list) -> bool:
@@ -23,7 +121,7 @@ def _match_cache_id(target_id: str, id_list: list) -> bool:
 
 
 class RadarPublishingMixin:
-    async def _generate_jarkasih_hype(self, link_type, channel_name=None, video_title=None, video_desc=None, is_members_only=False):
+    async def _generate_jarkasih_hype(self, link_type, channel_name=None, video_title=None, video_desc=None, is_members_only=False, is_ig_reel=False):
         tipe_konten_map = {
             "live": "Live Streaming YouTube (Khusus Membership)" if is_members_only else "Live Streaming YouTube",
             "upload": "Video Baru YouTube (Khusus Membership)" if is_members_only else "Video Baru YouTube",
@@ -31,7 +129,7 @@ class RadarPublishingMixin:
             "shorts": "YouTube Shorts",
             "tiktok": "Video TikTok",
             "tiktok_live": "Live Streaming TikTok",
-            "instagram": "Postingan/Reel Instagram",
+            "instagram": "Reel Instagram" if is_ig_reel else "Postingan Foto/Carousel Instagram",
             "instagram_live": "Live Streaming Instagram"
         }
         tipe_konten = tipe_konten_map.get(link_type, "Konten Terbaru")
@@ -55,10 +153,11 @@ Informasi konten:
 {context_str}
 
 Panduan gaya & aturan mutlak:
-1. Hubungkan sapaan kamu secara alami dengan judul atau topik kontennya di atas. Jangan buat pujian kosong yang tidak nyambung dengan isi videonya.
+1. Hubungkan sapaan kamu secara alami dengan judul atau topik kontennya di atas. Jangan buat pujian kosong yang tidak nyambung dengan isi kontennya.
 2. Gunakan bahasa obrolan Discord/tongkrongan Indonesia yang asik, santai, dan luwes.
 3. Sesuaikan dengan situasinya:
-   - Kalau video santai/keseharian/vlog, sapa warga server dengan santai dan ajak nonton.
+   - Kalau Postingan Foto/Carousel Instagram (BUKAN Reel/video), ajak warga server melihat foto/postingan terbaru tersebut; DILARANG menyebutnya sebagai "Reel" atau mengajak "nonton video".
+   - Kalau Reel Instagram, Video YouTube, atau TikTok, ajak warga server menonton.
    - Kalau live streaming, ajak warga server langsung merapat ke live chat.
    - Kalau premiere, ajak warga server untuk standby dan pantau jadwal tayangnya sebelum mulai.
    - Kalau YouTube Shorts, ajak warga server nonton video pendek seru ini.
@@ -68,7 +167,22 @@ Panduan gaya & aturan mutlak:
 
 Tulis LANGSUNG teks pengumumannya sekarang:"""
 
-        if channel_name and video_title:
+        if link_type == "instagram":
+            if channel_name:
+                fallback_text = (
+                    f"**{channel_name}** baru aja rilis Reel Instagram terbaru! Yuk tonton sekarang!"
+                    if is_ig_reel
+                    else f"**{channel_name}** baru aja unggah postingan Instagram terbaru! Yuk langsung cek sekarang!"
+                )
+            else:
+                fallback_text = (
+                    "Ada Reel Instagram terbaru nih! Yuk tonton sekarang!"
+                    if is_ig_reel
+                    else "Ada postingan Instagram terbaru nih! Yuk langsung cek sekarang!"
+                )
+        elif link_type == "instagram_live":
+            fallback_text = f"**{channel_name}** sedang live streaming di Instagram sekarang! Yuk merapat!" if channel_name else "Ada Live Streaming Instagram baru nih! Yuk langsung merapat!"
+        elif channel_name and video_title:
             if link_type == "live":
                 fallback_text = f"Ada live streaming baru nih dari {channel_name} dengan judul '{video_title}'. Yuk langsung gabung ke live chat!"
             elif link_type == "premier":
@@ -142,6 +256,14 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             return False
         return self._has_explicit_live_marker(message, url)
 
+    def _should_bypass_ig_cache(self, unique_id: Optional[str]) -> bool:
+        if not unique_id or not str(unique_id).startswith(("ig_", "ig_live_")):
+            return False
+        social_cog = self.bot.get_cog("SocialChecker")
+        if social_cog and hasattr(social_cog, "is_ig_notifyme_cache_enabled"):
+            return not social_cog.is_ig_notifyme_cache_enabled()
+        return False
+
     def _is_uid_cached(self, unique_id: str) -> bool:
         if not unique_id:
             return False
@@ -188,7 +310,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             if pre_uid in processing_ids:
                 print(f"[Notif] Skip duplikat concurrent {pre_uid} (ch={message.channel.id})")
                 return
-            if self._is_uid_cached(pre_uid) and not self._can_escalate_to_live(message, pre_url, pre_uid):
+            if not self._should_bypass_ig_cache(pre_uid) and self._is_uid_cached(pre_uid) and not self._can_escalate_to_live(message, pre_url, pre_uid):
                 await self._reply_skip_reason(
                     message,
                     "⚠️ Tautan ini sudah pernah dikirim sebelumnya dan ada dalam cache. Tidak akan dikirim ulang untuk menghindari duplikasi.",
@@ -215,6 +337,10 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                 youtube_title = source_embed.title
             if source_embed.description:
                 youtube_description = source_embed.description
+            elif getattr(source_embed, "fields", None):
+                field_parts = [f.value for f in source_embed.fields if getattr(f, "value", None)]
+                if field_parts:
+                    youtube_description = "\n".join(field_parts)
             if source_embed.image and source_embed.image.url:
                 youtube_thumbnail = source_embed.image.url
             elif source_embed.thumbnail and source_embed.thumbnail.url:
@@ -236,7 +362,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             if unique_id in processing_ids:
                 print(f"[Notif] Skip duplikat concurrent {unique_id} (ch={message.channel.id})")
                 return
-            if self._is_uid_cached(unique_id) and not self._can_escalate_to_live(message, link_for_send, unique_id):
+            if not self._should_bypass_ig_cache(unique_id) and self._is_uid_cached(unique_id) and not self._can_escalate_to_live(message, link_for_send, unique_id):
                 await self._reply_skip_reason(
                     message,
                     "⚠️ Tautan ini sudah pernah dikirim sebelumnya dan ada dalam cache. Tidak akan dikirim ulang untuk menghindari duplikasi.",
@@ -246,7 +372,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             processing_ids.add(unique_id)
             reserved_ids.append(unique_id)
 
-        if unique_id and self._is_uid_cached(unique_id):
+        if unique_id and not self._should_bypass_ig_cache(unique_id) and self._is_uid_cached(unique_id):
             if link_type != "live" or not self._can_escalate_to_live(message, link_for_send, unique_id):
                 await self._reply_skip_reason(
                     message,
@@ -334,21 +460,62 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
         yt_vid = _get_youtube_video_id(link_for_send) if link_type in ["live", "upload", "premier", "shorts"] else None
         yt_probe = getattr(self, "_yt_probe_cache", {}).get(yt_vid) if yt_vid else None
         is_members_hint = bool(yt_probe.get("is_members_only")) if isinstance(yt_probe, dict) else False
+        source_text = getattr(message, "content", "") or ""
+        bypass_ig_cache = self._should_bypass_ig_cache(unique_id)
 
-        sent_any = await self._dispatch_notif_to_paths(
-            paths_to_send=paths_to_send,
-            link_type=link_type,
-            link_for_send=link_for_send,
-            unique_id=unique_id,
-            youtube_title=youtube_title,
-            youtube_description=youtube_description,
-            youtube_thumbnail=youtube_thumbnail,
-            youtube_channel=youtube_channel,
-            source_text=getattr(message, "content", "") or "",
-            is_members_only_hint=is_members_hint,
-        )
+        remaining_paths = list(paths_to_send)
+        social_sent_count = 0
+        if link_type in ["instagram", "instagram_live"]:
+            social_cog = self.bot.get_cog("SocialChecker")
+            if social_cog and hasattr(social_cog, "ingest_external_instagram_post"):
+                ig_head, ig_cap, ig_cr, ig_reel = _normalize_instagram_notif_meta(
+                    link_type, link_for_send, youtube_title, youtube_description, youtube_channel, source_text
+                )
+                candidates = _collect_ig_creator_candidates(message, link_for_send, ig_cr)
+                sc_match = re.search(r"instagram\.com/(?:[^/]+/)?(?:p|reel|reels|tv)/([A-Za-z0-9_-]+)", link_for_send, re.IGNORECASE)
+                shortcode = sc_match.group(1) if sc_match else ""
+                ig_payload = {
+                    "video_id": unique_id or (f"ig_{shortcode}" if shortcode else link_for_send),
+                    "shortcode": shortcode,
+                    "url": link_for_send,
+                    "title": ig_head,
+                    "description": ig_cap or ig_head,
+                    "thumbnail": youtube_thumbnail,
+                    "creator": ig_cr,
+                    "is_reel": ig_reel,
+                    "is_live": (link_type == "instagram_live"),
+                    "is_story": False,
+                }
+                try:
+                    bridge_res = await social_cog.ingest_external_instagram_post(
+                        ig_payload,
+                        candidate_names=candidates,
+                        use_cache=not bypass_ig_cache,
+                    )
+                    if bridge_res.get("matched"):
+                        social_sent_count = int(bridge_res.get("sent_count") or 0)
+                        handled_chs = set(bridge_res.get("handled_channels") or set())
+                        if handled_chs:
+                            remaining_paths = [p for p in paths_to_send if p.get("target_id") not in handled_chs]
+                except Exception as bridge_err:
+                    print(f"[Notif] Gagal meneruskan IG ke SocialChecker: {bridge_err}")
 
-        if unique_id and sent_any:
+        sent_any = False
+        if remaining_paths:
+            sent_any = await self._dispatch_notif_to_paths(
+                paths_to_send=remaining_paths,
+                link_type=link_type,
+                link_for_send=link_for_send,
+                unique_id=unique_id,
+                youtube_title=youtube_title,
+                youtube_description=youtube_description,
+                youtube_thumbnail=youtube_thumbnail,
+                youtube_channel=youtube_channel,
+                source_text=source_text,
+                is_members_only_hint=is_members_hint,
+            )
+
+        if unique_id and not bypass_ig_cache and (sent_any or social_sent_count > 0):
             await self._commit_uid_to_caches(unique_id, link_type=link_type)
 
     async def _dispatch_notif_to_paths(
@@ -383,13 +550,30 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
             or "/join" in desc_lower
         )
 
-        ai_hype_text = await self._generate_jarkasih_hype(
-            link_type,
-            channel_name=youtube_channel,
-            video_title=clean_title,
-            video_desc=youtube_description,
-            is_members_only=is_members_only,
-        )
+        is_ig_reel = False
+        ig_card_headline = None
+        ig_caption = youtube_description or ""
+        ig_creator = youtube_channel or ""
+        if link_type in ["instagram", "instagram_live"]:
+            ig_card_headline, ig_caption, ig_creator, is_ig_reel = _normalize_instagram_notif_meta(
+                link_type, link_for_send, youtube_title, youtube_description, youtube_channel, source_text
+            )
+            ai_hype_text = await self._generate_jarkasih_hype(
+                link_type,
+                channel_name=ig_creator or youtube_channel,
+                video_title=ig_card_headline,
+                video_desc=ig_caption or clean_title,
+                is_members_only=False,
+                is_ig_reel=is_ig_reel,
+            )
+        else:
+            ai_hype_text = await self._generate_jarkasih_hype(
+                link_type,
+                channel_name=youtube_channel,
+                video_title=clean_title,
+                video_desc=youtube_description,
+                is_members_only=is_members_only,
+            )
 
         sent_any = False
         for path_data in paths_to_send:
@@ -470,15 +654,13 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                         final_embed_description = youtube_description[:1900] if youtube_description else link_for_send
 
                 elif link_type in ["instagram", "instagram_live"]:
-                    tipe_str = "Postingan Instagram"
-                    if link_type == "instagram_live": tipe_str = "Instagram Live"
-                    clean_title = youtube_title if youtube_title else tipe_str
-                    clean_title = re.sub(r'[\[\]]', '', clean_title)
+                    tipe_str = ig_card_headline or ("Instagram Live" if link_type == "instagram_live" else ("Reels Instagram" if is_ig_reel else "Postingan Instagram"))
+                    clean_title = re.sub(r'[\[\]]', '', tipe_str)
                     try:
                         clean_title = emoji.replace_emoji(clean_title, replace='')
                     except Exception:
                         pass
-                    clean_title = " ".join(clean_title.split())
+                    clean_title = " ".join(clean_title.split()) or tipe_str
 
                     if not final_content:
                         final_content = "{ai_hype}"
@@ -490,8 +672,9 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                         if self._is_valid_url(link_for_send):
                             final_content = final_content.replace("{url}", link_for_send)
 
-                    if final_embed_title:
-                        fallback_channel = youtube_channel if youtube_channel else "Akun Instagram"
+                    fallback_channel = ig_creator if ig_creator else "Akun Instagram"
+                    is_legacy_title = (final_embed_title or "").strip() in _LEGACY_IG_TITLES
+                    if final_embed_title and not is_legacy_title:
                         final_embed_title = final_embed_title.replace("{judul}", clean_title).replace("$judul", clean_title)
                         final_embed_title = final_embed_title.replace("{channel}", fallback_channel).replace("$channel", fallback_channel)
                         final_embed_title = final_embed_title.replace("{url}", video_url if self._is_valid_url(video_url) else "").replace("$url", video_url if self._is_valid_url(video_url) else "")
@@ -499,14 +682,16 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                     else:
                         final_embed_title = f"[{clean_title}]({link_for_send})" if self._is_valid_url(link_for_send) else clean_title
 
-                    if final_embed_description:
-                        fallback_desc = youtube_description if youtube_description else ""
-                        desc_sub = fallback_desc[:1900] + ('...' if len(fallback_desc) > 1900 else '')
+                    fallback_desc = ig_caption or ""
+                    desc_sub = fallback_desc[:1900] + ('...' if len(fallback_desc) > 1900 else '')
+                    is_legacy_desc = (final_embed_description or "").strip() in _LEGACY_IG_DESCS
+                    if final_embed_description and not is_legacy_desc:
                         final_embed_description = final_embed_description.replace("{deskripsi}", desc_sub).replace("$deskripsi", desc_sub)
                         final_embed_description = final_embed_description.replace("{judul}", clean_title).replace("$judul", clean_title)
+                        final_embed_description = final_embed_description.replace("{channel}", fallback_channel).replace("$channel", fallback_channel)
                         final_embed_description = final_embed_description.replace("{url}", video_url if self._is_valid_url(video_url) else "").replace("$url", video_url if self._is_valid_url(video_url) else "")
                     else:
-                        final_embed_description = youtube_description[:1900] if youtube_description else link_for_send
+                        final_embed_description = desc_sub or (f"Postingan terbaru dari **{ig_creator}**." if ig_creator else link_for_send)
 
                 if use_embed:
                     message_content = final_content if final_content else ai_hype_text
@@ -538,11 +723,17 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
 
                     if "tiktok" in link_type:
                         default_btn_label = "Tonton di TikTok"
+                    elif link_type == "instagram_live":
+                        default_btn_label = "Tonton IG Live"
                     elif "instagram" in link_type:
-                        default_btn_label = "Lihat di Instagram"
+                        default_btn_label = "Tonton Reel di Instagram" if is_ig_reel else "Lihat di Instagram"
                     else:
                         default_btn_label = "Tonton Shorts" if link_type == "shorts" else ("Tonton di YouTube" if link_type in ["live", "upload", "premier"] else "Tonton Konten")
-                    actual_button_label = config_msg.get('button_label') or default_btn_label
+                    cfg_btn = config_msg.get('button_label')
+                    if "instagram" in link_type and link_type != "instagram_live" and cfg_btn in (None, "", "Buka Instagram", "Lihat di Instagram"):
+                        actual_button_label = default_btn_label
+                    else:
+                        actual_button_label = cfg_btn or default_btn_label
 
                     buttons = [{
                         "style": 5,
@@ -568,10 +759,12 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                             elif "instagram" in link_type:
                                 dl_headers["Referer"] = "https://www.instagram.com/"
                             timeout = aiohttp.ClientTimeout(total=10)
+                            from cogs.social_checker_modules.publisher import _read_aiohttp_limited, _validate_or_convert_preview_image
                             async with aiohttp.ClientSession(timeout=timeout, headers=dl_headers) as session:
                                 async with session.get(youtube_thumbnail) as img_resp:
                                     if img_resp.status == 200:
-                                        img_bytes = await img_resp.read()
+                                        raw_b = await _read_aiohttp_limited(img_resp, 8 * 1024 * 1024)
+                                        img_bytes = _validate_or_convert_preview_image(raw_b) if raw_b else None
                                         if img_bytes:
                                             files = [discord.File(io.BytesIO(img_bytes), filename="thumbnail.jpg")]
                                             attachment_fn = "thumbnail.jpg"
@@ -763,6 +956,8 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                 pass
 
     async def _should_skip_outdated_content(self, message, link_type: str, link_for_send: str, unique_id: Optional[str]) -> bool:
+        if link_type in ("instagram", "instagram_live") and self._should_bypass_ig_cache(unique_id):
+            return False
         pub_ts = 0
         skip_reason = "Konten ini"
         if link_type in ["live", "upload", "premier", "shorts", "scheduled_live"]:

@@ -1000,6 +1000,118 @@ class InstagramMixin:
 
         return await asyncio.to_thread(_fetch_story)
 
+    @staticmethod
+    def _normalize_ig_match_key(val: str) -> str:
+        return str(val or "").strip().lstrip("@").lower()
+
+    def is_ig_notifyme_cache_enabled(self) -> bool:
+        return bool(self.config.get("ig_notifyme_use_cache", True))
+
+    def find_matching_ig_targets(self, candidates: list[str]) -> list[dict]:
+        """Cocokkan kandidat username/display_name dengan target Instagram aktif di SocialChecker."""
+        cand_set = {self._normalize_ig_match_key(c) for c in (candidates or []) if self._normalize_ig_match_key(c)}
+        if not cand_set:
+            return []
+        matched = []
+        for t in self.config.get("targets", []):
+            if t.get("platform") != "instagram" or not t.get("enabled", True):
+                continue
+            ident = self._normalize_ig_match_key(t.get("identifier"))
+            disp = self._normalize_ig_match_key(t.get("display_name"))
+            if (ident and ident in cand_set) or (disp and disp in cand_set):
+                matched.append(t)
+        return matched
+
+    async def ingest_external_instagram_post(
+        self,
+        content_data: dict,
+        candidate_names: Optional[list[str]] = None,
+        use_cache: Optional[bool] = None,
+    ) -> dict:
+        """Proses link IG dari NotifyMe/cogs.notif ke target SocialChecker dengan 1x enrich media & fallback aman."""
+        if self._is_social_blocked():
+            return {"matched": False, "sent_channels": set(), "handled_channels": set(), "sent_count": 0, "use_cache": True}
+
+        matched_targets = self.find_matching_ig_targets(candidate_names or [])
+        if not matched_targets:
+            return {"matched": False, "sent_channels": set(), "handled_channels": set(), "sent_count": 0, "use_cache": True}
+
+        effective_use_cache = self.is_ig_notifyme_cache_enabled() if use_cache is None else bool(use_cache)
+        vid = str(content_data.get("video_id") or "").strip()
+        shortcode = str(content_data.get("shortcode") or "").strip()
+        if effective_use_cache and ((vid and self._is_id_posted(vid)) or (shortcode and self._is_id_posted(shortcode))):
+            handled = {t.get("target_channel_id") for t in matched_targets if t.get("target_channel_id")}
+            return {
+                "matched": True,
+                "already_posted": True,
+                "sent_channels": set(),
+                "handled_channels": handled,
+                "sent_count": 0,
+                "use_cache": effective_use_cache,
+            }
+
+        base_payload = dict(content_data)
+        base_payload.pop("_ig_enriched", None)
+        base_payload.pop("_from_queue", None)
+        is_live = bool(base_payload.get("is_live", False))
+        is_story = bool(base_payload.get("is_story", False))
+
+        if not is_live and not is_story and hasattr(self, "_enrich_instagram_media"):
+            try:
+                enriched = await asyncio.wait_for(self._enrich_instagram_media(dict(base_payload)), timeout=20.0)
+                if isinstance(enriched, dict) and enriched:
+                    for k, v in enriched.items():
+                        if k == "media_list":
+                            if isinstance(v, list) and v:
+                                base_payload["media_list"] = v
+                        elif v not in (None, "", 0):
+                            if k == "creator" and base_payload.get("creator"):
+                                continue
+                            base_payload[k] = v
+            except Exception as enrich_err:
+                log.warning(f"[SocialChecker] Enrich IG on-demand fallback ke NotifyMe ({shortcode or vid}): {enrich_err}")
+
+        is_reel = bool(base_payload.get("is_reel", False))
+        sent_channels: set[int] = set()
+        handled_channels: set[int] = set()
+        sent_count = 0
+
+        for t in matched_targets:
+            ch_id = t.get("target_channel_id")
+            if ch_id and effective_use_cache:
+                handled_channels.add(ch_id)
+
+            if is_story and not t.get("stories_enabled", True):
+                continue
+            if is_reel and not t.get("reels_enabled", True):
+                continue
+            if not is_story and not is_reel and not is_live and not t.get("feed_enabled", True):
+                continue
+
+            payload = dict(base_payload)
+            payload["_ig_enriched"] = True
+            payload["creator"] = t.get("identifier") or payload.get("creator") or t.get("display_name") or ""
+            if await self._send_content_card(t, payload):
+                if ch_id:
+                    sent_channels.add(ch_id)
+                sent_count += 1
+
+        if effective_use_cache and (sent_count > 0 or handled_channels):
+            if vid:
+                self._mark_posted_id_mem(vid)
+            if shortcode:
+                self._mark_posted_id_mem(shortcode)
+            await self._flush_cache_async()
+
+        return {
+            "matched": True,
+            "already_posted": False,
+            "sent_channels": sent_channels,
+            "handled_channels": handled_channels,
+            "sent_count": sent_count,
+            "use_cache": effective_use_cache,
+        }
+
     @commands.hybrid_group(name="ig", description="Manajemen pemantauan Instagram")
     @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))
     async def ig_group(self, ctx: commands.Context):
@@ -1191,6 +1303,24 @@ class InstagramMixin:
         await ctx.defer(ephemeral=True)
         found_any = await self._process_social_queue("instagram")
         await ctx.send(f"Antrean Instagram diproses. Diterbitkan: {found_any} konten baru. Deteksi berjalan lewat fetcher GitHub tiap 5 menit, bukan polling Railway.", ephemeral=True)
+
+    @ig_group.command(name="bridge_cache", description="Toggle pakai cache atau tanpa cache untuk jembatan link IG dari NotifyMe/notif")
+    @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))
+    async def ig_bridge_cache(self, ctx: commands.Context):
+        new_val = not self.is_ig_notifyme_cache_enabled()
+        self.config["ig_notifyme_use_cache"] = new_val
+        await self._save_config_async()
+        status_msg = (
+            "🟢 Mode Cache Jembatan IG **AKTIF (Pakai Cache)**: post dicek & dikunci ke `posted_ids` agar tidak terkirim ganda."
+            if new_val
+            else "🟡 Mode Cache Jembatan IG **NONAKTIF (Tanpa Cache / Mode Uji)**: link yang sama tetap bisa dites berulang kali di channel notif & media."
+        )
+        await ctx.send(status_msg, ephemeral=True)
+
+    @commands.command(name="igbridgecache", aliases=["igcache", "toggleigcache"])
+    @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))
+    async def igbridgecache_cmd(self, ctx: commands.Context):
+        return await self.ig_bridge_cache(ctx)
 
     @commands.command(name="igadd", aliases=["addig", "instagramadd", "tambahig"])
     @commands.is_owner()
