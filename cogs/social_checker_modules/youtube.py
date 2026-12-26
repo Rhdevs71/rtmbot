@@ -6,7 +6,56 @@ from .common import _get_proxy_for_platform
 from .views import *
 
 
+_YT_CHANNEL_ID_RE = re.compile(r"^UC[a-zA-Z0-9_-]{22}$")
+
+
 class YouTubeMixin:
+    def _is_valid_yt_channel_id(self, channel_id: Optional[str]) -> bool:
+        if not isinstance(channel_id, str):
+            return False
+        return bool(_YT_CHANNEL_ID_RE.match(channel_id.strip()))
+
+    def _extract_yt_json_var(self, html_text: str, var_name: str) -> Optional[dict]:
+        if not html_text or not var_name:
+            return None
+        markers = (
+            f"var {var_name} =",
+            f'window["{var_name}"] =',
+            f"{var_name} =",
+        )
+        decoder = json.JSONDecoder()
+        for marker in markers:
+            idx = html_text.find(marker)
+            if idx != -1:
+                brace_idx = html_text.find("{", idx + len(marker))
+                if brace_idx != -1:
+                    try:
+                        obj, _ = decoder.raw_decode(html_text[brace_idx:])
+                        if isinstance(obj, dict):
+                            return obj
+                    except Exception:
+                        pass
+        return None
+
+    def _extract_yt_channel_external_id(self, html_text: str, data: Optional[dict] = None) -> Optional[str]:
+        parsed = data if isinstance(data, dict) else self._extract_yt_initial_data(html_text)
+        if isinstance(parsed, dict):
+            ext = ((parsed.get("metadata") or {}).get("channelMetadataRenderer") or {}).get("externalId")
+            if isinstance(ext, str) and _YT_CHANNEL_ID_RE.match(ext.strip()):
+                return ext.strip()
+        if not html_text:
+            return None
+        for pat in (
+            r'"channelMetadataRenderer"\s*:\s*\{[^{}]*"externalId"\s*:\s*"(UC[a-zA-Z0-9_-]{22})"',
+            r'<meta\s+itemprop="identifier"\s+content="(UC[a-zA-Z0-9_-]{22})"',
+            r'<link\s+rel="canonical"\s+href="https://www\.youtube\.com/channel/(UC[a-zA-Z0-9_-]{22})"',
+            r'"externalId"\s*:\s*"(UC[a-zA-Z0-9_-]{22})"',
+        ):
+            m = re.search(pat, html_text)
+            if m:
+                return m.group(1)
+        return None
+
     def _extract_youtube_id(self, url: str):
         if not url:
             return None
@@ -202,17 +251,19 @@ class YouTubeMixin:
         elif not clean_id.startswith("http"):
             target_url = f"https://www.youtube.com/@{clean_id}"
         else:
+            parsed_u = urllib.parse.urlparse(clean_id)
+            path_l = (parsed_u.path or "").strip().lower()
+            if path_l in ("", "/", "/live", "/watch", "/shorts", "/results") or path_l.startswith(("/watch", "/live/", "/feed/")):
+                return None, None
             target_url = clean_id
 
         html_text = await self._yt_fetch_text(target_url)
         if html_text:
-            cid_match = re.search(r'"browseId":"(UC[a-zA-Z0-9_-]{22})"', html_text)
-            if not cid_match:
-                cid_match = re.search(r'<meta itemprop="identifier" content="(UC[a-zA-Z0-9_-]{22})"', html_text)
-            name_match = re.search(r'<meta property="og:title" content="(.*?)"', html_text)
-            name = html_lib.unescape(name_match.group(1)) if name_match else "YouTube Creator"
-            if cid_match:
-                return cid_match.group(1), name
+            cid = self._extract_yt_channel_external_id(html_text)
+            if cid:
+                name_match = re.search(r'<meta property="og:title" content="(.*?)"', html_text)
+                name = html_lib.unescape(name_match.group(1)) if name_match else "YouTube Creator"
+                return cid, name
         return None, None
 
     async def _fetch_yt_name_from_rss(self, channel_id: str):
@@ -232,6 +283,8 @@ class YouTubeMixin:
         return None
 
     async def _fetch_youtube_rss(self, channel_id: str) -> list:
+        if not self._is_valid_yt_channel_id(channel_id):
+            return []
         rss_items = []
         rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
         try:
@@ -260,6 +313,8 @@ class YouTubeMixin:
         return rss_items
 
     async def _fetch_youtube_content(self, channel_id: str):
+        if not self._is_valid_yt_channel_id(channel_id):
+            return []
         results = []
         seen_ids = set()
 
@@ -588,41 +643,63 @@ class YouTubeMixin:
         return results
 
     async def _check_youtube_direct_live(self, channel_id: str):
+        if not self._is_valid_yt_channel_id(channel_id):
+            return None
         ts = int(datetime.now(timezone.utc).timestamp())
         url = f"https://www.youtube.com/channel/{channel_id}/live?t={ts}"
         headers = {
-            **self.http_headers,
+            **self._yt_request_headers(),
             "Cache-Control": "no-cache, no-store, must-revalidate",
             "Pragma": "no-cache"
         }
         try:
             async with self._yt_http_ctx() as session:
                 async with session.get(url, **self._yt_get_kwargs(headers, 7, allow_redirects=True)) as resp:
+                    if resp.status != 200:
+                        return None
                     final_url = str(resp.url)
+                    if "consent.youtube.com" in final_url:
+                        return None
                     html = await resp.text()
-                    if "/watch?v=" not in final_url:
-                        cid_match = re.search(r'\"channelId\":\"(UC[a-zA-Z0-9_-]{22})\"', html) or re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[a-zA-Z0-9_-]{22})"', html)
-                        if cid_match and cid_match.group(1) != channel_id:
-                            return None
-                        streams_items = await run_in_cog_pool(self, self._parse_streams_tab_html, html)
+                    if not html:
+                        return None
+
+                    canon_m = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', html)
+                    canon_url = canon_m.group(1) if canon_m else ""
+                    watch_vid = self._extract_youtube_id(final_url) or self._extract_youtube_id(canon_url)
+                    is_watch_page = bool(
+                        watch_vid
+                        or '"twoColumnWatchNextResults"' in html
+                    )
+
+                    if not is_watch_page:
+                        streams_items = await run_in_cog_pool(self, self._parse_streams_tab_html, html, channel_id)
                         if streams_items:
                             return streams_items[0]["video_id"]
                         return None
 
-                    vid = self._extract_youtube_id(final_url)
-                    if not vid:
+                    player_resp = self._extract_yt_json_var(html, "ytInitialPlayerResponse")
+                    vd = player_resp.get("videoDetails") if isinstance(player_resp, dict) and isinstance(player_resp.get("videoDetails"), dict) else {}
+                    mf = ((player_resp.get("microformat") or {}).get("playerMicroformatRenderer") or {}) if isinstance(player_resp, dict) else {}
+
+                    page_cid = vd.get("channelId") or mf.get("externalChannelId")
+                    if not page_cid and isinstance(player_resp, dict):
+                        cid_match = re.search(r'"channelId":"(UC[a-zA-Z0-9_-]{22})"', json.dumps(player_resp))
+                        page_cid = cid_match.group(1) if cid_match else None
+                    if page_cid != channel_id:
+                        return None
+
+                    vid = watch_vid or vd.get("videoId")
+                    if not vid or not re.match(r"^[a-zA-Z0-9_-]{11}$", str(vid)):
                         return None
 
                     has_live_ended = bool(re.search(r'"endTimestamp"\s*:\s*"[^"]+"', html)) or 'itemprop="endDate"' in html
                     if has_live_ended:
                         return None
 
-                    cid_match = re.search(r'\"channelId\":\"(UC[a-zA-Z0-9_-]{22})\"', html)
-                    if cid_match and cid_match.group(1) != channel_id:
-                        return None
-
-                    has_live_now = bool(re.search(r'"isLiveNow"\s*:\s*true', html)) or bool(re.search(r'"isLive"\s*:\s*true', html))
+                    has_live_now = bool(vd.get("isLive")) or bool(re.search(r'"isLiveNow"\s*:\s*true', html)) or bool(re.search(r'"isLive"\s*:\s*true', html))
                     is_upcoming = (
+                        bool(vd.get("isUpcoming")) or
                         bool(re.search(r'"isUpcoming"\s*:\s*true', html)) or
                         bool(re.search(r'"status"\s*:\s*"LIVE_STREAM_OFFLINE"', html)) or
                         bool(re.search(r'"status"\s*:\s*"UPCOMING"', html)) or
@@ -638,10 +715,12 @@ class YouTubeMixin:
 
     async def _check_youtube_streams_tab(self, channel_id: str) -> list:
         """Scan tab /streams untuk mendeteksi live publik maupun live Members-Only."""
+        if not self._is_valid_yt_channel_id(channel_id):
+            return []
         ts = int(datetime.now(timezone.utc).timestamp())
         url = f"https://www.youtube.com/channel/{channel_id}/streams?t={ts}"
         headers = {
-            **self.http_headers,
+            **self._yt_request_headers(),
             "Cache-Control": "no-cache, no-store, must-revalidate",
             "Pragma": "no-cache",
         }
@@ -649,26 +728,70 @@ class YouTubeMixin:
         try:
             async with self._yt_http_ctx() as session:
                 async with session.get(url, **self._yt_get_kwargs(headers, 8, allow_redirects=True)) as resp:
-                    if resp.status == 200:
-                        html = await resp.text()
+                    if resp.status == 200 and "consent.youtube.com" not in str(resp.url):
+                        text = await resp.text()
+                        if text and '"twoColumnWatchNextResults"' not in text:
+                            html = text
         except Exception:
             html = None
 
         if not html:
-            html = await self._yt_fetch_text(url)
+            fetched = await self._yt_fetch_text(url)
+            if fetched and '"twoColumnWatchNextResults"' not in fetched:
+                html = fetched
         if not html:
             return []
 
-        return await run_in_cog_pool(self, self._parse_streams_tab_html, html)
+        return await run_in_cog_pool(self, self._parse_streams_tab_html, html, channel_id)
 
-    def _parse_streams_tab_html(self, html: str) -> list:
+    def _collect_renderer_browse_ids(self, node, out: set):
+        if isinstance(node, dict):
+            be = node.get("browseEndpoint")
+            if isinstance(be, dict):
+                bid = be.get("browseId")
+                if isinstance(bid, str) and bid.startswith("UC"):
+                    out.add(bid)
+            for v in node.values():
+                if isinstance(v, (dict, list)):
+                    self._collect_renderer_browse_ids(v, out)
+        elif isinstance(node, list):
+            for it in node:
+                if isinstance(it, (dict, list)):
+                    self._collect_renderer_browse_ids(it, out)
+
+    def _parse_streams_tab_html(self, html: str, expected_channel_id: Optional[str] = None) -> list:
         data = self._extract_yt_initial_data(html)
         if not data:
             return []
 
+        contents = data.get("contents") or {}
+        if "twoColumnWatchNextResults" in contents:
+            return []
+
+        if expected_channel_id:
+            page_ext_id = self._extract_yt_channel_external_id(html, data=data)
+            if page_ext_id != expected_channel_id:
+                return []
+
+        tabs = (contents.get("twoColumnBrowseResultsRenderer") or {}).get("tabs") or []
+        scan_root = None
+        for t in tabs:
+            if not isinstance(t, dict):
+                continue
+            tr = t.get("tabRenderer") or {}
+            if not tr.get("selected"):
+                continue
+            tab_title = str(tr.get("title") or "").strip().lower()
+            tab_url = str((((tr.get("endpoint") or {}).get("commandMetadata") or {}).get("webCommandMetadata") or {}).get("url") or "").lower()
+            if tab_url.endswith("/streams") or tab_url.endswith("/live") or tab_title in ("live", "streams", "siaran langsung"):
+                scan_root = tr.get("content")
+            break
+        if scan_root is None:
+            return []
+
         live_items = []
         seen = set()
-        queue = deque([data])
+        queue = deque([scan_root])
         while queue and len(live_items) < 5:
             cur = queue.popleft()
             if isinstance(cur, dict):
@@ -677,6 +800,14 @@ class YouTubeMixin:
                     vid = str(lvm["contentId"]).strip()
                     ctype = str(lvm.get("contentType") or "")
                     if vid and len(vid) == 11 and vid not in seen and ("VIDEO" in ctype or not ctype):
+                        if expected_channel_id:
+                            owner_ids = set()
+                            meta_vm_chk = (lvm.get("metadata") or {}).get("lockupMetadataViewModel") or {}
+                            self._collect_renderer_browse_ids(meta_vm_chk.get("image"), owner_ids)
+                            self._collect_renderer_browse_ids(((meta_vm_chk.get("metadata") or {}).get("contentMetadataViewModel") or {}), owner_ids)
+                            if owner_ids and expected_channel_id not in owner_ids:
+                                continue
+
                         is_live_badge = False
                         is_members = False
                         is_upcoming = False
@@ -731,6 +862,13 @@ class YouTubeMixin:
                 if isinstance(vr, dict) and vr.get("videoId"):
                     vid = str(vr["videoId"]).strip()
                     if vid and vid not in seen:
+                        if expected_channel_id:
+                            owner_ids = set()
+                            for fld in ("ownerText", "shortBylineText", "longBylineText", "channelThumbnailSupportedRenderers"):
+                                self._collect_renderer_browse_ids(vr.get(fld), owner_ids)
+                            if owner_ids and expected_channel_id not in owner_ids:
+                                continue
+
                         overlays = vr.get("thumbnailOverlays") or []
                         is_live_badge = False
                         for ov in overlays:
@@ -770,6 +908,8 @@ class YouTubeMixin:
     def _parse_videos_tab_html(self, html: str) -> list:
         data = self._extract_yt_initial_data(html)
         if not data:
+            return []
+        if "twoColumnWatchNextResults" in (data.get("contents") or {}):
             return []
 
         video_items = []
@@ -850,6 +990,8 @@ class YouTubeMixin:
         return video_items
 
     async def _check_youtube_videos_tab(self, channel_id: str) -> list:
+        if not self._is_valid_yt_channel_id(channel_id):
+            return []
         ts = int(datetime.now(timezone.utc).timestamp())
         url = f"https://www.youtube.com/channel/{channel_id}/videos?t={ts}"
         headers = {
@@ -857,42 +999,42 @@ class YouTubeMixin:
             "Cache-Control": "no-cache, no-store, must-revalidate",
             "Pragma": "no-cache",
         }
-        cid_markers = (f'"channelId":"{channel_id}"', f'"browseId":"{channel_id}"', f'"externalId":"{channel_id}"')
         html = None
         try:
             async with self._yt_http_ctx() as session:
                 async with session.get(url, **self._yt_get_kwargs(headers, 6, allow_redirects=True)) as resp:
                     if resp.status == 200:
                         text = await resp.text()
-                        if "consent.youtube.com" not in str(resp.url) and any(m in text for m in cid_markers):
+                        if "consent.youtube.com" not in str(resp.url) and self._extract_yt_channel_external_id(text) == channel_id:
                             html = text
         except Exception:
             html = None
 
         if not html:
             fetched = await self._yt_fetch_text(url, timeout_sec=6)
-            if fetched and any(m in fetched for m in cid_markers):
+            if fetched and self._extract_yt_channel_external_id(fetched) == channel_id:
                 html = fetched
         if not html:
             return []
         return await run_in_cog_pool(self, self._parse_videos_tab_html, html)
 
     async def _check_youtube_direct_shorts(self, channel_id: str) -> list:
+        if not self._is_valid_yt_channel_id(channel_id):
+            return []
         ts = int(datetime.now(timezone.utc).timestamp())
         url = f"https://www.youtube.com/channel/{channel_id}/shorts?t={ts}"
         headers = {
-            **self.http_headers,
+            **self._yt_request_headers(),
             "Cache-Control": "no-cache, no-store, must-revalidate",
             "Pragma": "no-cache"
         }
         try:
             async with self._yt_http_ctx() as session:
                 async with session.get(url, **self._yt_get_kwargs(headers, 7, allow_redirects=True)) as resp:
-                    if resp.status != 200:
+                    if resp.status != 200 or "consent.youtube.com" in str(resp.url):
                         return []
                     html = await resp.text()
-                    cid_match = re.search(r'\"channelId\":\"(UC[a-zA-Z0-9_-]{22})\"', html)
-                    if cid_match and cid_match.group(1) != channel_id:
+                    if self._extract_yt_channel_external_id(html) != channel_id:
                         return []
                     raw_shorts = re.findall(r'/shorts/([a-zA-Z0-9_-]{11})', html)
                     if not raw_shorts:
@@ -950,7 +1092,7 @@ class YouTubeMixin:
         async def _probe_shorts():
             try:
                 async with self._yt_http_ctx() as session:
-                    async with session.get(shorts_url, **self._yt_get_kwargs(self.http_headers, 5, allow_redirects=False)) as s_resp:
+                    async with session.get(shorts_url, **self._yt_get_kwargs(self._yt_request_headers(), 5, allow_redirects=False)) as s_resp:
                         return s_resp.status == 200
             except Exception:
                 return False
@@ -966,14 +1108,17 @@ class YouTubeMixin:
             return None
 
         async def _probe_watch_html():
+            headers = self._yt_request_headers()
             try:
                 async with self._yt_http_ctx() as session:
-                    async with session.get(watch_url, **self._yt_get_kwargs(self.http_headers, 8)) as resp:
-                        if resp.status == 200:
-                            return await resp.text()
+                    async with session.get(watch_url, **self._yt_get_kwargs(headers, 8, allow_redirects=True)) as resp:
+                        if resp.status == 200 and "consent.youtube.com" not in str(resp.url):
+                            text = await resp.text()
+                            if text and ('"channelId"' in text or '"externalChannelId"' in text):
+                                return text
             except Exception:
                 pass
-            return None
+            return await self._yt_fetch_text(watch_url, timeout_sec=8)
 
         is_short_res, oembed_data, html = await asyncio.gather(
             _probe_shorts(),
@@ -1000,9 +1145,15 @@ class YouTubeMixin:
                 meta["thumbnail"] = oembed_data["thumbnail_url"]
 
         if html:
-            cid_match = re.search(r'\"channelId\":\"(UC[a-zA-Z0-9_-]{22})\"', html)
-            if cid_match:
-                meta["channel_id"] = cid_match.group(1)
+            player_resp = self._extract_yt_json_var(html, "ytInitialPlayerResponse")
+            vd = player_resp.get("videoDetails") if isinstance(player_resp, dict) and isinstance(player_resp.get("videoDetails"), dict) else {}
+            mf = ((player_resp.get("microformat") or {}).get("playerMicroformatRenderer") or {}) if isinstance(player_resp, dict) else {}
+            cid_val = vd.get("channelId") or mf.get("externalChannelId")
+            if not cid_val:
+                cid_match = re.search(r'"(?:channelId|externalChannelId)":"(UC[a-zA-Z0-9_-]{22})"', html)
+                cid_val = cid_match.group(1) if cid_match else None
+            if cid_val:
+                meta["channel_id"] = cid_val
 
             has_live_now = (
                 bool(re.search(r'"isLiveNow"\s*:\s*true', html))

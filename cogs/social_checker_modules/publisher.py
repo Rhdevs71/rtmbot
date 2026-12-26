@@ -786,9 +786,18 @@ class SocialCheckerPublishingMixin:
 
         try:
             if platform == "youtube":
-                await self._check_active_premieres_for_target(target)
+                is_uc_target = hasattr(self, "_is_valid_yt_channel_id") and self._is_valid_yt_channel_id(identifier)
+                is_post_target = isinstance(identifier, str) and identifier.startswith("Ugkx")
+                if not is_uc_target and not is_post_target:
+                    print(f"[SocialChecker] [youtube] Skipping invalid/out-of-scope target identifier: {identifier}")
+                    return 0
 
-                items = await self._fetch_youtube_content(identifier)
+                if is_uc_target:
+                    await self._check_active_premieres_for_target(target)
+
+                    items = await self._fetch_youtube_content(identifier)
+                else:
+                    items = []
                 now_wib = datetime.now(WIB_TZ)
                 unposted_items = []
                 for it_idx, it in enumerate(items):
@@ -832,7 +841,11 @@ class SocialCheckerPublishingMixin:
                         item.get("is_live", False),
                         item.get("is_members_only", False),
                     )
-                    if meta.get("channel_id") and meta["channel_id"] != identifier:
+                    if is_uc_target:
+                        if meta.get("channel_id") != identifier:
+                            print(f"[SocialChecker] [youtube] Blocked out-of-scope video {vid} (meta.channel_id={meta.get('channel_id')}, expected={identifier})")
+                            continue
+                    elif meta.get("channel_id") and meta["channel_id"] != identifier:
                         continue
 
                     is_live = meta.get("is_live", False)
