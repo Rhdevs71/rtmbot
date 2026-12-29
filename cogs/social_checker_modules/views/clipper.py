@@ -202,6 +202,16 @@ def build_monitored_tiktok_channel_embed(cog, guild: discord.Guild, notif_ch_id:
             color=0xFE2C55,
         )
 
+    approved_owner_map = {}
+    for r in cog.config.get("clipper_requests", []):
+        if r.get("status") != "approved":
+            continue
+        if guild and int(r.get("guild_id") or 0) != int(guild.id):
+            continue
+        uname = str(r.get("tiktok_username") or "").strip().lstrip("@").lower()
+        if uname and r.get("user_id"):
+            approved_owner_map[uname] = int(r["user_id"])
+
     lines = []
     cur_len = 0
     shown_count = 0
@@ -210,10 +220,10 @@ def build_monitored_tiktok_channel_embed(cog, guild: discord.Guild, notif_ch_id:
         d_name = str(t.get("display_name") or ident).strip()
         status_lbl = "Aktif" if t.get("enabled", True) else "Dijeda"
         url = f"https://www.tiktok.com/@{ident}"
-        if d_name.lower() != ident.lower():
-            row = f"`{idx}.` [@{ident}]({url}) — {d_name} `[{status_lbl}]`"
-        else:
-            row = f"`{idx}.` [@{ident}]({url}) `[{status_lbl}]`"
+        discord_uid = t.get("owner_discord_id") or t.get("clipper_user_id") or approved_owner_map.get(ident.lower())
+        name_part = f" — {d_name}" if d_name.lower() != ident.lower() else ""
+        owner_part = f" • 👤 <@{int(discord_uid)}>" if discord_uid else ""
+        row = f"`{idx}.` [@{ident}]({url}){name_part}{owner_part} `[{status_lbl}]`"
         if cur_len + len(row) + 1 > 3400:
             break
         lines.append(row)
@@ -232,7 +242,7 @@ def build_monitored_tiktok_channel_embed(cog, guild: discord.Guild, notif_ch_id:
         ),
         color=0xFE2C55,
     )
-    embed.set_footer(text=f"Server: {guild.name if guild else '-'}")
+    embed.set_footer(text=f"Server: {guild.name if guild else '-'} • Klik nama Discord untuk membuka profil")
     return embed
 
 
@@ -1099,6 +1109,10 @@ class ClipperStudioView(discord.ui.View):
         btn_accounts.callback = self.btn_accounts_cb
         self.add_item(btn_accounts)
 
+        btn_link_owner = discord.ui.Button(label="🔗 Pasangkan Pemilik", style=discord.ButtonStyle.primary, row=4)
+        btn_link_owner.callback = self.btn_link_owner_cb
+        self.add_item(btn_link_owner)
+
     async def role_select_cb(self, interaction: discord.Interaction):
         role_id = int(interaction.data["values"][0])
         role = self.guild.get_role(role_id)
@@ -1190,7 +1204,157 @@ class ClipperStudioView(discord.ui.View):
     async def btn_accounts_cb(self, interaction: discord.Interaction):
         cfg = get_clipper_guild_config(self.cog, self.guild.id)
         embed = build_monitored_tiktok_channel_embed(self.cog, self.guild, cfg.get("notif_channel_id"))
-        await interaction.response.send_message(embed=embed, ephemeral=True)
+        await interaction.response.send_message(embed=embed, ephemeral=True, allowed_mentions=discord.AllowedMentions.none())
+
+    async def btn_link_owner_cb(self, interaction: discord.Interaction):
+        view = ClipperOwnerLinkView(self.cog, self.guild, self.author)
+        await interaction.response.edit_message(embed=view.build_embed(), view=view)
+
+
+class ClipperOwnerLinkView(discord.ui.View):
+    def __init__(self, cog, guild: discord.Guild, author: discord.Member, selected_target_id: Optional[str] = None):
+        super().__init__(timeout=300)
+        self.cog = cog
+        self.guild = guild
+        self.author = author
+        self.selected_target_id = selected_target_id
+        self.update_components()
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        if not _is_clipper_moderator(self.cog, interaction.user):
+            await interaction.response.send_message("Hanya Moderator (`Manage Server`) atau Owner Bot yang dapat memasangkan pemilik.", ephemeral=True)
+            return False
+        if interaction.user.id != self.author.id:
+            await interaction.response.send_message("Menu ini hanya dapat diakses oleh pemanggil.", ephemeral=True)
+            return False
+        return True
+
+    def _get_tiktok_targets(self) -> list:
+        cfg = get_clipper_guild_config(self.cog, self.guild.id)
+        notif_ch = cfg.get("notif_channel_id")
+        all_tt = [
+            t for t in self.cog.config.get("targets", [])
+            if str(t.get("platform", "")).lower() == "tiktok"
+            and (not t.get("target_guild_id") or int(t.get("target_guild_id")) == int(self.guild.id))
+        ]
+        if notif_ch:
+            in_ch = [t for t in all_tt if int(t.get("target_channel_id") or 0) == int(notif_ch)]
+            other = [t for t in all_tt if int(t.get("target_channel_id") or 0) != int(notif_ch)]
+            return in_ch + other
+        return all_tt
+
+    def _get_selected_target(self) -> Optional[dict]:
+        targets = self._get_tiktok_targets()
+        if not targets:
+            return None
+        if self.selected_target_id:
+            found = next((t for t in targets if t.get("id") == self.selected_target_id), None)
+            if found:
+                return found
+        self.selected_target_id = targets[0].get("id")
+        return targets[0]
+
+    def build_embed(self) -> discord.Embed:
+        targets = self._get_tiktok_targets()
+        if not targets:
+            return discord.Embed(
+                title="🔗 Pasangkan Akun TikTok ↔ Profil Discord",
+                description="Belum ada akun TikTok yang terdaftar di server ini.",
+                color=0xFE2C55,
+            )
+
+        selected = self._get_selected_target()
+        lines = []
+        for idx, t in enumerate(targets[:25], 1):
+            ident = str(t.get("identifier") or "").strip().lstrip("@")
+            uid = t.get("owner_discord_id") or t.get("clipper_user_id")
+            owner_str = f"<@{int(uid)}>" if uid else "*Belum ditautkan*"
+            prefix = "👉 " if (selected and t.get("id") == selected.get("id")) else ""
+            lines.append(f"{prefix}`{idx}.` **@{ident}** → {owner_str}")
+
+        sel_ident = selected.get("identifier") if selected else "-"
+        sel_uid = (selected.get("owner_discord_id") or selected.get("clipper_user_id")) if selected else None
+        sel_owner = f"<@{int(sel_uid)}>" if sel_uid else "*Belum ditautkan*"
+        return discord.Embed(
+            title="🔗 Pasangkan Akun TikTok ↔ Profil Discord",
+            description=(
+                f"**Target Dipilih:** `@{sel_ident}` (Pemilik saat ini: {sel_owner})\n"
+                "Pilih akun TikTok di dropdown pertama, lalu pilih member Discord di dropdown kedua.\n\n"
+                + "\n".join(lines)
+            ),
+            color=0xFE2C55,
+        )
+
+    def update_components(self):
+        self.clear_items()
+        targets = self._get_tiktok_targets()
+        selected = self._get_selected_target()
+
+        if targets:
+            opts = []
+            for t in targets[:25]:
+                ident = str(t.get("identifier") or "").strip().lstrip("@")
+                uid = t.get("owner_discord_id") or t.get("clipper_user_id")
+                d_name = str(t.get("display_name") or ident)
+                desc = f"{d_name} • {'Tertaut' if uid else 'Belum ditautkan'}"
+                opts.append(discord.SelectOption(
+                    label=f"@{ident}"[:80],
+                    description=desc[:100],
+                    value=str(t.get("id") or ident),
+                    default=bool(selected and t.get("id") == selected.get("id")),
+                ))
+            t_sel = discord.ui.Select(placeholder="Pilih Akun TikTok", options=opts, row=0)
+            t_sel.callback = self.target_select_cb
+            self.add_item(t_sel)
+
+            u_sel = discord.ui.UserSelect(placeholder="Pilih Member Discord Pemilik Akun", min_values=1, max_values=1, row=1)
+            u_sel.callback = self.user_select_cb
+            self.add_item(u_sel)
+
+            btn_unlink = discord.ui.Button(
+                label="❌ Lepas Tautan",
+                style=discord.ButtonStyle.danger,
+                disabled=not bool(selected and (selected.get("owner_discord_id") or selected.get("clipper_user_id"))),
+                row=2,
+            )
+            btn_unlink.callback = self.btn_unlink_cb
+            self.add_item(btn_unlink)
+
+        btn_back = discord.ui.Button(label="◀️ Kembali ke Studio", style=discord.ButtonStyle.secondary, row=2)
+        btn_back.callback = self.btn_back_cb
+        self.add_item(btn_back)
+
+    async def target_select_cb(self, interaction: discord.Interaction):
+        self.selected_target_id = interaction.data["values"][0]
+        self.update_components()
+        await interaction.response.edit_message(embed=self.build_embed(), view=self)
+
+    async def user_select_cb(self, interaction: discord.Interaction):
+        selected = self._get_selected_target()
+        if not selected:
+            return await interaction.response.send_message("Target TikTok tidak ditemukan.", ephemeral=True)
+        picked_uid = int(interaction.data["values"][0])
+        member = self.guild.get_member(picked_uid)
+        selected["owner_discord_id"] = picked_uid
+        if member:
+            selected["owner_discord_name"] = member.display_name
+        self.cog._save_config()
+        self.update_components()
+        await interaction.response.edit_message(embed=self.build_embed(), view=self)
+
+    async def btn_unlink_cb(self, interaction: discord.Interaction):
+        selected = self._get_selected_target()
+        if selected:
+            selected.pop("owner_discord_id", None)
+            selected.pop("owner_discord_name", None)
+            selected.pop("clipper_user_id", None)
+            self.cog._save_config()
+        self.update_components()
+        await interaction.response.edit_message(embed=self.build_embed(), view=self)
+
+    async def btn_back_cb(self, interaction: discord.Interaction):
+        view = ClipperStudioView(self.cog, self.guild, self.author)
+        await interaction.response.edit_message(embed=view.build_embed(), view=view)
 
 
 async def _approve_clipper_request(cog, interaction: discord.Interaction, req_id: str):
@@ -1254,6 +1418,8 @@ async def _approve_clipper_request(cog, interaction: discord.Interaction, req_id
     if existing_target:
         existing_target["is_clipper"] = True
         existing_target["clipper_user_id"] = int(req_data["user_id"])
+        existing_target["owner_discord_id"] = int(req_data["user_id"])
+        existing_target["owner_discord_name"] = req_data.get("user_display")
         existing_target["mention_role"] = "none"
         existing_target["live_enabled"] = False
         if notif_ch_id:
@@ -1273,6 +1439,8 @@ async def _approve_clipper_request(cog, interaction: discord.Interaction, req_id
             "pending_channel": (notif_ch_id is None),
             "is_clipper": True,
             "clipper_user_id": int(req_data["user_id"]),
+            "owner_discord_id": int(req_data["user_id"]),
+            "owner_discord_name": req_data.get("user_display"),
             "mention_role": "none",
             "content": raw_tmpl,
             "custom_template": raw_tmpl,
@@ -1379,7 +1547,7 @@ async def handle_clipper_component_interaction(cog, interaction: discord.Interac
             return await interaction.response.send_message("Panel ini hanya bisa digunakan di dalam server.", ephemeral=True)
         cfg = get_clipper_guild_config(cog, interaction.guild.id)
         embed = build_monitored_tiktok_channel_embed(cog, interaction.guild, cfg.get("notif_channel_id"))
-        return await interaction.response.send_message(embed=embed, ephemeral=True)
+        return await interaction.response.send_message(embed=embed, ephemeral=True, allowed_mentions=discord.AllowedMentions.none())
 
     if custom_id.startswith("clipper_review:approve:"):
         if not _is_clipper_owner(cog, interaction.user):

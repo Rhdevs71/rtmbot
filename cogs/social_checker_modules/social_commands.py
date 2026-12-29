@@ -227,6 +227,41 @@ class SocialCheckerCommandsMixin:
             "Target Clipper aktif & panel telah diperbarui otomatis."
         )
 
+    @commands.command(name="clipperlink", aliases=["linkclipper", "pairtiktok"])
+    @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))
+    async def clipper_link(self, ctx: commands.Context, tiktok_user: str, member: Optional[Union[discord.Member, str]] = None):
+        if not ctx.guild:
+            return await ctx.send("Perintah ini hanya dapat digunakan di dalam server.")
+        clean_tt = await async_resolve_tiktok_username(tiktok_user)
+        if not clean_tt:
+            clean_tt = tiktok_user.strip().lstrip("@")
+        matched_target = None
+        for t in self.config.get("targets", []):
+            if str(t.get("platform", "")).lower() != "tiktok":
+                continue
+            if t.get("target_guild_id") and int(t.get("target_guild_id")) != int(ctx.guild.id):
+                continue
+            if str(t.get("identifier", "")).strip().lstrip("@").lower() == clean_tt.lower():
+                matched_target = t
+                break
+        if not matched_target:
+            return await ctx.send(f"❌ Akun TikTok `@{clean_tt}` tidak ditemukan dalam daftar pemantauan server ini.")
+        if isinstance(member, str) and member.strip().lower() in ("clear", "hapus", "unlink"):
+            matched_target.pop("owner_discord_id", None)
+            matched_target.pop("owner_discord_name", None)
+            matched_target.pop("clipper_user_id", None)
+            self._save_config()
+            return await ctx.send(f"✅ Tautan pemilik Discord untuk TikTok `@{clean_tt}` telah dilepas.")
+        if not isinstance(member, discord.Member):
+            return await ctx.send("Format: `!clipperlink <username_tiktok> @member` (atau `clear` untuk melepas tautan).")
+        matched_target["owner_discord_id"] = member.id
+        matched_target["owner_discord_name"] = member.display_name
+        self._save_config()
+        await ctx.send(
+            f"✅ Akun TikTok `@{clean_tt}` berhasil dipasangkan dengan {member.mention}!",
+            allowed_mentions=discord.AllowedMentions.none(),
+        )
+
     @commands.command(name="reqclipper", aliases=["clipperreq"])
     async def req_clipper(self, ctx: commands.Context):
         if not ctx.guild:

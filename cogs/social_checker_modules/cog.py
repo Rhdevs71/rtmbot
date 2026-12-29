@@ -37,7 +37,7 @@ class SocialChecker(
         cmd_name = ctx.command.qualified_name if ctx.command else ""
         if cmd_name in ("reqclipper", "clipperreq"):
             return ctx.guild is not None
-        if cmd_name in ("social", "socialtest", "clipperstudio", "clipperpanel", "clipperchannel"):
+        if cmd_name in ("social", "socialtest", "clipperstudio", "clipperpanel", "clipperchannel", "clipperlink"):
             if await self._is_owner_ctx(ctx.author):
                 return True
             perms = getattr(ctx.author, "guild_permissions", None)
