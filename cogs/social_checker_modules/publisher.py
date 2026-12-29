@@ -151,7 +151,7 @@ class SocialCheckerPublishingMixin:
                 if not is_story and not is_reel and not target.get("feed_enabled", True):
                     return False
             elif platform == "tiktok":
-                if is_live and not target.get("live_enabled", True):
+                if is_live and (target.get("is_clipper") or not target.get("live_enabled", True)):
                     return False
                 if not is_live and not target.get("video_enabled", True):
                     return False
@@ -1014,7 +1014,7 @@ class SocialCheckerPublishingMixin:
                         break
                     vid = item["video_id"]
                     is_live = item.get("is_live", False)
-                    if is_live and not target.get("live_enabled", True):
+                    if is_live and (target.get("is_clipper") or not target.get("live_enabled", True)):
                         continue
                     if not is_live and not target.get("video_enabled", True):
                         self._mark_posted_id_mem(vid)

@@ -4,7 +4,7 @@ from cogs.v2_layout import build_v2_card, edit_v2_message, send_v2_message, upda
 
 DEFAULT_CLIPPER_INTRO = (
     "Punya akun TikTok untuk konten klip atau highlight server?\n"
-    "Ajukan akun TikTok kamu di sini agar video dan live barumu dipantau otomatis oleh bot."
+    "Ajukan akun TikTok kamu di sini agar video barumu dipantau otomatis oleh bot."
 )
 
 DEFAULT_CLIPPER_SYARAT = (
@@ -130,7 +130,7 @@ def build_clipper_panel_v2_card(guild: Optional[discord.Guild], cfg: dict) -> di
             "name": "Benefit & Channel Tujuan",
             "value": (
                 f"• Otomatis mendapatkan {role_text} setelah lolos verifikasi\n"
-                f"• Video & Live TikTok baru akan otomatis dikirim ke {notif_text}"
+                f"• Video TikTok baru akan otomatis dikirim ke {notif_text}"
             ),
         },
         {
@@ -153,6 +153,11 @@ def build_clipper_panel_v2_card(guild: Optional[discord.Guild], cfg: dict) -> di
             "style": 2,
             "custom_id": "clipper_panel:info",
         },
+        {
+            "label": "👥 Cek Akun Auto-Post",
+            "style": 2,
+            "custom_id": "clipper_panel:accounts",
+        },
     ]
     return build_v2_card(
         title="🎬 Request Pemantauan TikTok Clipper",
@@ -160,8 +165,75 @@ def build_clipper_panel_v2_card(guild: Optional[discord.Guild], cfg: dict) -> di
         fields=fields,
         color=0xFE2C55,
         buttons=buttons,
-        footer="Tanpa tag @everyone atau spam • Pengajuan diverifikasi sebelum aktif",
+        footer="Pengajuan akan diverifikasi terlebih dahulu sebelum aktif",
     )
+
+
+def build_monitored_tiktok_channel_embed(cog, guild: discord.Guild, notif_ch_id: Optional[int]) -> discord.Embed:
+    if not notif_ch_id:
+        return discord.Embed(
+            title="👥 Daftar Akun TikTok Auto-Post",
+            description="Channel tujuan notifikasi belum ditentukan oleh Moderator.",
+            color=0xFE2C55,
+        )
+
+    matched = []
+    seen_idents = set()
+    for t in cog.config.get("targets", []):
+        if str(t.get("platform", "")).lower() != "tiktok":
+            continue
+        if int(t.get("target_channel_id") or 0) != int(notif_ch_id):
+            continue
+        ident = str(t.get("identifier") or "").strip().lstrip("@")
+        if not ident:
+            continue
+        low_ident = ident.lower()
+        if low_ident in seen_idents:
+            continue
+        seen_idents.add(low_ident)
+        matched.append(t)
+
+    matched.sort(key=lambda item: (not bool(item.get("enabled", True)), str(item.get("identifier") or "").lower()))
+
+    if not matched:
+        return discord.Embed(
+            title="👥 Daftar Akun TikTok Auto-Post",
+            description=f"Belum ada akun TikTok yang terdaftar dalam pemantauan auto-post di <#{int(notif_ch_id)}>.",
+            color=0xFE2C55,
+        )
+
+    lines = []
+    cur_len = 0
+    shown_count = 0
+    for idx, t in enumerate(matched, 1):
+        ident = str(t.get("identifier") or "").strip().lstrip("@")
+        d_name = str(t.get("display_name") or ident).strip()
+        status_lbl = "Aktif" if t.get("enabled", True) else "Dijeda"
+        url = f"https://www.tiktok.com/@{ident}"
+        if d_name.lower() != ident.lower():
+            row = f"`{idx}.` [@{ident}]({url}) — {d_name} `[{status_lbl}]`"
+        else:
+            row = f"`{idx}.` [@{ident}]({url}) `[{status_lbl}]`"
+        if cur_len + len(row) + 1 > 3400:
+            break
+        lines.append(row)
+        cur_len += len(row) + 1
+        shown_count += 1
+
+    active_total = sum(1 for t in matched if t.get("enabled", True))
+    extra_note = f"\n\n*...dan {len(matched) - shown_count} akun lainnya.*" if shown_count < len(matched) else ""
+    embed = discord.Embed(
+        title="👥 Daftar Akun TikTok Auto-Post",
+        description=(
+            f"Berikut daftar username TikTok yang dipantau & otomatis dikirim ke <#{int(notif_ch_id)}> "
+            f"(**{active_total} aktif** dari **{len(matched)} akun**):\n\n"
+            + "\n".join(lines)
+            + extra_note
+        ),
+        color=0xFE2C55,
+    )
+    embed.set_footer(text=f"Server: {guild.name if guild else '-'}")
+    return embed
 
 
 def build_clipper_review_v2_card(req_data: dict, guild: Optional[discord.Guild], cfg: dict, status: Optional[str] = None) -> dict:
@@ -173,7 +245,7 @@ def build_clipper_review_v2_card(req_data: dict, guild: Optional[discord.Guild],
     role_str = f"<@&{role_id}>" if role_id else "Belum dibuat/diatur"
     notif_id = cfg.get("notif_channel_id")
     notif_str = f"<#{notif_id}>" if notif_id else "Menunggu ditentukan Moderator"
-    style_str = f"{'Kartu V2' if cfg.get('use_card', True) else 'Teks Biasa'} • AI Hype {'AKTIF' if cfg.get('use_ai_hype', True) else 'MATI'}"
+    style_str = f"{'Kartu' if cfg.get('use_card', True) else 'Teks Biasa'} • AI Hype {'AKTIF' if cfg.get('use_ai_hype', True) else 'MATI'}"
 
     if st == "approved":
         title = f"✅ Disetujui: TikTok Clipper (#{req_id})"
@@ -212,7 +284,7 @@ def build_clipper_review_v2_card(req_data: dict, guild: Optional[discord.Guild],
                 f"• Role Clipper   : {role_str}\n"
                 f"• Channel Notif  : {notif_str}\n"
                 f"• Style Kirim    : {style_str}\n"
-                f"• Mention / Ping : Nonaktif (Tanpa @everyone & Role)"
+                f"• Mention / Ping : Nonaktif (Tanpa ping massal & role)"
             ),
         },
     ]
@@ -261,6 +333,22 @@ async def refresh_clipper_panel_message(cog, guild: Optional[discord.Guild]):
     return not (isinstance(res, dict) and "error_msg" in res)
 
 
+async def refresh_all_clipper_panels(cog) -> int:
+    updated = 0
+    for gid_str in list((cog.config.get("clipper_guilds") or {}).keys()):
+        try:
+            gid = int(gid_str)
+        except Exception:
+            continue
+        guild = cog.bot.get_guild(gid)
+        if not guild:
+            continue
+        if await refresh_clipper_panel_message(cog, guild):
+            updated += 1
+        await asyncio.sleep(0.3)
+    return updated
+
+
 async def sync_clipper_guild_targets(cog, guild_id: int, sync_channel: bool = True, sync_style: bool = True):
     cfg = get_clipper_guild_config(cog, guild_id)
     notif_ch = cfg.get("notif_channel_id")
@@ -281,6 +369,9 @@ async def sync_clipper_guild_targets(cog, guild_id: int, sync_channel: bool = Tr
             continue
         if int(t.get("target_guild_id") or 0) != int(guild_id):
             continue
+        if t.get("live_enabled", True):
+            t["live_enabled"] = False
+            changed = True
         if sync_channel and notif_ch:
             t["target_channel_id"] = int(notif_ch)
             if t.get("pending_channel"):
@@ -610,7 +701,7 @@ class ClipperFormatModal(discord.ui.Modal, title="Edit Style Kirim TikTok Clippe
         cfg = get_clipper_guild_config(cog, guild.id)
 
         self.content_input = discord.ui.TextInput(
-            label="Pesan Pembuka (Tanpa @everyone / Role)",
+            label="Pesan Pembuka (Tanpa Ping Massal / Role)",
             default=str(cfg.get("content") or "{ai_hype}"),
             placeholder="Contoh: {ai_hype} atau 🎬 Klip baru dari **{creator}**!",
             style=discord.TextStyle.paragraph,
@@ -912,19 +1003,19 @@ class ClipperStudioView(discord.ui.View):
             if int(r.get("guild_id") or 0) == int(self.guild.id) and r.get("status") == "rejected"
         )
 
-        style_mode = "Kartu V2" if cfg.get("use_card", True) else "Teks Biasa"
+        style_mode = "Kartu" if cfg.get("use_card", True) else "Teks Biasa"
         hype_mode = "AKTIF" if cfg.get("use_ai_hype", True) else "MATI"
 
         embed = discord.Embed(
             title=f"🎬 Clipper Studio — {self.guild.name}",
             description=(
-                "Atur Role Clipper, channel notifikasi TikTok tujuan, syarat pengajuan, serta style pesan tanpa tag `@everyone`/role.\n\n"
+                "Atur Role Clipper, channel notifikasi TikTok tujuan, syarat pengajuan, serta style pesan tanpa ping massal maupun mention role.\n\n"
                 f"• **Role Clipper**: {role_str}\n"
                 f"• **Channel Notif TikTok**: {notif_str}\n"
-                f"• **Panel Request V2**: {panel_str}\n"
+                f"• **Panel Request**: {panel_str}\n"
                 f"• **Style Notif**: `{style_mode}` • **AI Hype**: `{hype_mode}`\n"
                 f"• **Pesan Pembuka**: `{str(cfg.get('content') or '{ai_hype}')[:80]}`\n"
-                f"• **Mention / Ping**: `Nonaktif (Tanpa @everyone & Role)`\n\n"
+                f"• **Mention / Ping**: `Nonaktif (Tanpa ping massal & role)`\n\n"
                 f"**Statistik Server:** `{len(clipper_targets)}` akun TikTok Clipper • "
                 f"Pending: `{pending_reqs}` | Disetujui: `{approved_reqs}` | Ditolak: `{rejected_reqs}`"
             ),
@@ -987,13 +1078,26 @@ class ClipperStudioView(discord.ui.View):
         btn_syarat.callback = self.btn_syarat_cb
         self.add_item(btn_syarat)
 
-        btn_send_panel = discord.ui.Button(label="📌 Kirim Panel V2 Di Sini", style=discord.ButtonStyle.success, row=3)
+        btn_send_panel = discord.ui.Button(label="📌 Kirim Panel Di Sini", style=discord.ButtonStyle.success, row=3)
         btn_send_panel.callback = self.btn_send_panel_cb
         self.add_item(btn_send_panel)
+
+        btn_refresh_panel = discord.ui.Button(
+            label="🔄 Update Panel",
+            style=discord.ButtonStyle.primary,
+            disabled=not (cfg.get("panel_channel_id") and cfg.get("panel_message_id")),
+            row=3,
+        )
+        btn_refresh_panel.callback = self.btn_refresh_panel_cb
+        self.add_item(btn_refresh_panel)
 
         btn_hub = discord.ui.Button(label="🌐 Hub", style=discord.ButtonStyle.secondary, row=3)
         btn_hub.callback = self.btn_hub_cb
         self.add_item(btn_hub)
+
+        btn_accounts = discord.ui.Button(label="👥 Cek Akun Auto-Post", style=discord.ButtonStyle.secondary, row=4)
+        btn_accounts.callback = self.btn_accounts_cb
+        self.add_item(btn_accounts)
 
     async def role_select_cb(self, interaction: discord.Interaction):
         role_id = int(interaction.data["values"][0])
@@ -1058,7 +1162,7 @@ class ClipperStudioView(discord.ui.View):
         card = build_clipper_panel_v2_card(self.guild, cfg)
         res = await send_v2_message(self.cog.bot, interaction.channel_id, [card], allowed_mentions={"parse": []})
         if isinstance(res, dict) and "error_msg" in res:
-            return await interaction.followup.send(f"❌ Gagal mengirim Panel V2: {res['error_msg']}", ephemeral=True)
+            return await interaction.followup.send(f"❌ Gagal mengirim Panel Request: {res['error_msg']}", ephemeral=True)
         msg_id = int(res["id"]) if isinstance(res, dict) and res.get("id") else None
         cfg["panel_channel_id"] = interaction.channel_id
         if msg_id:
@@ -1066,12 +1170,27 @@ class ClipperStudioView(discord.ui.View):
         self.cog._save_config()
         self.update_components()
         await interaction.edit_original_response(embed=self.build_embed(), view=self)
-        await interaction.followup.send(f"✅ Panel Request TikTok Clipper V2 berhasil dipasang di <#{interaction.channel_id}>!", ephemeral=True)
+        await interaction.followup.send(f"✅ Panel Request TikTok Clipper berhasil dipasang di <#{interaction.channel_id}>!", ephemeral=True)
+
+    async def btn_refresh_panel_cb(self, interaction: discord.Interaction):
+        await interaction.response.defer(ephemeral=True)
+        ok = await refresh_clipper_panel_message(self.cog, self.guild)
+        self.update_components()
+        await interaction.edit_original_response(embed=self.build_embed(), view=self)
+        if ok:
+            cfg = get_clipper_guild_config(self.cog, self.guild.id)
+            return await interaction.followup.send(f"✅ Panel terpasang di <#{cfg.get('panel_channel_id')}> berhasil diperbarui!", ephemeral=True)
+        await interaction.followup.send("⚠️ Gagal mengedit panel lama (mungkin pesan sudah dihapus). Silakan klik **Kirim Panel Di Sini**.", ephemeral=True)
 
     async def btn_hub_cb(self, interaction: discord.Interaction):
         from .hub import MasterSocialHubView
         view = MasterSocialHubView(self.cog, self.guild, self.author)
         await interaction.response.edit_message(embed=view.build_embed(), view=view)
+
+    async def btn_accounts_cb(self, interaction: discord.Interaction):
+        cfg = get_clipper_guild_config(self.cog, self.guild.id)
+        embed = build_monitored_tiktok_channel_embed(self.cog, self.guild, cfg.get("notif_channel_id"))
+        await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
 async def _approve_clipper_request(cog, interaction: discord.Interaction, req_id: str):
@@ -1136,6 +1255,7 @@ async def _approve_clipper_request(cog, interaction: discord.Interaction, req_id
         existing_target["is_clipper"] = True
         existing_target["clipper_user_id"] = int(req_data["user_id"])
         existing_target["mention_role"] = "none"
+        existing_target["live_enabled"] = False
         if notif_ch_id:
             existing_target["target_channel_id"] = int(notif_ch_id)
             existing_target["enabled"] = True
@@ -1162,7 +1282,7 @@ async def _approve_clipper_request(cog, interaction: discord.Interaction, req_id
             "use_card": bool(cfg.get("use_card", True)),
             "enabled": bool(notif_ch_id is not None),
             "video_enabled": True,
-            "live_enabled": True,
+            "live_enabled": False,
             "added_at": datetime.now(timezone.utc).isoformat(),
         }
         cog.config.setdefault("targets", []).append(target_obj)
@@ -1210,7 +1330,7 @@ async def _approve_clipper_request(cog, interaction: discord.Interaction, req_id
             ch_info = f"ke channel <#{notif_ch_id}>" if notif_ch_id else "setelah Moderator menetapkan channel tujuan"
             await user_obj.send(
                 f"✅ Selamat! Pengajuan pemantauan TikTok **@{clean_user}** di **{guild.name}** telah **disetujui**!\n"
-                f"Konten video & live barumu akan otomatis dikirim {ch_info}."
+                f"Video TikTok barumu akan otomatis dikirim {ch_info}."
             )
             dm_ok = True
         except Exception:
@@ -1248,10 +1368,17 @@ async def handle_clipper_component_interaction(cog, interaction: discord.Interac
                 f"{syarat}\n\n"
                 f"**Role yang Didapat:** {role_line}\n"
                 f"**Channel Tujuan Auto-Kirim:** {ch_line}\n"
-                f"**Notifikasi:** Tanpa tag `@everyone` atau mention role."
+                f"**Notifikasi:** Tanpa ping massal maupun mention role."
             ),
             color=0xFE2C55,
         )
+        return await interaction.response.send_message(embed=embed, ephemeral=True)
+
+    if custom_id == "clipper_panel:accounts":
+        if not interaction.guild:
+            return await interaction.response.send_message("Panel ini hanya bisa digunakan di dalam server.", ephemeral=True)
+        cfg = get_clipper_guild_config(cog, interaction.guild.id)
+        embed = build_monitored_tiktok_channel_embed(cog, interaction.guild, cfg.get("notif_channel_id"))
         return await interaction.response.send_message(embed=embed, ephemeral=True)
 
     if custom_id.startswith("clipper_review:approve:"):

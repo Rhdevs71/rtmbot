@@ -9,7 +9,7 @@ from .youtube import YouTubeMixin
 from .tiktok import TikTokMixin
 from .instagram import InstagramMixin
 from .threads import ThreadsMixin
-from .views.clipper import handle_clipper_component_interaction
+from .views.clipper import handle_clipper_component_interaction, refresh_all_clipper_panels
 
 
 class SocialChecker(
@@ -45,6 +45,18 @@ class SocialChecker(
                 return True
             return False
         return await self._is_owner_ctx(ctx.author)
+
+    @commands.Cog.listener("on_ready")
+    async def on_clipper_ready_sync(self):
+        if getattr(self, "_clipper_panels_synced_on_boot", False):
+            return
+        if self._is_social_blocked():
+            return
+        self._clipper_panels_synced_on_boot = True
+        try:
+            await refresh_all_clipper_panels(self)
+        except Exception:
+            pass
 
     @commands.Cog.listener("on_interaction")
     async def on_clipper_interaction(self, interaction: discord.Interaction):
