@@ -3,6 +3,7 @@ from .youtube import YouTubeStudioView
 from .threads import ThreadsStudioView
 from .instagram import InstagramStudioView
 from .tiktok import TikTokStudioView
+from .clipper import ClipperStudioView, GlobalTargetsOverviewView, _is_clipper_owner
 
 
 class MasterSocialHubView(discord.ui.View):
@@ -123,6 +124,33 @@ class MasterSocialHubView(discord.ui.View):
         )
         btn_refresh.callback = self.btn_refresh_callback
         self.add_item(btn_refresh)
+
+        if _is_clipper_owner(self.cog, self.author):
+            btn_global = discord.ui.Button(
+                label="📊 Overview Global",
+                style=discord.ButtonStyle.primary,
+                row=2
+            )
+            btn_global.callback = self.btn_global_overview_callback
+            self.add_item(btn_global)
+
+        btn_clipper = discord.ui.Button(
+            label="🎬 Clipper & Request",
+            style=discord.ButtonStyle.secondary,
+            row=2
+        )
+        btn_clipper.callback = self.btn_clipper_callback
+        self.add_item(btn_clipper)
+
+    async def btn_global_overview_callback(self, interaction: discord.Interaction):
+        if not _is_clipper_owner(self.cog, interaction.user):
+            return await interaction.response.send_message("Overview Global hanya dapat diakses oleh Owner Bot.", ephemeral=True)
+        view = GlobalTargetsOverviewView(self.cog, self.author)
+        await interaction.response.edit_message(embed=view.build_embed(), view=view)
+
+    async def btn_clipper_callback(self, interaction: discord.Interaction):
+        view = ClipperStudioView(self.cog, self.guild, self.author)
+        await interaction.response.edit_message(embed=view.build_embed(), view=view)
 
     async def btn_yt_callback(self, interaction: discord.Interaction):
         view = YouTubeStudioView(self.cog, self.guild, self.author)

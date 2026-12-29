@@ -1,5 +1,6 @@
 from .common import *
 from .views import *
+from .conversation_context import is_ai_prefix_conversation
 
 
 class ConversationFlowMixin:
@@ -512,7 +513,7 @@ class ConversationFlowMixin:
                     return
                 except: pass
 
-        prefix = "!"
+        prefix = "!" if message.content.startswith("!") else ("?" if message.content.startswith("?") else "")
 
         is_bot_mentioned = (
             (self.bot.user in message.mentions) or
@@ -522,11 +523,12 @@ class ConversationFlowMixin:
 
         is_ai_prefix_trigger = False
         prefix_prompt = ""
-        if message.content.startswith(prefix):
+        if prefix and message.content.startswith(prefix):
             content_body = message.content[len(prefix):].strip()
-            if message.content.startswith("! "):
-                is_ai_prefix_trigger = True
-                prefix_prompt = content_body
+            if message.content.startswith(f"{prefix} "):
+                if content_body and any(ch.isalnum() for ch in content_body):
+                    is_ai_prefix_trigger = True
+                    prefix_prompt = content_body
             elif content_body:
                 words = content_body.split()
                 first_word = words[0].lower()
@@ -557,24 +559,9 @@ class ConversationFlowMixin:
                         for alias in cmd.aliases:
                             valid_cmds.add(alias.lower())
 
-                    if first_word not in valid_cmds:
-                        conversational_starters = {
-                            "ini", "itu", "apa", "apakah", "siapa", "siapakah", "kenapa", "mengapa",
-                            "bagaimana", "gimana", "kapan", "dimana", "kemana", "dari", "bisa", "tolong",
-                            "coba", "halo", "hai", "woi", "bro", "bang", "min", "kak", "kamu", "lu", "lo",
-                            "gue", "gw", "saya", "aku", "ada", "mau", "lagi", "udah", "sudah", "belum",
-                            "jangan", "kok", "masa", "bener", "tau", "tahu", "cerita", "jelaskan", "buatkan",
-                            "tuliskan", "how", "what", "why", "when", "who", "where", "can", "could", "is",
-                            "are", "tell", "explain"
-                        }
-                        if first_word in conversational_starters:
-                            is_ai_prefix_trigger = True
-                            prefix_prompt = content_body
-                        elif len(words) >= 2:
-                            matches = difflib.get_close_matches(first_word, list(valid_cmds), n=1, cutoff=0.75)
-                            if not matches:
-                                is_ai_prefix_trigger = True
-                                prefix_prompt = content_body
+                    if is_ai_prefix_conversation(words, valid_cmds):
+                        is_ai_prefix_trigger = True
+                        prefix_prompt = content_body
 
         if not message.guild:
             raw_text = message.content.strip()

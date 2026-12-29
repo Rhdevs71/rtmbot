@@ -1,92 +1,119 @@
 {
     "badges": [
         {
-            "name": "Avatar admin",
+            "name": "Cyber Bot",
             "price": 1500,
-            "description": "Admin edition",
+            "description": "Badge koleksi Cyber Bot eksklusif di profil & leaderboard.",
             "emoji": "🤖",
-            "stock": 0,
-            "image_url": "https://raw.githubusercontent.com/Abogoboga04/OpenAI/main/A8.png"
+            "stock": "unlimited",
+            "image_url": null
         },
         {
-            "name": "Avatar skuyy",
+            "name": "Chill Peace",
             "price": 1250,
-            "description": "Calm edition",
-            "emoji": "✌",
-            "stock": 1,
-            "image_url": "https://raw.githubusercontent.com/Abogoboga04/OpenAI/main/A11.png"
+            "description": "Badge santai tongkrongan untuk anak voice & chat.",
+            "emoji": "✌️",
+            "stock": "unlimited",
+            "image_url": null
         },
         {
-            "name": "Avatar Skuy",
-            "price": 1250,
-            "description": "Avatar calm",
+            "name": "Phantom Skull",
+            "price": 2000,
+            "description": "Badge gelap berkarakter di papan peringkat.",
             "emoji": "💀",
-            "stock": 0,
-            "image_url": "https://raw.githubusercontent.com/Abogoboga04/OpenAI/main/A10.png"
+            "stock": "unlimited",
+            "image_url": null
         },
         {
-            "name": "England edition",
-            "price": 1250,
-            "description": "England avatar",
-            "emoji": "🥰",
-            "stock": 1,
-            "image_url": "https://raw.githubusercontent.com/Abogoboga04/OpenAI/main/C1.png"
+            "name": "Royal Flame",
+            "price": 2500,
+            "description": "Badge api biru untuk member paling aktif.",
+            "emoji": "🔥",
+            "stock": "unlimited",
+            "image_url": null
         },
         {
-            "name": "Avatar cheeesss",
-            "price": 1500,
-            "description": "Limited edition",
-            "emoji": "🧠",
-            "stock": 1,
-            "image_url": "https://raw.githubusercontent.com/Abogoboga04/OpenAI/main/C2.png"
-        },
-        {
-            "name": "Avatar Japanese",
-            "price": 700,
-            "description": "Uuuhhhhhh",
-            "emoji": "🤪",
-            "stock": 9,
-            "image_url": "https://raw.githubusercontent.com/Abogoboga04/OpenAI/main/C3.png"
+            "name": "Starlight Gem",
+            "price": 3000,
+            "description": "Badge kristal langka untuk sultan server.",
+            "emoji": "💎",
+            "stock": "unlimited",
+            "image_url": null
         }
     ],
     "exp": [
         {
-            "name": "EXP Boost x2",
+            "name": "EXP Boost x2 (30 Menit)",
             "price": 1000,
-            "description": "ngeboost EXP mu x2 dalam pesan dan voice.",
+            "description": "Gandakan perolehan EXP & RSWN chat maupun voice selama 30 menit.",
             "emoji": "⚡",
+            "multiplier": 2,
+            "duration_minutes": 30,
+            "type": "exp_booster",
             "stock": "unlimited",
-            "image_url": null
-        }
-    ],
-    "roles": [
-        {
-            "name": "VIP Role",
-            "price": 1000,
-            "description": "Akses eksklusif ke channel VIP.",
-            "emoji": "👑",
-            "role_id": 123456789012345678,
-            "stock": 8,
-            "image_url": null
-        }
-    ],
-    "special_items": [
-        {
-            "name": "Perisai Pelindung Astral",
-            "price": 1933,
-            "description": "Item sekali pakai. Saat diaktifkan, melindungimu dari 1 serangan monster yang akan datang.",
-            "type": "protection_shield",
-            "stock": 10,
-            "emoji": "🛡️",
             "image_url": null
         },
         {
-            "name": "Kotak Obat Misterius",
-            "price": 999,
-            "description": "Berisi obat acak untuk menyembuhkan penyakit. Bisa manjur, bisa juga tidak. Berani coba?",
-            "type": "gacha_medicine_box",
+            "name": "EXP Boost x3 (60 Menit)",
+            "price": 2400,
+            "description": "Lipatgandakan EXP & RSWN x3 di chat dan voice selama 60 menit penuh.",
+            "emoji": "🚀",
+            "multiplier": 3,
+            "duration_minutes": 60,
+            "type": "exp_booster",
             "stock": "unlimited",
-            "emoji": "💊",
+            "image_url": null
+        }
+    ],
+    "roles": [],
+    "special_items": [
+        {
+            "name": "Mystery Box Kejutan",
+            "price": 1200,
+            "description": "Buka dari Tas Saya untuk hadiah acak RSWN, EXP, atau Badge Langka!",
+            "type": "mystery_crate",
+            "stock": "unlimited",
+            "emoji": "🎁",
+            "image_url": null
+        },
+        {
+            "name": "Tiket Reset Quest Harian",
+            "price": 800,
+            "description": "Reset cooldown quest harian hari ini agar bisa diklaim sekali lagi.",
+            "type": "quest_reset",
+            "stock": "unlimited",
+            "emoji": "🎟️",
+            "image_url": null
+        },
+        {
+            "name": "Booster x2 (Simpan di Tas)",
+            "price": 1400,
+            "description": "Simpan Booster EXP & RSWN x2 (45 menit) di tas dan aktifkan kapan saja.",
+            "type": "exp_booster",
+            "multiplier": 2,
+            "duration_minutes": 45,
+            "stock": "unlimited",
+            "emoji": "🔋",
+            "image_url": null
+        },
+        {
+            "name": "Gelar Kartu: Sultan Server",
+            "price": 3500,
+            "description": "Ubah judul sertifikat /rank kamu menjadi SULTAN SERVER.",
+            "type": "custom_title",
+            "title_value": "SULTAN SERVER",
+            "stock": "unlimited",
+            "emoji": "🏷️",
+            "image_url": null
+        },
+        {
+            "name": "Gelar Kartu: Night Owl",
+            "price": 2500,
+            "description": "Ubah judul sertifikat /rank kamu menjadi NIGHT OWL.",
+            "type": "custom_title",
+            "title_value": "NIGHT OWL",
+            "stock": "unlimited",
+            "emoji": "🦉",
             "image_url": null
         }
     ]

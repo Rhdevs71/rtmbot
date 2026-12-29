@@ -324,6 +324,8 @@ class SocialCheckerCoreMixin:
         default_config = {
             "check_interval": 30,
             "targets": [],
+            "clipper_guilds": {},
+            "clipper_requests": [],
         }
         self._ensure_mongo()
         loaded = None

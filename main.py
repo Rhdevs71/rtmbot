@@ -1331,16 +1331,12 @@ async def on_command_error(ctx, error):
         gemini_cog = ctx.bot.get_cog("AIAssistant") or ctx.bot.get_cog("Cyber Defense & AI Raka")
         if gemini_cog and hasattr(gemini_cog, "is_ai_trigger") and gemini_cog.is_ai_trigger(ctx.message):
             return
-        conversational_starters = {
-            "ini", "itu", "apa", "apakah", "siapa", "siapakah", "kenapa", "mengapa",
-            "bagaimana", "gimana", "kapan", "dimana", "kemana", "dari", "bisa", "tolong",
-            "coba", "halo", "hai", "woi", "bro", "bang", "min", "kak", "kamu", "lu", "lo",
-            "gue", "gw", "saya", "aku", "ada", "mau", "lagi", "udah", "sudah", "belum",
-            "jangan", "kok", "masa", "bener", "tau", "tahu", "cerita", "jelaskan", "buatkan",
-            "tuliskan", "how", "what", "why", "when", "who", "where", "can", "could", "is",
-            "are", "tell", "explain", "ai", "tanya", "gemini", "chat", "ask"
-        }
-        if invoked in conversational_starters or len(invoked) <= 2:
+        try:
+            from cogs.ai_assistant_modules.conversation_context import CONVERSATIONAL_STARTERS
+        except Exception:
+            CONVERSATIONAL_STARTERS = {"ini", "itu", "apa", "apakah", "siapa", "siapakah", "kenapa", "mengapa", "bagaimana", "gimana", "kapan", "dimana", "kemana", "dari", "bisa", "tolong", "coba", "halo", "hai", "woi", "bro", "bang", "min", "kak", "kamu", "lu", "lo", "gue", "gw", "saya", "aku", "ada", "mau", "lagi", "udah", "sudah", "belum", "jangan", "kok", "masa", "bener", "tau", "tahu", "cerita", "jelaskan", "buatkan", "tuliskan", "berikan", "kasih", "carikan", "bikinin", "rekomendasi", "saran", "how", "what", "why", "when", "who", "where", "can", "could", "is", "are", "tell", "explain", "ai", "tanya", "gemini", "chat", "ask"}
+        body_words = (ctx.message.content or "")[len(ctx.prefix or ""):].strip().split()
+        if invoked in CONVERSATIONAL_STARTERS or len(invoked) <= 2 or len(body_words) >= 3:
             return
         all_cmds = set()
         for cmd in ctx.bot.commands:

@@ -138,12 +138,60 @@ def save_json(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     temp_path = f"{path}.tmp"
     with open(temp_path, 'w', encoding='utf-8') as f:
-        json.dump(data, f, indent=4)
+        json.dump(data, f, indent=4, ensure_ascii=False)
     os.replace(temp_path, path)
     try:
         _cache_mtimes[path] = os.path.getmtime(path)
     except Exception:
         pass
+
+
+def sync_mongo_doc(bot, collection_name: str, doc_id: str, data):
+    mongo_client = getattr(bot, "mongo_client", None)
+    if not mongo_client:
+        return
+    snapshot = json.loads(json.dumps(data, ensure_ascii=False))
+
+    def _worker():
+        try:
+            mongo_client.get_database("rtmbot")[collection_name].replace_one(
+                {"_id": doc_id},
+                {"_id": doc_id, "data": snapshot, "updated_at": time.time()},
+                upsert=True,
+            )
+        except Exception:
+            pass
+
+    threading.Thread(target=_worker, daemon=True).start()
+
+
+def mark_economy_dirty(bot, level: bool = False, bank: bool = False):
+    cog = getattr(bot, "get_cog", lambda _: None)("Progression & Economy")
+    if cog:
+        if level:
+            cog._dirty_level = True
+        if bank:
+            cog._dirty_bank = True
+
+
+def get_active_booster(user_data: dict, now: Optional[datetime] = None) -> tuple:
+    if not isinstance(user_data, dict):
+        return 1, None
+    booster = user_data.get("booster")
+    if not isinstance(booster, dict):
+        return 1, None
+    expires = booster.get("expires_at")
+    if not expires:
+        return 1, None
+    ref_now = now or datetime.utcnow()
+    try:
+        exp_dt = datetime.fromisoformat(expires)
+        if ref_now < exp_dt:
+            return booster.get("exp_multiplier", 1), expires
+        user_data["booster"] = {}
+    except Exception:
+        user_data["booster"] = {}
+    return 1, None
 
 def calculate_new_level(exp, exp_per_level, max_level):
     lvl = exp // exp_per_level

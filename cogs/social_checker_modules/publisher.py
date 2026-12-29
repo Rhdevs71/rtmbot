@@ -115,10 +115,13 @@ class SocialCheckerPublishingMixin:
     async def _send_content_card(self, target: dict, content_data: dict):
         if self._is_social_blocked() and not content_data.get("force_test", False):
             return False
-        channel = self.bot.get_channel(target["target_channel_id"])
+        target_ch_id = target.get("target_channel_id")
+        if not target_ch_id:
+            return False
+        channel = self.bot.get_channel(target_ch_id)
         if not channel:
             try:
-                channel = await self.bot.fetch_channel(target["target_channel_id"])
+                channel = await self.bot.fetch_channel(target_ch_id)
             except Exception:
                 return False
 
@@ -296,8 +299,9 @@ class SocialCheckerPublishingMixin:
                     if ok_url:
                         thumbnail = ok_url
 
+        is_clipper_target = bool(target.get("is_clipper", False))
         raw_content = target.get("content") or target.get("custom_template")
-        mention_role_cfg = target.get("mention_role")
+        mention_role_cfg = "none" if is_clipper_target else target.get("mention_role")
         role_mention_str = ""
         if mention_role_cfg and str(mention_role_cfg).lower() != "none":
             m_str = str(mention_role_cfg).strip()
@@ -308,28 +312,37 @@ class SocialCheckerPublishingMixin:
             else:
                 role_mention_str = f"@{m_str}"
 
-        if not raw_content:
-            if role_mention_str:
-                raw_content = f"{role_mention_str} {{ai_hype}}"
-            else:
-                raw_content = "@everyone {ai_hype}"
+        if is_clipper_target:
+            raw_content = strip_mass_mentions(raw_content or "{ai_hype}")
+            if not raw_content:
+                raw_content = "{ai_hype}"
+            allow_everyone = False
+            allow_roles = False
+            v2_allowed_mentions = {"parse": []}
+            dpy_allowed_mentions = discord.AllowedMentions.none()
         else:
-            if "{mention_role}" in raw_content:
-                raw_content = raw_content.replace("{mention_role}", role_mention_str)
-            if "{role}" in raw_content:
-                raw_content = raw_content.replace("{role}", role_mention_str)
-            if "@everyone" in raw_content and role_mention_str and role_mention_str != "@everyone":
-                raw_content = raw_content.replace("@everyone", role_mention_str)
+            if not raw_content:
+                if role_mention_str:
+                    raw_content = f"{role_mention_str} {{ai_hype}}"
+                else:
+                    raw_content = "@everyone {ai_hype}"
+            else:
+                if "{mention_role}" in raw_content:
+                    raw_content = raw_content.replace("{mention_role}", role_mention_str)
+                if "{role}" in raw_content:
+                    raw_content = raw_content.replace("{role}", role_mention_str)
+                if "@everyone" in raw_content and role_mention_str and role_mention_str != "@everyone":
+                    raw_content = raw_content.replace("@everyone", role_mention_str)
 
-        allow_everyone = ("@everyone" in raw_content or "@here" in raw_content)
-        allow_roles = ("<@&" in raw_content)
-        allowed_parse = []
-        if allow_everyone:
-            allowed_parse.append("everyone")
-        if allow_roles:
-            allowed_parse.append("roles")
-        v2_allowed_mentions = {"parse": allowed_parse}
-        dpy_allowed_mentions = discord.AllowedMentions(everyone=allow_everyone, roles=allow_roles, users=False)
+            allow_everyone = ("@everyone" in raw_content or "@here" in raw_content)
+            allow_roles = ("<@&" in raw_content)
+            allowed_parse = []
+            if allow_everyone:
+                allowed_parse.append("everyone")
+            if allow_roles:
+                allowed_parse.append("roles")
+            v2_allowed_mentions = {"parse": allowed_parse}
+            dpy_allowed_mentions = discord.AllowedMentions(everyone=allow_everyone, roles=allow_roles, users=False)
 
         intro_text = raw_content
         if "{ai_hype}" in intro_text or "{aihype}" in intro_text:
@@ -359,6 +372,8 @@ class SocialCheckerPublishingMixin:
             .replace("{url}", url)
             .strip()
         )
+        if is_clipper_target:
+            intro_text = strip_mass_mentions(intro_text) or f"🎬 Konten TikTok terbaru dari **{creator}**!"
 
         if platform == "threads":
             default_btn = "Buka di Threads"
@@ -410,6 +425,9 @@ class SocialCheckerPublishingMixin:
         )
         if not final_card_desc:
             final_card_desc = url
+        if is_clipper_target:
+            final_card_title = strip_mass_mentions(final_card_title) or clean_card_title or creator
+            final_card_desc = strip_mass_mentions(final_card_desc) or url
 
         buttons = [{
             "label": btn_label,

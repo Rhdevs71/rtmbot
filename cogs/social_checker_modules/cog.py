@@ -1,3 +1,4 @@
+import discord
 from discord.ext import commands
 from .core import SocialCheckerCoreMixin
 from .content import SocialCheckerContentMixin
@@ -8,6 +9,7 @@ from .youtube import YouTubeMixin
 from .tiktok import TikTokMixin
 from .instagram import InstagramMixin
 from .threads import ThreadsMixin
+from .views.clipper import handle_clipper_component_interaction
 
 
 class SocialChecker(
@@ -22,5 +24,35 @@ class SocialChecker(
     ThreadsMixin,
     commands.Cog,
 ):
+    async def _is_owner_ctx(self, user) -> bool:
+        fn = getattr(self.bot, "is_bot_owner", None)
+        if callable(fn) and fn(user):
+            return True
+        try:
+            return await self.bot.is_owner(user)
+        except Exception:
+            return False
+
     async def cog_check(self, ctx):
-        return await self.bot.is_owner(ctx.author)
+        cmd_name = ctx.command.qualified_name if ctx.command else ""
+        if cmd_name in ("reqclipper", "clipperreq"):
+            return ctx.guild is not None
+        if cmd_name in ("social", "socialtest", "clipperstudio", "clipperpanel", "clipperchannel"):
+            if await self._is_owner_ctx(ctx.author):
+                return True
+            perms = getattr(ctx.author, "guild_permissions", None)
+            if ctx.guild and perms and (getattr(perms, "administrator", False) or getattr(perms, "manage_guild", False)):
+                return True
+            return False
+        return await self._is_owner_ctx(ctx.author)
+
+    @commands.Cog.listener("on_interaction")
+    async def on_clipper_interaction(self, interaction: discord.Interaction):
+        if getattr(self.bot, "is_bot_offline", lambda: False)():
+            return
+        if interaction.type != discord.InteractionType.component:
+            return
+        custom_id = str((interaction.data or {}).get("custom_id") or "")
+        if not custom_id.startswith("clipper_"):
+            return
+        await handle_clipper_component_interaction(self, interaction, custom_id)

@@ -133,6 +133,16 @@ class ProgressionCoreMixin:
                         if u_bank.get("balance", 0) > local_banks[u_id].get("balance", 0):
                             local_banks[u_id]["balance"] = u_bank["balance"]
                 save_json(BANK_FILE, local_banks)
+
+            for col_name, doc_id, file_path in (
+                ("shop_items", "global_shop_items", SHOP_FILE),
+                ("shop_status", "global_shop_status", SHOP_STATUS_FILE),
+                ("shop_collage", "global_shop_collage", COLLAGE_FILE),
+                ("inventories", "global_inventories", INVENTORY_FILE),
+            ):
+                s_doc = db[col_name].find_one({"_id": doc_id})
+                if s_doc and isinstance(s_doc.get("data"), dict):
+                    save_json(file_path, s_doc["data"])
         except Exception as e:
             logging.error(f"[PROGRESSION MONGO RESTORE ERROR] {e}")
 
@@ -252,12 +262,14 @@ class ProgressionCoreMixin:
             user_data["exp"] = user_data.get("exp", 0) + exp_amount
             user_data["weekly_exp"] = user_data.get("weekly_exp", 0) + exp_amount
         save_json(LEVEL_FILE, all_level_data)
+        self._dirty_level = True
 
         if rswn_amount > 0:
             bank_data = load_json(BANK_FILE)
             user_bank = bank_data.setdefault(user_id_str, {"balance": 0, "debt": 0})
             user_bank["balance"] = user_bank.get("balance", 0) + rswn_amount
             save_json(BANK_FILE, bank_data)
+            self._dirty_bank = True
 
     def get_anomaly_multiplier(self):
         try:
@@ -269,8 +281,12 @@ class ProgressionCoreMixin:
             pass
         return 1
 
-    async def create_rank_image(self, target, level, exp, balance, guild, rank_pos, badges):
+    async def create_rank_image(self, target, level, exp, balance, guild, rank_pos=None, badges=None, custom_title=None):
         if generate_official_member_card:
+            if custom_title is None and guild and target:
+                lvl_data = load_json(LEVEL_FILE).get(str(guild.id), {}).get(str(target.id), {})
+                if isinstance(lvl_data, dict):
+                    custom_title = lvl_data.get("custom_title")
             card_buffer = await generate_official_member_card(
                 bot=self.bot,
                 target=target,
@@ -278,7 +294,8 @@ class ProgressionCoreMixin:
                 exp=exp,
                 level=level,
                 balance=balance,
-                rank_pos=rank_pos
+                rank_pos=rank_pos,
+                custom_title=custom_title
             )
             return discord.File(card_buffer, filename=f"license_{target.name}.png")
 
@@ -370,8 +387,9 @@ class ProgressionCoreMixin:
                             if not (member.voice and (member.voice.self_deaf or member.voice.deaf)):
                                 boost_channels = guild_config.get("voice_boost_channels", {})
                                 ch_boost = float(boost_channels.get(str(vc.id), 1.0))
-                                exp_gain_vc = int(base_exp_vc * anomaly_multiplier * ch_boost)
-                                rswn_gain_vc = int(base_rswn_vc * anomaly_multiplier * ch_boost)
+                                personal_mult, _ = get_active_booster(data[user_id], now)
+                                exp_gain_vc = int(base_exp_vc * anomaly_multiplier * ch_boost * personal_mult)
+                                rswn_gain_vc = int(base_rswn_vc * anomaly_multiplier * ch_boost * personal_mult)
 
                                 data[user_id]["exp"] += exp_gain_vc
                                 data[user_id].setdefault("weekly_exp", 0)
@@ -397,6 +415,41 @@ class ProgressionCoreMixin:
                             if new_level > data[user_id].get("level", 0):
                                 data[user_id]["level"] = new_level
                                 await self.level_up(member, guild, None, new_level, data)
+
+                    for uid_t, udata_t in list(data.items()):
+                        if not isinstance(udata_t, dict):
+                            continue
+                        timed_roles = udata_t.get("active_timed_roles")
+                        if not isinstance(timed_roles, list) or not timed_roles:
+                            continue
+                        kept_roles = []
+                        member_obj = guild.get_member(int(uid_t)) if str(uid_t).isdigit() else None
+                        for tr in timed_roles:
+                            if not isinstance(tr, dict):
+                                continue
+                            exp_iso = tr.get("expires_at")
+                            expired = False
+                            if exp_iso:
+                                try:
+                                    expired = now >= datetime.fromisoformat(exp_iso)
+                                except Exception:
+                                    expired = True
+                            if expired:
+                                r_id = tr.get("role_id")
+                                r_name = tr.get("name")
+                                if member_obj and r_id:
+                                    try:
+                                        role_obj = guild.get_role(int(r_id))
+                                        if role_obj and role_obj in member_obj.roles:
+                                            await member_obj.remove_roles(role_obj, reason="Durasi item role shop berakhir")
+                                    except Exception:
+                                        pass
+                                if r_name and r_name in udata_t.get("purchased_roles", []):
+                                    udata_t["purchased_roles"] = [rn for rn in udata_t["purchased_roles"] if rn != r_name]
+                            else:
+                                kept_roles.append(tr)
+                        if len(kept_roles) != len(timed_roles):
+                            udata_t["active_timed_roles"] = kept_roles
 
                     if cfg_dirty:
                         self.save_config_data(all_configs)
@@ -481,18 +534,7 @@ class ProgressionCoreMixin:
         else:
             user_level_data["last_daily"] = now.isoformat()
 
-        booster = user_level_data.get("booster", {})
-        personal_multiplier = 1
-        expires = booster.get("expires_at")
-
-        if expires:
-            try:
-                if now < datetime.fromisoformat(expires):
-                    personal_multiplier = booster.get("exp_multiplier", 1)
-                else:
-                    user_level_data["booster"] = {}
-            except Exception:
-                user_level_data["booster"] = {}
+        personal_multiplier, _ = get_active_booster(user_level_data, now)
 
         anomaly_multiplier = self.get_anomaly_multiplier()
         final_multiplier = personal_multiplier * anomaly_multiplier
@@ -585,7 +627,16 @@ class ProgressionCoreMixin:
                     balance = user_bank.get("balance", 0)
                     exp = data.get(user_id, {}).get("exp", 0)
 
-                    rank_image_file = await self.create_rank_image(member, new_level, exp, balance, guild)
+                    rank_image_file = await self.create_rank_image(
+                        member,
+                        new_level,
+                        exp,
+                        balance,
+                        guild,
+                        None,
+                        user_badges,
+                        data.get(user_id, {}).get("custom_title"),
+                    )
                     await announce_channel.send(content=formatted_msg, file=rank_image_file)
         except Exception:
             pass

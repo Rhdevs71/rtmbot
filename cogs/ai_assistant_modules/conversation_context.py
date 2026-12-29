@@ -1,6 +1,32 @@
 from .common import *
 from .views import *
 
+CONVERSATIONAL_STARTERS = frozenset({
+    "ini", "itu", "apa", "apakah", "siapa", "siapakah", "kenapa", "mengapa",
+    "bagaimana", "gimana", "kapan", "dimana", "kemana", "dari", "bisa", "tolong",
+    "coba", "halo", "hai", "woi", "bro", "bang", "min", "kak", "kamu", "lu", "lo",
+    "gue", "gw", "saya", "aku", "ada", "mau", "lagi", "udah", "sudah", "belum",
+    "jangan", "kok", "masa", "bener", "tau", "tahu", "cerita", "jelaskan", "buatkan",
+    "tuliskan", "berikan", "kasih", "carikan", "bikinin", "rekomendasi", "saran",
+    "how", "what", "why", "when", "who", "where", "can", "could", "is",
+    "are", "tell", "explain"
+})
+
+
+def is_ai_prefix_conversation(words: list, valid_cmds: set) -> bool:
+    if not words:
+        return False
+    first_word = words[0].lower()
+    if first_word in valid_cmds:
+        return False
+    if first_word in CONVERSATIONAL_STARTERS:
+        return True
+    if len(words) == 1:
+        return False
+    if len(words) >= 3:
+        return True
+    return not difflib.get_close_matches(first_word, list(valid_cmds), n=1, cutoff=0.75)
+
 
 class ConversationContextMixin:
     async def generate_booster_shoutout(self, guild_name: str, member_name: str, boost_count: int, tier: str) -> str:
@@ -415,11 +441,12 @@ class ConversationContextMixin:
         if has_active_session and not content.startswith(("!", "?")):
             return True
 
-        if not content.startswith("!"):
+        if not content.startswith(("!", "?")):
             return False
 
-        if content.startswith("! "):
-            return True
+        if content.startswith(("! ", "? ")):
+            raw_spaced = content[1:].strip()
+            return bool(raw_spaced and any(ch.isalnum() for ch in raw_spaced))
 
         raw_body = content[1:].strip()
         words = raw_body.split()
@@ -448,27 +475,4 @@ class ConversationContextMixin:
             for alias in cmd.aliases:
                 valid_cmds.add(alias.lower())
 
-        if first_word in valid_cmds:
-            return False
-
-        conversational_starters = {
-            "ini", "itu", "apa", "apakah", "siapa", "siapakah", "kenapa", "mengapa",
-            "bagaimana", "gimana", "kapan", "dimana", "kemana", "dari", "bisa", "tolong",
-            "coba", "halo", "hai", "woi", "bro", "bang", "min", "kak", "kamu", "lu", "lo",
-            "gue", "gw", "saya", "aku", "ada", "mau", "lagi", "udah", "sudah", "belum",
-            "jangan", "kok", "masa", "bener", "tau", "tahu", "cerita", "jelaskan", "buatkan",
-            "tuliskan", "how", "what", "why", "when", "who", "where", "can", "could", "is",
-            "are", "tell", "explain"
-        }
-
-        if first_word in conversational_starters:
-            return True
-
-        if len(words) == 1:
-            return False
-
-        matches = difflib.get_close_matches(first_word, list(valid_cmds), n=1, cutoff=0.75)
-        if matches:
-            return False
-
-        return True
+        return is_ai_prefix_conversation(words, valid_cmds)

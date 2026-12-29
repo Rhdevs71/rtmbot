@@ -1,14 +1,13 @@
 from .common import *
 from .views import *
+from .views import _build_shop_home_embed, _build_inventory_embed
 
 
 class ShopMixin:
     @commands.command(name="manageitems", help="Buka panel admin untuk edit dan hapus item di toko")
     @commands.has_permissions(administrator=True)
     async def manageitems(self, ctx: commands.Context):
-        with open(SHOP_FILE, 'r') as f:
-            data = json.load(f)
-
+        data = load_json(SHOP_FILE)
         if not data:
             return await ctx.send("📭 Tidak ada item di shop.", ephemeral=True)
 
@@ -24,15 +23,17 @@ class ShopMixin:
         self.shop_data = load_json(SHOP_FILE)
         self.collage_url = load_json(COLLAGE_FILE).get("collage_url")
 
-        embed = discord.Embed(
-            title="💎 reSwan Shop",
-            color=discord.Color.blurple()
-        )
-
-        if self.collage_url:
-            embed.set_image(url=self.collage_url)
-
+        embed = _build_shop_home_embed(self.shop_data, str(ctx.author.id), str(ctx.guild.id), self.collage_url)
         view = ShopCategoryView(self.bot, self.shop_data, ctx.author.id, ctx.guild.id)
+        await ctx.send(embed=embed, view=view)
+
+    @commands.command(name="tas", aliases=["inv", "inventory", "bag"], help="Buka tas inventaris untuk memakai item yang sudah dibeli")
+    async def tas(self, ctx: commands.Context):
+        uid = str(ctx.author.id)
+        gid = str(ctx.guild.id)
+        embed, items = _build_inventory_embed(ctx.author, uid, gid)
+        owned_titles = load_json(LEVEL_FILE).get(gid, {}).get(uid, {}).get("owned_titles", [])
+        view = InventoryView(self.bot, uid, gid, items, owned_titles, back_to_shop=False)
         await ctx.send(embed=embed, view=view)
 
     @commands.command(name="toggleshop", help="Buka atau tutup akses ke shop utama")
@@ -41,6 +42,7 @@ class ShopMixin:
         status = load_json(SHOP_STATUS_FILE)
         status["is_open"] = not status.get("is_open", True)
         save_json(SHOP_STATUS_FILE, status)
+        sync_mongo_doc(self.bot, "shop_status", "global_shop_status", status)
         state = "🟢 TERBUKA" if status["is_open"] else "🔴 TERTUTUP"
         await ctx.send(f"Toko sekarang telah diatur ke: **{state}**", ephemeral=True)
 
@@ -50,6 +52,7 @@ class ShopMixin:
         status = load_json(SHOP_STATUS_FILE)
         status["exp_shop_open"] = not status.get("exp_shop_open", True)
         save_json(SHOP_STATUS_FILE, status)
+        sync_mongo_doc(self.bot, "shop_status", "global_shop_status", status)
         state = "🟢 TERBUKA" if status["exp_shop_open"] else "🔴 TERTUTUP"
         await ctx.send(f"Toko pembelian EXP sekarang telah diatur ke: **{state}**", ephemeral=True)
 
@@ -75,10 +78,12 @@ class ShopMixin:
         }
 
         if category_lower == "roles":
-            if not extra_1:
-                return await ctx.send("⚠️ Argumen extra_1 harus diisi dengan ID Role.", ephemeral=True)
+            if not extra_1 or not extra_1.isdigit():
+                return await ctx.send("⚠️ Argumen extra_1 harus diisi dengan ID Role angka.", ephemeral=True)
             item["role_id"] = int(extra_1)
             item["emoji"] = emoji_or_type or "👑"
+            if extra_2 and extra_2.isdigit() and int(extra_2) > 0:
+                item["duration_days"] = int(extra_2)
         elif category_lower == "badges":
             item["emoji"] = emoji_or_type or "🎭"
             if extra_1:
@@ -95,12 +100,19 @@ class ShopMixin:
             item["emoji"] = emoji_or_type or "🚀"
         elif category_lower == "special_items":
             if not emoji_or_type:
-                return await ctx.send("⚠️ Masukkan emoji_or_type sebagai tipe item.", ephemeral=True)
+                return await ctx.send("⚠️ Masukkan jenis item: `mystery_crate`, `quest_reset`, `exp_booster`, atau `custom_title`.", ephemeral=True)
             item["type"] = emoji_or_type
-            if emoji_or_type == "protection_shield":
-                item["emoji"] = "🛡️"
-            elif emoji_or_type == "gacha_medicine_box":
-                item["emoji"] = "💊"
+            if emoji_or_type == "mystery_crate":
+                item["emoji"] = "🎁"
+            elif emoji_or_type == "quest_reset":
+                item["emoji"] = "🎟️"
+            elif emoji_or_type == "exp_booster":
+                item["emoji"] = "⚡"
+                item["multiplier"] = int(extra_1) if extra_1 and extra_1.isdigit() else 2
+                item["duration_minutes"] = int(extra_2) if extra_2 and extra_2.isdigit() else 45
+            elif emoji_or_type == "custom_title":
+                item["emoji"] = "🏷️"
+                item["title_value"] = extra_1 or name
             else:
                 item["emoji"] = "📦"
 
@@ -115,6 +127,7 @@ class ShopMixin:
             shop_data[category_lower].append(item)
 
         save_json(SHOP_FILE, shop_data)
+        sync_mongo_doc(self.bot, "shop_items", "global_shop_items", shop_data)
         await ctx.send(f"✅ Item baru di kategori **{category_lower}**: **{name}**")
 
     @commands.command(name="addcollage", help="Ubah gambar banner kolase pada shop")
@@ -123,7 +136,9 @@ class ShopMixin:
         if not url.startswith("http://") and not url.startswith("https://"):
             return await ctx.send("❌ URL gambar tidak valid.", ephemeral=True)
 
-        save_json(COLLAGE_FILE, {"collage_url": url})
+        collage_data = {"collage_url": url}
+        save_json(COLLAGE_FILE, collage_data)
+        sync_mongo_doc(self.bot, "shop_collage", "global_shop_collage", collage_data)
         self.collage_url = url
         await ctx.send("✅ Gambar kolase berhasil diperbarui.", ephemeral=True)
 
@@ -141,6 +156,7 @@ class ShopMixin:
 
         if len(shop_data[category_lower]) < original_len:
             save_json(SHOP_FILE, shop_data)
+            sync_mongo_doc(self.bot, "shop_items", "global_shop_items", shop_data)
             await ctx.send(f"✅ Item **{name}** berhasil dihapus.", ephemeral=True)
         else:
             await ctx.send(f"❌ Item **{name}** tidak ditemukan.", ephemeral=True)

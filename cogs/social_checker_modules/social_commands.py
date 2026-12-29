@@ -177,3 +177,56 @@ class SocialCheckerCommandsMixin:
                 notif_cog.save_config()
 
         await ctx.send("✅ Cache riwayat ID (SocialChecker & Content Radar) berhasil dikosongkan total.", ephemeral=True)
+
+    @commands.command(name="clipperstudio", aliases=["clippersetup"])
+    @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))
+    async def clipper_studio(self, ctx: commands.Context):
+        if not ctx.guild:
+            return await ctx.send("Perintah ini hanya dapat digunakan di dalam server.")
+        view = ClipperStudioView(self, ctx.guild, ctx.author)
+        await ctx.send(embed=view.build_embed(), view=view)
+
+    @commands.command(name="clipperpanel", aliases=["sendclipperpanel"])
+    @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))
+    async def clipper_panel(self, ctx: commands.Context, kanal: Optional[discord.TextChannel] = None):
+        if not ctx.guild:
+            return await ctx.send("Perintah ini hanya dapat digunakan di dalam server.")
+        target_ch = kanal or ctx.channel
+        cfg = get_clipper_guild_config(self, ctx.guild.id)
+        card = build_clipper_panel_v2_card(ctx.guild, cfg)
+        res = await send_v2_message(self.bot, target_ch.id, [card], allowed_mentions={"parse": []})
+        if isinstance(res, dict) and "error_msg" in res:
+            return await ctx.send(f"❌ Gagal mengirim Panel Request Clipper V2: {res['error_msg']}")
+        cfg["panel_channel_id"] = target_ch.id
+        if isinstance(res, dict) and res.get("id"):
+            cfg["panel_message_id"] = int(res["id"])
+        self._save_config()
+        if target_ch.id != ctx.channel.id:
+            await ctx.send(f"✅ Panel Request TikTok Clipper V2 berhasil dipasang di {target_ch.mention}.")
+
+    @commands.command(name="clipperchannel", aliases=["setclipperchannel"])
+    @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))
+    async def clipper_channel(self, ctx: commands.Context, kanal: discord.TextChannel):
+        if not ctx.guild:
+            return await ctx.send("Perintah ini hanya dapat digunakan di dalam server.")
+        cfg = get_clipper_guild_config(self, ctx.guild.id)
+        cfg["notif_channel_id"] = kanal.id
+        self._save_config()
+        await sync_clipper_guild_targets(self, ctx.guild.id, sync_channel=True, sync_style=False)
+        await refresh_clipper_panel_message(self, ctx.guild)
+        await ctx.send(
+            f"✅ Channel notifikasi TikTok Clipper ditetapkan ke {kanal.mention}. "
+            "Target Clipper aktif & panel V2 telah diperbarui otomatis."
+        )
+
+    @commands.command(name="reqclipper", aliases=["clipperreq"])
+    async def req_clipper(self, ctx: commands.Context):
+        if not ctx.guild:
+            return await ctx.send("Pengajuan hanya dapat dilakukan dari dalam server.")
+        cfg = get_clipper_guild_config(self, ctx.guild.id)
+        panel_ch_id = cfg.get("panel_channel_id")
+        if panel_ch_id:
+            return await ctx.send(
+                f"📝 Untuk mengajukan pemantauan TikTok Clipper, klik tombol **Ajukan Pemantauan TikTok** di panel <#{panel_ch_id}>."
+            )
+        await ctx.send("⚠️ Panel Request Clipper belum dipasang oleh Moderator di server ini.")
