@@ -5,6 +5,7 @@ from .new_year_card import (
     NewYearStudioView,
     WIB_TZ,
     _is_owner_user,
+    dispatch_newyear_broadcast,
     find_safe_public_channel,
     parse_wib_datetime_input,
     send_newyear_card_v2_to_channel,
@@ -206,6 +207,19 @@ class BroadcastPublishingMixin:
             cfg['enabled'] = True
             await asyncio.to_thread(store.save_config, cfg)
             return await ctx.send(f"✅ Jadwal kirim otomatis Kartu Tahun Baru **AKTIF** pada `{parsed.strftime('%d-%m-%Y %H:%M WIB')}`.")
+
+        if act in ('kirim', 'send', 'broadcast', 'semua'):
+            status_msg = await ctx.send("🚀 Memulai kirim manual serentak Kartu Tahun Baru ke semua server target...")
+            sent_ok, failed = await dispatch_newyear_broadcast(self.bot, store, cfg, respect_sent=True)
+            cfg['enabled'] = False
+            await asyncio.to_thread(store.save_config, cfg)
+            return await status_msg.edit(
+                content=(
+                    f"✅ Broadcast manual selesai! Terkirim ke **{sent_ok}** server"
+                    + (f" (gagal: {failed})" if failed else "")
+                    + ".\n⏸️ Jadwal loop otomatis WIB telah **dimatikan** agar tidak mengirim ulang."
+                )
+            )
 
         if act in ('cek', 'list', 'status'):
             view = NewYearStudioView(self.bot, store, ctx.guild, ctx.author)

@@ -7,10 +7,6 @@
     "owner_mode": "server",
     "ping_everyone": false,
     "channel_map": {},
-    "skipped_guilds": [
-        "2002"
-    ],
-    "sent_guilds": [
-        "1001"
-    ]
+    "skipped_guilds": [],
+    "sent_guilds": []
 }

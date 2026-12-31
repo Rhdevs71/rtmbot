@@ -423,7 +423,7 @@ async def resolve_bot_owner_for_newyear(bot) -> tuple[str, Optional[bytes]]:
                 user = None
         if user:
             name = clean_display_text(getattr(user, "display_name", None) or getattr(user, "name", None), fallback="Owner Bot")
-            av_url = str(user.display_avatar.with_size(256).url) if getattr(user, "display_avatar", None) else None
+            av_url = str(user.display_avatar.with_format("png").with_size(256).url) if getattr(user, "display_avatar", None) else None
             av_bytes = await _fetch_image_bytes(av_url)
             return name, av_bytes
     return "Owner Bot", None
@@ -451,7 +451,7 @@ async def resolve_guild_owner_for_newyear(bot, guild: Optional[discord.Guild]) -
     if owner is not None:
         raw_name = getattr(owner, "display_name", None) or getattr(owner, "global_name", None) or getattr(owner, "name", None)
         name = clean_display_text(raw_name, fallback="Owner Server")
-        av_url = str(owner.display_avatar.with_size(256).url) if getattr(owner, "display_avatar", None) else None
+        av_url = str(owner.display_avatar.with_format("png").with_size(256).url) if getattr(owner, "display_avatar", None) else None
         av_bytes = await _fetch_image_bytes(av_url)
         return name, av_bytes
     fallback_name = await resolve_guild_owner_name(bot, guild)
@@ -625,10 +625,10 @@ async def send_newyear_card_v2_to_channel(bot, guild: discord.Guild, channel_id:
 
     card = build_v2_card(
         title=None,
-        description=resolved_msg,
-        color=0xEED595,
+        description=None,
+        color=None,
         attachment_filename="newyear_2027.png",
-        footer=f"{srv_name} • Selamat Tahun Baru 2027",
+        footer=None,
     )
     file_obj = discord.File(io.BytesIO(png_bytes), filename="newyear_2027.png")
     res = await send_v2_message(
@@ -636,6 +636,7 @@ async def send_newyear_card_v2_to_channel(bot, guild: discord.Guild, channel_id:
         int(channel_id),
         [card],
         files=[file_obj],
+        content=resolved_msg,
         allowed_mentions=allowed_mentions,
     )
     return not (isinstance(res, dict) and "error_msg" in res)
@@ -844,7 +845,7 @@ class NewYearStudioView(discord.ui.View):
             ),
             color=0xEED595,
         )
-        embed.set_footer(text="Shortcut: !tahunbaru test | !tahunbaru set #channel | !tahunbaru skip | !tahunbaru reset")
+        embed.set_footer(text="Shortcut: !tahunbaru test | !tahunbaru kirim | !tahunbaru set #ch | !tahunbaru reset")
         return embed
 
     def update_components(self):
@@ -1095,10 +1096,14 @@ class NewYearStudioView(discord.ui.View):
     async def btn_send_all_cb(self, interaction: discord.Interaction):
         await interaction.response.defer(ephemeral=True)
         sent_ok, failed = await dispatch_newyear_broadcast(self.bot, self.store, self.cfg, respect_sent=True)
+        self.cfg["enabled"] = False
+        await asyncio.to_thread(self.store.save_config, self.cfg)
         self.update_components()
         await interaction.edit_original_response(embed=self.build_embed(), view=self)
         await interaction.followup.send(
-            f"🚀 Broadcast selesai! Terkirim ke **{sent_ok}** server" + (f" (gagal: {failed})" if failed else "."),
+            f"🚀 Broadcast selesai! Terkirim ke **{sent_ok}** server"
+            + (f" (gagal: {failed})" if failed else "")
+            + "\n⏸️ Jadwal loop otomatis telah dimatikan.",
             ephemeral=True,
         )
 
