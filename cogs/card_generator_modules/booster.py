@@ -216,7 +216,7 @@ async def generate_booster_card(
         draw.text(((W - aw) // 2, 572), auth_str, font=fonts["auth_id"], fill=text_sub)
 
         buf = io.BytesIO()
-        card.save(buf, format="PNG")
+        card.convert("RGB").save(buf, format="PNG", optimize=True)
         buf.seek(0)
         return buf
 

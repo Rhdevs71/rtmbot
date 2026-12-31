@@ -6,6 +6,7 @@ from .new_year_card import (
     WIB_TZ,
     _is_owner_user,
     dispatch_newyear_broadcast,
+    edit_newyear_card_v2_message,
     find_safe_public_channel,
     parse_wib_datetime_input,
     send_newyear_card_v2_to_channel,
@@ -132,6 +133,54 @@ class BroadcastPublishingMixin:
         except Exception as e:
             await processing_msg.edit(content=f"❌ Gagal mengirim media: {e}", delete_after=10)
 
+    async def _resolve_tahunbaru_edit_target(self, ctx, raw_arg: str):
+        text = (raw_arg or "").strip()
+        link_match = re.search(
+            r"https?://(?:[\w.-]+\.)?discord(?:app)?\.com/channels/\d+/(\d+)/(\d+)",
+            text,
+        )
+        if link_match:
+            ch_id = int(link_match.group(1))
+            msg_id = int(link_match.group(2))
+            ch = self.bot.get_channel(ch_id)
+            if not ch:
+                try:
+                    ch = await self.bot.fetch_channel(ch_id)
+                except Exception:
+                    ch = None
+            return ch, msg_id
+
+        ch_mention = re.search(r"<#(\d+)>", text)
+        target_ch = None
+        if ch_mention:
+            ch_id = int(ch_mention.group(1))
+            target_ch = self.bot.get_channel(ch_id)
+            if not target_ch:
+                try:
+                    target_ch = await self.bot.fetch_channel(ch_id)
+                except Exception:
+                    target_ch = None
+            text = (text[:ch_mention.start()] + " " + text[ch_mention.end():]).strip()
+
+        snowflakes = re.findall(r"\b(\d{15,22})\b", text)
+        if len(snowflakes) >= 2 and not target_ch:
+            first_id, second_id = int(snowflakes[0]), int(snowflakes[1])
+            ch1 = self.bot.get_channel(first_id)
+            ch2 = self.bot.get_channel(second_id)
+            if ch1 and not ch2:
+                return ch1, second_id
+            if ch2 and not ch1:
+                return ch2, first_id
+            return ctx.channel, first_id
+
+        if len(snowflakes) == 1:
+            return (target_ch or ctx.channel), int(snowflakes[0])
+
+        if getattr(ctx.message, "reference", None) and getattr(ctx.message.reference, "message_id", None):
+            return (target_ch or ctx.channel), int(ctx.message.reference.message_id)
+
+        return None, None
+
     @commands.command(name='tahunbaru', aliases=['newyear', 'nycard'])
     async def tahunbaru_cmd(self, ctx, action: str = None, *, arg: str = None):
         if not _is_owner_user(self.bot, ctx.author):
@@ -220,6 +269,51 @@ class BroadcastPublishingMixin:
                     + ".\n⏸️ Jadwal loop otomatis WIB telah **dimatikan** agar tidak mengirim ulang."
                 )
             )
+
+        if act in ('edit', 'fix', 'perbaiki'):
+            target_ch, msg_id = await self._resolve_tahunbaru_edit_target(ctx, arg)
+            if not target_ch or not msg_id:
+                return await ctx.send(
+                    "❌ Target pesan tidak ditemukan.\n"
+                    "Gunakan salah satu:\n"
+                    "• `!tahunbaru edit <link_pesan_discord>`\n"
+                    "• `!tahunbaru edit <message_id>` *(di channel yang sama)*\n"
+                    "• `!tahunbaru edit <message_id> <#channel>`\n"
+                    "• Balas pesan target lalu ketik `!tahunbaru edit`"
+                )
+            try:
+                target_msg = await target_ch.fetch_message(int(msg_id))
+            except Exception as e:
+                return await ctx.send(f"❌ Pesan `{msg_id}` di {target_ch.mention} tidak dapat diakses: `{e}`")
+
+            if self.bot.user and getattr(target_msg.author, 'id', None) != self.bot.user.id:
+                return await ctx.send("❌ Pesan target bukan dikirim oleh bot ini sehingga tidak bisa diedit.")
+
+            target_guild = getattr(target_ch, 'guild', None) or ctx.guild
+            if not target_guild:
+                return await ctx.send("❌ Server target tidak ditemukan.")
+
+            had_everyone = "@everyone" in (target_msg.content or "")
+            if not had_everyone and getattr(target_msg, 'components', None):
+                try:
+                    comp_dump = " ".join(str(getattr(c, 'to_dict', lambda: c)()) for c in target_msg.components)
+                    had_everyone = "@everyone" in comp_dump
+                except Exception:
+                    had_everyone = False
+
+            ok = await edit_newyear_card_v2_message(
+                self.bot,
+                target_guild,
+                target_ch.id,
+                target_msg.id,
+                cfg,
+                keep_everyone_text=had_everyone,
+            )
+            if ok:
+                return await ctx.send(
+                    f"✅ Kartu Tahun Baru pada pesan `{target_msg.id}` di {target_ch.mention} (**{target_guild.name}**) berhasil diperbarui tanpa ping ulang."
+                )
+            return await ctx.send(f"❌ Gagal mengedit pesan `{target_msg.id}` di {target_ch.mention}.")
 
         if act in ('cek', 'list', 'status'):
             view = NewYearStudioView(self.bot, store, ctx.guild, ctx.author)

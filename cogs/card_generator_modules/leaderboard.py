@@ -269,7 +269,7 @@ async def generate_top3_podium_card(
         draw.text((W - 42 - tw, 545), ts_text, font=fonts["footer"], fill=(100, 116, 139, 255))
 
         buf = io.BytesIO()
-        card.save(buf, format="PNG")
+        card.save(buf, format="PNG", optimize=True)
         buf.seek(0)
         return buf
 
@@ -502,7 +502,7 @@ async def generate_weekly_leaderboard_card(
         draw.text((W - 45 - tw, 636), ts_text, font=fonts["footer"], fill=(100, 116, 139, 255))
 
         buf = io.BytesIO()
-        card.save(buf, format="PNG")
+        card.save(buf, format="PNG", optimize=True)
         buf.seek(0)
         return buf
 

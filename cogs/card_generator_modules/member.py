@@ -260,7 +260,7 @@ async def generate_official_member_card(
         draw.text(((W - aw) // 2, 572), auth_str, font=fonts["auth_id"], fill=(160, 145, 125, 255))
 
         buf = io.BytesIO()
-        card.save(buf, format="PNG")
+        card.convert("RGB").save(buf, format="PNG", optimize=True)
         buf.seek(0)
         return buf
 
@@ -536,7 +536,7 @@ async def generate_torn_farewell_card(
         final_canvas.paste(right_rotated, (0, 0), right_rotated)
 
         buf = io.BytesIO()
-        final_canvas.save(buf, format="PNG")
+        final_canvas.save(buf, format="PNG", optimize=True)
         buf.seek(0)
         return buf
 

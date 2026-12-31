@@ -1,8 +1,29 @@
 import discord
 import json
 import logging
+import mimetypes
+import os
 
 log = logging.getLogger(__name__)
+
+_ATTACHMENT_MIME_MAP = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+    ".mp4": "video/mp4",
+    ".mov": "video/quicktime",
+    ".webm": "video/webm",
+}
+
+
+def _guess_attachment_content_type(filename: str) -> str:
+    ext = os.path.splitext(str(filename or "").strip().lower())[1]
+    if ext in _ATTACHMENT_MIME_MAP:
+        return _ATTACHMENT_MIME_MAP[ext]
+    guessed, _ = mimetypes.guess_type(str(filename or ""))
+    return guessed or "application/octet-stream"
 
 
 def build_v2_card(title: str = None, description: str = None, fields: list = None, color: int = None, buttons: list = None, footer: str = None, media_url: str = None, attachment_filename: str = None, attachment_filenames: list = None, media_position: str = None):
@@ -57,7 +78,7 @@ def build_v2_card(title: str = None, description: str = None, fields: list = Non
             chunk_size = 4
             for c_idx in range(0, len(all_attachments), chunk_size):
                 chunk = all_attachments[c_idx:c_idx + chunk_size]
-                media_items = [{"media": {"url": f"attachment://{fn}"}} for fn in chunk]
+                media_items = [{"media": {"url": f"attachment://{fn}"}, "spoiler": False} for fn in chunk]
                 media_components.append({
                     "type": 12,
                     "items": media_items
@@ -66,7 +87,8 @@ def build_v2_card(title: str = None, description: str = None, fields: list = Non
             media_components.append({
                 "type": 12,
                 "items": [{
-                    "media": {"url": media_url}
+                    "media": {"url": media_url},
+                    "spoiler": False
                 }]
             })
 
@@ -120,6 +142,7 @@ def build_v2_card(title: str = None, description: str = None, fields: list = Non
 
     main_card = {
         "type": 17,
+        "spoiler": False,
         "components": card_components
     }
     if color is not None:
@@ -170,7 +193,7 @@ async def send_v2_message(bot, channel_id: int, components: list, files: list = 
                     'name': f'files[{i}]',
                     'value': file.fp,
                     'filename': file.filename,
-                    'content_type': 'application/octet-stream'
+                    'content_type': _guess_attachment_content_type(getattr(file, 'filename', ''))
                 })
             params = discord.http.MultipartParameters(payload=None, multipart=multipart, files=files)
             resp = await bot.http.send_message(channel_id, params=params)
@@ -190,7 +213,7 @@ async def send_v2_message(bot, channel_id: int, components: list, files: list = 
         return {"error_msg": str(e)}
 
 
-async def edit_v2_message(bot, channel_id: int, message_id: int, components: list, files: list = None, content: str = None, view: discord.ui.View = None):
+async def edit_v2_message(bot, channel_id: int, message_id: int, components: list, files: list = None, content: str = None, view: discord.ui.View = None, allowed_mentions: dict = None):
     route = discord.http.Route('PATCH', '/channels/{channel_id}/messages/{message_id}', channel_id=channel_id, message_id=message_id)
     comp_list = list(components)
     card_has_buttons = any(
@@ -208,7 +231,8 @@ async def edit_v2_message(bot, channel_id: int, message_id: int, components: lis
         })
     payload = {
         "components": comp_list,
-        "allowed_mentions": {
+        "flags": 32768,
+        "allowed_mentions": allowed_mentions if allowed_mentions is not None else {
             "parse": ["users", "roles", "everyone"]
         }
     }
@@ -231,7 +255,7 @@ async def edit_v2_message(bot, channel_id: int, message_id: int, components: lis
                     "name": f"files[{index}]",
                     "value": file.fp,
                     "filename": file.filename,
-                    "content_type": "application/octet-stream"
+                    "content_type": _guess_attachment_content_type(getattr(file, "filename", ""))
                 })
             params = discord.http.MultipartParameters(payload=None, multipart=multipart, files=files)
             resp = await bot.http.edit_message(channel_id, message_id, params=params)

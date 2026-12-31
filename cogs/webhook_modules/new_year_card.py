@@ -11,7 +11,7 @@ import discord
 from discord.ext import commands
 from PIL import Image, ImageDraw, ImageFont
 import pytz
-from cogs.v2_layout import build_v2_card, send_v2_message
+from cogs.v2_layout import build_v2_card, edit_v2_message, send_v2_message
 from cogs.card_generator_modules.typography import clean_display_text, resolve_guild_owner_name
 
 
@@ -330,7 +330,7 @@ def render_new_year_card_sync(
         )
 
     out_buf = io.BytesIO()
-    canvas.convert("RGB").save(out_buf, format="PNG")
+    canvas.convert("RGB").save(out_buf, format="JPEG", quality=92, optimize=True, progressive=True)
     out_buf.seek(0)
     return out_buf.getvalue()
 
@@ -610,33 +610,64 @@ async def render_guild_newyear_png(bot, guild: discord.Guild, cfg: dict) -> tupl
     return png_bytes, srv_name, owner_name or "Owner"
 
 
-async def send_newyear_card_v2_to_channel(bot, guild: discord.Guild, channel_id: int, cfg: dict) -> bool:
-    png_bytes, srv_name, owner_name = await render_guild_newyear_png(bot, guild, cfg)
+async def _build_newyear_v2_card_and_file(
+    bot,
+    guild: discord.Guild,
+    cfg: dict,
+    include_everyone_text: bool,
+) -> tuple[dict, discord.File]:
+    img_bytes, srv_name, owner_name = await render_guild_newyear_png(bot, guild, cfg)
     resolved_msg = resolve_newyear_placeholders(
         cfg.get("message_text") or DEFAULT_NEWYEAR_MSG_TEXT,
         srv_name,
         owner_name,
     ).strip()
 
-    ping_everyone = bool(cfg.get("ping_everyone", False))
-    if ping_everyone and "@everyone" not in resolved_msg:
+    if include_everyone_text and "@everyone" not in resolved_msg:
         resolved_msg = f"@everyone\n{resolved_msg}"
-    allowed_mentions = {"parse": ["everyone"]} if ping_everyone else {"parse": []}
 
     card = build_v2_card(
         title=None,
         description=resolved_msg,
         color=None,
-        attachment_filename="newyear_2027.png",
+        attachment_filename="newyear_2027.jpg",
         footer=None,
     )
-    file_obj = discord.File(io.BytesIO(png_bytes), filename="newyear_2027.png")
+    file_obj = discord.File(io.BytesIO(img_bytes), filename="newyear_2027.jpg")
+    return card, file_obj
+
+
+async def send_newyear_card_v2_to_channel(bot, guild: discord.Guild, channel_id: int, cfg: dict) -> bool:
+    ping_everyone = bool(cfg.get("ping_everyone", False))
+    allowed_mentions = {"parse": ["everyone"]} if ping_everyone else {"parse": []}
+    card, file_obj = await _build_newyear_v2_card_and_file(bot, guild, cfg, include_everyone_text=ping_everyone)
     res = await send_v2_message(
         bot,
         int(channel_id),
         [card],
         files=[file_obj],
         allowed_mentions=allowed_mentions,
+    )
+    return not (isinstance(res, dict) and "error_msg" in res)
+
+
+async def edit_newyear_card_v2_message(
+    bot,
+    guild: discord.Guild,
+    channel_id: int,
+    message_id: int,
+    cfg: dict,
+    keep_everyone_text: Optional[bool] = None,
+) -> bool:
+    include_everyone = bool(cfg.get("ping_everyone", False)) if keep_everyone_text is None else bool(keep_everyone_text)
+    card, file_obj = await _build_newyear_v2_card_and_file(bot, guild, cfg, include_everyone_text=include_everyone)
+    res = await edit_v2_message(
+        bot,
+        int(channel_id),
+        int(message_id),
+        [card],
+        files=[file_obj],
+        allowed_mentions={"parse": []},
     )
     return not (isinstance(res, dict) and "error_msg" in res)
 
@@ -844,7 +875,7 @@ class NewYearStudioView(discord.ui.View):
             ),
             color=0xEED595,
         )
-        embed.set_footer(text="Shortcut: !tahunbaru test | !tahunbaru kirim | !tahunbaru set #ch | !tahunbaru reset")
+        embed.set_footer(text="Shortcut: !tahunbaru test | !tahunbaru kirim | !tahunbaru edit | !tahunbaru reset")
         return embed
 
     def update_components(self):
