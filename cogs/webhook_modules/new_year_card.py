@@ -625,7 +625,7 @@ async def send_newyear_card_v2_to_channel(bot, guild: discord.Guild, channel_id:
 
     card = build_v2_card(
         title=None,
-        description=None,
+        description=resolved_msg,
         color=None,
         attachment_filename="newyear_2027.png",
         footer=None,
@@ -636,7 +636,6 @@ async def send_newyear_card_v2_to_channel(bot, guild: discord.Guild, channel_id:
         int(channel_id),
         [card],
         files=[file_obj],
-        content=resolved_msg,
         allowed_mentions=allowed_mentions,
     )
     return not (isinstance(res, dict) and "error_msg" in res)
