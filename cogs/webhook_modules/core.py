@@ -1,5 +1,6 @@
 from .common import *
 from .views import *
+from .new_year_card import NewYearBroadcastStore
 
 
 class BroadcastCoreMixin:
@@ -13,15 +14,18 @@ class BroadcastCoreMixin:
         self.scheduled_announcements_file = os.path.join(self.data_dir, 'scheduled_announcements.json')
         self.destruct_file = os.path.join(self.data_dir, 'broadcast_destructs.json')
         self.wib_timezone = pytz.timezone('Asia/Jakarta')
+        self.newyear_store = NewYearBroadcastStore(bot)
 
         self.loop_destruct.start()
         self.loop_sch.start()
+        self.loop_newyear.start()
         self.single_role_file = os.path.join(self.data_dir, 'single_role_messages.json')
         self.single_role_messages = self.load_single_role_messages()
 
     def cog_unload(self):
         self.loop_destruct.cancel()
         self.loop_sch.cancel()
+        self.loop_newyear.cancel()
 
     @commands.Cog.listener()
     async def on_ready(self):

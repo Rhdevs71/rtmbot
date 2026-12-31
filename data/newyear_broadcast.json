@@ -1,0 +1,16 @@
+{
+    "enabled": false,
+    "scheduled_wib": "2027-01-01T00:00:00+07:00",
+    "headline": "Selamat Tahun Baru",
+    "card_text": "Kami segenap keluarga besar $nameserver$ mengucapkan selamat tahun baru. Semoga 2027 membawa kesehatan, rezeki, dan cerita seru baru untuk kita semua.",
+    "message_text": "\ud83c\udf89 **Selamat Tahun Baru 2027, Warga $nameserver$!**\nKami segenap keluarga besar **$nameserver$** mengucapkan selamat menyambut tahun baru 2027. Semoga tahun ini membawa kesehatan, rezeki yang melimpah, dan semakin banyak cerita seru bersama!",
+    "owner_mode": "server",
+    "ping_everyone": false,
+    "channel_map": {},
+    "skipped_guilds": [
+        "2002"
+    ],
+    "sent_guilds": [
+        "1001"
+    ]
+}

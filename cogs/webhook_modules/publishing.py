@@ -1,5 +1,14 @@
 from .common import *
 from .views import *
+from .new_year_card import (
+    NewYearBroadcastStore,
+    NewYearStudioView,
+    WIB_TZ,
+    _is_owner_user,
+    find_safe_public_channel,
+    parse_wib_datetime_input,
+    send_newyear_card_v2_to_channel,
+)
 
 
 class BroadcastPublishingMixin:
@@ -121,3 +130,105 @@ class BroadcastPublishingMixin:
                 except: pass
         except Exception as e:
             await processing_msg.edit(content=f"❌ Gagal mengirim media: {e}", delete_after=10)
+
+    @commands.command(name='tahunbaru', aliases=['newyear', 'nycard'])
+    async def tahunbaru_cmd(self, ctx, action: str = None, *, arg: str = None):
+        if not _is_owner_user(self.bot, ctx.author):
+            return
+
+        store = getattr(self, 'newyear_store', None) or NewYearBroadcastStore(self.bot)
+        cfg = await asyncio.to_thread(store.load_config)
+        act = (action or "").strip().lower()
+
+        if act in ('test', 'tes', 'preview'):
+            if not ctx.guild:
+                return await ctx.send("Jalankan `!tahunbaru test` di dalam server untuk melihat preview kartu.")
+            test_cfg = dict(cfg)
+            test_cfg['ping_everyone'] = False
+            ok = await send_newyear_card_v2_to_channel(self.bot, ctx.guild, ctx.channel.id, test_cfg)
+            if not ok:
+                await ctx.send("❌ Gagal mengirim preview Kartu Tahun Baru di channel ini.")
+            return
+
+        if act == 'reset':
+            cfg['sent_guilds'] = []
+            await asyncio.to_thread(store.save_config, cfg)
+            return await ctx.send("✅ Daftar status terkirim (`sent_guilds`) berhasil direset.")
+
+        if act in ('set', 'channel'):
+            target_ch = None
+            raw_target = (arg or "").strip()
+            cid = re.sub(r'\D', '', raw_target)
+            if cid:
+                target_ch = self.bot.get_channel(int(cid))
+                if not target_ch:
+                    try:
+                        target_ch = await self.bot.fetch_channel(int(cid))
+                    except Exception:
+                        target_ch = None
+            elif ctx.guild and raw_target:
+                clean_name = raw_target.lstrip('#').lower()
+                target_ch = discord.utils.get(ctx.guild.text_channels, name=clean_name)
+            elif ctx.guild:
+                target_ch = ctx.channel
+
+            if not target_ch or not getattr(target_ch, 'guild', None):
+                return await ctx.send("❌ Channel tidak ditemukan. Gunakan `!tahunbaru set #channel` atau `!tahunbaru set <channel_id>`.")
+
+            gid_str = str(target_ch.guild.id)
+            cfg.setdefault('channel_map', {})[gid_str] = target_ch.id
+            cfg['skipped_guilds'] = [x for x in cfg.get('skipped_guilds', []) if str(x) != gid_str]
+            await asyncio.to_thread(store.save_config, cfg)
+            return await ctx.send(f"✅ Tujuan Kartu Tahun Baru untuk **{target_ch.guild.name}** ditetapkan ke {target_ch.mention}.")
+
+        if act == 'skip':
+            target_gid = re.sub(r'\D', '', arg or '') or (str(ctx.guild.id) if ctx.guild else '')
+            if not target_gid:
+                return await ctx.send("❌ Sebutkan ID server atau jalankan di dalam server (`!tahunbaru skip`).")
+            skips = [str(x) for x in cfg.get('skipped_guilds', [])]
+            if target_gid in skips:
+                cfg['skipped_guilds'] = [x for x in skips if x != target_gid]
+                await asyncio.to_thread(store.save_config, cfg)
+                return await ctx.send(f"✅ Server `{target_gid}` kembali diikutsertakan dalam broadcast Tahun Baru.")
+            skips.append(target_gid)
+            cfg['skipped_guilds'] = skips
+            await asyncio.to_thread(store.save_config, cfg)
+            return await ctx.send(f"⏭️ Server `{target_gid}` ditandai untuk dilewati.")
+
+        if act in ('jadwal', 'schedule', 'jam'):
+            raw_time = (arg or "").strip()
+            if not raw_time:
+                return await ctx.send("Format: `!tahunbaru jadwal 00:00` atau `!tahunbaru jadwal 01-01-2027 00:00`")
+            parsed = parse_wib_datetime_input(raw_time)
+            if not parsed:
+                return await ctx.send("❌ Format jam WIB tidak valid. Contoh: `!tahunbaru jadwal 00:00` atau `!tahunbaru jadwal 01-01-2027 00:00`.")
+            cfg['scheduled_wib'] = parsed.isoformat()
+            cfg['enabled'] = True
+            await asyncio.to_thread(store.save_config, cfg)
+            return await ctx.send(f"✅ Jadwal kirim otomatis Kartu Tahun Baru **AKTIF** pada `{parsed.strftime('%d-%m-%Y %H:%M WIB')}`.")
+
+        if act in ('cek', 'list', 'status'):
+            view = NewYearStudioView(self.bot, store, ctx.guild, ctx.author)
+            lines = []
+            sent_set = set(str(x) for x in cfg.get('sent_guilds', []))
+            for idx, g in enumerate(getattr(self.bot, 'guilds', []), 1):
+                mode_k, ch_obj = view._resolve_guild_target_info(g)
+                sent_tag = " [TERKIRIM]" if str(g.id) in sent_set else ""
+                if mode_k == 'skipped':
+                    st = "⏭️ Dilewati"
+                elif mode_k == 'manual' and ch_obj:
+                    st = f"✅ <#{ch_obj.id}> (Manual)"
+                elif mode_k == 'auto' and ch_obj:
+                    st = f"🪄 <#{ch_obj.id}> (Auto)"
+                else:
+                    st = "⚠️ Belum ada channel publik"
+                lines.append(f"`{idx}.` **{g.name}** (`{g.id}`) → {st}{sent_tag}")
+            embed = discord.Embed(
+                title="📋 Status Target Kartu Tahun Baru",
+                description="\n".join(lines)[:4000] if lines else "Bot belum berada di server mana pun.",
+                color=0xEED595,
+            )
+            return await ctx.send(embed=embed)
+
+        view = NewYearStudioView(self.bot, store, ctx.guild, ctx.author)
+        await ctx.send(embed=view.build_embed(), view=view)

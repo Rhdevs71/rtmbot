@@ -1,5 +1,6 @@
 from .common import *
 from .views import *
+from .new_year_card import NewYearBroadcastStore, WIB_TZ, dispatch_newyear_broadcast
 
 
 class BroadcastSchedulingMixin:
@@ -53,8 +54,31 @@ class BroadcastSchedulingMixin:
             for d in tasks_to_remove: schedules.pop(d, None)
             self.save_scheduled_announcements(schedules)
 
+    @tasks.loop(seconds=20)
+    async def loop_newyear(self):
+        if getattr(self.bot, 'is_bot_offline', lambda: False)():
+            return
+        lm = getattr(self.bot, 'leader_manager', None)
+        if lm is not None and not getattr(lm, 'is_leader', True):
+            return
+        store = getattr(self, 'newyear_store', None) or NewYearBroadcastStore(self.bot)
+        cfg = await asyncio.to_thread(store.load_config)
+        if not cfg.get('enabled'):
+            return
+        try:
+            sch_wib = datetime.fromisoformat(str(cfg.get('scheduled_wib'))).astimezone(WIB_TZ)
+        except Exception:
+            return
+        now_wib = datetime.now(WIB_TZ)
+        if now_wib < sch_wib:
+            return
+        await dispatch_newyear_broadcast(self.bot, store, cfg, respect_sent=True)
+        cfg['enabled'] = False
+        await asyncio.to_thread(store.save_config, cfg)
+
     @loop_destruct.before_loop
     @loop_sch.before_loop
+    @loop_newyear.before_loop
     async def before_loops(self):
         await self.bot.wait_until_ready()
 
