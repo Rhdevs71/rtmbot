@@ -463,7 +463,7 @@ class InstagramStudioView(discord.ui.View):
         if sent:
             vid = target_item.get("video_id")
             if vid:
-                self.cog._record_posted_id(vid)
+                self.cog._record_posted_id(vid, sync_notif=False)
             await interaction.followup.send(f"✅ Berhasil memposting konten terbaru ke {ch.mention}!", ephemeral=True)
         else:
             await interaction.followup.send(f"Gagal memposting ke {ch.mention}. Pastikan izin bot mencukupi.", ephemeral=True)

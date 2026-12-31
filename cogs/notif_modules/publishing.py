@@ -108,13 +108,24 @@ def _match_cache_id(target_id: str, id_list: list) -> bool:
     if target_id in id_list:
         return True
     clean = target_id
-    for pfx in ("yt_", "tk_", "ig_", "story_", "ig_live_"):
+    prefixes = ("yt_", "tk_", "ig_", "story_", "ig_live_")
+    matched_pfx = None
+    for pfx in ("ig_live_", "story_", "yt_", "tk_", "ig_"):
         if target_id.startswith(pfx):
             clean = target_id[len(pfx):]
+            matched_pfx = pfx
             break
     if clean in id_list:
         return True
-    for pfx in ("yt_", "tk_", "ig_", "story_", "ig_live_"):
+    if matched_pfx in ("ig_", "ig_live_", "story_"):
+        check_prefixes = ("ig_", "ig_live_", "story_")
+    elif matched_pfx == "yt_":
+        check_prefixes = ("yt_",)
+    elif matched_pfx == "tk_":
+        check_prefixes = ("tk_",)
+    else:
+        check_prefixes = prefixes
+    for pfx in check_prefixes:
         if f"{pfx}{clean}" in id_list:
             return True
     return False
@@ -270,6 +281,8 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
         recent_ids = self.config.get("recent_video_ids", [])
         if _match_cache_id(unique_id, recent_ids):
             return True
+        if str(unique_id).startswith(("ig_", "ig_live_")):
+            return False
         social_cog = self.bot.get_cog("SocialChecker")
         if social_cog and hasattr(social_cog, "cache"):
             if _match_cache_id(unique_id, social_cog.cache.get("posted_ids", [])):
@@ -465,6 +478,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
 
         remaining_paths = list(paths_to_send)
         social_sent_count = 0
+        bridge_already_posted = False
         if link_type in ["instagram", "instagram_live"]:
             social_cog = self.bot.get_cog("SocialChecker")
             if social_cog and hasattr(social_cog, "ingest_external_instagram_post"):
@@ -493,6 +507,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                         use_cache=not bypass_ig_cache,
                     )
                     if bridge_res.get("matched"):
+                        bridge_already_posted = bool(bridge_res.get("already_posted"))
                         social_sent_count = int(bridge_res.get("sent_count") or 0)
                         handled_chs = set(bridge_res.get("handled_channels") or set())
                         if handled_chs:
@@ -515,7 +530,7 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                 is_members_only_hint=is_members_hint,
             )
 
-        if unique_id and not bypass_ig_cache and (sent_any or social_sent_count > 0):
+        if unique_id and not bypass_ig_cache and (sent_any or social_sent_count > 0 or (bridge_already_posted and not remaining_paths)):
             await self._commit_uid_to_caches(unique_id, link_type=link_type)
 
     async def _dispatch_notif_to_paths(
@@ -948,10 +963,10 @@ Tulis LANGSUNG teks pengumumannya sekarang:"""
                         clean_id = unique_id[len(pfx):]
                         break
                 if hasattr(social_cog, "_mark_posted_id_mem") and hasattr(social_cog, "_flush_cache_async"):
-                    social_cog._mark_posted_id_mem(clean_id)
+                    social_cog._mark_posted_id_mem(clean_id, sync_notif=False)
                     await social_cog._flush_cache_async()
                 elif hasattr(social_cog, "_record_posted_id"):
-                    await asyncio.to_thread(social_cog._record_posted_id, clean_id)
+                    await asyncio.to_thread(social_cog._record_posted_id, clean_id, True, False)
             except Exception:
                 pass
 

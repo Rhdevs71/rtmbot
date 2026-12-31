@@ -1098,9 +1098,9 @@ class InstagramMixin:
 
         if effective_use_cache and (sent_count > 0 or handled_channels):
             if vid:
-                self._mark_posted_id_mem(vid)
+                self._mark_posted_id_mem(vid, sync_notif=False)
             if shortcode:
-                self._mark_posted_id_mem(shortcode)
+                self._mark_posted_id_mem(shortcode, sync_notif=False)
             await self._flush_cache_async()
 
         return {

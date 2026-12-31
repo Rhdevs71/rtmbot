@@ -139,10 +139,11 @@ class SocialCheckerLoopMixin:
                 else self._is_too_old_to_publish(ts, now)
             )
             before_reset = self._is_before_reset_cutoff(ts) if hasattr(self, "_is_before_reset_cutoff") else False
+            should_sync_notif = doc_platform not in ("instagram", "threads")
             if too_old or before_reset:
                 # Lewat jendela antrean / sebelum batas reset cache: dicatat lewat, tidak diterbitkan.
                 if vid:
-                    self._mark_posted_id_mem(vid)
+                    self._mark_posted_id_mem(vid, sync_notif=should_sync_notif)
                 await self._run_blocking(_finish, {"status": "done", "done_at": time.time(), "note": "skipped_old"})
                 continue
             content["_from_queue"] = True
@@ -155,7 +156,7 @@ class SocialCheckerLoopMixin:
                 print(f"[SocialChecker] Antrean {doc.get('platform')} {vid} gagal kirim: {e}")
             if ok:
                 if vid:
-                    self._mark_posted_id_mem(vid)
+                    self._mark_posted_id_mem(vid, sync_notif=should_sync_notif)
                 await self._run_blocking(_finish, {"status": "done", "done_at": time.time()})
                 sent += 1
                 await asyncio.sleep(2)

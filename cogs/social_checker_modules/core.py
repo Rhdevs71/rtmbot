@@ -490,7 +490,7 @@ class SocialCheckerCoreMixin:
                     pass
         return False
 
-    def _mark_posted_id_mem(self, vid: str) -> bool:
+    def _mark_posted_id_mem(self, vid: str, sync_notif: bool = True) -> bool:
         if not vid:
             return False
         clean_vid = str(vid).strip()
@@ -509,33 +509,35 @@ class SocialCheckerCoreMixin:
         if changed:
             self._cache_dirty = True
 
-        try:
-            notif_cog = getattr(self.bot, "get_cog", lambda _: None)("Content Radar & Feed") or getattr(self.bot, "get_cog", lambda _: None)("ContentRadar")
-            if notif_cog and hasattr(notif_cog, "config"):
-                notif_recent = notif_cog.config.setdefault("recent_video_ids", [])
-                pfx_id = f"yt_{clean_vid}" if len(clean_vid) == 11 and clean_vid.isalnum() else clean_vid
-                if not _match_cache_id(clean_vid, notif_recent):
-                    notif_recent.append(pfx_id)
-                    if len(notif_recent) > 50:
-                        notif_recent.pop(0)
-                    self._notif_cache_dirty = True
-        except Exception:
-            pass
+        if sync_notif and not clean_vid.startswith(("ig_", "ig_live_", "story_", "th_")):
+            try:
+                notif_cog = getattr(self.bot, "get_cog", lambda _: None)("Content Radar & Feed") or getattr(self.bot, "get_cog", lambda _: None)("ContentRadar")
+                if notif_cog and hasattr(notif_cog, "config"):
+                    notif_recent = notif_cog.config.setdefault("recent_video_ids", [])
+                    pfx_id = f"yt_{clean_vid}" if len(clean_vid) == 11 and clean_vid.isalnum() else clean_vid
+                    if not _match_cache_id(clean_vid, notif_recent):
+                        notif_recent.append(pfx_id)
+                        if len(notif_recent) > 50:
+                            notif_recent.pop(0)
+                        self._notif_cache_dirty = True
+            except Exception:
+                pass
         return changed
 
-    def _record_posted_id(self, vid: str, persist: bool = True):
+    def _record_posted_id(self, vid: str, persist: bool = True, sync_notif: bool = True):
         if not vid:
             return
-        self._mark_posted_id_mem(vid)
+        self._mark_posted_id_mem(vid, sync_notif=sync_notif)
         if not persist:
             return
         self._save_cache()
-        try:
-            notif_cog = getattr(self.bot, "get_cog", lambda _: None)("Content Radar & Feed") or getattr(self.bot, "get_cog", lambda _: None)("ContentRadar")
-            if notif_cog and hasattr(notif_cog, "save_config"):
-                notif_cog.save_config()
-        except Exception:
-            pass
+        if sync_notif:
+            try:
+                notif_cog = getattr(self.bot, "get_cog", lambda _: None)("Content Radar & Feed") or getattr(self.bot, "get_cog", lambda _: None)("ContentRadar")
+                if notif_cog and hasattr(notif_cog, "save_config"):
+                    notif_cog.save_config()
+            except Exception:
+                pass
 
     def _is_before_reset_cutoff(self, ts, max_lookback_sec: int = 1800) -> bool:
         """Skip VODs older than (cache_reset_at - 30 min) after a global cache reset."""

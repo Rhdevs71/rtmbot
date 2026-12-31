@@ -461,7 +461,7 @@ class ThreadsMixin:
         try:
             existing_posts = await self._fetch_threads_content(username_clean)
             for p in existing_posts:
-                self._record_posted_id(p["video_id"])
+                self._record_posted_id(p["video_id"], sync_notif=False)
         except Exception:
             pass
 
