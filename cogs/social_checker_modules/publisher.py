@@ -558,6 +558,8 @@ class SocialCheckerPublishingMixin:
         if self._is_social_blocked() and not content_data.get("force_test", False):
             return False
 
+        from .views.clipper import schedule_clipper_panel_reposition
+
         if use_card:
             card = build_v2_card(
                 title=final_card_title,
@@ -573,6 +575,7 @@ class SocialCheckerPublishingMixin:
                 if is_live:
                     await self._try_auto_publish(channel, res)
                 await self._log_notification_dispatch(channel, platform, title or url, url, content_data.get("video_id"))
+                schedule_clipper_panel_reposition(self, getattr(channel, "guild", None), channel, delay=2.5)
                 return True
 
         if files:
@@ -594,6 +597,7 @@ class SocialCheckerPublishingMixin:
             if is_live:
                 await self._try_auto_publish(channel, sent_fallback)
             await self._log_notification_dispatch(channel, platform, title or url, url, content_data.get("video_id"))
+            schedule_clipper_panel_reposition(self, getattr(channel, "guild", None), channel, delay=2.5)
             return True
         except Exception:
             try:
@@ -601,6 +605,7 @@ class SocialCheckerPublishingMixin:
                 if is_live:
                     await self._try_auto_publish(channel, sent_fallback)
                 await self._log_notification_dispatch(channel, platform, title or url, url, content_data.get("video_id"))
+                schedule_clipper_panel_reposition(self, getattr(channel, "guild", None), channel, delay=2.5)
                 return True
             except Exception:
                 return False

@@ -77,6 +77,7 @@ def get_clipper_guild_config(cog, guild_id: int) -> dict:
         "review_channel_id": None,
         "panel_channel_id": None,
         "panel_message_id": None,
+        "sticky_bottom": True,
         "panel_intro": DEFAULT_CLIPPER_INTRO,
         "syarat_info": DEFAULT_CLIPPER_SYARAT,
         "use_card": True,
@@ -323,6 +324,118 @@ def build_clipper_review_v2_card(req_data: dict, guild: Optional[discord.Guild],
         buttons=buttons,
         footer="Keputusan hanya dapat dilakukan oleh Owner Bot",
     )
+
+
+async def _delete_previous_clipper_panel(cog, guild: Optional[discord.Guild], cfg: dict):
+    old_ch_id = cfg.get("panel_channel_id")
+    old_msg_id = cfg.get("panel_message_id")
+    if not old_ch_id or not old_msg_id:
+        return
+    try:
+        old_ch = guild.get_channel(int(old_ch_id)) if guild else cog.bot.get_channel(int(old_ch_id))
+        if not old_ch:
+            old_ch = await cog.bot.fetch_channel(int(old_ch_id))
+        if old_ch:
+            old_msg = await old_ch.fetch_message(int(old_msg_id))
+            await old_msg.delete()
+    except Exception:
+        pass
+
+
+async def deploy_clipper_panel_to_channel(cog, guild: discord.Guild, target_channel) -> tuple:
+    cfg = get_clipper_guild_config(cog, guild.id)
+    posting_set = getattr(cog, "_clipper_panel_posting", None)
+    if posting_set is None:
+        posting_set = set()
+        cog._clipper_panel_posting = posting_set
+
+    posting_set.add(int(target_channel.id))
+    try:
+        await _delete_previous_clipper_panel(cog, guild, cfg)
+        card = build_clipper_panel_v2_card(guild, cfg)
+        res = await send_v2_message(cog.bot, target_channel.id, [card], allowed_mentions={"parse": []})
+        if isinstance(res, dict) and "error_msg" in res:
+            return False, str(res["error_msg"])
+        cfg["panel_channel_id"] = int(target_channel.id)
+        if isinstance(res, dict) and res.get("id"):
+            cfg["panel_message_id"] = int(res["id"])
+        cog._save_config()
+        return True, None
+    finally:
+        posting_set.discard(int(target_channel.id))
+
+
+async def reposition_clipper_panel_bottom(cog, guild: Optional[discord.Guild], channel):
+    if not guild or not channel:
+        return False
+    if getattr(cog.bot, "is_bot_offline", lambda: False)():
+        return False
+    lm = getattr(cog.bot, "leader_manager", None)
+    if lm is not None and not getattr(lm, "is_leader", True):
+        return False
+    if hasattr(cog, "_is_social_blocked") and cog._is_social_blocked():
+        return False
+
+    locks = getattr(cog, "_clipper_sticky_locks", None)
+    if locks is None:
+        locks = {}
+        cog._clipper_sticky_locks = locks
+    lock = locks.setdefault(str(guild.id), asyncio.Lock())
+    if lock.locked():
+        return False
+
+    async with lock:
+        cfg = get_clipper_guild_config(cog, guild.id)
+        if not cfg.get("sticky_bottom", True):
+            return False
+        panel_ch_id = cfg.get("panel_channel_id")
+        panel_msg_id = cfg.get("panel_message_id")
+        if not panel_ch_id or int(panel_ch_id) != int(channel.id):
+            return False
+
+        last_msg_id = getattr(channel, "last_message_id", None)
+        if panel_msg_id and last_msg_id and int(last_msg_id) == int(panel_msg_id):
+            return False
+
+        ok, _ = await deploy_clipper_panel_to_channel(cog, guild, channel)
+        return ok
+
+
+def schedule_clipper_panel_reposition(cog, guild: Optional[discord.Guild], channel, delay: float = 2.5):
+    if not guild or not channel:
+        return
+    if getattr(cog.bot, "is_bot_offline", lambda: False)():
+        return
+    lm = getattr(cog.bot, "leader_manager", None)
+    if lm is not None and not getattr(lm, "is_leader", True):
+        return
+    cfg = get_clipper_guild_config(cog, guild.id)
+    if not cfg.get("sticky_bottom", True):
+        return
+    panel_ch_id = cfg.get("panel_channel_id")
+    if not panel_ch_id or int(panel_ch_id) != int(channel.id):
+        return
+
+    tasks_map = getattr(cog, "_clipper_sticky_tasks", None)
+    if tasks_map is None:
+        tasks_map = {}
+        cog._clipper_sticky_tasks = tasks_map
+
+    gid_str = str(guild.id)
+    prev_task = tasks_map.get(gid_str)
+    if prev_task and not prev_task.done():
+        prev_task.cancel()
+
+    async def _debounced():
+        try:
+            await asyncio.sleep(delay)
+            await reposition_clipper_panel_bottom(cog, guild, channel)
+        except asyncio.CancelledError:
+            pass
+        except Exception:
+            pass
+
+    tasks_map[gid_str] = asyncio.create_task(_debounced())
 
 
 async def refresh_clipper_panel_message(cog, guild: Optional[discord.Guild]):
@@ -1015,6 +1128,7 @@ class ClipperStudioView(discord.ui.View):
 
         style_mode = "Kartu" if cfg.get("use_card", True) else "Teks Biasa"
         hype_mode = "AKTIF" if cfg.get("use_ai_hype", True) else "MATI"
+        sticky_mode = "AKTIF" if cfg.get("sticky_bottom", True) else "MATI"
 
         embed = discord.Embed(
             title=f"🎬 Clipper Studio — {self.guild.name}",
@@ -1022,7 +1136,7 @@ class ClipperStudioView(discord.ui.View):
                 "Atur Role Clipper, channel notifikasi TikTok tujuan, syarat pengajuan, serta style pesan tanpa ping massal maupun mention role.\n\n"
                 f"• **Role Clipper**: {role_str}\n"
                 f"• **Channel Notif TikTok**: {notif_str}\n"
-                f"• **Panel Request**: {panel_str}\n"
+                f"• **Panel Request**: {panel_str} *(Sticky Bawah: `{sticky_mode}`)*\n"
                 f"• **Style Notif**: `{style_mode}` • **AI Hype**: `{hype_mode}`\n"
                 f"• **Pesan Pembuka**: `{str(cfg.get('content') or '{ai_hype}')[:80]}`\n"
                 f"• **Mention / Ping**: `Nonaktif (Tanpa ping massal & role)`\n\n"
@@ -1113,6 +1227,24 @@ class ClipperStudioView(discord.ui.View):
         btn_link_owner.callback = self.btn_link_owner_cb
         self.add_item(btn_link_owner)
 
+        btn_move_notif = discord.ui.Button(
+            label="📲 Pindah Panel ke Notif",
+            style=discord.ButtonStyle.primary,
+            disabled=not bool(cfg.get("notif_channel_id")),
+            row=4,
+        )
+        btn_move_notif.callback = self.btn_move_notif_cb
+        self.add_item(btn_move_notif)
+
+        sticky_on = bool(cfg.get("sticky_bottom", True))
+        btn_sticky = discord.ui.Button(
+            label=f"📌 Sticky Bawah: {'AKTIF' if sticky_on else 'MATI'}",
+            style=discord.ButtonStyle.success if sticky_on else discord.ButtonStyle.secondary,
+            row=4,
+        )
+        btn_sticky.callback = self.btn_sticky_cb
+        self.add_item(btn_sticky)
+
     async def role_select_cb(self, interaction: discord.Interaction):
         role_id = int(interaction.data["values"][0])
         role = self.guild.get_role(role_id)
@@ -1172,19 +1304,39 @@ class ClipperStudioView(discord.ui.View):
 
     async def btn_send_panel_cb(self, interaction: discord.Interaction):
         await interaction.response.defer(ephemeral=True)
-        cfg = get_clipper_guild_config(self.cog, self.guild.id)
-        card = build_clipper_panel_v2_card(self.guild, cfg)
-        res = await send_v2_message(self.cog.bot, interaction.channel_id, [card], allowed_mentions={"parse": []})
-        if isinstance(res, dict) and "error_msg" in res:
-            return await interaction.followup.send(f"❌ Gagal mengirim Panel Request: {res['error_msg']}", ephemeral=True)
-        msg_id = int(res["id"]) if isinstance(res, dict) and res.get("id") else None
-        cfg["panel_channel_id"] = interaction.channel_id
-        if msg_id:
-            cfg["panel_message_id"] = msg_id
-        self.cog._save_config()
+        target_ch = interaction.channel
+        ok, err_msg = await deploy_clipper_panel_to_channel(self.cog, self.guild, target_ch)
+        if not ok:
+            return await interaction.followup.send(f"❌ Gagal mengirim Panel Request: {err_msg}", ephemeral=True)
         self.update_components()
         await interaction.edit_original_response(embed=self.build_embed(), view=self)
-        await interaction.followup.send(f"✅ Panel Request TikTok Clipper berhasil dipasang di <#{interaction.channel_id}>!", ephemeral=True)
+        await interaction.followup.send(f"✅ Panel Request TikTok Clipper berhasil dipindahkan & dipasang di <#{interaction.channel_id}>!", ephemeral=True)
+
+    async def btn_move_notif_cb(self, interaction: discord.Interaction):
+        await interaction.response.defer(ephemeral=True)
+        cfg = get_clipper_guild_config(self.cog, self.guild.id)
+        notif_id = cfg.get("notif_channel_id")
+        target_ch = self.guild.get_channel(int(notif_id)) if notif_id else None
+        if not target_ch:
+            return await interaction.followup.send("❌ Channel Notif TikTok Clipper belum diatur atau tidak ditemukan.", ephemeral=True)
+        ok, err_msg = await deploy_clipper_panel_to_channel(self.cog, self.guild, target_ch)
+        if not ok:
+            return await interaction.followup.send(f"❌ Gagal memindahkan Panel Request: {err_msg}", ephemeral=True)
+        self.update_components()
+        await interaction.edit_original_response(embed=self.build_embed(), view=self)
+        await interaction.followup.send(f"✅ Panel Request TikTok Clipper dipindahkan ke {target_ch.mention} (pesan panel lama sudah dihapus).", ephemeral=True)
+
+    async def btn_sticky_cb(self, interaction: discord.Interaction):
+        cfg = get_clipper_guild_config(self.cog, self.guild.id)
+        new_val = not bool(cfg.get("sticky_bottom", True))
+        cfg["sticky_bottom"] = new_val
+        self.cog._save_config()
+        self.update_components()
+        await interaction.response.edit_message(embed=self.build_embed(), view=self)
+        if new_val and cfg.get("panel_channel_id"):
+            ch = self.guild.get_channel(int(cfg["panel_channel_id"]))
+            if ch:
+                schedule_clipper_panel_reposition(self.cog, self.guild, ch, delay=0.5)
 
     async def btn_refresh_panel_cb(self, interaction: discord.Interaction):
         await interaction.response.defer(ephemeral=True)

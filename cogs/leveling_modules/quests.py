@@ -61,18 +61,20 @@ class QuestMixin:
 
             old_level = user_level_data.get("level", 0)
             user_level_data["exp"] += daily_quest_data["reward_exp"]
+            user_level_data["quests_completed"] = int(user_level_data.get("quests_completed", 0) or 0) + 1
             user_level_data["last_completed_quest"] = datetime.utcnow().isoformat()
 
             new_level = calculate_new_level(user_level_data["exp"], exp_per_level, max_level)
-
-            save_json(LEVEL_FILE, all_level_data)
 
             bank_data = load_json(BANK_FILE)
             if user_id not in bank_data:
                 bank_data[user_id] = {"balance": 0, "debt": 0}
 
             bank_data[user_id]["balance"] += daily_quest_data["reward_coins"]
+            sync_user_badges_in_memory(ctx.author, ctx.guild, user_level_data, balance=bank_data[user_id]["balance"], guild_data=data)
+            save_json(LEVEL_FILE, all_level_data)
             save_json(BANK_FILE, bank_data)
+            mark_economy_dirty(self.bot, level=True, bank=True)
 
             await ctx.send(f"✅ Kamu telah menyelesaikan quest harian! Reward: {daily_quest_data['reward_exp']} EXP dan {daily_quest_data['reward_coins']} 🪙RSWN.")
 

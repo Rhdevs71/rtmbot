@@ -200,17 +200,11 @@ class SocialCheckerCommandsMixin:
             return await ctx.send("⚠️ Belum ada panel terpasang atau pesan panel sebelumnya sudah terhapus. Jalankan `!clipperpanel #channel` untuk mengirim panel baru.")
 
         target_ch = target if isinstance(target, discord.TextChannel) else ctx.channel
-        cfg = get_clipper_guild_config(self, ctx.guild.id)
-        card = build_clipper_panel_v2_card(ctx.guild, cfg)
-        res = await send_v2_message(self.bot, target_ch.id, [card], allowed_mentions={"parse": []})
-        if isinstance(res, dict) and "error_msg" in res:
-            return await ctx.send(f"❌ Gagal mengirim Panel Request Clipper: {res['error_msg']}")
-        cfg["panel_channel_id"] = target_ch.id
-        if isinstance(res, dict) and res.get("id"):
-            cfg["panel_message_id"] = int(res["id"])
-        self._save_config()
+        ok, err_msg = await deploy_clipper_panel_to_channel(self, ctx.guild, target_ch)
+        if not ok:
+            return await ctx.send(f"❌ Gagal mengirim Panel Request Clipper: {err_msg}")
         if target_ch.id != ctx.channel.id:
-            await ctx.send(f"✅ Panel Request TikTok Clipper berhasil dipasang di {target_ch.mention}.")
+            await ctx.send(f"✅ Panel Request TikTok Clipper berhasil dipindahkan & dipasang di {target_ch.mention} (pesan lama dihapus).")
 
     @commands.command(name="clipperchannel", aliases=["setclipperchannel"])
     @commands.check_any(commands.is_owner(), commands.has_permissions(manage_guild=True))

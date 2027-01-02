@@ -283,10 +283,20 @@ class ProgressionCoreMixin:
 
     async def create_rank_image(self, target, level, exp, balance, guild, rank_pos=None, badges=None, custom_title=None):
         if generate_official_member_card:
-            if custom_title is None and guild and target:
-                lvl_data = load_json(LEVEL_FILE).get(str(guild.id), {}).get(str(target.id), {})
-                if isinstance(lvl_data, dict):
+            all_lvl = load_json(LEVEL_FILE)
+            g_data = all_lvl.get(str(guild.id), {}) if guild else {}
+            lvl_data = g_data.get(str(target.id), {}) if target else {}
+            display_badges = None
+            if isinstance(lvl_data, dict):
+                if custom_title is None:
                     custom_title = lvl_data.get("custom_title")
+                if evaluate_user_badges and select_display_badges:
+                    before_u = list(lvl_data.get("unlocked_badges") or [])
+                    sync_user_badges_in_memory(target, guild, lvl_data, balance=balance, guild_data=g_data)
+                    if lvl_data.get("unlocked_badges") != before_u and guild:
+                        save_json(LEVEL_FILE, all_lvl)
+                        self._dirty_level = True
+                    display_badges = select_display_badges(lvl_data, max_badges=6)
             card_buffer = await generate_official_member_card(
                 bot=self.bot,
                 target=target,
@@ -295,7 +305,8 @@ class ProgressionCoreMixin:
                 level=level,
                 balance=balance,
                 rank_pos=rank_pos,
-                custom_title=custom_title
+                custom_title=custom_title,
+                badges_data=display_badges,
             )
             return discord.File(card_buffer, filename=f"license_{target.name}.png")
 
@@ -398,6 +409,10 @@ class ProgressionCoreMixin:
                                 if user_id not in bank_data:
                                     bank_data[user_id] = {"balance": 0, "debt": 0}
                                 bank_data[user_id]["balance"] += rswn_gain_vc
+                                data[user_id]["peak_balance"] = max(int(data[user_id].get("peak_balance", 0) or 0), int(bank_data[user_id]["balance"] or 0))
+                                wib_hour_vc = (now + timedelta(hours=7)).hour
+                                if 0 <= wib_hour_vc < 5:
+                                    data[user_id]["night_owl_active"] = True
 
                             v_roles = guild_config.get("voice_roles", {})
                             if v_roles:
@@ -530,9 +545,23 @@ class ProgressionCoreMixin:
                 reward_rswn = random.randint(20, 100)
                 user_level_data["exp"] += reward_exp
                 bank_data[user_id]["balance"] += reward_rswn
+                day_gap = (now.date() - last_daily.date()).days
+                if day_gap <= 1:
+                    user_level_data["daily_streak"] = int(user_level_data.get("daily_streak", 0) or 0) + 1
+                else:
+                    user_level_data["daily_streak"] = 1
+                user_level_data["best_streak"] = max(int(user_level_data.get("best_streak", 0) or 0), user_level_data["daily_streak"])
+                user_level_data["daily_count"] = int(user_level_data.get("daily_count", 0) or 0) + 1
                 user_level_data["last_daily"] = now.isoformat()
         else:
+            user_level_data["daily_streak"] = max(1, int(user_level_data.get("daily_streak", 0) or 0))
+            user_level_data["best_streak"] = max(1, int(user_level_data.get("best_streak", 0) or 0))
+            user_level_data["daily_count"] = max(1, int(user_level_data.get("daily_count", 0) or 0))
             user_level_data["last_daily"] = now.isoformat()
+
+        wib_hour = (now + timedelta(hours=7)).hour
+        if 0 <= wib_hour < 5:
+            user_level_data["night_owl_active"] = True
 
         personal_multiplier, _ = get_active_booster(user_level_data, now)
 
@@ -542,6 +571,7 @@ class ProgressionCoreMixin:
         rswn_gain = int(base_rswn_msg * final_multiplier)
 
         bank_data[user_id]["balance"] += rswn_gain
+        user_level_data["peak_balance"] = max(int(user_level_data.get("peak_balance", 0) or 0), int(bank_data[user_id]["balance"] or 0))
         user_level_data["exp"] += exp_gain
         user_level_data.setdefault("weekly_exp", 0)
         user_level_data["weekly_exp"] += exp_gain

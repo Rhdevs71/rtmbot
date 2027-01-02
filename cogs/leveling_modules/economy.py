@@ -322,12 +322,17 @@ class EconomyMixin:
                 rank_pos = idx + 1
                 break
 
-        user_data = data.get(user_id, {"level": 0, "exp": 0, "badges": []})
+        user_data = data.setdefault(user_id, {"level": 0, "exp": 0, "badges": []})
         user_bank = bank.get(user_id, {"balance": 0})
 
         level = user_data.get('level', 0)
         exp = user_data.get('exp', 0)
         balance = user_bank.get('balance', 0)
+        before_unlocked = list(user_data.get("unlocked_badges") or [])
+        sync_user_badges_in_memory(target, ctx.guild, user_data, balance=balance, guild_data=data)
+        if user_data.get("unlocked_badges") != before_unlocked:
+            save_json(LEVEL_FILE, all_level_data)
+            mark_economy_dirty(self.bot, level=True)
         badges = user_data.get('badges', [])
 
         rank_image_file = await self.create_rank_image(target, level, exp, balance, ctx.guild, rank_pos, badges)

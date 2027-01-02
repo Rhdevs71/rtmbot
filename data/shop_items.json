@@ -2,6 +2,7 @@
     "badges": [
         {
             "name": "Cyber Bot",
+            "badge_id": "cyber_bot",
             "price": 1500,
             "description": "Badge koleksi Cyber Bot eksklusif di profil & leaderboard.",
             "emoji": "🤖",
@@ -10,6 +11,7 @@
         },
         {
             "name": "Chill Peace",
+            "badge_id": "chill_peace",
             "price": 1250,
             "description": "Badge santai tongkrongan untuk anak voice & chat.",
             "emoji": "✌️",
@@ -18,6 +20,7 @@
         },
         {
             "name": "Phantom Skull",
+            "badge_id": "phantom_skull",
             "price": 2000,
             "description": "Badge gelap berkarakter di papan peringkat.",
             "emoji": "💀",
@@ -26,6 +29,7 @@
         },
         {
             "name": "Royal Flame",
+            "badge_id": "royal_flame",
             "price": 2500,
             "description": "Badge api biru untuk member paling aktif.",
             "emoji": "🔥",
@@ -34,6 +38,7 @@
         },
         {
             "name": "Starlight Gem",
+            "badge_id": "starlight_gem",
             "price": 3000,
             "description": "Badge kristal langka untuk sultan server.",
             "emoji": "💎",

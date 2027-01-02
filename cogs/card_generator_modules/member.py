@@ -1,6 +1,12 @@
 from .common import *
 from .typography import *
 from .serial import get_or_create_member_serial_id
+from .badges import (
+    compute_member_badge_entries,
+    draw_badge_strip,
+    draw_circular_bot_stamp,
+    resolve_bot_logo_bytes,
+)
 
 
 def draw_star(draw, cx, cy, r_outer=15, r_inner=7, fill=(245, 195, 60, 255), outline=(180, 135, 30, 255)):
@@ -70,10 +76,11 @@ async def generate_official_member_card(
     level: int = 0,
     balance: int = 0,
     rank_pos: int = None,
-    custom_title: str = None
+    custom_title: str = None,
+    badges_data: list = None,
 ) -> io.BytesIO:
     """
-    Menghasilkan file gambar Kartu Resmi Anggota (Sertifikat Eksklusif 1050x660 PNG)
+    Menghasilkan file gambar Kartu Resmi Anggota (Sertifikat Eksklusif 1024x631 PNG)
     yang digunakan untuk command /rank dan banner pesan sambutan (welcome).
     """
     if rank_pos is None and guild and target:
@@ -87,6 +94,16 @@ async def generate_official_member_card(
         avatar_bytes = await target.display_avatar.replace(size=256, format="png").read()
     except Exception:
         pass
+
+    bot_logo_bytes = await resolve_bot_logo_bytes(bot)
+    display_badges = list(badges_data[:6]) if badges_data is not None else compute_member_badge_entries(
+        guild=guild,
+        member_or_user=target,
+        exp=exp,
+        level=level,
+        balance=balance,
+        max_badges=6,
+    )
 
     safe_user_name = clean_display_text(target.display_name)
     safe_guild_name = clean_display_text(guild.name)
@@ -214,45 +231,61 @@ async def generate_official_member_card(
         license_number = f"{user_suffix}-{guild_suffix}"
         field_y = 205
         fields = [
-            ("NOMOR LISENSI :", license_number),
-            ("TANGGAL RESMI :", official_date_str),
-            ("STATUS        :", "AKTIF & TERVERIFIKASI RESMI"),
-            ("TOTAL EXP     :", f"{exp:,} EXP (Level {level})"),
-            ("SALDO KAS     :", f"{balance:,} RSWN"),
+            ("NOMOR LISENSI", license_number),
+            ("TANGGAL RESMI", official_date_str),
+            ("STATUS", "AKTIF & TERVERIFIKASI RESMI"),
+            ("TOTAL EXP", f"{exp:,} EXP (Level {level})"),
+            ("SALDO KAS", f"{balance:,} RSWN"),
         ]
         for label, val in fields:
             draw.text((246, field_y), label, font=fonts["label"], fill=text_gold)
-            draw.text((415, field_y), val, font=fonts["value"], fill=text_dark)
+            draw.text((435, field_y), val, font=fonts["value"], fill=text_dark)
             field_y += 33
 
         seal_cx, seal_cy = 887, 240
-        draw_luxury_wax_seal(
-            draw=draw,
+        draw_circular_bot_stamp(
+            canvas=card,
             cx=seal_cx,
             cy=seal_cy,
-            radius=64,
-            stamp_title="• RESMI •",
-            stamp_date=stamp_date_str,
-            stamp_year=stamp_year_str,
-            fonts=fonts
+            radius=68,
+            logo_bytes=bot_logo_bytes,
+            ring_outer_color=gold_dark,
+            ring_inner_color=(26, 26, 30, 255),
         )
 
-        draw.line([(58, 415), (W - 58, 415)], fill=gold_light, width=1)
+        draw.line([(58, 408), (W - 58, 408)], fill=gold_light, width=1)
 
         quote_text = f"Lisensi resmi ini diterbitkan secara sah atas keaktifan dan keanggotaan terverifikasi di server {safe_guild_name}."
-        draw_text_with_fallback(draw, (W // 2, 445), quote_text, fonts["quote"], fonts["quote_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=(122, 103, 80, 255), align="center")
+        draw_text_with_fallback(draw, (W // 2, 424), quote_text, fonts["quote"], fonts["quote_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=(122, 103, 80, 255), align="center")
 
-        cx_left = 185
-        draw_text_with_fallback(draw, (cx_left, 482), server_owner_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
-        draw_text_with_fallback(draw, (cx_left, 510), server_owner_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_gold, align="center")
+        cx_left = 168
+        draw_text_with_fallback(draw, (cx_left, 488), server_owner_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
+        draw_text_with_fallback(draw, (cx_left, 518), server_owner_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_gold, align="center")
 
-        draw_star(draw, W // 2 - 36, 498, r_outer=13, r_inner=6)
-        draw_sakura(draw, W // 2, 498, r_petal=7)
-        draw_star(draw, W // 2 + 36, 498, r_outer=13, r_inner=6)
+        bh_txt = "BADGES"
+        bh_b = fonts["stamp_sub"].getbbox(bh_txt)
+        bh_w = bh_b[2] - bh_b[0]
+        draw.text((W // 2 - bh_w // 2, 456), bh_txt, font=fonts["stamp_sub"], fill=text_gold)
 
-        cx_right = 835
-        draw_text_with_fallback(draw, (cx_right, 482), bot_owner_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
-        draw_text_with_fallback(draw, (cx_right, 510), bot_owner_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_gold, align="center")
+        if display_badges:
+            draw_badge_strip(
+                canvas=card,
+                center_x=W // 2,
+                top_y=476,
+                badge_entries=display_badges,
+                icon_size=44,
+                gap=14,
+                label_color=(122, 103, 80, 255),
+                label_size=10,
+            )
+        else:
+            draw_star(draw, W // 2 - 36, 504, r_outer=13, r_inner=6)
+            draw_sakura(draw, W // 2, 504, r_petal=7)
+            draw_star(draw, W // 2 + 36, 504, r_outer=13, r_inner=6)
+
+        cx_right = 842
+        draw_text_with_fallback(draw, (cx_right, 488), bot_owner_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
+        draw_text_with_fallback(draw, (cx_right, 518), bot_owner_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_gold, align="center")
 
         auth_str = f"ID OTENTIKASI RESMI: RTM-{target.id}-VERIFIED"
         a_bbox = fonts["auth_id"].getbbox(auth_str)
@@ -275,7 +308,8 @@ async def generate_torn_farewell_card(
     level: int = 0,
     balance: int = 0,
     rank_pos: int = None,
-    custom_title: str = None
+    custom_title: str = None,
+    badges_data: list = None,
 ) -> io.BytesIO:
     """
     Menghasilkan file gambar Kartu Pelepasan Anggota (Torn / Revoked Certificate 1024x631 PNG)
@@ -292,6 +326,16 @@ async def generate_torn_farewell_card(
         avatar_bytes = await target.display_avatar.replace(size=256, format="png").read()
     except Exception:
         pass
+
+    bot_logo_bytes = await resolve_bot_logo_bytes(bot)
+    display_badges = list(badges_data[:6]) if badges_data is not None else compute_member_badge_entries(
+        guild=guild,
+        member_or_user=target,
+        exp=exp,
+        level=level,
+        balance=balance,
+        max_badges=6,
+    )
 
     safe_user_name = clean_display_text(target.display_name)
     safe_guild_name = clean_display_text(guild.name if guild else "SERVER")
@@ -444,33 +488,50 @@ async def generate_torn_farewell_card(
             field_y += 33
 
         seal_cx, seal_cy = 887, 240
-        draw_luxury_wax_seal(
-            draw=draw,
+        draw_circular_bot_stamp(
+            canvas=cert,
             cx=seal_cx,
             cy=seal_cy,
-            radius=64,
-            stamp_title="• BATAL •",
-            stamp_date=stamp_date_str,
-            stamp_year=stamp_year_str,
-            fonts=fonts
+            radius=68,
+            logo_bytes=bot_logo_bytes,
+            ring_outer_color=crimson,
+            ring_inner_color=(38, 28, 28, 255),
+            grayscale=True,
         )
 
-        draw.line([(58, 415), (W - 58, 415)], fill=gold_light, width=1)
+        draw.line([(58, 408), (W - 58, 408)], fill=gold_light, width=1)
 
         quote_text = f"Keanggotaan resmi pada server {safe_guild_name} telah berakhir. Hak akses dan lisensi dinyatakan dicabut."
-        draw_text_with_fallback(draw, (W // 2, 445), quote_text, fonts["quote"], fonts["quote_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=crimson, align="center")
+        draw_text_with_fallback(draw, (W // 2, 424), quote_text, fonts["quote"], fonts["quote_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=crimson, align="center")
 
-        cx_left = 185
-        draw_text_with_fallback(draw, (cx_left, 482), server_owner_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
-        draw_text_with_fallback(draw, (cx_left, 510), server_owner_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_gold, align="center")
+        cx_left = 168
+        draw_text_with_fallback(draw, (cx_left, 488), server_owner_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
+        draw_text_with_fallback(draw, (cx_left, 518), server_owner_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_gold, align="center")
 
-        draw_star(draw, W // 2 - 36, 498, r_outer=13, r_inner=6, fill=(200, 80, 80, 255), outline=crimson)
-        draw_sakura(draw, W // 2, 498, r_petal=7, fill=(230, 160, 160, 255), outline=crimson)
-        draw_star(draw, W // 2 + 36, 498, r_outer=13, r_inner=6, fill=(200, 80, 80, 255), outline=crimson)
+        bh_txt = "BADGES"
+        bh_b = fonts["stamp_sub"].getbbox(bh_txt)
+        bh_w = bh_b[2] - bh_b[0]
+        draw.text((W // 2 - bh_w // 2, 456), bh_txt, font=fonts["stamp_sub"], fill=crimson)
 
-        cx_right = 835
-        draw_text_with_fallback(draw, (cx_right, 482), bot_owner_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
-        draw_text_with_fallback(draw, (cx_right, 510), bot_owner_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_gold, align="center")
+        if display_badges:
+            draw_badge_strip(
+                canvas=cert,
+                center_x=W // 2,
+                top_y=476,
+                badge_entries=display_badges,
+                icon_size=44,
+                gap=14,
+                label_color=(140, 70, 65, 255),
+                label_size=10,
+            )
+        else:
+            draw_star(draw, W // 2 - 36, 504, r_outer=13, r_inner=6, fill=(200, 80, 80, 255), outline=crimson)
+            draw_sakura(draw, W // 2, 504, r_petal=7, fill=(230, 160, 160, 255), outline=crimson)
+            draw_star(draw, W // 2 + 36, 504, r_outer=13, r_inner=6, fill=(200, 80, 80, 255), outline=crimson)
+
+        cx_right = 842
+        draw_text_with_fallback(draw, (cx_right, 488), bot_owner_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
+        draw_text_with_fallback(draw, (cx_right, 518), bot_owner_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_gold, align="center")
 
         auth_str = f"ID OTENTIKASI: RTM-{target.id}-REVOKED"
         a_bbox = fonts["auth_id"].getbbox(auth_str)

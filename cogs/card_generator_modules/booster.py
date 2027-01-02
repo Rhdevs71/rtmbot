@@ -1,6 +1,55 @@
 from .common import *
 from .typography import *
-from .member import draw_star, draw_sakura, draw_luxury_wax_seal
+from .badges import (
+    compute_member_badge_entries,
+    draw_badge_strip,
+    draw_circular_bot_stamp,
+    resolve_bot_logo_bytes,
+)
+
+_ASSET_FONTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "fonts")
+
+
+def _load_booster_font(filename: str, size: int):
+    p = os.path.join(_ASSET_FONTS_DIR, filename)
+    try:
+        if os.path.isfile(p):
+            return ImageFont.truetype(p, size)
+    except Exception:
+        pass
+    return ImageFont.load_default()
+
+
+def _wrap_centered_lines(draw, text: str, font, max_w: int) -> list:
+    words = (text or "").split()
+    lines = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip() if cur else w
+        bbox = draw.textbbox((0, 0), cand, font=font)
+        if (bbox[2] - bbox[0]) <= max_w or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _draw_tracked_centered(draw, center_x: int, y: int, text: str, font, fill: tuple, tracking: int = 3):
+    chars = list(str(text or ""))
+    if not chars:
+        return
+    widths = []
+    for ch in chars:
+        b = font.getbbox(ch)
+        widths.append(max(2, b[2] - b[0]))
+    total_w = sum(widths) + tracking * max(0, len(chars) - 1)
+    cur_x = center_x - total_w // 2
+    for ch, cw in zip(chars, widths):
+        draw.text((cur_x, y), ch, font=font, fill=fill)
+        cur_x += cw + tracking
 
 
 async def generate_booster_card(
@@ -9,8 +58,10 @@ async def generate_booster_card(
     member: discord.Member,
     boost_count: int = 1,
     tier: str = "Tier 1",
-    custom_bg_url: str = None
+    custom_bg_url: str = None,
+    badges_data: list = None,
 ) -> io.BytesIO:
+    """Menghasilkan Kartu Apresiasi Server Booster bertema dark midnight purple-gold portrait 800x1020."""
     avatar_bytes = None
     if member:
         try:
@@ -29,191 +80,191 @@ async def generate_booster_card(
         except Exception:
             pass
 
+    bot_logo_bytes = await resolve_bot_logo_bytes(bot)
+    display_badges = list(badges_data[:6]) if badges_data is not None else compute_member_badge_entries(
+        guild=guild,
+        member_or_user=member,
+        max_badges=6,
+        prioritize_ids=["booster"],
+    )
+
     safe_name = clean_display_text(member.display_name if member else "Booster")
     safe_tag = clean_display_text(member.name if member else "booster")
     safe_guild_name = clean_display_text(guild.name if guild else "Server")
 
     server_owner_name = await resolve_guild_owner_name(bot, guild)
-    server_owner_role = f"Owner & Pendiri {safe_guild_name[:18]}"
+    server_owner_role = f"Owner {safe_guild_name[:22]}"
 
     bot_name = clean_display_text(bot.user.display_name if bot and bot.user else "Raka Asisten")
     bot_role = "Maskot & Asisten Server"
 
-    now_year = str(datetime.utcnow().year)
-
     def _render() -> io.BytesIO:
-        W, H = 1024, 631
+        W, H = 800, 1020
         fonts = get_card_fonts()
 
-        bg_top = (242, 245, 249)
-        bg_bot = (227, 235, 245)
-        panel_bg = (236, 242, 248, 255)
-        avatar_box_bg = (239, 244, 250, 255)
-        tag_box_bg = (230, 238, 246, 255)
-        gold_dark = (194, 166, 73, 255)
-        gold_light = (176, 194, 212, 255)
-        text_dark = (27, 38, 59, 255)
-        text_sub = (87, 111, 134, 255)
-        badge_bg = (43, 67, 96, 255)
-        seal_bg = (30, 45, 66, 255)
-        quote_color = (80, 105, 125, 255)
+        f_srv_title = _load_booster_font("arialbd.ttf", 21)
+        f_srv_sub = _load_booster_font("arial.ttf", 14)
+        f_pill = _load_booster_font("arialbd.ttf", 14)
+        f_hero_name = _load_booster_font("georgiab.ttf", 46)
+        f_tag = _load_booster_font("arial.ttf", 18)
+        f_thanks = _load_booster_font("arialbd.ttf", 13)
+        f_headline = _load_booster_font("arialbd.ttf", 23)
+        f_body = _load_booster_font("arial.ttf", 18)
+        f_badge_hdr = _load_booster_font("arialbd.ttf", 13)
+        f_foot_name = _load_booster_font("georgiab.ttf", 21)
+        f_foot_role = _load_booster_font("arial.ttf", 13)
+
+        c_bg_top = (17, 13, 34)
+        c_bg_mid = (30, 19, 52)
+        c_bg_bot = (14, 11, 27)
+        c_gold = (212, 175, 55, 215)
+        c_gold_soft = (232, 200, 130, 255)
+        c_pink = (242, 112, 178, 255)
+        c_pink_soft = (242, 112, 178, 115)
+        c_white = (255, 255, 255, 255)
+        c_muted = (170, 164, 194, 255)
+        c_body = (195, 190, 216, 255)
 
         if custom_bg_bytes:
             try:
                 raw_bg = Image.open(io.BytesIO(custom_bg_bytes)).convert("RGBA")
-                bg_w, bg_h = raw_bg.size
-                ratio = max(W / bg_w, H / bg_h)
-                new_size = (int(bg_w * ratio), int(bg_h * ratio))
-                raw_bg = raw_bg.resize(new_size, Image.Resampling.LANCZOS)
-                crop_x = (new_size[0] - W) // 2
-                crop_y = (new_size[1] - H) // 2
-                card = raw_bg.crop((crop_x, crop_y, crop_x + W, crop_y + H))
-                soft_tint = Image.new("RGBA", (W, H), (242, 245, 249, 220))
-                card = Image.alpha_composite(card, soft_tint)
+                bw, bh = raw_bg.size
+                ratio = max(W / bw, H / bh)
+                new_sz = (int(bw * ratio), int(bh * ratio))
+                raw_bg = raw_bg.resize(new_sz, Image.Resampling.LANCZOS)
+                cx = (new_sz[0] - W) // 2
+                cy = (new_sz[1] - H) // 2
+                card = raw_bg.crop((cx, cy, cx + W, cy + H))
+                dark_veil = Image.new("RGBA", (W, H), (19, 13, 36, 215))
+                card = Image.alpha_composite(card, dark_veil)
             except Exception:
-                card = Image.new("RGBA", (W, H), (255, 255, 255, 255))
+                card = None
         else:
-            card = Image.new("RGBA", (W, H), (255, 255, 255, 255))
-            draw_bg = ImageDraw.Draw(card)
+            card = None
+
+        if card is None:
+            card = Image.new("RGBA", (W, H), c_bg_top + (255,))
+            bg_draw = ImageDraw.Draw(card)
+            half_h = int(H * 0.48)
             for y in range(H):
-                r = int(bg_top[0] + (bg_bot[0] - bg_top[0]) * (y / H))
-                g = int(bg_top[1] + (bg_bot[1] - bg_top[1]) * (y / H))
-                b = int(bg_top[2] + (bg_bot[2] - bg_top[2]) * (y / H))
-                draw_bg.line([(0, y), (W, y)], fill=(r, g, b, 255))
+                if y <= half_h:
+                    t = y / max(1, half_h)
+                    base = c_bg_top
+                    nxt = c_bg_mid
+                else:
+                    t = (y - half_h) / max(1, H - half_h)
+                    base = c_bg_mid
+                    nxt = c_bg_bot
+                r = int(base[0] + (nxt[0] - base[0]) * t)
+                g = int(base[1] + (nxt[1] - base[1]) * t)
+                b = int(base[2] + (nxt[2] - base[2]) * t)
+                bg_draw.line([(0, y), (W, y)], fill=(r, g, b, 255))
+
+            glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            g_draw = ImageDraw.Draw(glow)
+            g_draw.ellipse([(W // 2 - 220, 60), (W // 2 + 220, 480)], fill=(120, 45, 135, 58))
+            glow = glow.filter(ImageFilter.GaussianBlur(55))
+            card = Image.alpha_composite(card, glow)
 
         draw = ImageDraw.Draw(card)
 
-        draw.rectangle([(20, 20), (W - 20, H - 22)], outline=gold_dark, width=4)
-        draw.rectangle([(32, 32), (W - 32, H - 33)], outline=gold_light, width=1)
+        draw.rounded_rectangle([(14, 14), (W - 14, H - 14)], radius=24, outline=c_gold, width=2)
+        draw.rounded_rectangle([(24, 24), (W - 24, H - 24)], radius=18, outline=(120, 108, 150, 75), width=1)
 
-        bracket_len = 22
-        dot_dist = 7
-        draw.line([(42, 42), (42 + bracket_len, 42)], fill=gold_dark, width=2)
-        draw.line([(42, 42), (42, 42 + bracket_len)], fill=gold_dark, width=2)
-        draw.ellipse([(42 + dot_dist - 2, 42 + dot_dist - 2), (42 + dot_dist + 2, 42 + dot_dist + 2)], fill=gold_dark)
+        srv_header = safe_guild_name.upper()[:24]
+        draw.text((46, 46), srv_header, font=f_srv_title, fill=c_gold_soft)
+        draw.text((46, 76), "Kartu Apresiasi Booster", font=f_srv_sub, fill=c_muted)
 
-        draw.line([(W - 42, 42), (W - 42 - bracket_len, 42)], fill=gold_dark, width=2)
-        draw.line([(W - 42, 42), (W - 42, 42 + bracket_len)], fill=gold_dark, width=2)
-        draw.ellipse([(W - 42 - dot_dist - 2, 42 + dot_dist - 2), (W - 42 - dot_dist + 2, 42 + dot_dist + 2)], fill=gold_dark)
+        pill_w, pill_h = 190, 38
+        pill_x, pill_y = W - 46 - pill_w, 48
+        draw.rounded_rectangle([(pill_x, pill_y), (pill_x + pill_w, pill_y + pill_h)], radius=19, fill=c_pink)
+        p_txt = "SERVER BOOSTER"
+        pb = f_pill.getbbox(p_txt)
+        pw = pb[2] - pb[0]
+        ph = pb[3] - pb[1]
+        draw.text((pill_x + (pill_w - pw) // 2, pill_y + (pill_h - ph) // 2 - 2), p_txt, font=f_pill, fill=(28, 14, 38, 255))
 
-        draw.line([(42, H - 43), (42 + bracket_len, H - 43)], fill=gold_dark, width=2)
-        draw.line([(42, H - 43), (42, H - 43 - bracket_len)], fill=gold_dark, width=2)
-        draw.ellipse([(42 + dot_dist - 2, H - 43 - dot_dist - 2), (42 + dot_dist + 2, H - 43 - dot_dist + 2)], fill=gold_dark)
+        draw.line([(46, 114), (W - 46, 114)], fill=(120, 108, 150, 95), width=1)
 
-        draw.line([(W - 42, H - 43), (W - 42 - bracket_len, H - 43)], fill=gold_dark, width=2)
-        draw.line([(W - 42, H - 43), (W - 42, H - 43 - bracket_len)], fill=gold_dark, width=2)
-        draw.ellipse([(W - 42 - dot_dist - 2, H - 43 - dot_dist - 2), (W - 42 - dot_dist + 2, H - 43 - dot_dist + 2)], fill=gold_dark)
-
-        title_text = f"KARTU APRESIASI BOOSTER • {safe_guild_name.upper()}"
-        draw_text_with_fallback(draw, (58, 48), title_text, fonts["title"], fonts["title_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="left")
-        draw.text((58, 86), "PENGHARGAAN DUKUNGAN NITRO SERVER", font=fonts["subtitle"], fill=text_sub)
-
-        badge_tier = "SERVER BOOSTER"
-        badge_w, badge_h = 200, 38
-        badge_x, badge_y = W - 58 - badge_w, 54
-        draw.rounded_rectangle([(badge_x, badge_y), (badge_x + badge_w, badge_y + badge_h)], radius=8, fill=badge_bg)
-        bw = fonts["badge"].getbbox(badge_tier)
-        b_w = bw[2] - bw[0]
-        b_h = bw[3] - bw[1]
-        draw.text((badge_x + (badge_w - b_w) // 2, badge_y + (badge_h - b_h) // 2 - 2), badge_tier, font=fonts["badge"], fill=(255, 255, 255, 255))
-
-        draw.line([(58, 109), (W - 58, 109)], fill=gold_dark, width=1)
-
-        frame_box = [(58, 138), (212, 345)]
-        draw.rounded_rectangle(frame_box, radius=8, fill=avatar_box_bg, outline=gold_light, width=1)
-
-        pic_cx, pic_cy, pic_r = 135, 222, 54
+        av_cx, av_cy, av_r = W // 2, 252, 92
+        draw.ellipse([(av_cx - av_r - 12, av_cy - av_r - 12), (av_cx + av_r + 12, av_cy + av_r + 12)], outline=c_pink_soft, width=2)
         if avatar_bytes:
             try:
-                av_img = Image.open(io.BytesIO(avatar_bytes)).convert("RGBA").resize((pic_r * 2, pic_r * 2), Image.Resampling.LANCZOS)
-                av_mask = Image.new("L", (pic_r * 2, pic_r * 2), 0)
-                ImageDraw.Draw(av_mask).ellipse((0, 0, pic_r * 2, pic_r * 2), fill=255)
-                card.paste(av_img, (pic_cx - pic_r, pic_cy - pic_r), av_mask)
+                av_im = Image.open(io.BytesIO(avatar_bytes)).convert("RGBA").resize((av_r * 2, av_r * 2), Image.Resampling.LANCZOS)
+                av_mask = Image.new("L", (av_r * 2, av_r * 2), 0)
+                ImageDraw.Draw(av_mask).ellipse((0, 0, av_r * 2, av_r * 2), fill=255)
+                card.paste(av_im, (av_cx - av_r, av_cy - av_r), av_mask)
             except Exception:
-                draw.ellipse([(pic_cx - pic_r, pic_cy - pic_r), (pic_cx + pic_r, pic_cy + pic_r)], fill=(120, 140, 170, 255))
+                draw.ellipse([(av_cx - av_r, av_cy - av_r), (av_cx + av_r, av_cy + av_r)], fill=(65, 50, 95, 255))
         else:
-            draw.ellipse([(pic_cx - pic_r, pic_cy - pic_r), (pic_cx + pic_r, pic_cy + pic_r)], fill=(120, 140, 170, 255))
+            draw.ellipse([(av_cx - av_r, av_cy - av_r), (av_cx + av_r, av_cy + av_r)], fill=(65, 50, 95, 255))
+        draw.ellipse([(av_cx - av_r - 3, av_cy - av_r - 3), (av_cx + av_r + 3, av_cy + av_r + 3)], outline=c_pink, width=4)
 
-        draw.ellipse([(pic_cx - pic_r - 2, pic_cy - pic_r - 2), (pic_cx + pic_r + 2, pic_cy + pic_r + 2)], outline=gold_dark, width=2)
+        draw_text_with_fallback(draw, (W // 2, 382), safe_name[:22], f_hero_name, fonts["name_header_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=c_white, align="center")
 
-        tag_box = [(75, 302), (195, 332)]
-        draw.rounded_rectangle(tag_box, radius=6, fill=tag_box_bg, outline=gold_light, width=1)
-        draw_text_with_fallback(draw, (135, 310), safe_name[:12], fonts["photo_label"], fonts["photo_label_cjk"], fonts["cmap_sans_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
+        tag_txt = f"@{safe_tag}"
+        tb = f_tag.getbbox(tag_txt)
+        tw = tb[2] - tb[0]
+        draw.text((W // 2 - tw // 2, 438), tag_txt, font=f_tag, fill=c_muted)
 
-        user_header_text = f"{safe_name} (@{safe_tag})"
-        draw_text_with_fallback(draw, (246, 146), user_header_text, fonts["name_header"], fonts["name_header_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="left")
+        _draw_tracked_centered(draw, W // 2, 482, "TERIMA KASIH TELAH MEM-BOOST SERVER", f_thanks, c_gold_soft, tracking=3)
 
-        sub_thank = "TERIMA KASIH TELAH MEM-BOOST SERVER!"
-        draw_text_with_fallback(draw, (246, 185), sub_thank, fonts["subtitle"], fonts["subtitle"], fonts["cmap_serif_bold"], fonts["cmap_serif_bold"], fill=text_sub, align="left")
+        head_txt = f"Makasih banyak udah nge-boost {safe_guild_name}!"
+        if len(head_txt) > 46:
+            head_txt = head_txt[:43] + "..."
+        hb = f_headline.getbbox(head_txt)
+        hw = hb[2] - hb[0]
+        draw.text((W // 2 - hw // 2, 534), head_txt, font=f_headline, fill=c_white)
 
-        msg_box = [(246, 215), (780, 345)]
-        draw.rounded_rectangle(msg_box, radius=8, fill=panel_bg, outline=gold_light, width=1)
+        body_msg = (
+            "Dukungan kamu bikin tongkrongan ini makin ramai, "
+            "seru, dan asik. Selamat nongkrong bareng teman-teman di sini!"
+        )
+        b_lines = _wrap_centered_lines(draw, body_msg, f_body, 600)
+        by = 578
+        for ln in b_lines[:3]:
+            lb = f_body.getbbox(ln)
+            lw = lb[2] - lb[0]
+            draw.text((W // 2 - lw // 2, by), ln, font=f_body, fill=c_body)
+            by += 31
 
-        m1 = f"Makasih banyak {safe_name} udah nge-boost {safe_guild_name}!"
-        m2 = "Dukungan kamu bikin tongkrongan ini makin ramai, seru, dan asik."
-        m3 = "Selamat nongkrong dan have fun bareng teman-teman di sini!"
-        draw_text_with_fallback(draw, (266, 232), m1, fonts["label"], fonts["label"], fonts["cmap_serif_bold"], fonts["cmap_serif_bold"], fill=text_dark, align="left")
-        draw_text_with_fallback(draw, (266, 266), m2, fonts["quote"], fonts["quote_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=quote_color, align="left")
-        draw_text_with_fallback(draw, (266, 298), m3, fonts["quote"], fonts["quote_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=quote_color, align="left")
+        panel_box = [(46, 706), (W - 46, 868)]
+        panel_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        p_draw = ImageDraw.Draw(panel_layer)
+        p_draw.rounded_rectangle(panel_box, radius=16, fill=(28, 22, 50, 210), outline=(120, 110, 155, 110), width=1)
+        card = Image.alpha_composite(card, panel_layer)
+        draw = ImageDraw.Draw(card)
 
-        seal_cx, seal_cy = 887, 240
-        teeth = 36
-        outer_r = 64
-        inner_r = 59
-        scallop_pts = []
-        for i in range(teeth * 2):
-            angle = i * math.pi / teeth
-            r_dist = outer_r if i % 2 == 0 else inner_r
-            x_pt = seal_cx + r_dist * math.cos(angle)
-            y_pt = seal_cy + r_dist * math.sin(angle)
-            scallop_pts.append((x_pt, y_pt))
+        _draw_tracked_centered(draw, W // 2, 722, "BADGES", f_badge_hdr, c_muted, tracking=4)
 
-        darker_seal = (max(0, seal_bg[0] - 15), max(0, seal_bg[1] - 15), max(0, seal_bg[2] - 15), 255)
-        draw.polygon(scallop_pts, fill=seal_bg, outline=darker_seal)
-        draw.ellipse([(seal_cx - 60, seal_cy - 60), (seal_cx + 60, seal_cy + 60)], fill=seal_bg, outline=gold_dark, width=2)
+        if display_badges:
+            draw_badge_strip(
+                canvas=card,
+                center_x=W // 2,
+                top_y=754,
+                badge_entries=display_badges,
+                icon_size=54,
+                gap=24,
+                label_color=c_body,
+                label_size=11,
+            )
 
-        dot_r = 53
-        for i in range(30):
-            angle = i * 2 * math.pi / 30
-            dx = seal_cx + dot_r * math.cos(angle)
-            dy = seal_cy + dot_r * math.sin(angle)
-            draw.ellipse([(dx - 1.5, dy - 1.5), (dx + 1.5, dy + 1.5)], fill=(255, 223, 128, 255))
+        foot_y = 920
+        draw_text_with_fallback(draw, (46, foot_y), server_owner_name[:18], f_foot_name, fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=c_white, align="left")
+        draw_text_with_fallback(draw, (46, foot_y + 28), server_owner_role, f_foot_role, fonts["sign_role_cjk"], fonts["cmap_sans_reg"], fonts["cmap_cjk_reg"], fill=c_muted, align="left")
 
-        draw_sakura(draw, seal_cx, seal_cy - 28, r_petal=5, fill=(255, 190, 210, 255), outline=(200, 70, 90, 255))
+        draw_circular_bot_stamp(
+            canvas=card,
+            cx=W // 2,
+            cy=foot_y + 22,
+            radius=30,
+            logo_bytes=bot_logo_bytes,
+            ring_outer_color=c_gold,
+            ring_inner_color=(24, 18, 42, 255),
+        )
 
-        st_b = fonts["stamp_title"].getbbox("• BOOSTER •")
-        w1 = st_b[2] - st_b[0]
-        draw.text((seal_cx - w1 // 2, seal_cy - 12), "• BOOSTER •", font=fonts["stamp_title"], fill=(255, 245, 220, 255))
-
-        sd_b = fonts["stamp_date"].getbbox("NITRO")
-        w2 = sd_b[2] - sd_b[0]
-        draw.text((seal_cx - w2 // 2, seal_cy + 5), "NITRO", font=fonts["stamp_date"], fill=(255, 255, 255, 255))
-
-        sy_b = fonts["stamp_sub"].getbbox(now_year)
-        w3 = sy_b[2] - sy_b[0]
-        draw.text((seal_cx - w3 // 2, seal_cy + 25), now_year, font=fonts["stamp_sub"], fill=(255, 230, 230, 255))
-
-        draw.line([(58, 415), (W - 58, 415)], fill=gold_light, width=1)
-
-        quote_text = f"Apresiasi dan terima kasih tulus dari seluruh keluarga besar {safe_guild_name} atas dukunganmu."
-        draw_text_with_fallback(draw, (W // 2, 445), quote_text, fonts["quote"], fonts["quote_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=quote_color, align="center")
-
-        cx_left = 185
-        draw_text_with_fallback(draw, (cx_left, 482), server_owner_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
-        draw_text_with_fallback(draw, (cx_left, 510), server_owner_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_sub, align="center")
-
-        draw_star(draw, W // 2 - 36, 498, r_outer=13, r_inner=6)
-        draw_sakura(draw, W // 2, 498, r_petal=7)
-        draw_star(draw, W // 2 + 36, 498, r_outer=13, r_inner=6)
-
-        cx_right = 835
-        draw_text_with_fallback(draw, (cx_right, 482), bot_name, fonts["sign_name"], fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=text_dark, align="center")
-        draw_text_with_fallback(draw, (cx_right, 510), bot_role, fonts["sign_role"], fonts["sign_role_cjk"], fonts["cmap_serif_reg"], fonts["cmap_cjk_reg"], fill=text_sub, align="center")
-
-        auth_str = f"KARTU APRESIASI SERVER BOOSTER • {safe_guild_name.upper()}"
-        a_bbox = fonts["auth_id"].getbbox(auth_str)
-        aw = a_bbox[2] - a_bbox[0]
-        draw.text(((W - aw) // 2, 572), auth_str, font=fonts["auth_id"], fill=text_sub)
+        draw_text_with_fallback(draw, (W - 46, foot_y), bot_name[:18], f_foot_name, fonts["sign_name_cjk"], fonts["cmap_serif_bold"], fonts["cmap_cjk_bold"], fill=c_white, align="right")
+        draw_text_with_fallback(draw, (W - 46, foot_y + 28), bot_role, f_foot_role, fonts["sign_role_cjk"], fonts["cmap_sans_reg"], fonts["cmap_cjk_reg"], fill=c_muted, align="right")
 
         buf = io.BytesIO()
         card.convert("RGB").save(buf, format="PNG", optimize=True)

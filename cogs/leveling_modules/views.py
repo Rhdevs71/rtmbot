@@ -52,15 +52,31 @@ class ConfigRatesView(discord.ui.View):
         super().__init__(timeout=120)
         self.add_item(ConfigRatesButton(guild_id))
 
-def _build_shop_home_embed(shop_data: dict, user_id: str, guild_id: str, collage_url: Optional[str] = None) -> discord.Embed:
+def _build_shop_home_card(
+    shop_data: dict,
+    user_id: str,
+    guild_id: str,
+    collage_url: Optional[str] = None,
+    member=None,
+    guild: Optional[discord.Guild] = None,
+) -> dict:
     bank_data = load_json(BANK_FILE)
     level_data = load_json(LEVEL_FILE)
     inventory_data = load_json(INVENTORY_FILE)
     balance = bank_data.get(str(user_id), {}).get("balance", 0)
-    user_lvl = level_data.get(str(guild_id), {}).get(str(user_id), {})
+    g_data = level_data.setdefault(str(guild_id), {})
+    user_lvl = g_data.setdefault(str(user_id), {"exp": 0, "level": 0, "badges": []})
+    if member:
+        before_u = list(user_lvl.get("unlocked_badges") or [])
+        sync_user_badges_in_memory(member, guild, user_lvl, balance=balance, guild_data=g_data)
+        if user_lvl.get("unlocked_badges") != before_u:
+            save_json(LEVEL_FILE, level_data)
+
     mult, exp_iso = get_active_booster(user_lvl)
     inv_count = len(inventory_data.get(str(user_id), []))
     active_title = user_lvl.get("custom_title") or "Bawaan Server"
+    total_badges = len([b for b in (get_badge_catalog() if get_badge_catalog else []) if b.get("id") != "locked"])
+    unlocked_cnt = len(user_lvl.get("unlocked_badges") or [])
 
     booster_str = "Tidak aktif"
     if mult > 1 and exp_iso:
@@ -70,17 +86,6 @@ def _build_shop_home_embed(shop_data: dict, user_id: str, guild_id: str, collage
         except Exception:
             booster_str = f"x{mult}"
 
-    embed = discord.Embed(
-        title="💎 RTM Toko & Inventaris",
-        description=(
-            f"💰 **Saldo Kamu:** `{balance:,} RSWN`\n"
-            f"⚡ **Booster Aktif:** `{booster_str}`\n"
-            f"🏷️ **Gelar Kartu:** `{active_title}`\n"
-            f"🎒 **Isi Tas:** `{inv_count} item`\n\n"
-            "Pilih kategori di bawah untuk melihat dan membeli item, atau buka **Tas Saya** untuk memakai item."
-        ),
-        color=discord.Color.blurple(),
-    )
     cat_summary = []
     for key, label in (
         ("badges", "🎭 Badges"),
@@ -90,38 +95,66 @@ def _build_shop_home_embed(shop_data: dict, user_id: str, guild_id: str, collage
     ):
         cnt = len(shop_data.get(key, []))
         cat_summary.append(f"{label} (`{cnt}`)")
-    embed.add_field(name="📦 Kategori Tersedia", value=" • ".join(cat_summary), inline=False)
-    if collage_url:
-        embed.set_image(url=collage_url)
-    return embed
+
+    return build_v2_card(
+        title="💎 RTM Toko & Inventaris",
+        description=(
+            f"💰 **Saldo Kamu:** `{balance:,} RSWN`\n"
+            f"⚡ **Booster Aktif:** `{booster_str}`\n"
+            f"🏷️ **Gelar Kartu:** `{active_title}`\n"
+            f"🏅 **Badge Terbuka:** `{unlocked_cnt}/{total_badges}`\n"
+            f"🎒 **Isi Tas:** `{inv_count} item`\n\n"
+            "Pilih kategori di bawah untuk melihat dan membeli item, buka **Tas Saya** untuk memakai item, atau atur **Koleksi Badge** untuk kartu `/rank`."
+        ),
+        fields=[{"name": "📦 Kategori Tersedia", "value": " • ".join(cat_summary)}],
+        color=0x5865F2,
+        media_url=collage_url or None,
+        footer="Gunakan menu di bawah untuk belanja atau kelola badge (maks. 6 di kartu)",
+    )
 
 
-def _build_inventory_embed(user: discord.abc.User, user_id: str, guild_id: str) -> tuple:
+def _build_inventory_card(
+    user: discord.abc.User,
+    user_id: str,
+    guild_id: str,
+    guild: Optional[discord.Guild] = None,
+) -> tuple:
     inventory_data = load_json(INVENTORY_FILE)
     level_data = load_json(LEVEL_FILE)
     bank_data = load_json(BANK_FILE)
     items = list(inventory_data.get(str(user_id), []))
-    user_lvl = level_data.get(str(guild_id), {}).get(str(user_id), {})
+    g_data = level_data.setdefault(str(guild_id), {})
+    user_lvl = g_data.setdefault(str(user_id), {"exp": 0, "level": 0, "badges": []})
     balance = bank_data.get(str(user_id), {}).get("balance", 0)
+    before_u = list(user_lvl.get("unlocked_badges") or [])
+    sync_user_badges_in_memory(user, guild, user_lvl, balance=balance, guild_data=g_data)
+    if user_lvl.get("unlocked_badges") != before_u:
+        save_json(LEVEL_FILE, level_data)
+
     mult, exp_iso = get_active_booster(user_lvl)
     owned_titles = user_lvl.get("owned_titles", [])
     active_title = user_lvl.get("custom_title") or "Bawaan Server"
+    equipped_ids = user_lvl.get("equipped_badges") or []
+    equipped_mode = f"Manual ({len(equipped_ids)}/6)" if equipped_ids else "Otomatis (6 Terbaik)"
 
-    embed = discord.Embed(
-        title=f"🎒 Tas Inventaris • {getattr(user, 'display_name', 'Member')}",
-        description=f"💰 Saldo: `{balance:,} RSWN` • 🏷️ Gelar Aktif: `{active_title}`",
-        color=discord.Color.teal(),
-    )
+    fields = []
     if mult > 1 and exp_iso:
         try:
             rem_min = max(1, int((datetime.fromisoformat(exp_iso) - datetime.utcnow()).total_seconds() // 60))
-            embed.add_field(name="⚡ Booster Sedang Aktif", value=f"**x{mult}** ({rem_min} menit tersisa)", inline=False)
+            fields.append({"name": "⚡ Booster Sedang Aktif", "value": f"**x{mult}** ({rem_min} menit tersisa)"})
         except Exception:
             pass
 
     if not items and not owned_titles:
-        embed.add_field(name="📦 Daftar Item", value="Tas kamu masih kosong. Kunjungi `/shop` untuk belanja!", inline=False)
-        return embed, []
+        fields.append({"name": "📦 Daftar Item", "value": "Tas kamu masih kosong. Kunjungi `/shop` untuk belanja!"})
+        card = build_v2_card(
+            title=f"🎒 Tas Inventaris • {getattr(user, 'display_name', 'Member')}",
+            description=f"💰 Saldo: `{balance:,} RSWN` • 🏷️ Gelar: `{active_title}` • 🏅 Badge Kartu: `{equipped_mode}`",
+            fields=fields,
+            color=0x1ABC9C,
+            footer="Klik Koleksi & Pasang Badge untuk mengatur badge kartu /rank",
+        )
+        return card, []
 
     lines = []
     for idx, it in enumerate(items[:20], 1):
@@ -142,8 +175,147 @@ def _build_inventory_embed(user: discord.abc.User, user_id: str, guild_id: str) 
         mark = " *(Aktif)*" if t == active_title else ""
         lines.append(f"🏷️ **Gelar:** `{t}`{mark}")
 
-    embed.add_field(name="📦 Daftar Item Siap Pakai", value="\n".join(lines) if lines else "-", inline=False)
-    return embed, items
+    fields.append({"name": "📦 Daftar Item Siap Pakai", "value": "\n".join(lines) if lines else "-"})
+    card = build_v2_card(
+        title=f"🎒 Tas Inventaris • {getattr(user, 'display_name', 'Member')}",
+        description=f"💰 Saldo: `{balance:,} RSWN` • 🏷️ Gelar: `{active_title}` • 🏅 Badge Kartu: `{equipped_mode}`",
+        fields=fields,
+        color=0x1ABC9C,
+        footer="Pilih item di dropdown untuk memakai, atau buka Koleksi Badges",
+    )
+    return card, items
+
+
+def _build_shop_category_card(category: str, items: list, exp_shop_open: bool = True) -> dict:
+    if category == "exp":
+        if not exp_shop_open:
+            return build_v2_card(
+                title="⚡ Toko EXP",
+                description="❌ Toko EXP sedang ditutup sementara oleh admin.",
+                color=0xE74C3C,
+            )
+        return build_v2_card(
+            title="⚡ Toko EXP & Booster",
+            description=(
+                f"• **EXP Langsung:** `{EXP_PRICE_PER_UNIT} RSWN / EXP` *(maksimal `{DAILY_EXP_LIMIT:,}` EXP/hari)*\n"
+                f"• **Item Booster EXP:** Tersedia `{len(items)}` paket multiplier siap pakai."
+            ),
+            color=0xF1C40F,
+            footer="Pilih tombol di bawah untuk membeli EXP langsung atau Booster",
+        )
+
+    cat_titles = {
+        "badges": "🎭 Toko Badges Koleksi",
+        "roles": "👑 Toko Roles Server",
+        "special_items": "🎁 Toko Item & Utility",
+    }
+    title = cat_titles.get(category, f"🛍️ {category.title()}")
+    if not items:
+        empty_msg = (
+            "Belum ada role toko di server ini. Admin bisa menambahkannya lewat `!additem roles`."
+            if category == "roles"
+            else "Belum ada item di kategori ini."
+        )
+        return build_v2_card(title=title, description=empty_msg, color=0xE67E22)
+
+    fields = []
+    for item in items[:15]:
+        stock_str = "∞" if item.get("stock", "unlimited") == "unlimited" else str(item["stock"])
+        fields.append({
+            "name": f"{item.get('emoji', '🔸')} {item['name']} — {item['price']:,} RSWN (Stok: {stock_str})",
+            "value": item.get("description", "-") or "-",
+        })
+    return build_v2_card(
+        title=title,
+        description="Pilih item dari dropdown di bawah untuk membeli langsung menggunakan RSWN.",
+        fields=fields,
+        color=0xE67E22,
+        footer="Badge yang dibeli otomatis terbuka di koleksi & bisa dipasang ke kartu /rank",
+    )
+
+
+def _build_badges_card(
+    user,
+    user_id: str,
+    guild_id: str,
+    guild: Optional[discord.Guild] = None,
+    cat_filter: str = "overview",
+) -> tuple:
+    level_data = load_json(LEVEL_FILE)
+    bank_data = load_json(BANK_FILE)
+    g_data = level_data.setdefault(str(guild_id), {})
+    user_lvl = g_data.setdefault(str(user_id), {"exp": 0, "level": 0, "badges": []})
+    balance = bank_data.get(str(user_id), {}).get("balance", 0)
+    before_u = list(user_lvl.get("unlocked_badges") or [])
+    sync_user_badges_in_memory(user, guild, user_lvl, balance=balance, guild_data=g_data)
+    if user_lvl.get("unlocked_badges") != before_u:
+        save_json(LEVEL_FILE, level_data)
+
+    catalog = [b for b in (get_badge_catalog() if get_badge_catalog else []) if b.get("id") != "locked"]
+    catalog_map = get_badge_map() if get_badge_map else {}
+    unlocked_ids = list(user_lvl.get("unlocked_badges") or [])
+    unlocked_set = set(unlocked_ids)
+    equipped_ids = [b for b in (user_lvl.get("equipped_badges") or []) if b in unlocked_set][:6]
+    active_preview = select_display_badges(user_lvl, max_badges=6) if select_display_badges else []
+
+    active_names = [f"`{e.get('name', e.get('id'))}`" for e in active_preview]
+    mode_lbl = "Manual" if equipped_ids else "Otomatis (6 Terbaik)"
+    header_desc = (
+        f"🏅 **Badge Terbuka:** `{len(unlocked_set)}/{len(catalog)}`\n"
+        f"⚙️ **Mode Tampil Kartu Rank:** `{mode_lbl}`\n"
+        f"🎴 **Badge Ditampilkan (Maks 6):** " + (" • ".join(active_names) if active_names else "*Belum ada badge terbuka*")
+    )
+
+    cat_names = {
+        "overview": "Ringkasan Semua Kategori",
+        "exp": "⚡ EXP",
+        "wealth": "💰 Kekayaan (RSWN)",
+        "voice": "🎙️ Voice Chat",
+        "chat": "💬 Chat Aktif",
+        "streak": "🔥 Streak & Harian",
+        "special": "👑 Spesial & Veteran",
+        "shop": "🛍️ Koleksi Shop & Mystery",
+        "event": "🎯 Event & Quest",
+    }
+
+    lines = []
+    if cat_filter == "overview":
+        for ckey in ("exp", "wealth", "voice", "chat", "streak", "special", "shop", "event"):
+            cat_items = [b for b in catalog if b.get("category") == ckey]
+            got_items = [b for b in cat_items if b.get("id") in unlocked_set]
+            next_locked = next((b for b in cat_items if b.get("id") not in unlocked_set), None)
+            next_str = f"Target berikutnya: **{next_locked['name']}** (*{next_locked['requirement']}*)" if next_locked else "✅ Semua badge kategori ini terbuka!"
+            lines.append(f"**{cat_names.get(ckey, ckey)}** (`{len(got_items)}/{len(cat_items)}`)\n└ {next_str}")
+    else:
+        filtered = [b for b in catalog if b.get("category") == cat_filter]
+        for b in filtered:
+            bid = b.get("id")
+            mark = "✅" if bid in unlocked_set else "🔒"
+            eq_tag = " `[TERPASANG]`" if bid in {e.get("id") for e in active_preview} else ""
+            lines.append(f"{mark} **{b['name']}**{eq_tag} — *{b['requirement']}*")
+
+    card = build_v2_card(
+        title=f"🏅 Koleksi Badges • {cat_names.get(cat_filter, cat_filter)}",
+        description=header_desc,
+        fields=[{"name": "📋 Daftar Badge & Syarat Perolehan", "value": "\n".join(lines)[:1000] if lines else "-"}],
+        color=0xD4AF37,
+        footer="Pilih hingga 6 badge di dropdown untuk ditampilkan pada kartu /rank & Booster",
+    )
+    return card, user_lvl
+
+
+def _build_manageitems_card(desc: str) -> dict:
+    return build_v2_card(
+        title="🛠️ Panel Kelola Item Shop",
+        description=desc,
+        color=0x5865F2,
+    )
+
+
+async def _update_v2_reply(interaction: discord.Interaction, card: dict, view: discord.ui.View = None):
+    if update_v2_interaction:
+        return await update_v2_interaction(interaction.client, interaction, card, view=view)
+    return None
 
 
 class OwnerGuardedView(discord.ui.View):
@@ -309,9 +481,13 @@ class PurchaseDropdown(discord.ui.Select):
         bank_user = bank_data.setdefault(self.user_id, {"balance": 0, "debt": 0})
         inventory_user = inventory_data.setdefault(self.user_id, [])
 
-        if self.category == "badges" and item.get('emoji') in user_data.get("badges", []):
-            await interaction.response.send_message("Kamu sudah memiliki badge ini.", ephemeral=True)
-            return
+        badge_id = badge_id_from_shop_item(item) if (self.category == "badges" and badge_id_from_shop_item) else None
+        if self.category == "badges":
+            already_emoji = item.get('emoji') and item.get('emoji') in user_data.get("badges", [])
+            already_id = badge_id and badge_id in user_data.get("unlocked_badges", [])
+            if already_emoji or already_id:
+                await interaction.response.send_message("Kamu sudah memiliki badge ini.", ephemeral=True)
+                return
         if self.category == "roles" and item['name'] in user_data.get("purchased_roles", []):
             await interaction.response.send_message("Kamu sudah memiliki role ini.", ephemeral=True)
             return
@@ -334,7 +510,15 @@ class PurchaseDropdown(discord.ui.Select):
         message_to_send = ""
 
         if self.category == "badges":
-            user_data.setdefault("badges", []).append(item.get('emoji', '🏅'))
+            if item.get('emoji'):
+                user_data.setdefault("badges", []).append(item.get('emoji', '🏅'))
+            if badge_id:
+                unlocked_list = user_data.setdefault("unlocked_badges", [])
+                if badge_id not in unlocked_list:
+                    unlocked_list.append(badge_id)
+                eq_list = user_data.get("equipped_badges")
+                if isinstance(eq_list, list) and len(eq_list) < 6 and badge_id not in eq_list:
+                    eq_list.append(badge_id)
             if item.get("image_url"):
                 user_data["image_url"] = item["image_url"]
                 try:
@@ -347,7 +531,7 @@ class PurchaseDropdown(discord.ui.Select):
                                 await interaction.user.send(content="Pembelian berhasil. Ini file avatarnya:", file=file)
                 except Exception:
                     pass
-            message_to_send = f"✅ Kamu berhasil membeli badge {item.get('emoji', '')} `{item['name']}` seharga **{item['price']:,} RSWN**!"
+            message_to_send = f"✅ Kamu berhasil membeli badge {item.get('emoji', '')} `{item['name']}` seharga **{item['price']:,} RSWN**! Badge ini kini bisa dipasang di kartu `/rank`."
             purchase_successful = True
         elif self.category == "roles":
             role_id = item.get("role_id")
@@ -533,14 +717,15 @@ class UseItemDropdown(discord.ui.Select):
                         user_data["level"] = new_lvl
                     result_msg = f"🎁 Mystery Box dibuka! Kamu mendapat **+{exp_win:,} EXP**!"
                 else:
-                    rare_badges = ["🦊", "🐉", "💎", "⚡", "👑", "🌟"]
-                    owned_b = user_data.setdefault("badges", [])
-                    cand = next((b for b in rare_badges if b not in owned_b), None)
-                    if cand:
-                        owned_b.append(cand)
+                    owned_unlocked = user_data.setdefault("unlocked_badges", [])
+                    cand_ids = ["mystery", "starlight_gem", "royal_flame", "phantom_skull", "cyber_bot", "chill_peace", "event_star"]
+                    cand_id = next((bid for bid in cand_ids if bid not in owned_unlocked), None)
+                    if cand_id:
+                        owned_unlocked.append(cand_id)
                         bonus_c = 500
                         bank_user["balance"] = bank_user.get("balance", 0) + bonus_c
-                        result_msg = f"🎁 JACKPOT! Kamu mendapat Badge Langka {cand} + **{bonus_c:,} RSWN**!"
+                        b_name = get_badge_map().get(cand_id, {}).get("name", cand_id) if get_badge_map else cand_id
+                        result_msg = f"🎁 JACKPOT! Kamu membuka Badge Langka **{b_name}** + **{bonus_c:,} RSWN**!"
                     else:
                         bonus_c = 1800
                         bank_user["balance"] = bank_user.get("balance", 0) + bonus_c
@@ -561,10 +746,10 @@ class UseItemDropdown(discord.ui.Select):
         else:
             return await interaction.response.send_message("❌ Pilihan tidak dikenal.", ephemeral=True)
 
-        embed, updated_items = _build_inventory_embed(interaction.user, self.user_id, self.guild_id)
+        card, updated_items = _build_inventory_card(interaction.user, self.user_id, self.guild_id, guild=interaction.guild)
         updated_titles = load_json(LEVEL_FILE).get(self.guild_id, {}).get(self.user_id, {}).get("owned_titles", [])
         new_view = InventoryView(interaction.client, self.user_id, self.guild_id, updated_items, updated_titles, back_to_shop=self.back_to_shop, shop_data=self.shop_data)
-        await interaction.response.edit_message(embed=embed, view=new_view)
+        await _update_v2_reply(interaction, card, new_view)
         await interaction.followup.send(result_msg, ephemeral=True)
 
 
@@ -577,22 +762,143 @@ class InventoryView(OwnerGuardedView):
         self.shop_data = shop_data or {}
         if items or owned_titles:
             self.add_item(UseItemDropdown(items, owned_titles, user_id, guild_id, back_to_shop=back_to_shop, shop_data=self.shop_data))
+        self.add_item(OpenBadgesButton(self.shop_data, user_id, guild_id))
         if back_to_shop:
             self.add_item(BackToCategoryButton(self.shop_data, user_id, guild_id))
 
 
-class OpenInventoryButton(discord.ui.Button):
-    def __init__(self, shop_data, user_id, guild_id):
-        super().__init__(label="🎒 Tas Saya", style=discord.ButtonStyle.secondary, row=1)
+class BadgeCategoryFilterSelect(discord.ui.Select):
+    def __init__(self, shop_data, user_id, guild_id, active_cat: str = "overview"):
+        self.shop_data = shop_data
+        self.user_id = str(user_id)
+        self.guild_id = str(guild_id)
+        cats = [
+            ("overview", "📋 Ringkasan Semua Kategori"),
+            ("exp", "⚡ EXP"),
+            ("wealth", "💰 Kekayaan RSWN"),
+            ("voice", "🎙️ Voice Chat"),
+            ("chat", "💬 Chat Aktif"),
+            ("streak", "🔥 Streak & Harian"),
+            ("special", "👑 Spesial & Veteran"),
+            ("shop", "🛍️ Koleksi Shop & Mystery"),
+            ("event", "🎯 Event & Quest"),
+        ]
+        options = [
+            discord.SelectOption(label=lbl, value=val, default=(val == active_cat))
+            for val, lbl in cats
+        ]
+        super().__init__(placeholder="Filter kategori badge...", options=options, row=0)
+
+    async def callback(self, interaction: discord.Interaction):
+        chosen_cat = self.values[0]
+        card, user_lvl = _build_badges_card(interaction.user, self.user_id, self.guild_id, guild=interaction.guild, cat_filter=chosen_cat)
+        view = BadgeCollectionView(interaction.client, self.shop_data, self.user_id, self.guild_id, user_lvl, cat_filter=chosen_cat)
+        await _update_v2_reply(interaction, card, view)
+
+
+class BadgeEquipSelect(discord.ui.Select):
+    def __init__(self, shop_data, user_id, guild_id, unlocked_ids: list, equipped_ids: list, cat_filter: str = "overview"):
+        self.shop_data = shop_data
+        self.user_id = str(user_id)
+        self.guild_id = str(guild_id)
+        self.cat_filter = cat_filter
+        catalog_map = get_badge_map() if get_badge_map else {}
+        equipped_set = set(equipped_ids or [])
+        options = []
+        for bid in unlocked_ids[:25]:
+            entry = catalog_map.get(bid, {})
+            options.append(discord.SelectOption(
+                label=str(entry.get("name", bid))[:100],
+                value=bid[:100],
+                description=str(entry.get("requirement", ""))[:100],
+                default=(bid in equipped_set),
+            ))
+        max_v = min(6, len(options))
+        super().__init__(
+            placeholder="Pilih hingga 6 badge untuk dipasang di kartu",
+            min_values=1,
+            max_values=max_v,
+            options=options,
+            row=1,
+        )
+
+    async def callback(self, interaction: discord.Interaction):
+        picked = list(self.values)[:6]
+        level_data = load_json(LEVEL_FILE)
+        user_lvl = level_data.setdefault(self.guild_id, {}).setdefault(self.user_id, {"exp": 0, "level": 0, "badges": []})
+        unlocked_set = set(user_lvl.get("unlocked_badges") or [])
+        user_lvl["equipped_badges"] = [b for b in picked if b in unlocked_set][:6]
+        save_json(LEVEL_FILE, level_data)
+        mark_economy_dirty(interaction.client, level=True)
+
+        card, refreshed_lvl = _build_badges_card(interaction.user, self.user_id, self.guild_id, guild=interaction.guild, cat_filter=self.cat_filter)
+        view = BadgeCollectionView(interaction.client, self.shop_data, self.user_id, self.guild_id, refreshed_lvl, cat_filter=self.cat_filter)
+        await _update_v2_reply(interaction, card, view)
+
+
+class BadgeAutoModeButton(discord.ui.Button):
+    def __init__(self, shop_data, user_id, guild_id, cat_filter: str = "overview"):
+        super().__init__(label="🔄 Mode Otomatis (6 Terbaik)", style=discord.ButtonStyle.primary, row=2)
+        self.shop_data = shop_data
+        self.user_id = str(user_id)
+        self.guild_id = str(guild_id)
+        self.cat_filter = cat_filter
+
+    async def callback(self, interaction: discord.Interaction):
+        level_data = load_json(LEVEL_FILE)
+        user_lvl = level_data.setdefault(self.guild_id, {}).setdefault(self.user_id, {"exp": 0, "level": 0, "badges": []})
+        user_lvl.pop("equipped_badges", None)
+        save_json(LEVEL_FILE, level_data)
+        mark_economy_dirty(interaction.client, level=True)
+
+        card, refreshed_lvl = _build_badges_card(interaction.user, self.user_id, self.guild_id, guild=interaction.guild, cat_filter=self.cat_filter)
+        view = BadgeCollectionView(interaction.client, self.shop_data, self.user_id, self.guild_id, refreshed_lvl, cat_filter=self.cat_filter)
+        await _update_v2_reply(interaction, card, view)
+
+
+class BadgeCollectionView(OwnerGuardedView):
+    def __init__(self, bot, shop_data, user_id, guild_id, user_lvl: dict, cat_filter: str = "overview"):
+        super().__init__(user_id, timeout=120)
+        self.bot = bot
+        self.shop_data = shop_data
+        self.guild_id = str(guild_id)
+        self.cat_filter = cat_filter
+        self.add_item(BadgeCategoryFilterSelect(shop_data, user_id, guild_id, active_cat=cat_filter))
+        unlocked_ids = list((user_lvl or {}).get("unlocked_badges") or [])
+        equipped_ids = list((user_lvl or {}).get("equipped_badges") or [])
+        if unlocked_ids:
+            self.add_item(BadgeEquipSelect(shop_data, user_id, guild_id, unlocked_ids, equipped_ids, cat_filter=cat_filter))
+        self.add_item(BadgeAutoModeButton(shop_data, user_id, guild_id, cat_filter=cat_filter))
+        self.add_item(OpenInventoryButton(shop_data, user_id, guild_id, row=2))
+        self.add_item(BackToCategoryButton(shop_data, user_id, guild_id, row=2))
+
+
+class OpenBadgesButton(discord.ui.Button):
+    def __init__(self, shop_data, user_id, guild_id, row: int = 1):
+        super().__init__(label="🏅 Koleksi & Pasang Badge", style=discord.ButtonStyle.primary, row=row)
         self.shop_data = shop_data
         self.user_id = str(user_id)
         self.guild_id = str(guild_id)
 
     async def callback(self, interaction: discord.Interaction):
-        embed, items = _build_inventory_embed(interaction.user, self.user_id, self.guild_id)
+        fresh_shop = load_json(SHOP_FILE)
+        card, user_lvl = _build_badges_card(interaction.user, self.user_id, self.guild_id, guild=interaction.guild, cat_filter="overview")
+        view = BadgeCollectionView(interaction.client, fresh_shop, self.user_id, self.guild_id, user_lvl, cat_filter="overview")
+        await _update_v2_reply(interaction, card, view)
+
+
+class OpenInventoryButton(discord.ui.Button):
+    def __init__(self, shop_data, user_id, guild_id, row: int = 1):
+        super().__init__(label="🎒 Tas Saya", style=discord.ButtonStyle.secondary, row=row)
+        self.shop_data = shop_data
+        self.user_id = str(user_id)
+        self.guild_id = str(guild_id)
+
+    async def callback(self, interaction: discord.Interaction):
+        card, items = _build_inventory_card(interaction.user, self.user_id, self.guild_id, guild=interaction.guild)
         owned_titles = load_json(LEVEL_FILE).get(self.guild_id, {}).get(self.user_id, {}).get("owned_titles", [])
         view = InventoryView(interaction.client, self.user_id, self.guild_id, items, owned_titles, back_to_shop=True, shop_data=self.shop_data)
-        await interaction.response.edit_message(embed=embed, view=view)
+        await _update_v2_reply(interaction, card, view)
 
 
 class BuyEXPButton(discord.ui.Button):
@@ -619,20 +925,23 @@ class BuyEXPBoosterButton(discord.ui.Button):
             await interaction.response.send_message("❌ Tidak ada item booster EXP yang tersedia.", ephemeral=True)
             return
 
-        embed = discord.Embed(
-            title="🚀 Beli Item Booster EXP",
-            description="Pilih item booster EXP di bawah untuk langsung diaktifkan.",
-            color=discord.Color.blue()
-        )
+        fields = []
         for item in exp_boosters:
             stock_str = "∞" if item.get("stock", "unlimited") == "unlimited" else str(item["stock"])
-            field_name = f"{item.get('emoji', '⚡')} {item['name']} — {item['price']:,} RSWN | Stok: {stock_str}"
-            embed.add_field(name=field_name, value=item.get('description', ''), inline=False)
-
+            fields.append({
+                "name": f"{item.get('emoji', '⚡')} {item['name']} — {item['price']:,} RSWN | Stok: {stock_str}",
+                "value": item.get("description", "-") or "-",
+            })
+        card = build_v2_card(
+            title="🚀 Beli Item Booster EXP",
+            description="Pilih item booster EXP di bawah untuk langsung diaktifkan.",
+            fields=fields,
+            color=0x3498DB,
+        )
         view = OwnerGuardedView(self.user_id, timeout=90)
         view.add_item(PurchaseDropdown("exp", exp_boosters, self.user_id, self.guild_id))
         view.add_item(BackToEXPMenuButton(fresh_shop, self.user_id, self.guild_id))
-        await interaction.response.edit_message(embed=embed, view=view)
+        await _update_v2_reply(interaction, card, view)
 
 
 class BackToEXPMenuButton(discord.ui.Button):
@@ -643,12 +952,13 @@ class BackToEXPMenuButton(discord.ui.Button):
         self.guild_id = str(guild_id)
 
     async def callback(self, interaction: discord.Interaction):
-        embed = discord.Embed(title="⚡ Toko EXP", description=f"Harga EXP langsung: `{EXP_PRICE_PER_UNIT} RSWN / EXP` (maks `{DAILY_EXP_LIMIT:,}/hari`).", color=discord.Color.gold())
+        fresh_shop = load_json(SHOP_FILE)
+        card = _build_shop_category_card("exp", fresh_shop.get("exp", []), exp_shop_open=True)
         view = OwnerGuardedView(self.user_id, timeout=90)
         view.add_item(BuyEXPButton(self.user_id, self.guild_id))
         view.add_item(BuyEXPBoosterButton(self.shop_data, self.user_id, self.guild_id))
         view.add_item(BackToCategoryButton(self.shop_data, self.user_id, self.guild_id))
-        await interaction.response.edit_message(embed=embed, view=view)
+        await _update_v2_reply(interaction, card, view)
 
 
 class ShopCategorySelect(discord.ui.Select):
@@ -668,47 +978,38 @@ class ShopCategorySelect(discord.ui.Select):
         category = self.values[0]
         shop_status = load_json(SHOP_STATUS_FILE)
         fresh_shop = load_json(SHOP_FILE)
+        exp_open = shop_status.get("exp_shop_open", True)
 
-        if not shop_status.get("exp_shop_open", True) and category == "exp":
-            embed = discord.Embed(title="⚡ Toko EXP", description="❌ Toko EXP sedang ditutup oleh admin.", color=discord.Color.red())
+        if not exp_open and category == "exp":
+            card = _build_shop_category_card("exp", [], exp_shop_open=False)
             view = OwnerGuardedView(self.user_id, timeout=90)
             view.add_item(BackToCategoryButton(fresh_shop, self.user_id, self.guild_id))
-            await interaction.response.edit_message(embed=embed, view=view)
+            await _update_v2_reply(interaction, card, view)
             return
 
         if category == "exp":
-            embed = discord.Embed(title="⚡ Toko EXP", description=f"Harga EXP langsung: `{EXP_PRICE_PER_UNIT} RSWN / EXP` (maks `{DAILY_EXP_LIMIT:,}/hari`).", color=discord.Color.gold())
+            card = _build_shop_category_card("exp", fresh_shop.get("exp", []), exp_shop_open=True)
             view = OwnerGuardedView(self.user_id, timeout=90)
             view.add_item(BuyEXPButton(self.user_id, self.guild_id))
             view.add_item(BuyEXPBoosterButton(fresh_shop, self.user_id, self.guild_id))
             view.add_item(BackToCategoryButton(fresh_shop, self.user_id, self.guild_id))
-            await interaction.response.edit_message(embed=embed, view=view)
+            await _update_v2_reply(interaction, card, view)
             return
 
         items = fresh_shop.get(category, [])
-        cat_label = "Item & Utility" if category == "special_items" else category.title()
-        embed = discord.Embed(title=f"🛍️ {cat_label}", color=discord.Color.orange())
-        if not items:
-            if category == "roles":
-                embed.description = "Belum ada role toko di server ini. Admin bisa menambahkannya lewat `!additem roles`."
-            else:
-                embed.description = "Belum ada item di kategori ini."
-        else:
-            for item in items:
-                stock_str = "∞" if item.get("stock", "unlimited") == "unlimited" else str(item["stock"])
-                field_name = f"{item.get('emoji', '🔸')} {item['name']} — {item['price']:,} RSWN | Stok: {stock_str}"
-                embed.add_field(name=field_name, value=item.get('description', ''), inline=False)
-
+        card = _build_shop_category_card(category, items, exp_shop_open=exp_open)
         view = OwnerGuardedView(self.user_id, timeout=90)
         if items:
             view.add_item(PurchaseDropdown(category, items, self.user_id, self.guild_id))
-        view.add_item(BackToCategoryButton(fresh_shop, self.user_id, self.guild_id))
-        await interaction.response.edit_message(embed=embed, view=view)
+        if category == "badges":
+            view.add_item(OpenBadgesButton(fresh_shop, self.user_id, self.guild_id, row=1))
+        view.add_item(BackToCategoryButton(fresh_shop, self.user_id, self.guild_id, row=1))
+        await _update_v2_reply(interaction, card, view)
 
 
 class BackToCategoryButton(discord.ui.Button):
-    def __init__(self, shop_data, user_id, guild_id):
-        super().__init__(label="⬅️ Kembali ke Shop", style=discord.ButtonStyle.secondary)
+    def __init__(self, shop_data, user_id, guild_id, row: int = 1):
+        super().__init__(label="⬅️ Kembali ke Shop", style=discord.ButtonStyle.secondary, row=row)
         self.shop_data = shop_data
         self.user_id = str(user_id)
         self.guild_id = str(guild_id)
@@ -716,9 +1017,16 @@ class BackToCategoryButton(discord.ui.Button):
     async def callback(self, interaction: discord.Interaction):
         current_shop_data = load_json(SHOP_FILE)
         current_collage_url = load_json(COLLAGE_FILE).get("collage_url")
-        embed = _build_shop_home_embed(current_shop_data, self.user_id, self.guild_id, current_collage_url)
+        card = _build_shop_home_card(
+            current_shop_data,
+            self.user_id,
+            self.guild_id,
+            current_collage_url,
+            member=interaction.user,
+            guild=interaction.guild,
+        )
         view = ShopCategoryView(interaction.client, current_shop_data, self.user_id, self.guild_id)
-        await interaction.response.edit_message(embed=embed, view=view)
+        await _update_v2_reply(interaction, card, view)
 
 
 class ShopCategoryView(OwnerGuardedView):
@@ -728,7 +1036,8 @@ class ShopCategoryView(OwnerGuardedView):
         self.shop_data = shop_data
         self.guild_id = str(guild_id)
         self.add_item(ShopCategorySelect(shop_data, user_id, guild_id))
-        self.add_item(OpenInventoryButton(shop_data, user_id, guild_id))
+        self.add_item(OpenInventoryButton(shop_data, user_id, guild_id, row=1))
+        self.add_item(OpenBadgesButton(shop_data, user_id, guild_id, row=1))
 
 class CategoryDropdown(discord.ui.Select):
     def __init__(self, bot, categories):
@@ -737,7 +1046,8 @@ class CategoryDropdown(discord.ui.Select):
         super().__init__(placeholder="Pilih kategori...", options=options)
 
     async def callback(self, interaction: discord.Interaction):
-        await interaction.response.edit_message(content=f"📦 Kategori: **{self.values[0]}**", view=ItemSelectionView(self.bot, self.values[0]))
+        card = _build_manageitems_card(f"📦 Kategori dipilih: **{self.values[0]}**")
+        await _update_v2_reply(interaction, card, ItemSelectionView(self.bot, self.values[0]))
 
 
 class ItemDropdown(discord.ui.Select):
@@ -759,10 +1069,8 @@ class ItemDropdown(discord.ui.Select):
         index = int(self.values[0])
         if index < 0:
             return await interaction.response.send_message("ℹ️ Kategori ini masih kosong.", ephemeral=True)
-        await interaction.response.edit_message(
-            content=f"🔧 Kelola item dari kategori **{self.category}**:",
-            view=ItemActionView(self.bot, self.category, index)
-        )
+        card = _build_manageitems_card(f"🔧 Kelola item dari kategori **{self.category}**:")
+        await _update_v2_reply(interaction, card, ItemActionView(self.bot, self.category, index))
 
 
 class EditItemButton(discord.ui.Button):
@@ -803,7 +1111,8 @@ class DeleteItemButton(discord.ui.Button):
         items.pop(self.index)
         save_json(SHOP_FILE, data)
         sync_mongo_doc(self.bot, "shop_items", "global_shop_items", data)
-        await interaction.response.edit_message(content=f"🗑️ Item **{item_name}** dihapus.", view=None)
+        card = _build_manageitems_card(f"🗑️ Item **{item_name}** berhasil dihapus.")
+        await _update_v2_reply(interaction, card, None)
 
 
 class ItemActionView(AdminShopView):
@@ -1007,6 +1316,15 @@ class GiveawayJoinView(discord.ui.View):
             return await interaction.response.send_message("ℹ️ Kamu sudah terdaftar di giveaway ini!", ephemeral=True)
 
         self.participants.append(interaction.user.id)
+        try:
+            g_data = all_level_data.setdefault(guild_id, {})
+            u_entry = g_data.setdefault(user_id, {"exp": 0, "level": 0, "badges": []})
+            u_entry["giveaway_entries"] = int(u_entry.get("giveaway_entries", 0) or 0) + 1
+            sync_user_badges_in_memory(interaction.user, interaction.guild, u_entry, guild_data=g_data)
+            save_json(LEVEL_FILE, all_level_data)
+            mark_economy_dirty(self.bot, level=True)
+        except Exception:
+            pass
         button.label = f"Ikut Giveaway 🎉 ({len(self.participants)})"
         try:
             await interaction.response.edit_message(view=self)

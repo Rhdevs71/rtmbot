@@ -1,0 +1,422 @@
+[
+  {
+    "id": "exp_100",
+    "name": "Langkah Pertama",
+    "category": "exp",
+    "tier": "bronze",
+    "icon": "bolt",
+    "requirement": "Total EXP 100",
+    "threshold": 100,
+    "file": "assets/badges/exp_100.png"
+  },
+  {
+    "id": "exp_1k",
+    "name": "Mulai Panas",
+    "category": "exp",
+    "tier": "bronze",
+    "icon": "bolt",
+    "requirement": "Total EXP 1.000",
+    "threshold": 1000,
+    "file": "assets/badges/exp_1k.png"
+  },
+  {
+    "id": "exp_5k",
+    "name": "Petarung EXP",
+    "category": "exp",
+    "tier": "silver",
+    "icon": "bolt",
+    "requirement": "Total EXP 5.000",
+    "threshold": 5000,
+    "file": "assets/badges/exp_5k.png"
+  },
+  {
+    "id": "exp_10k",
+    "name": "EXP 10K",
+    "category": "exp",
+    "tier": "gold",
+    "icon": "bolt",
+    "requirement": "Total EXP 10.000",
+    "threshold": 10000,
+    "file": "assets/badges/exp_10k.png"
+  },
+  {
+    "id": "exp_25k",
+    "name": "Mesin EXP",
+    "category": "exp",
+    "tier": "gold",
+    "icon": "bolt",
+    "requirement": "Total EXP 25.000",
+    "threshold": 25000,
+    "file": "assets/badges/exp_25k.png"
+  },
+  {
+    "id": "exp_100k",
+    "name": "Legenda EXP",
+    "category": "exp",
+    "tier": "diamond",
+    "icon": "bolt",
+    "requirement": "Total EXP 100.000",
+    "threshold": 100000,
+    "file": "assets/badges/exp_100k.png"
+  },
+  {
+    "id": "exp_500k",
+    "name": "Dewa EXP",
+    "category": "exp",
+    "tier": "amethyst",
+    "icon": "bolt",
+    "requirement": "Total EXP 500.000",
+    "threshold": 500000,
+    "file": "assets/badges/exp_500k.png"
+  },
+  {
+    "id": "exp_1m",
+    "name": "EXP Sejuta",
+    "category": "exp",
+    "tier": "obsidian",
+    "icon": "bolt",
+    "requirement": "Total EXP 1.000.000",
+    "threshold": 1000000,
+    "file": "assets/badges/exp_1m.png"
+  },
+  {
+    "id": "wealth_10k",
+    "name": "Kantong Tebal",
+    "category": "wealth",
+    "tier": "bronze",
+    "icon": "coin",
+    "requirement": "Puncak saldo 10.000 RSWN",
+    "threshold": 10000,
+    "file": "assets/badges/wealth_10k.png"
+  },
+  {
+    "id": "wealth_50k",
+    "name": "Juragan Kecil",
+    "category": "wealth",
+    "tier": "silver",
+    "icon": "coin",
+    "requirement": "Puncak saldo 50.000 RSWN",
+    "threshold": 50000,
+    "file": "assets/badges/wealth_50k.png"
+  },
+  {
+    "id": "wealth_100k",
+    "name": "Sultan Server",
+    "category": "wealth",
+    "tier": "gold",
+    "icon": "coin",
+    "requirement": "Puncak saldo 100.000 RSWN",
+    "threshold": 100000,
+    "file": "assets/badges/wealth_100k.png"
+  },
+  {
+    "id": "wealth_250k",
+    "name": "Sultan Sejati",
+    "category": "wealth",
+    "tier": "diamond",
+    "icon": "coin",
+    "requirement": "Puncak saldo 250.000 RSWN",
+    "threshold": 250000,
+    "file": "assets/badges/wealth_250k.png"
+  },
+  {
+    "id": "wealth_1m",
+    "name": "Raja RSWN",
+    "category": "wealth",
+    "tier": "obsidian",
+    "icon": "crown",
+    "requirement": "Puncak saldo 1.000.000 RSWN",
+    "threshold": 1000000,
+    "file": "assets/badges/wealth_1m.png"
+  },
+  {
+    "id": "voice_1h",
+    "name": "Baru Nongkrong",
+    "category": "voice",
+    "tier": "bronze",
+    "icon": "mic",
+    "requirement": "Voice total 1 jam",
+    "threshold": 3600,
+    "file": "assets/badges/voice_1h.png"
+  },
+  {
+    "id": "voice_10h",
+    "name": "Anak Voice",
+    "category": "voice",
+    "tier": "silver",
+    "icon": "mic",
+    "requirement": "Voice total 10 jam",
+    "threshold": 36000,
+    "file": "assets/badges/voice_10h.png"
+  },
+  {
+    "id": "voice_100h",
+    "name": "Penghuni Voice",
+    "category": "voice",
+    "tier": "gold",
+    "icon": "mic",
+    "requirement": "Voice total 100 jam",
+    "threshold": 360000,
+    "file": "assets/badges/voice_100h.png"
+  },
+  {
+    "id": "voice_500h",
+    "name": "Legenda Voice",
+    "category": "voice",
+    "tier": "diamond",
+    "icon": "mic",
+    "requirement": "Voice total 500 jam",
+    "threshold": 1800000,
+    "file": "assets/badges/voice_500h.png"
+  },
+  {
+    "id": "chat_100",
+    "name": "Mulai Ngobrol",
+    "category": "chat",
+    "tier": "bronze",
+    "icon": "chat",
+    "requirement": "100 pesan terkirim",
+    "threshold": 100,
+    "file": "assets/badges/chat_100.png"
+  },
+  {
+    "id": "chat_1k",
+    "name": "Tukang Ngobrol",
+    "category": "chat",
+    "tier": "silver",
+    "icon": "chat",
+    "requirement": "1.000 pesan terkirim",
+    "threshold": 1000,
+    "file": "assets/badges/chat_1k.png"
+  },
+  {
+    "id": "chat_5k",
+    "name": "Chat 5K",
+    "category": "chat",
+    "tier": "gold",
+    "icon": "chat",
+    "requirement": "5.000 pesan terkirim",
+    "threshold": 5000,
+    "file": "assets/badges/chat_5k.png"
+  },
+  {
+    "id": "chat_25k",
+    "name": "Mesin Ketik",
+    "category": "chat",
+    "tier": "diamond",
+    "icon": "chat",
+    "requirement": "25.000 pesan terkirim",
+    "threshold": 25000,
+    "file": "assets/badges/chat_25k.png"
+  },
+  {
+    "id": "streak_7",
+    "name": "Seminggu Konsisten",
+    "category": "streak",
+    "tier": "bronze",
+    "icon": "flame",
+    "requirement": "Streak harian 7 hari",
+    "threshold": 7,
+    "file": "assets/badges/streak_7.png"
+  },
+  {
+    "id": "streak_30",
+    "name": "Sebulan Membara",
+    "category": "streak",
+    "tier": "gold",
+    "icon": "flame",
+    "requirement": "Streak harian 30 hari",
+    "threshold": 30,
+    "file": "assets/badges/streak_30.png"
+  },
+  {
+    "id": "streak_100",
+    "name": "Api Abadi",
+    "category": "streak",
+    "tier": "ruby",
+    "icon": "flame",
+    "requirement": "Streak harian 100 hari",
+    "threshold": 100,
+    "file": "assets/badges/streak_100.png"
+  },
+  {
+    "id": "booster",
+    "name": "Server Booster",
+    "category": "special",
+    "tier": "ruby",
+    "icon": "gem",
+    "requirement": "Mem-boost server",
+    "threshold": null,
+    "file": "assets/badges/booster.png"
+  },
+  {
+    "id": "veteran_2022",
+    "name": "Veteran 2022",
+    "category": "special",
+    "tier": "gold",
+    "icon": "shield",
+    "requirement": "Member sejak 2022",
+    "threshold": 2022,
+    "file": "assets/badges/veteran_2022.png"
+  },
+  {
+    "id": "veteran_2023",
+    "name": "Veteran 2023",
+    "category": "special",
+    "tier": "silver",
+    "icon": "shield",
+    "requirement": "Member sejak 2023",
+    "threshold": 2023,
+    "file": "assets/badges/veteran_2023.png"
+  },
+  {
+    "id": "veteran_2024",
+    "name": "Veteran 2024",
+    "category": "special",
+    "tier": "bronze",
+    "icon": "shield",
+    "requirement": "Member sejak 2024",
+    "threshold": 2024,
+    "file": "assets/badges/veteran_2024.png"
+  },
+  {
+    "id": "night_owl",
+    "name": "Night Owl",
+    "category": "special",
+    "tier": "amethyst",
+    "icon": "moon",
+    "requirement": "Aktif tengah malam",
+    "threshold": null,
+    "file": "assets/badges/night_owl.png"
+  },
+  {
+    "id": "royal",
+    "name": "Royal",
+    "category": "special",
+    "tier": "gold",
+    "icon": "crown",
+    "requirement": "Gelar khusus server",
+    "threshold": null,
+    "file": "assets/badges/royal.png"
+  },
+  {
+    "id": "champion",
+    "name": "Champion",
+    "category": "special",
+    "tier": "gold",
+    "icon": "trophy",
+    "requirement": "Juara event/leaderboard",
+    "threshold": null,
+    "file": "assets/badges/champion.png"
+  },
+  {
+    "id": "top1_weekly",
+    "name": "Raja Mingguan",
+    "category": "special",
+    "tier": "diamond",
+    "icon": "trophy",
+    "requirement": "Rank 1 leaderboard mingguan",
+    "threshold": null,
+    "file": "assets/badges/top1_weekly.png"
+  },
+  {
+    "id": "cyber_bot",
+    "name": "Cyber Bot",
+    "category": "shop",
+    "tier": "diamond",
+    "icon": "robot",
+    "requirement": "Badge koleksi shop",
+    "threshold": null,
+    "file": "assets/badges/cyber_bot.png"
+  },
+  {
+    "id": "phantom_skull",
+    "name": "Phantom Skull",
+    "category": "shop",
+    "tier": "obsidian",
+    "icon": "skull",
+    "requirement": "Badge koleksi shop",
+    "threshold": null,
+    "file": "assets/badges/phantom_skull.png"
+  },
+  {
+    "id": "royal_flame",
+    "name": "Royal Flame",
+    "category": "shop",
+    "tier": "ruby",
+    "icon": "flame",
+    "requirement": "Badge koleksi shop",
+    "threshold": null,
+    "file": "assets/badges/royal_flame.png"
+  },
+  {
+    "id": "starlight_gem",
+    "name": "Starlight Gem",
+    "category": "shop",
+    "tier": "amethyst",
+    "icon": "gem",
+    "requirement": "Badge koleksi shop",
+    "threshold": null,
+    "file": "assets/badges/starlight_gem.png"
+  },
+  {
+    "id": "chill_peace",
+    "name": "Chill Peace",
+    "category": "shop",
+    "tier": "emerald",
+    "icon": "heart",
+    "requirement": "Badge koleksi shop",
+    "threshold": null,
+    "file": "assets/badges/chill_peace.png"
+  },
+  {
+    "id": "mystery",
+    "name": "Mystery",
+    "category": "shop",
+    "tier": "obsidian",
+    "icon": "question",
+    "requirement": "Dari mystery box",
+    "threshold": null,
+    "file": "assets/badges/mystery.png"
+  },
+  {
+    "id": "event_star",
+    "name": "Bintang Event",
+    "category": "event",
+    "tier": "gold",
+    "icon": "star",
+    "requirement": "Ikut event server",
+    "threshold": null,
+    "file": "assets/badges/event_star.png"
+  },
+  {
+    "id": "quest_hunter",
+    "name": "Pemburu Quest",
+    "category": "event",
+    "tier": "emerald",
+    "icon": "sword",
+    "requirement": "Selesaikan quest harian",
+    "threshold": null,
+    "file": "assets/badges/quest_hunter.png"
+  },
+  {
+    "id": "daily_30",
+    "name": "Rajin Harian",
+    "category": "streak",
+    "tier": "emerald",
+    "icon": "calendar",
+    "requirement": "Klaim daily 30 kali",
+    "threshold": 30,
+    "file": "assets/badges/daily_30.png"
+  },
+  {
+    "id": "locked",
+    "name": "Terkunci",
+    "category": "system",
+    "tier": "silver",
+    "icon": "lock",
+    "requirement": "Badge belum terbuka",
+    "threshold": null,
+    "file": "assets/badges/locked.png"
+  }
+]

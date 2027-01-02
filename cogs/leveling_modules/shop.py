@@ -1,6 +1,10 @@
 from .common import *
 from .views import *
-from .views import _build_shop_home_embed, _build_inventory_embed
+from .views import (
+    _build_inventory_card,
+    _build_manageitems_card,
+    _build_shop_home_card,
+)
 
 
 class ShopMixin:
@@ -9,32 +13,42 @@ class ShopMixin:
     async def manageitems(self, ctx: commands.Context):
         data = load_json(SHOP_FILE)
         if not data:
-            return await ctx.send("📭 Tidak ada item di shop.", ephemeral=True)
+            card = build_v2_card(title="📂 Kelola Item Toko", description="📭 Tidak ada item di shop.", color=0x95A5A6)
+            return await send_v2_context(self.bot, ctx, card, ephemeral=True)
 
+        card = _build_manageitems_card("Pilih kategori item yang ingin kamu kelola:")
         view = CategoryDropdownView(self.bot, list(data.keys()))
-        await ctx.send("📂 Pilih kategori item yang ingin kamu kelola:", view=view, ephemeral=True)
+        await send_v2_context(self.bot, ctx, card, view=view, ephemeral=True)
 
     @commands.hybrid_command(name="shop", description="Buka antarmuka toko interaktif untuk membeli item")
     async def shop(self, ctx: commands.Context):
         status = load_json(SHOP_STATUS_FILE)
         if not status.get("is_open", True):
-            return await ctx.send("⚠️ Toko sedang *ditutup*.", ephemeral=True)
+            card = build_v2_card(title="🛍️ Toko Ditutup", description="⚠️ Toko sedang *ditutup* sementara oleh admin.", color=0xE74C3C)
+            return await send_v2_context(self.bot, ctx, card, ephemeral=True)
 
         self.shop_data = load_json(SHOP_FILE)
         self.collage_url = load_json(COLLAGE_FILE).get("collage_url")
 
-        embed = _build_shop_home_embed(self.shop_data, str(ctx.author.id), str(ctx.guild.id), self.collage_url)
+        card = _build_shop_home_card(
+            self.shop_data,
+            str(ctx.author.id),
+            str(ctx.guild.id),
+            self.collage_url,
+            member=ctx.author,
+            guild=ctx.guild,
+        )
         view = ShopCategoryView(self.bot, self.shop_data, ctx.author.id, ctx.guild.id)
-        await ctx.send(embed=embed, view=view)
+        await send_v2_context(self.bot, ctx, card, view=view, ephemeral=False)
 
     @commands.command(name="tas", aliases=["inv", "inventory", "bag"], help="Buka tas inventaris untuk memakai item yang sudah dibeli")
     async def tas(self, ctx: commands.Context):
         uid = str(ctx.author.id)
         gid = str(ctx.guild.id)
-        embed, items = _build_inventory_embed(ctx.author, uid, gid)
+        card, items = _build_inventory_card(ctx.author, uid, gid, guild=ctx.guild)
         owned_titles = load_json(LEVEL_FILE).get(gid, {}).get(uid, {}).get("owned_titles", [])
         view = InventoryView(self.bot, uid, gid, items, owned_titles, back_to_shop=False)
-        await ctx.send(embed=embed, view=view)
+        await send_v2_context(self.bot, ctx, card, view=view, ephemeral=False)
 
     @commands.command(name="toggleshop", help="Buka atau tutup akses ke shop utama")
     @commands.has_permissions(administrator=True)
@@ -86,8 +100,15 @@ class ShopMixin:
                 item["duration_days"] = int(extra_2)
         elif category_lower == "badges":
             item["emoji"] = emoji_or_type or "🎭"
-            if extra_1:
-                item["image_url"] = extra_1
+            if extra_1 and get_badge_map and extra_1.strip() in get_badge_map():
+                item["badge_id"] = extra_1.strip()
+            else:
+                if extra_1:
+                    item["image_url"] = extra_1
+                if badge_id_from_shop_item:
+                    mapped_id = badge_id_from_shop_item(item)
+                    if mapped_id:
+                        item["badge_id"] = mapped_id
         elif category_lower == "exp":
             if not extra_1 or not extra_2:
                 return await ctx.send("⚠️ extra_1 (Multiplier) dan extra_2 (Durasi) harus diisi.", ephemeral=True)

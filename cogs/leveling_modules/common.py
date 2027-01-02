@@ -36,15 +36,31 @@ from typing import Optional
 
 try:
     from cogs.card_generator import generate_official_member_card
+    from cogs.card_generator_modules.badges import (
+        badge_id_from_shop_item,
+        evaluate_user_badges,
+        get_badge_catalog,
+        get_badge_map,
+        get_badge_short_label,
+        select_display_badges,
+    )
 except ImportError:
     generate_official_member_card = None
+    badge_id_from_shop_item = None
+    evaluate_user_badges = None
+    get_badge_catalog = None
+    get_badge_map = None
+    get_badge_short_label = None
+    select_display_badges = None
 
 try:
-    from cogs.v2_layout import build_v2_card, send_v2_message, edit_v2_message
+    from cogs.v2_layout import build_v2_card, send_v2_message, edit_v2_message, send_v2_interaction, update_v2_interaction
 except ImportError:
     build_v2_card = None
     send_v2_message = None
     edit_v2_message = None
+    send_v2_interaction = None
+    update_v2_interaction = None
 
 LEVEL_FILE = "data/level_data.json"
 
@@ -172,6 +188,49 @@ def mark_economy_dirty(bot, level: bool = False, bank: bool = False):
             cog._dirty_level = True
         if bank:
             cog._dirty_bank = True
+
+
+def sync_user_badges_in_memory(
+    member_or_user,
+    guild: Optional[discord.Guild],
+    user_data: dict,
+    balance: int = 0,
+    guild_data: Optional[dict] = None,
+) -> list:
+    if not evaluate_user_badges or not isinstance(user_data, dict):
+        return []
+    weekly_top1_id = None
+    top3_ids = set()
+    if isinstance(guild_data, dict):
+        sorted_exp = sorted(
+            ((uid, d) for uid, d in guild_data.items() if isinstance(d, dict)),
+            key=lambda x: x[1].get("exp", 0),
+            reverse=True,
+        )
+        top3_ids = {str(uid) for uid, _ in sorted_exp[:3]}
+        sorted_wk = sorted(
+            ((uid, d) for uid, d in guild_data.items() if isinstance(d, dict) and d.get("weekly_exp", 0) > 0),
+            key=lambda x: x[1].get("weekly_exp", 0),
+            reverse=True,
+        )
+        if sorted_wk:
+            weekly_top1_id = str(sorted_wk[0][0])
+    return evaluate_user_badges(
+        member_or_user=member_or_user,
+        guild=guild,
+        user_data=user_data,
+        balance=balance,
+        weekly_top1_id=weekly_top1_id,
+        top3_ids=top3_ids,
+    )
+
+
+async def send_v2_context(bot, ctx: commands.Context, card: dict, view: discord.ui.View = None, ephemeral: bool = False):
+    if getattr(ctx, "interaction", None) and send_v2_interaction:
+        return await send_v2_interaction(bot, ctx.interaction, card, view=view, ephemeral=ephemeral)
+    if send_v2_message:
+        return await send_v2_message(bot, ctx.channel.id, [card], view=view)
+    return None
 
 
 def get_active_booster(user_data: dict, now: Optional[datetime] = None) -> tuple:

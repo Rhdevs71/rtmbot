@@ -85,6 +85,20 @@ class GiveawayMixin:
         winners = random.sample(view.participants, winner_count)
         winner_mentions = ", ".join([f"<@{w}>" for w in winners])
 
+        try:
+            all_level_data = load_json(LEVEL_FILE)
+            g_data = all_level_data.setdefault(str(ctx.guild.id), {})
+            for w_uid in winners:
+                w_entry = g_data.setdefault(str(w_uid), {"exp": 0, "level": 0, "badges": []})
+                w_entry["giveaway_wins"] = int(w_entry.get("giveaway_wins", 0) or 0) + 1
+                w_member = ctx.guild.get_member(int(w_uid))
+                if w_member:
+                    sync_user_badges_in_memory(w_member, ctx.guild, w_entry, guild_data=g_data)
+            save_json(LEVEL_FILE, all_level_data)
+            mark_economy_dirty(self.bot, level=True)
+        except Exception:
+            pass
+
         win_card = build_v2_card(
             title=f"🎉 PEMENANG GIVEAWAY: {hadiah} 🎉",
             description=(
